@@ -1,0 +1,230 @@
+<!doctype html><html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beat the Clock • The Impossible Olympics</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 68% 0,#1b3c71,transparent 54%),#051327;color:#f5f9ff;font:16px/1.43 Lato,Arial,sans-serif;color-scheme:dark}
+main{max-width:1550px;margin:auto;padding:20px 3% 40px}header,.actions,.line,.settings{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}.logo{display:flex;gap:6px;transform:skew(-24deg);margin:0 13px}
+.logo b{background:#ff8642;width:14px;height:46px}.logo b:nth-child(2){background:#45e0ff}.logo b:last-child{background:#d691ff}
+small,label{font-size:12px;text-transform:uppercase;letter-spacing:1px;font-weight:900;color:#afc9e6}small{color:#ffd458}
+h1,h2,h3,p{margin:0}h1{font:italic 1000 clamp(29px,3.3vw,48px)/1 Lato,Arial,sans-serif;letter-spacing:-1.6px}h2{font-size:22px}h3{font-size:18px}
+button,select{font:800 16px Lato,Arial,sans-serif;border:1px solid #375880;background:#172e53;color:white;padding:11px 14px;border-radius:8px;cursor:pointer}
+button:hover,select:hover{border-color:#fff}:focus-visible{outline:3px solid white;outline-offset:3px}
+button:disabled{opacity:.48;cursor:default}select{display:block;margin-top:4px}.game{display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,22vw,346px);gap:15px}
+.screen,aside,.result{overflow:hidden;border:1px solid #2c4a71;background:#0b1e39;border-radius:14px}
+canvas{width:100%;height:auto;display:block}.actions{flex-wrap:wrap;padding:13px;gap:8px}
+#call{background:#ffcf42;color:#071b34;font-size:18px;flex:1;min-width:184px;border:0;height:49px}#call:disabled{background:#264167;color:#d0e7ff;opacity:1}
+#play{min-width:104px}aside{padding:19px 18px}aside p,details p{margin-top:11px;color:#c1d5ed}
+aside span{font-size:40px;font-weight:900;letter-spacing:-1px;display:block;color:#59ebff}
+.rule{margin:16px 0;padding:12px 0;border-block:1px solid #335072}
+#signal{font-weight:900;color:#ffd458;padding:0 15px 15px;min-height:36px}
+.result{margin-top:15px;padding:19px}#outcome{margin:7px 0 15px;color:#c5d9ec}
+.summary{display:grid;gap:9px;grid-template-columns:repeat(3,1fr)}.summary button{display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+.summary strong{font-size:26px;color:#ffda5a}.summary button:first-child strong{color:#4ee3ff}.summary span{font-size:13px;color:#c4d8ed}
+#plot{display:grid;grid-template-columns:repeat(21,1fr);gap:4px;margin:18px 0 8px}
+#plot button{border:0;background:#09172c;position:relative;padding:0;height:120px;display:flex;flex-direction:column;justify-content:end;text-align:center;font-size:12px;color:#c1d7ee}
+#plot i{width:100%;display:block;background:#587ca5;margin-bottom:4px;border-radius:4px 4px 0 0}#plot button:hover i{background:#fff}
+#plot button[aria-pressed=true] i{background:#51e3ff}
+#tip{color:#c6e0fe;font-size:14px}details{border-top:1px solid #294569;margin-top:18px;padding:12px 0}summary{cursor:pointer;font-weight:bold}
+@media(max-width:1020px){.game{grid-template-columns:1fr}aside{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.rule{margin:0;border:0;display:none}aside p{margin:0}aside span{font-size:24px}}
+@media(max-width:680px){.settings{gap:6px;flex-wrap:wrap}button,select{padding:9px;font-size:14px}.summary{grid-template-columns:1fr}.summary button{flex-direction:row;align-items:center;justify-content:space-between}.summary strong{font-size:19px}
+#plot{gap:2px}#plot button{font-size:9px}#plot button:nth-child(even){color:transparent}main{padding:14px 2%}}
+</style>
+<main>
+<header><div class="line"><div class="logo"><b></b><b></b><b></b></div><div><small>The Impossible Olympics &nbsp; / &nbsp; Timing rival</small><h1>Beat the Clock</h1></div></div>
+<div class="settings"><label>Runner and start<select id="heat"></select></label>
+<label>Playback<select id="rate"><option value=".25">¼ speed</option><option value=".5">½ speed</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div></header>
+<div class="game">
+<div class="screen">
+<canvas id="scene" width="1600" height="900" role="img" aria-label="Live choice of warning time on a frozen runner's 20-second exhibition"></canvas>
+<div class="actions"><button id="play" disabled>Loading…</button><button id="call" disabled>Announce now</button><button id="reset">Restart</button></div>
+<div id="signal" role="status">Preparing the stadium…</div></div>
+<aside><div><small id="edition">Development exhibition</small><h2>You are the rival.</h2></div>
+<p>Make the runner travel as little as possible in 20 seconds. You get one chance to weaken the left leg.</p>
+<div class="rule"><small>First comes a warning</small><span>2 seconds</span><small>Then 35% left drive</small><span>7 seconds</span></div>
+<p>Start the race. Press <b>Space</b> or the yellow button to take the next available time. Pause for a closer look. The last signal goes out automatically at 9 s.</p>
+</aside></div>
+<section class="result" id="result" hidden>
+<small>Same reset &nbsp; / &nbsp; One decision each</small><h2 id="headline"></h2><p id="outcome"></p>
+<div class="summary"><button id="human"></button><button id="fixed"></button><button id="actor"></button></div>
+<div id="plot"></div><p id="tip">Each bar is the distance at 20 s for a different announcement time. Shorter is better for the rival. Select any bar to replay.</p></section>
+<details><summary>What is being compared?</summary>
+<p>This offline exhibition contains 21 real MuJoCo races for each of four runner and start combinations. Every possible announcement from 1.0 to 9.0 s in 0.4 s intervals was simulated independently. The player's unannounced motion is identical across branches up to the choice. A fall holds distance fixed. A runner that falls before a scheduled change can receive less than seven seconds of weak drive or none.</p>
+<p>The runner sees a public warning, then seven seconds of 35% drive on its left thigh, shin and ankle, then normal power. The timing policy can only wait or announce. It sees the clock, torso height and motion, tilt and foot contacts. The displayed PPO rival is the first training seed (7101). The fixed time was chosen on practice starts for the selected runner. Relay is the training opponent. Switch tests transfer.</p>
+<p>These four audience heats have separate development keys. None contributed to training, rate choice or the reported study estimates. The player projects recorded poses every 20 ms plus the actual stop. Gold on the left leg means reduced drive. A bar shows terminal displacement for its assigned time, even after a fall.</p>
+</details></main>
+<script>
+"use strict";
+const D=GAME_DATA,$=k=>document.getElementById(k),ctx=$("scene").getContext("2d");
+const W=1600,H=900,navy="#051832",white="#ffffff",gold="#ffd245",cyan="#45e2ff",red="#ff8848",cool="#bed7ee";
+let pic=[],loaded=false,idx=0,elapsed=0,call=-1,ownership=-1,playing=false,start=0,request=0,view="Your turn",finished=false;
+function img(src){const x=new Image();x.src=src;pic.push(x);return x}
+const skies=D.art.map(([a,b])=>[img(a),img(b)]);
+const heat=()=>D.demos[idx],current=()=>heat().times[call<0?20:call];
+const next=t=>Math.max(0,Math.min(20,Math.ceil((t-1)/.4-1e-8)));
+const clamp=(x,l,h)=>Math.max(l,Math.min(x,h));
+function load(r){
+ if(r.pose)return r.pose;
+ const raw=atob(r.path),bytes=new DataView(new ArrayBuffer(raw.length));
+ for(let j=0;j<raw.length;j++)bytes.setUint8(j,raw.charCodeAt(j));
+ let poses=[],x=0;
+ for(let j=0;j<raw.length;j+=18){
+  const q=[];x+=bytes.getInt16(j,true);q.push(x/4000);
+  for(let k=2;k<18;k+=2)q.push(bytes.getInt16(j+k,true)/8000);
+  poses.push(q);
+ }
+ r.pose=poses;return poses;
+}
+function pose(r,t){
+ const q=load(r);
+ return t+1e-8>=r.r[2]/125?q.at(-1):q[Math.floor(50*t+1e-8)];
+}
+function bar(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(x,y,w,h)}
+function edge(x,y,u,v,col,w){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke()}
+function disk(x,y,r,col){ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fill()}
+function slash(x,y,w,h,col,delta=15){ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(x+delta,y);ctx.lineTo(x+w,y);ctx.lineTo(x+w-delta,y+h);ctx.lineTo(x,y+h);ctx.closePath();ctx.fill()}
+function text(v,x,y,size,color=white,align="left",width=1400){
+ ctx.font="italic 900 "+size+"px Lato, Arial, sans-serif";ctx.fillStyle=color;ctx.textAlign=align;
+ ctx.textBaseline="middle";ctx.fillText(String(v),x,y,width);
+}
+function draw(q,weak,cx,s,base){
+ const point=(a,rot,length)=>[a[0]-s*length*Math.sin(rot),a[1]+s*length*Math.cos(rot)];
+ const body=[cx,base-q[1]*s],hip=point(body,q[2],.2),top=point(body,q[2],-.2);
+ function segment(a,b,tint,w){
+  edge(...a,...b,navy,w*s+5);edge(...a,...b,tint,w*s)
+ }
+ const color=idx<2?cyan:red;
+ ctx.fillStyle="#02152c83";ctx.beginPath();ctx.ellipse(cx,base+2,62,6,0,0,2*Math.PI);ctx.fill();
+ for(const k of [6,3]){
+  const thigh=q[2]-q[k],shin=thigh-q[k+1],sole=shin-q[k+2];
+  const knee=point(hip,thigh,.45),ankle=point(knee,shin,.5),toe=point(ankle,sole+Math.PI/2,-.2);
+  const tint=k===6?(weak?gold:"#5583b2"):color;
+  segment(hip,knee,tint,.13);segment(knee,ankle,weak&&k===6?gold:"#7393ac",.096);
+  segment(ankle,toe,tint,.103);
+  for(const a of [knee,ankle]){disk(...a,8,navy);disk(...a,4,white)}
+ }
+ segment(hip,top,color,.194);disk(...hip,11,navy);disk(...hip,5,white);
+ const head=point(top,q[2],-.083);disk(...head,22,navy);disk(...head,18,color);
+ const vis=point(head,q[2]+Math.PI/2,-.095);edge(...head,...vis,navy,13);disk(...vis,4,gold)
+}
+function paint(){
+ if(!loaded)return;
+ const h=heat(),r=current(),stop=r.r[2]/125;
+ const sec=Math.min(elapsed,stop),out=sec>=stop;
+ const k=call<0?20:call,when=h.times[k].t,a=when+2,b=a+7;
+ const announced=call>=0&&sec>=when&&Boolean(r.r[8]);
+ const weak=announced&&sec>=a&&sec<b&&r.r[9];
+ const q=pose(r,sec),s=123,base=700,cx=Math.min(656,330+s*q[0]),left=q[0]-cx/s;
+ const [sky,track]=skies[weak?1:0],dx=clamp(10+left*2,0,130);
+ ctx.drawImage(sky,-dx,0,1760,442);
+ const shift=((left*s)%1600+1600)%1600;
+ for(let j=0;j<2;j++)ctx.drawImage(track,Math.round(-shift+1600*j)-1,442,1602,320);
+ for(const y of [442,729])edge(0,y,W,y,white,5);
+ for(let m=Math.floor(left);m<=left+W/s;m++){
+  const x=(m-left)*s;
+  if(m===0)edge(x,445,x,727,white,6);
+  edge(x-6,723,x,707,white,4);
+  text(m+" m",x,747,19,white,"center",75);
+ }
+ draw(q,weak,cx,s,base);
+ bar(0,0,1600,101,navy);
+ [red,cyan,"#c68bff"].forEach((c,i)=>slash(22+i*24,22,37,56,c,21));
+ text("THE IMPOSSIBLE OLYMPICS",121,32,24,white);text("BEAT THE CLOCK",121,68,34,gold);
+ text(view.toUpperCase(),809,51,29,cool,"center",500);
+ text(sec.toFixed(2)+" s",1550,51,51,white,"right");
+ const status=out?(r.r[1]?"FINISHED":"FELL"):!announced?(call<0?"CHOOSE YOUR MOMENT":"CALL AT "+when.toFixed(1)+" s"):
+  sec<a?"WARNING   /   "+(a-sec).toFixed(1)+" s":weak?"35% DRIVE   /   "+(b-sec).toFixed(1)+" s":"FULL POWER RESTORED";
+ slash(496,128,608,67,navy,23);text(status,800,162,31,out?white:gold,"center",541);
+ slash(1083,482,440,187,navy,32);
+ text(h.walker+"   /   "+h.key,1303,525,28,idx<2?cyan:red,"center",351);
+ text((out?r.r[0]:q[0]).toFixed(2)+" m",1303,595,60,white,"center",368);
+ bar(0,763,1600,137,navy);
+ text("ANNOUNCE",38,811,23,cool);text("1 – 9 s",38,853,23,white);
+ for(let j=0;j<21;j++){
+  const pos=275+61*j,tm=h.times[j].t;
+  const selected=j===call,focus=call<0&&j===next(sec)&&!out;
+  const col=selected?gold:focus?cyan:tm<sec?"#304667":"#6383a9";
+  slash(pos-19,795,40,selected||focus?39:26,col,9);
+  if(j%5===0||selected||focus)text(tm.toFixed(1),pos,857,21,col===gold||col===cyan?col:cool,"center",60);
+ }
+ $("play").textContent=out?"Replay":playing?"Pause":sec?"Resume":"Start";
+ $("call").disabled=out||call>=0||sec>=9||sec===0&&!playing;
+ $("call").textContent=out?"Race over":call<0?"Announce at "+h.times[next(sec)].t.toFixed(1)+" s":"Locked at "+when.toFixed(1)+" s";
+ $("signal").textContent=out?(r.r[9]?"Actual weak-drive exposure • "+(r.r[3]/125).toFixed(3)+" s":"No weak drive reached the runner"):
+  call<0?"Press Space to announce. Waiting past the last tick forces a call at 9 s.":"Signal "+when.toFixed(1)+" s   /   Weak drive "+a.toFixed(1)+"–"+b.toFixed(1)+" s   /   Finish 20 s";
+}
+function halt(){playing=false;cancelAnimationFrame(request)}
+function choose(){
+ if(!loaded||call>=0||elapsed>=9||finished||elapsed===0&&!playing)return;
+ call=next(elapsed);ownership=call;paint()
+}
+function playAgain(j,who){
+ halt();call=j;view=who;elapsed=0;finished=false;
+ for(const [k,b] of Array.from($("plot").children).entries())b.setAttribute("aria-pressed",String(k===call));
+ toggle()
+}
+function results(){
+ const h=heat(),winner=h.times[ownership],d=winner.r[0],clock=h.times[h.fixed].r[0],agent=h.times[h.actor].r[0];
+ const better=h.times.filter(o=>o.r[0]<d-1e-8).length;
+ $("result").hidden=false;
+ $("headline").textContent=better===0?"You found a shortest run.":"Your signal ranked "+(better+1)+" of 21 for the rival.";
+ function describe(baseline,label){
+  const diff=baseline-d;
+  return Math.abs(diff)<.0005?"You matched "+label+".":Math.abs(diff).toFixed(2)+" m "+(diff<0?"farther":"shorter")+" than "+label+"."
+ }
+ $("outcome").textContent=describe(clock,"the practice clock")+" "+describe(agent,"the PPO rival")+" Select any result to watch it.";
+ for(const [id,j,name] of [["human",ownership,"Your call"],["fixed",h.fixed,"Practice clock"],["actor",h.actor,"PPO rival"]]){
+  const r=h.times[j],btn=$(id);
+  btn.replaceChildren();
+  for(const [tag,txt] of [["b",name],["strong",r.r[0].toFixed(2)+" m"],["span",r.t.toFixed(1)+" s signal · "+(r.r[1]?"finished":"fell")]]){
+   const node=document.createElement(tag);node.textContent=txt;btn.append(node)
+  }
+  btn.onclick=()=>playAgain(j,name);
+ }
+ const max=Math.max(1,...h.times.map(r=>r.r[0]));
+ $("plot").replaceChildren();
+ for(const [j,r] of h.times.entries()){
+  const b=document.createElement("button"),i=document.createElement("i"),a=document.createElement("span");
+  i.style.height=Math.max(2,96*r.r[0]/max)+"px";
+  a.textContent=r.t.toFixed(1);b.title="Signal "+a.textContent+" s · "+r.r[0].toFixed(3)+" m";
+  b.setAttribute("aria-label",b.title);b.setAttribute("aria-pressed",String(j===ownership));b.append(i);b.append(a);
+  b.onclick=()=>playAgain(j,"Replay   /   "+r.t.toFixed(1)+" s");$("plot").append(b);
+ }
+}
+function tick(now){
+ if(!playing)return;
+ elapsed+=Math.max(0,(now-start)*Number($("rate").value)/1000);start=now;
+ if(call<0&&elapsed>=9){call=20;ownership=20}
+ const stop=current().r[2]/125;
+ if(elapsed>=stop){
+  elapsed=stop;finished=true;halt();
+  if(ownership<0)ownership=call=20;
+  if($("result").hidden)results()
+ }
+ paint();if(playing)request=requestAnimationFrame(tick)
+}
+function toggle(){
+ if(!loaded)return;
+ if(playing){halt();paint();return}
+ if(finished){elapsed=0;finished=false}
+ playing=true;start=performance.now();request=requestAnimationFrame(tick);paint()
+}
+function reset(){
+ halt();view="Your turn";call=ownership=-1;elapsed=0;finished=false;$("result").hidden=true;
+ $("plot").replaceChildren();paint()
+}
+D.demos.forEach((h,i)=>$("heat").add(new Option(h.walker+"  /  "+h.key,i)));
+$("heat").onchange=()=>{idx=Number($("heat").value);reset()};
+$("call").onclick=choose;$("play").onclick=toggle;$("reset").onclick=reset;
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing)toggle()});
+document.addEventListener("keydown",e=>{
+ if(e.target.tagName==="SELECT"||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
+ if(e.code==="Space"){e.preventDefault();if(!elapsed&&!playing)toggle();else choose()}
+ if(e.code==="KeyP")toggle();
+ if(e.code==="KeyR")reset();
+});
+if(D.pilot)$("edition").textContent="Pilot · controls test";
+Promise.all(pic.map(x=>x.decode())).then(()=>{
+ loaded=true;$("play").disabled=false;reset()
+}).catch(e=>{$("signal").textContent="Unable to load this stadium. Open the full file in a current browser.";console.error(e)});
+</script></html>
