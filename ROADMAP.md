@@ -8,12 +8,12 @@ How do the rewards, practice conditions and information we give an athlete chang
 |---|---|---|---|
 | 1 | Competitive hurdles | Development study complete | Can a faster but less reliable jumper win more races? |
 | 2 | The Olympic Academy | Next research milestone, due before 31 December | Can athletes learn a difficult event without forgetting earlier skills? |
-| 3 | Interactive Arena | Required before 31 December | Which compatible athletes can we race side by side? |
-| 4 | Adversarial opponents | Required before 31 December | Can a rival learn when a runner is vulnerable? |
+| 3 | Live Interactive Arena | Priority build alongside Academy, before 31 December | How do trained policies respond when the audience builds a new race and changes it in progress? |
+| 4 | Adversarial opponents | Before 31 December, next work session | Can a rival learn when a runner is vulnerable? |
 | 5 | Scientific review and presentation | Rehearse by 30 December | Which claims can we defend and demonstrate in 15 minutes? |
 | 6 | Additional Olympic sports | Post-course, events open | Which new decisions should athletes learn? |
 
-**31 December 2026 presentation.** Complete the Academy, Interactive Arena and timing rival before the talk. Prepare the Arena and rival on separate feature branches against frozen interfaces while Academy runs finish. Target the first runnable comparisons by 22 December, freeze candidates by 25 December and check the whole offline package by 28 December. Reserve 29–30 December for rehearsal and fixes. Priorities are distinct from speaking time. Pick one primary comparison, a short audience challenge and one contrasting or negative result. Keep the rest reproducible in the supplement. Select on evidence quality, legibility and relevance, without hiding unsuccessful prespecified tests.
+**31 December 2026 presentation.** Complete the Academy, live Arena and timing rival before the talk. Keep separate branches. Complete Academy experiments without interruption and build the live Arena in parallel. Retain the rival pilot for a later session. Freeze candidates by 25 December and check the offline package by 28 December. Reserve 29–30 December for rehearsal and fixes. Priorities are distinct from speaking time. Pick one primary comparison, a short audience challenge and one contrasting or negative result. Keep the rest reproducible in the supplement. Select on evidence quality, legibility and relevance, without hiding unsuccessful prespecified tests.
 
 ## 1. Competitive hurdles
 
@@ -70,15 +70,15 @@ The following order is a proposal. It moves basic balance earlier and adds a run
 
 **User goal.** Choose an environment, then race any compatible trained agents side by side. Try a sprint specialist against a hurdle specialist on a flat track, or a cat against a biped. Preserve historical checkpoints so an athlete can race its earlier self.
 
-**Classroom version for 31 December.** Let the audience pick the runners and predict a winner. Support both matchups above on a common running track. Let the presenter select a physics preset, start the race and replay the finish with a visible result. Ask what changed when the same runners race again under different conditions.
+**Classroom version for 31 December.** Run inference on frozen checkpoints and integrate each lane with MuJoCo while the audience watches. Let the class combine compatible entrants and training ages, randomize a new reset, vary the course and physics, then intervene during the race. Record exactly when each change reached the simulator. Rematch the same entrants and reset with one change. Keep the [prerecorded Arena](https://github.com/waseem-m/the-impossible-olympics/pull/6) available offline as a separate fallback.
 
-**Proposed rehearsal targets.** By 25 December, run both matchups end to end. By 28 December, test on the presentation laptop without internet and save a video fallback. On 29–30 December, rehearse the audience choice, race and result within the 15-minute talk. If time is tight, reduce the roster and presets first.
+**Architecture.** Use the existing local SDL2 projection, illustrated stadium, CPU PyTorch policies, MuJoCo bodies and scoring code. Give each lane its native control period and a shared simulation clock. Apply audience changes to every lane at the next common decision boundary. Disclose sensor differences and whether a change was announced. Keep development tickets, changes and replay receipts separate from research data. No network service is needed on stage.
 
-**Post-course expansion.** Offer a desktop app or website. Choose event, athletes, distance or duration, gravity, friction, motor strength, obstacles, disturbances, seed and scoring. Include synchronized playback, pause, slow motion, replay, camera controls, audience choices and optional tournaments. Show only metrics meaningful for the selected bodies and event.
+**Rehearsal.** By 25 December, test both matchups end to end. By 28 December, run on the presentation laptop without internet and keep the prerecorded films within reach. Rehearse one short prediction, intervention and result during 29–30 December. Additional sports and tournaments can follow after the course.
 
 **Fairness.** Give each athlete its own body and controller in independent lanes with the same course, world settings, start signal and simulated clock. Match physical conditions even when control frequencies differ. Explain incompatible selections and record sensor defaults. Save the configuration and policy versions for replay. Label cross-body contests as exhibitions unless the comparison supports a specific scientific claim.
 
-**First acceptance check.** Reproduce both requested matchups from saved configurations with synchronized timing and visible finish rulings. Platform choice remains open.
+**Acceptance.** Race on new resets. Verify policy calls and physical changes in the live loop, unchanged motion before a manual switch and a different trajectory afterwards. Repeat from reset using the logged interventions and compare policy, state and outcome digests. Check real-time pacing, controls, compatibility errors, scoring and audience readability. Preserve all existing Live programs and historical films.
 
 ## 4. Adversarial opponents
 
@@ -125,3 +125,4 @@ Keep milestone descriptions current. Append a dated entry when a priority, hypot
 | 2026-12-15 | Presentation priorities | Promote the Interactive Arena to a required live milestone so the class can choose competitors and see the outcome. Defer the Academy, rival study, new sports and broader Arena features until after the course. |
 | 2026-12-15 | Hurdles review | Close the 80 m development comparison. Keep the original championship intact and use the speed–reliability contrast as a candidate story. |
 | 2026-12-15 | Revised priorities | Move the Academy and the frozen-runner timing rival into the pre-31 December milestones alongside the Arena. Study all five coaching strategies. Complete the research before selecting the most informative demonstrations for the 15-minute talk. |
+| 2026-12-15 | Live Arena clarification | Keep the Academy study running. Prioritize real-time inference and configurable audience interventions before 31 December. Preserve the offline recording as a fallback. Defer further rival work to the following session. |
