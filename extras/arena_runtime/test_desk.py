@@ -11,6 +11,7 @@ from arena_runtime.settings import PRESETS, DEFAULT, Ticket, Physics
 from arena_runtime.race import rerun
 from arena_runtime.registry import Registry
 from arena_runtime.timeline import Timeline, lens, pace, close_call
+from arena_runtime.comparison import remove_crowd
 from arena_runtime.player import dispatch
 
 
@@ -141,10 +142,28 @@ class Controls(unittest.TestCase):
         self.assertTrue(d.saved.exists())
         stamp = d.saved.read_bytes()
         rerun(d.doc,self.reg)
+        self.click("compare")
+        self.assertEqual(d.pair.cues,(200,400))
+        self.assertEqual(d.pair.prefix_samples,(21,101,101))
+        self.assertEqual(d.pair.scheduled.race.requests,[])
+        self.assertIs(d.pair.crowd,d.film)
+        self.assertEqual(d.pair.positions(1,200)[0],d.pair.positions(1,200)[1])
+        self.assertNotEqual(d.pair.positions(0,1800)[0],d.pair.positions(0,1800)[1])
+        d.key("2")
+        self.assertEqual(d.compare_lane,1)
+        self.click("jump",-1)
+        d.act("seek",1.)
+        self.assertEqual(d.ms,d.review_end)
+        self.ui.draw(d)
+        self.click("back")
         self.click("finish")
+        self.assertIsNone(d.compare_lane)
         t = d.ms
         d.tick(.16)
         self.assertEqual(d.ms,t+40)
+        d.tick(.04)
+        self.assertEqual(d.ms,t+50)
+        self.ui.draw(d)
         d.act("seek",.5)
         self.assertEqual(d.screen,"review")
         d.key("left")
@@ -160,6 +179,27 @@ class Controls(unittest.TestCase):
         d.key("r")
         self.assertEqual(d.ms,0)
         self.assertEqual(d.race.requests,[])
+
+    def test_crowd_removal_preserves_announced_schedule(self):
+        d = self.d
+        d.event("mix")
+        d.set_ticket(names=("Flux",))
+        d.act("start")
+        d.screen="live"
+        for _ in range(26):
+            d.tick(.20)
+        d.key("a")
+        while not d.race.done:
+            d.tick(.20)
+        d.score()
+        pair = remove_crowd(d.film)
+        self.assertEqual(pair.cues,(5200,))
+        self.assertEqual(pair.scheduled.race.plan,d.race.plan)
+        self.assertEqual(pair.scheduled.view(5200).active,Physics(gravity=25))
+        self.assertEqual(pair.scheduled.view(5200).force,0)
+        d.race.lanes[0].q[5][0] += 1e-6
+        with self.assertRaises(ValueError):
+            remove_crowd(d.film)
 
     def test_every_event_can_be_composed_and_started(self):
         d = self.d
@@ -230,6 +270,9 @@ class Controls(unittest.TestCase):
         self.assertEqual(len(d.doc["winners"]),1)
         verified = Timeline.replay(d.doc,self.reg)
         self.assertEqual(verified.views,d.film.views)
+        self.click("compare")
+        self.ui.draw(d)
+        d.key("escape")
         self.click("inspect",0)
         self.ui.draw(d)
 

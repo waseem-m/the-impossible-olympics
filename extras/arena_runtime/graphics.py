@@ -3,9 +3,9 @@ from functools import lru_cache
 import cv2 as cv
 import numpy as np
 
-from art27 import AA, ink, mix, slash, poly, colors, navy, gold, white
-from lens_extra import COLD, MINT, LILAC, RED, DARK, typefit as label, athlete
-from track import layers, robot, swimmer
+from art27 import AA, ink, mix, slash, colors, navy, gold, white
+from lens_extra import COLD as COLD, MINT as MINT, LILAC as LILAC, RED as RED, typefit as label, athlete
+from track import layers, robot
 from arena_runtime.settings import DEFAULT, GROUND, WATER, Ticket
 from arena_runtime.race import Race
 
@@ -91,16 +91,19 @@ class Canvas:
         self.registry = registry
         self.cursor = (-1, -1)
         self.regions = []
+        self.portraits = {}
 
-    @lru_cache(3)
     def portrait(self, body):
         # Body icons use a separate 400 ms pose in regular conditions. Nothing
         # is computed ahead for the audience's race, which always starts at reset.
+        if body in self.portraits:
+            return self.portraits[body]
         name = {"cat":"Blitz","walk":"Stride","pool":"Centre"}[body]
         ticket = Ticket(event="pool" if body=="pool" else "earth", names=(name,), key=380001)
         model = Race(ticket, self.registry)
         model.advance(400)
-        return model.lanes[0].shape(model.ms)
+        self.portraits[body] = model.lanes[0].shape(model.ms)
+        return self.portraits[body]
 
     def icon(self, body, x, y, scale, color):
         shape = self.portrait(body)

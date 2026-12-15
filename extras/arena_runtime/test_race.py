@@ -63,7 +63,7 @@ class Rules(unittest.TestCase):
         self.assertEqual(live.active,DEFAULT)
         live.advance(1200)
         ref.advance(1200)
-        for a,b in zip(live.lanes,ref.lanes):
+        for a,b in zip(live.lanes,ref.lanes,strict=True):
             np.testing.assert_array_equal(a.q,b.q)
             self.assertEqual(a.cmd.hexdigest(),b.cmd.hexdigest())
             self.assertEqual(a.m.opt.gravity[2],a.e.gravity*.42)
@@ -71,7 +71,7 @@ class Rules(unittest.TestCase):
         self.assertFalse(live.pending)
         live.advance(1400)
         ref.advance(1400)
-        for a,b in zip(live.lanes,ref.lanes):
+        for a,b in zip(live.lanes,ref.lanes,strict=True):
             self.assertFalse(np.array_equal(a.q,b.q))
             exp = a.last_action.astype(float)
             exp[:3] *= .23 if a.e.cat else 1.
@@ -142,7 +142,7 @@ class Rules(unittest.TestCase):
         for l in r.lanes:
             self.assertEqual(len(l.e.bars),35)
             self.assertEqual(l.e.bars,r.ticket.course())
-            for j,(x,h) in enumerate(l.e.bars):
+            for j,(_x,h) in enumerate(l.e.bars):
                 gate = l.m.geom(f"gate{j}")
                 self.assertAlmostEqual(gate.pos[0]-l.e.x0,6.50+j*8.70)
                 self.assertAlmostEqual(gate.size[2]*2,h)

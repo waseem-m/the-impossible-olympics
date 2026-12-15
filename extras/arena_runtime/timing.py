@@ -26,7 +26,7 @@ def profile(event, ui, screen, folder, frames, key):
     screen.show(ui.draw(d))
     timings = []
     start = clock()
-    for i in range(frames):
+    for _ in range(frames):
         if any(row[0]=="quit" for row in screen.events()):
             raise KeyboardInterrupt
         t0 = clock()

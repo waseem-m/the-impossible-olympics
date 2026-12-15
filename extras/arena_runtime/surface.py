@@ -32,7 +32,7 @@ def ground(dst, k, left, s):
     original = layers(k)[2].shape[1]
     repeat = max(1,round(s*original/PIXELS_PER_METRE))
     offset = round(((left*PIXELS_PER_METRE) % original)*repeat/original)
-    patch = strip(k,repeat)
+    patch = strip(k,repeat)[:dst.shape[0]]
     n = min(repeat,WIDTH)
     tile(dst[:,:n], patch, offset)
     while n < WIDTH:  # copy adjacent runs with no overlap

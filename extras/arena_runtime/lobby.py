@@ -1,15 +1,15 @@
 """Race construction and scoreboard. Every card selects a real controller."""
-import json
 import math
 import cv2 as cv
+from arena_runtime.race import read_receipt
 
 from arena_runtime.desk import PAGE
 from arena_runtime.settings import BOUNDS, LABELS, PRESETS, HEIGHTS, DEFAULT
 from arena_runtime.timeline import close_call
 from arena_runtime.graphics import (
-    AA, white, gold, navy, colors, MINT, RED, COLD, LILAC, NIGHT, STEEL, PANEL,
+    AA, white, gold, navy, colors, MINT, RED, COLD, LILAC, PANEL,
     CARD, LIGHT, INK, QUIET, NAMES, SCENES, GAUGE, fill, border, pill, logo, label,
-    describe, word, mix, Canvas,
+    describe, word, Canvas,
 )
 
 DESCRIPTIONS = (
@@ -46,7 +46,7 @@ class Lobby(Canvas):
         pill(im, "DEVELOPMENT EXHIBITION", 974,37,395,58,navy,MINT,24)
         self.button("Race history",(1400,37,222,58),"history",bg=navy,size=23)
         self.button("How to play",(1637,37,224,58),"help",bg=navy,size=23)
-        for j, (name, title) in enumerate(zip(PRESETS, LABELS)):
+        for j, (name, title) in enumerate(zip(PRESETS, LABELS,strict=True)):
             self.button(title,(55+260*j,202,249,76),"event",name,on=t.event==name,
                         bg=navy,accent=gold if name == t.event else None,size=26,face="BlackItalic")
         label(im,"STARTING LINE",57,344,39,white,face="BlackItalic")
@@ -278,7 +278,7 @@ class Lobby(Canvas):
             y = 307+j*103
             box = 56,y,1806,90
             try:
-                record = json.loads(file.read_text())
+                record = read_receipt(file)
                 t = record["ticket"]
                 name = LABELS[PRESETS.index(t["event"])]
                 names = "   /   ".join(t["names"])
@@ -335,7 +335,7 @@ class Lobby(Canvas):
             picked = d.vote+1 in winners
             label(im,f"Audience pick   /   Lane {d.vote+1}   {'wins' if picked else 'misses'}",
                   1863,314,27,MINT if picked else gold,1.)
-        for j, (name, row) in enumerate(zip(names,rec["lanes"])):
+        for j, (name, row) in enumerate(zip(names,rec["lanes"],strict=True)):
             x,y,c = 57,367+156*j,colors[j]
             bars = row["bars"]
             legal = sum(b["jump"] for b in bars)
@@ -364,7 +364,12 @@ class Lobby(Canvas):
         label(im,rule,59,865,27,white,width=1335)
         label(im,"Receipt saved" if d.saved else "No saved receipt",1859,865,25,
               MINT if d.saved else RED,1.)
-        for j,(title,act) in enumerate([("Full replay","full"),("Finish   /   ¼ speed","finish"),
-                                         ("New start","random"),("Live rematch","again")]):
-            self.button(title,(56+457*j,949,435,87),act,on=j==3,size=29,face="BlackItalic")
+        actions = [("Full replay","full"),("Finish   /   ¼ speed","finish"),
+                   ("New start","random"),("Live rematch","again")]
+        if rec["applied"]:
+            actions.insert(2, ("Without crowd?","compare"))
+        step = 1828//len(actions)
+        for j,(title,act) in enumerate(actions):
+            self.button(title,(56+step*j,949,step-22,87),act,on=act=="again",
+                        c=MINT if act=="compare" else white,size=29,face="BlackItalic")
         self.note(d,880)

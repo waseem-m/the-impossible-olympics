@@ -1,0 +1,760 @@
+{
+  "name": "The_Crowd_Experiment",
+  "frames": 2650,
+  "fps": 50,
+  "sha256": "fa9f19bbced99ea9322cfc688252dc7911047307788537744d0be937e436c172",
+  "beats": [
+    [
+      0,
+      "intro"
+    ],
+    [
+      150,
+      "tick"
+    ],
+    [
+      200,
+      "tick"
+    ],
+    [
+      250,
+      "tick"
+    ],
+    [
+      300,
+      "go"
+    ],
+    [
+      550,
+      "tick"
+    ],
+    [
+      800,
+      "tick"
+    ],
+    [
+      1300,
+      "end"
+    ],
+    [
+      1460,
+      "intro"
+    ],
+    [
+      2435,
+      "end"
+    ]
+  ],
+  "data": {
+    "scope": "scripted development exhibition",
+    "selection": "Example photo-lab, usual hurdle trio, audience picks lane two",
+    "plan": "Ask for Moon at 4.94 s and release at 9.94 s. Apply at 5 s and 10 s.",
+    "receipt": {
+      "version": "live-arena-1",
+      "scope": "development exhibition",
+      "ticket": {
+        "event": "hurdles",
+        "names": [
+          "Vault",
+          "Gauge",
+          "Leap"
+        ],
+        "key": 45017600,
+        "seconds": 20,
+        "physics": {
+          "gravity": 100,
+          "grip": 100,
+          "drive": 100,
+          "density": 100,
+          "viscosity": 100,
+          "current": 0
+        },
+        "level": "varied",
+        "heights": [],
+        "first_cm": 0,
+        "gap_cm": 0,
+        "barriers": false,
+        "plan": []
+      },
+      "layout": [
+        [
+          11.0,
+          0.24
+        ],
+        [
+          21.0,
+          0.15
+        ],
+        [
+          32.0,
+          0.17
+        ],
+        [
+          38.0,
+          0.34
+        ],
+        [
+          50.0,
+          0.2
+        ],
+        [
+          60.0,
+          0.25
+        ],
+        [
+          70.0,
+          0.22
+        ]
+      ],
+      "events": [
+        {
+          "asked": 4940,
+          "effective": 5000,
+          "override": {
+            "gravity": 25,
+            "grip": 100,
+            "drive": 100,
+            "density": 100,
+            "viscosity": 100,
+            "current": 0
+          },
+          "push": 0
+        },
+        {
+          "asked": 9940,
+          "effective": 10000,
+          "override": null,
+          "push": 0
+        }
+      ],
+      "applied": 2,
+      "end": 20000,
+      "quantum": 200,
+      "steps": 20,
+      "lanes": [
+        {
+          "name": "Vault",
+          "weights": "29067f77e7b09f3a243499bf344ae61be005b382cbf8914b0393fb52070d1c0c",
+          "controller": "33bc8c2a31d14ffac62563e2d41302fa96971b26fca5ead2937fcd8c487f8f54",
+          "body": "cat",
+          "initial": "ab01899d07445a4a8b6df4f458598133ab94d6bba1674c81fe3f1615f159d2b9",
+          "calls": 400,
+          "substeps": 2000,
+          "commands": "f04ff43d2b3586dbdef664eaf99024938ee2af1ccbd97a96b1a358f40909e47e",
+          "states": "86fc83ccaac1873872d2cf79cbe814d8ca04737966e7b69ce0d88d405ea6d7ba",
+          "trace": "27fba3e061de52dcd3c1d351da83b182ac5d86d639f01e24b4aef4c9dc5f583c",
+          "stop_ms": 20000,
+          "fall": false,
+          "metres": 36.10941588117033,
+          "mm": 36109,
+          "legal": false,
+          "changes": [
+            [
+              0,
+              {
+                "gravity": 100,
+                "grip": 100,
+                "drive": 100,
+                "density": 100,
+                "viscosity": 100,
+                "current": 0
+              },
+              0
+            ],
+            [
+              5000,
+              {
+                "gravity": 25,
+                "grip": 100,
+                "drive": 100,
+                "density": 100,
+                "viscosity": 100,
+                "current": 0
+              },
+              0
+            ],
+            [
+              10000,
+              {
+                "gravity": 100,
+                "grip": 100,
+                "drive": 100,
+                "density": 100,
+                "viscosity": 100,
+                "current": 0
+              },
+              0
+            ]
+          ],
+          "bars": [
+            {
+              "bar": 1,
+              "x": 11.0,
+              "height": 0.24,
+              "cross": 336,
+              "hit": -1,
+              "passed": 351,
+              "clean": 1,
+              "jump": 1,
+              "off": 316,
+              "land": 371,
+              "check": 391,
+              "stable": 1,
+              "flight": 0.53,
+              "gap": 0.394410855516758,
+              "apex": 1.0782088641779621,
+              "force": 0.0
+            },
+            {
+              "bar": 2,
+              "x": 21.0,
+              "height": 0.15,
+              "cross": 575,
+              "hit": 583,
+              "passed": 593,
+              "clean": 0,
+              "jump": 0,
+              "off": 509,
+              "land": 597,
+              "check": 617,
+              "stable": 1,
+              "flight": 0.86,
+              "gap": 0.32931547313986237,
+              "apex": 0.8505760954156922,
+              "force": 24.849772804702773
+            },
+            {
+              "bar": 3,
+              "x": 32.0,
+              "height": 0.17,
+              "cross": 865,
+              "hit": 841,
+              "passed": 889,
+              "clean": 0,
+              "jump": 0,
+              "off": -1,
+              "land": -1,
+              "check": -1,
+              "stable": 0,
+              "flight": 0.0,
+              "gap": 0.0,
+              "apex": 0.0,
+              "force": 1507.8513954690093
+            },
+            {
+              "bar": 4,
+              "x": 38.0,
+              "height": 0.34,
+              "cross": -1,
+              "hit": -1,
+              "passed": -1,
+              "clean": 0,
+              "jump": 0,
+              "off": -1,
+              "land": -1,
+              "check": -1,
+              "stable": 0,
+              "flight": 0.0,
+              "gap": 0.0,
+              "apex": 0.0,
+              "force": 0.0
+            },
+            {
+              "bar": 5,
+              "x": 50.0,
+              "height": 0.2,
+              "cross": -1,
+              "hit": -1,
+              "passed": -1,
+              "clean": 0,
+              "jump": 0,
+              "off": -1,
+              "land": -1,
+              "check": -1,
+              "stable": 0,
+              "flight": 0.0,
+              "gap": 0.0,
+              "apex": 0.0,
+              "force": 0.0
+            },
+            {
+              "bar": 6,
+              "x": 60.0,
+              "height": 0.25,
+              "cross": -1,
+              "hit": -1,
+              "passed": -1,
+              "clean": 0,
+              "jump": 0,
+              "off": -1,
+              "land": -1,
+              "check": -1,
+              "stable": 0,
+              "flight": 0.0,
+              "gap": 0.0,
+              "apex": 0.0,
+              "force": 0.0
+            },
+            {
+              "bar": 7,
+              "x": 70.0,
+              "height": 0.22,
+              "cross": -1,
+              "hit": -1,
+              "passed": -1,
+              "clean": 0,
+              "jump": 0,
+              "off": -1,
+              "land": -1,
+              "check": -1,
+              "stable": 0,
+              "flight": 0.0,
+              "gap": 0.0,
+              "apex": 0.0,
+              "force": 0.0
+            }
+          ]
+        },
+        {
+          "name": "Gauge",
+          "weights": "84a34504b3bbdc50ea7983041cdc5665010b802d88e0e6c395ff7b1842c81acf",
+          "controller": "fa5cbe4b5d2ae693ba368ff1d261a1b5ae2c09b9c8e77b72470dc030fdfc6265",
+          "body": "cat",
+          "initial": "ab01899d07445a4a8b6df4f458598133ab94d6bba1674c81fe3f1615f159d2b9",
+          "calls": 400,
+          "substeps": 2000,
+          "commands": "2418ce3f1af7ffbbe036332deda70b7b39a1b9a661e6dcb8e63b337d32396715",
+          "states": "723eb802e1f79ef076213462fd042a1429106997df7fc5c5a8274b31264c51ae",
+          "trace": "634db543d7a0b6c37182c455cac0bdc8abd2915c7bd2b381d9556a847294d4dc",
+          "stop_ms": 20000,
+          "fall": false,
+          "metres": 36.5645341672121,
+          "mm": 36565,
+          "legal": false,
+          "changes": [
+            [
+              0,
+              {
+                "gravity": 100,
+                "grip": 100,
+                "drive": 100,
+                "density": 100,
+                "viscosity": 100,
+                "current": 0
+              },
+              0
+            ],
+            [
+              5000,
+              {
+                "gravity": 25,
+                "grip": 100,
+                "drive": 100,
+                "density": 100,
+                "viscosity": 100,
+                "current": 0
+              },
+              0
+            ],
+            [
+              10000,
+              {
+                "gravity": 100,
+                "grip": 100,
+                "drive": 100,
+                "density": 100,
+                "viscosity": 100,
+                "current": 0
+              },
+              0
+            ]
+          ],
+          "bars": [
+            {
+              "bar": 1,
+              "x": 11.0,
+              "height": 0.24,
+              "cross": 335,
+              "hit": -1,
+              "passed": 351,
+              "clean": 1,
+              "jump": 1,
+              "off": 316,
+              "land": 372,
+              "check": 392,
+              "stable": 1,
+              "flight": 0.54,
+              "gap": 0.40178030969557316,
+              "apex": 1.074488092356328,
+              "force": 0.0
+            },
+            {
+              "bar": 2,
+              "x": 21.0,
+              "height": 0.15,
+              "cross": 559,
+              "hit": -1,
+              "passed": 571,
+              "clean": 1,
+              "jump": 1,
+              "off": 548,
+              "land": 684,
+              "check": 704,
+              "stable": 1,
+              "flight": 1.34,
+              "gap": 0.6636824195853743,
+              "apex": 1.4491416843892624,
+              "force": 0.0
+            },
+            {
+              "bar": 3,
+              "x": 32.0,
+              "height": 0.17,
+              "cross": 804,
+              "hit": 788,
+              "passed": 840,
+              "clean": 0,
+              "jump": 0,
+              "off": 796,
+              "land": 908,
+              "check": 928,
+              "stable": 0,
+              "flight": 1.1,
+              "gap": 0.766673548104317,
+              "apex": 0.9236387569470618,
+              "force": 2580.1059996113736
+            },
+            {
+              "bar": 4,
+              "x": 38.0,
+              "height": 0.34,
+              "cross": -1,
+              "hit": -1,
+              "passed": -1,
+              "clean": 0,
+              "jump": 0,
+              "off": -1,
+              "land": -1,
+              "check": -1,
+              "stable": 0,
+              "flight": 0.0,
+              "gap": 0.0,
+              "apex": 0.0,
+              "force": 0.0
+            },
+            {
+              "bar": 5,
+              "x": 50.0,
+              "height": 0.2,
+              "cross": -1,
+              "hit": -1,
+              "passed": -1,
+              "clean": 0,
+              "jump": 0,
+              "off": -1,
+              "land": -1,
+              "check": -1,
+              "stable": 0,
+              "flight": 0.0,
+              "gap": 0.0,
+              "apex": 0.0,
+              "force": 0.0
+            },
+            {
+              "bar": 6,
+              "x": 60.0,
+              "height": 0.25,
+              "cross": -1,
+              "hit": -1,
+              "passed": -1,
+              "clean": 0,
+              "jump": 0,
+              "off": -1,
+              "land": -1,
+              "check": -1,
+              "stable": 0,
+              "flight": 0.0,
+              "gap": 0.0,
+              "apex": 0.0,
+              "force": 0.0
+            },
+            {
+              "bar": 7,
+              "x": 70.0,
+              "height": 0.22,
+              "cross": -1,
+              "hit": -1,
+              "passed": -1,
+              "clean": 0,
+              "jump": 0,
+              "off": -1,
+              "land": -1,
+              "check": -1,
+              "stable": 0,
+              "flight": 0.0,
+              "gap": 0.0,
+              "apex": 0.0,
+              "force": 0.0
+            }
+          ]
+        },
+        {
+          "name": "Leap",
+          "weights": "97441c5f9508dc7ee5feb30b5eeaede73e86d95c1e8f0ceb1bf62c2ca7b28578",
+          "controller": "68b44ae6176352fd21b03fdb84255a20117f79d1a0cd7c17bdd412c1e87e5557",
+          "body": "walk",
+          "initial": "5a5cfc182cd2866f97455edb9e4b995fd64151f16230f8b04ca400b0eb5fc69a",
+          "calls": 1020,
+          "substeps": 4080,
+          "commands": "2c82b7231eddf0f9c1a976f71df1bee78cc4ac88d0c66f0e1f44dc0f2bf75433",
+          "states": "7bd34618b4c48edeb1127460a9267826a06ba31485ef56698d0d32cb125d6221",
+          "trace": "3f4e400ef09c12a6e2c2488bee371c15b1793ca206012fb972409becc48482ec",
+          "stop_ms": 8160,
+          "fall": true,
+          "metres": 22.451153521971026,
+          "mm": 22451,
+          "legal": false,
+          "changes": [
+            [
+              0,
+              {
+                "gravity": 100,
+                "grip": 100,
+                "drive": 100,
+                "density": 100,
+                "viscosity": 100,
+                "current": 0
+              },
+              0
+            ],
+            [
+              5000,
+              {
+                "gravity": 25,
+                "grip": 100,
+                "drive": 100,
+                "density": 100,
+                "viscosity": 100,
+                "current": 0
+              },
+              0
+            ]
+          ],
+          "bars": [
+            {
+              "bar": 1,
+              "x": 11.0,
+              "height": 0.24,
+              "cross": 2135,
+              "hit": -1,
+              "passed": 2257,
+              "clean": 1,
+              "jump": 1,
+              "off": 2074,
+              "land": 2302,
+              "check": 2402,
+              "stable": 1,
+              "flight": 0.45,
+              "gap": 0.6201140901165814,
+              "apex": 1.370205927988657,
+              "force": 0.0
+            },
+            {
+              "bar": 2,
+              "x": 21.0,
+              "height": 0.15,
+              "cross": 3589,
+              "hit": 3594,
+              "passed": 3830,
+              "clean": 0,
+              "jump": 0,
+              "off": 3153,
+              "land": -1,
+              "check": -1,
+              "stable": 0,
+              "flight": 1.854,
+              "gap": 1.2956715601431612,
+              "apex": 1.6851950318510989,
+              "force": 4446.75434961891
+            },
+            {
+              "bar": 3,
+              "x": 32.0,
+              "height": 0.17,
+              "cross": -1,
+              "hit": -1,
+              "passed": -1,
+              "clean": 0,
+              "jump": 0,
+              "off": -1,
+              "land": -1,
+              "check": -1,
+              "stable": 0,
+              "flight": 0.0,
+              "gap": 0.0,
+              "apex": 0.0,
+              "force": 0.0
+            },
+            {
+              "bar": 4,
+              "x": 38.0,
+              "height": 0.34,
+              "cross": -1,
+              "hit": -1,
+              "passed": -1,
+              "clean": 0,
+              "jump": 0,
+              "off": -1,
+              "land": -1,
+              "check": -1,
+              "stable": 0,
+              "flight": 0.0,
+              "gap": 0.0,
+              "apex": 0.0,
+              "force": 0.0
+            },
+            {
+              "bar": 5,
+              "x": 50.0,
+              "height": 0.2,
+              "cross": -1,
+              "hit": -1,
+              "passed": -1,
+              "clean": 0,
+              "jump": 0,
+              "off": -1,
+              "land": -1,
+              "check": -1,
+              "stable": 0,
+              "flight": 0.0,
+              "gap": 0.0,
+              "apex": 0.0,
+              "force": 0.0
+            },
+            {
+              "bar": 6,
+              "x": 60.0,
+              "height": 0.25,
+              "cross": -1,
+              "hit": -1,
+              "passed": -1,
+              "clean": 0,
+              "jump": 0,
+              "off": -1,
+              "land": -1,
+              "check": -1,
+              "stable": 0,
+              "flight": 0.0,
+              "gap": 0.0,
+              "apex": 0.0,
+              "force": 0.0
+            },
+            {
+              "bar": 7,
+              "x": 70.0,
+              "height": 0.22,
+              "cross": -1,
+              "hit": -1,
+              "passed": -1,
+              "clean": 0,
+              "jump": 0,
+              "off": -1,
+              "land": -1,
+              "check": -1,
+              "stable": 0,
+              "flight": 0.0,
+              "gap": 0.0,
+              "apex": 0.0,
+              "force": 0.0
+            }
+          ]
+        }
+      ],
+      "winners": [],
+      "files": {
+        "vendor/gymnasium/envs/mujoco/assets/half_cheetah.xml": "11797a5d69e8ac955e89ca6fdd3a0087f1c990094fda401ac51420de1b6c5494",
+        "live/models/walker2d.xml": "ac13373c7ac9003a5311c4704b314ed11149b3dd7600bbc02770487300f9ad2d",
+        "live/models/swimmer.xml": "25b0d46bf5522920fea6a579353aee39d391ad9e2a0574b53f83704c11b21b12",
+        "running.py": "41c88169ec2e36cd8da4fc86e8ca58ef6f33e12c4a80c3d40e0b715f078ed17e",
+        "aquatics.py": "b8327d2388148ac56297cf49eb41ec8ed4debc63b8bfa53d0865a3cdc0316fa7",
+        "live/actors.py": "bfe0a4c481e33df4262b3ec628fc602d8c1a9558ef486448c39a948b8523da44",
+        "live/pilots.py": "5daba4967ebe7aac1939194b6719043603bfba87171e434f5f4317a9b34815db",
+        "live/meet.py": "f9250e412444b4396f3e56acfcd6a943a7d3eea2e6f06d76177e722804e3e5b3",
+        "measure.py": "c14a58f78c213e9c6a1b6bb312ebd92c2e8eb5a996789cab4cca57482a3901a2"
+      },
+      "simulator": "3.12.0",
+      "torch": "2.11.0+cu130",
+      "numpy": "2.3.1"
+    },
+    "comparison": {
+      "first_boundary": 5000,
+      "prefix_samples": [
+        501,
+        501,
+        2501
+      ],
+      "observed": {
+        "winners": [],
+        "end": 20000,
+        "lanes": [
+          {
+            "name": "Vault",
+            "mm": 36109,
+            "legal": false,
+            "fall": false,
+            "stop_ms": 20000,
+            "trace": "27fba3e061de52dcd3c1d351da83b182ac5d86d639f01e24b4aef4c9dc5f583c"
+          },
+          {
+            "name": "Gauge",
+            "mm": 36565,
+            "legal": false,
+            "fall": false,
+            "stop_ms": 20000,
+            "trace": "634db543d7a0b6c37182c455cac0bdc8abd2915c7bd2b381d9556a847294d4dc"
+          },
+          {
+            "name": "Leap",
+            "mm": 22451,
+            "legal": false,
+            "fall": true,
+            "stop_ms": 8160,
+            "trace": "3f4e400ef09c12a6e2c2488bee371c15b1793ca206012fb972409becc48482ec"
+          }
+        ]
+      },
+      "schedule_only": {
+        "winners": [
+          2
+        ],
+        "end": 20000,
+        "lanes": [
+          {
+            "name": "Vault",
+            "mm": 79790,
+            "legal": false,
+            "fall": false,
+            "stop_ms": 20000,
+            "trace": "c44b977ef5699d941c001934f0c4d42efbb28a5b55d4e0d41e0ffa71ab8d49bc"
+          },
+          {
+            "name": "Gauge",
+            "mm": 80869,
+            "legal": true,
+            "fall": false,
+            "stop_ms": 20000,
+            "trace": "cd1369cecc558a25042f5c098479650af5476484b06c42889569f17219d80afa"
+          },
+          {
+            "name": "Leap",
+            "mm": 38692,
+            "legal": false,
+            "fall": true,
+            "stop_ms": 11768,
+            "trace": "7695723db2bb8d7fea984c3c49295e6cf7e780cf40bbf260ff5abc783db31843"
+          }
+        ]
+      }
+    }
+  }
+}

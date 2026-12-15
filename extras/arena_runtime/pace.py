@@ -1,5 +1,6 @@
 """Time an unaccelerated exhibition using the real application loop and SDL output."""
 import argparse
+from itertools import pairwise
 import json
 from pathlib import Path
 import tempfile
@@ -50,7 +51,7 @@ def time_race(screen, ui, folder, event):
     ticks = [0]+[v for ts,v in obs.frames]
     return dict(event=event,key=t.key,verified=True,frames=len(set(ticks))-1,
                 possible_ticks=r.ms//20,sim_seconds=r.ms/1000.,wall_seconds=round(elapsed,4),
-                max_spacing_ms=max(b-a for a,b in zip(ticks,ticks[1:])),
+                max_spacing_ms=max(b-a for a,b in pairwise(ticks)),
                 decisions=sum(a.calls for a in r.lanes),substeps=sum(len(a.q)-1 for a in r.lanes),
                 last_ms=ticks[-1],hits=[sum(b["hit"]>=0 for b in row["bars"]) for row in d.doc["lanes"]])
 

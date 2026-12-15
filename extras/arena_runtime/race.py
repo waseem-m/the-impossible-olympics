@@ -1,6 +1,6 @@
 """Synchronize heterogeneous native clocks. Never integrate beyond a pending intervention."""
 from dataclasses import asdict
-from datetime import datetime,timezone
+from datetime import datetime,UTC
 from pathlib import Path
 import json
 import math
@@ -134,7 +134,7 @@ def save(race,folder=OUT/"receipts"):
     doc = race.receipt()
     folder = Path(folder)
     folder.mkdir(parents=True,exist_ok=True)
-    name = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S-%fZ")
+    name = datetime.now(UTC).strftime("%Y%m%d-%H%M%S-%fZ")
     target = folder/f"{name}-{race.ticket.key}.json"
     with tempfile.NamedTemporaryFile(dir=folder,mode="w",delete=False) as temp:
         json.dump(doc,temp,allow_nan=False,indent=2)
@@ -165,3 +165,15 @@ def rerun(receipt,registry=None):
         fields = [k for k in set(actual)|set(receipt) if actual.get(k)!=receipt.get(k)]
         raise ValueError("Replay differs in "+", ".join(sorted(fields)))
     return race
+
+
+def read_receipt(file):
+    """Accept a saved race or the receipt embedded in a film's provenance file."""
+    record = json.loads(Path(file).read_text())
+    if not isinstance(record,dict):
+        raise ValueError("Expected a race receipt")
+    if isinstance(record.get("data"),dict) and "receipt" in record["data"]:
+        record = record["data"]["receipt"]
+    if not isinstance(record,dict) or record.get("version") != VERSION:
+        raise ValueError("Unknown receipt version")
+    return record

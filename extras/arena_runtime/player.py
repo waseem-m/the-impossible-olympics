@@ -14,7 +14,7 @@ from arena_runtime.desk import Desk
 from arena_runtime.graphics import logo, label, gold, MINT, navy
 from arena_runtime.registry import OUT, Registry
 from arena_runtime.settings import Ticket
-from arena_runtime.race import rerun
+from arena_runtime.race import rerun, read_receipt
 from display import Screen
 from track import layers, pool_background
 
@@ -55,12 +55,16 @@ def dispatch(d, ui, screen, event):
         if args[0] == "f" and d.screen != "choose":
             screen.toggle()
         else:
+            if args[0]=="c" and d.screen=="results" and d.doc["applied"] and d.pair is None:
+                loading(screen,"Repeating the schedule without audience cues…")
             d.key(*args)
     elif kind == "click":
         target = ui.target(*args)
         if target:
             if target[0] == "open":
                 loading(screen,"Replaying every decision from reset…")
+            if target[0] == "compare" and d.pair is None:
+                loading(screen,"Repeating the schedule without audience cues…")
             d.act(*target)
 
 
@@ -131,7 +135,7 @@ def main():
             print("\t".join((name,e.body,e.age,e.sense)))
         return
     if a.verify:
-        receipt = json.loads(a.verify.read_text())
+        receipt = read_receipt(a.verify)
         race = rerun(receipt,registry)
         print("Verified",a.verify.name, race.ms,"ms,",len(race.lanes),"lanes,",len(race.committed),"cues")
         return

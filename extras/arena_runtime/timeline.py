@@ -59,9 +59,14 @@ class Timeline:
             self.record()
 
     def view(self, ms):
-        if not 0 <= ms <= self.race.ms or ms % FRAME:
-            raise ValueError("Inspect a captured 20 ms instant")
-        return self.views[ms // FRAME]
+        if not 0 <= ms <= self.race.ms or ms % 10:
+            raise ValueError("Inspect a recorded 10 ms instant")
+        v = self.views[ms // FRAME]
+        if ms % FRAME:
+            # Only interpolate the camera. Native MuJoCo poses exist at 10 ms.
+            w = self.views[ms // FRAME + 1]
+            return View((v.left+w.left)/2, (v.span+w.span)/2, v.active, v.manual, v.force)
+        return v
 
     @classmethod
     def replay(cls, receipt, registry):

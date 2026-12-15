@@ -4,14 +4,13 @@ from functools import lru_cache
 import cv2 as cv
 import numpy as np
 
-from arena_runtime.desk import Desk
 from arena_runtime.lobby import Lobby
 from arena_runtime.timeline import pace, contacts
 from arena_runtime.graphics import (
-    AA, white, gold, navy, colors, MINT, RED, COLD, NIGHT, STEEL, PANEL,
-    CARD, LIGHT, INK, QUIET, fill, border, pill, logo, label, describe, draw_body,
+    AA, white, gold, navy, colors, MINT, RED, COLD, STEEL, PANEL,
+    LIGHT, INK, QUIET, fill, border, pill, logo, label, describe, draw_body,
 )
-from art27 import poly, mix
+from art27 import poly
 from track import BASES, LANE
 from arena_runtime.surface import scene, digits
 from lens_extra import draw_bar
@@ -48,6 +47,16 @@ def show_course(im, layout, hits, left, base, scale, x_athlete, tags=True):
         if tags and scale >= 15 and 63 < x < 1857 and abs(x-x_athlete)>202:
             tag = "Hit" if i in hits else f"{round(height*100)}"
             pill(im,tag,x-33,base-70,66,32,navy,RED if i in hits else gold,19)
+
+
+def impact(im,lane,ms,base,left,s):
+    """Identify a recent physical bar contact, without moving the obstacle."""
+    for j,t in lane.e.contacts:
+        age = ms - (t+1)*lane.dt
+        if 0 <= age < 500:
+            x = round((lane.e.bars[j][0]-left)*s)
+            if 340 < x < 1860:
+                pill(im,"HIT",x-40,base-149,80,37,RED,navy,21)
 
 
 def selected_view(im, lane, ms, i, view, pose, hits, layout):
@@ -97,6 +106,8 @@ class Stadium(Lobby):
     def draw(self, d):
         if d.screen in ("home","choose","startkey","sequence","grid","power","history","help","results"):
             getattr(self,d.screen)(d)
+        elif d.screen in ("review","replay") and d.compare_lane is not None:
+            self.duel(d)
         else:
             self.track(d)
         if d.error:
@@ -162,7 +173,7 @@ class Stadium(Lobby):
                     selected_view(im,lane,ms,i,view,params[0],hits,layout)
                 if -2*scale < x < 1920+2*scale:
                     draw_body(im,lane.entry.body,*params,c,sec,world.drive < 100)
-            note = "Fall" if over else f"{pace(lane,ms):.1f} m/s"
+            note = "Fall" if over else f"{pace(lane,ms):z.1f} m/s"
             if hits and not over:
                 note = f"{len(hits)} hit"
             # A fixed lane strip avoids a label crossing a hurdle or the athlete.
@@ -180,6 +191,8 @@ class Stadium(Lobby):
                 # The chevron is pinned to the actual distance at all zoom levels.
                 poly(im,[(x-11,base-147),(x+11,base-147),(x,base-135)],navy)
                 poly(im,[(x-9,base-146),(x+9,base-146),(x,base-137)],c)
+            if layout:
+                impact(im,lane,ms,base,left,scale)
         if d.focus is not None:
             self.region((39,135,1842,245),"focus", d.focus)
         if d.notice > 0 and s in ("live","paused"):
@@ -219,8 +232,79 @@ class Stadium(Lobby):
         self.button("‹",(341,994,92,69),"step",-1,size=37)
         self.button("›",(442,994,92,69),"step",1,size=37)
         fill(self.im,591,1022,978,13,LIGHT)
-        x = 591+round(978*d.ms/d.race.ms)
+        x = 591+round(978*d.ms/d.review_end)
         fill(self.im,591,1022,x-591,13,gold)
         cv.circle(self.im,(x,1028),18,white,-1,AA)
         self.region((591,994,978,69),"seek")
         self.button("Results",(1623,994,267,69),"back")
+
+    def duel(self,d):
+        """A selected athlete at the same time in two independent integrations."""
+        from arena_runtime.surface import ground, pool_background
+        im = self.begin()
+        pair, i, ms = d.pair, d.compare_lane, d.ms
+        runs = (pair.crowd,pair.scheduled)
+        lanes = [t.race.lanes[i] for t in runs]
+        points = pair.positions(i,ms)
+        poses = [lane.shape(ms) for lane in lanes]
+        pool = d.ticket.pool
+        span = max(22., (max(points)-min(points)+4.)/.60)
+        if not pool:
+            span = max(span, 1920*(max(p[:,:,1].max() for p in poses)+.30)/216)
+        left = .5*(points[0]+points[1]) - .55*span
+        s = 1920/span
+        first, second = [run.view(min(ms,run.race.ms)) for run in runs]
+        sec = ms/1000
+        scene(im,first.active.world,left,s,sec,pool)
+        fill(im,0,0,1920,119,navy)
+        logo(im,"WITHOUT THE CROWD?",d.ticket.title.upper()+"   /   REVIEW",703,111)
+        caption = {1.:"REVIEW",.5:"REVIEW    ½×",.25:"REVIEW    ¼×"}[d.speed]
+        pill(im,"PAUSED" if d.screen=="review" else caption,
+             742,30,255,57,gold,navy,25)
+        label(im,"First change",1088,34,22,COLD)
+        label(im,f"{pair.cues[0]/1000:.2f} s",1088,77,32,white)
+        digits(im,f"{sec:.2f} s",1879,54,55,white,navy,1.)
+        for j, name in enumerate(d.ticket.names):
+            self.button(f"{j+1}    {name}",(40+j*436,145,423,62),"focus",j,
+                        on=j==i,accent=colors[j],bg=navy,size=24)
+        self.button("First cue",(1370,145,239,62),"jump",0,bg=navy)
+        self.button("Last cue",(1620,145,254,62),"jump",-1,bg=navy,disabled=len(pair.cues)==1)
+        gap = points[0]-points[1]
+        msg = ("Same initial pose, controller and scheduled physics" if ms <= pair.cues[0]
+               else f"Crowd minus schedule    /    {gap:+.3f} m")
+        pill(im,msg,40,242,1281,69,navy,white,32)
+        pill(im,f"Start    {d.ticket.key:08d}",1372,242,504,69,navy,gold,28)
+        for j,(lane,pose,view,c) in enumerate(zip(lanes,poses,(first,second),(gold,MINT),strict=True)):
+            top = 341+j*276
+            base = top+242
+            track = im[top:top+276]
+            if pool:
+                track[:] = pool_background()[:276]
+            else:
+                # Reuse the original surface period in the common comparison camera.
+                ground(track,view.active.world,left,s)
+                show_course(im,lane.e.bars,contacts(lane,ms),left,base,s,(points[j]-left)*s)
+            fill(im,0,top,1920,4,white)
+            x = (points[j]-left)*s
+            draw_body(im,lane.entry.body,pose,points[j],lane.position(ms)[1],x,
+                      top+137 if pool else base,s,c,sec,view.active.drive<100)
+            if not pool:
+                impact(im,lane,ms,base-78,left,s)
+            fill(im,24,top+31,339,211,navy)
+            fill(im,24,top+31,6,211,c)
+            label(im,"Crowd race" if j==0 else "Schedule alone",48,top+70,31,c,face="BlackItalic")
+            label(im,describe(view.active,pool,True),48,top+121,23,white,width=292)
+            end = ms>=lane.ms
+            status = ("Fall" if finished(lane,ms) else
+                      "Legal" if end and lane.result()["legal"] else "Incomplete" if end
+                      else f"{pace(lane,ms):z.1f} m/s")
+            digits(im,f"{points[j]:.2f} m",48,top+169,33)
+            if view.force:
+                status = f"{view.force:+d} N    /    " + status
+            label(im,status,48,top+215,21,COLD)
+        fill(im,0,892,1920,86,navy)
+        fill(im,0,892,1920,4,white)
+        label(im,"Same start    •    Same controller    •    Only audience changes removed",
+              42,935,25,COLD,width=1230)
+        label(im,f"Common scale    /    {span:.1f} m",1876,936,25,white,1.)
+        self.review_buttons(d)

@@ -1,14 +1,14 @@
 """Classroom controls. Everything that affects the physics goes through Ticket or Race."""
 from dataclasses import replace
 from pathlib import Path
-import json
 import secrets
 
-from arena_runtime.race import FRAME, Race, save
+from arena_runtime.race import FRAME, Race, save, read_receipt
 from arena_runtime.registry import OUT, Registry
 from arena_runtime.settings import (Ticket, Physics, DEFAULT, BOUNDS, PRESETS,
                                     DURATIONS, GROUND, WATER, NIGHT, random_key)
 from arena_runtime.timeline import Timeline, jump_time
+from arena_runtime.comparison import remove_crowd
 
 SUGGESTED = {
     "earth": ("Blitz", "Stride", "Spring"),
@@ -48,6 +48,7 @@ class Desk:
         self.tail = 0.
         self.timer = 0.
         self.film = self.doc = self.saved = None
+        self.pair = self.compare_lane = None
         self.focus = None
         self.speed = 1.
         self.message = ""
@@ -72,6 +73,10 @@ class Desk:
     @property
     def ms(self):
         return self.cursor if self.screen in ("replay", "review") else self.race.ms
+
+    @property
+    def review_end(self):
+        return self.race.ms if self.compare_lane is None else self.pair.end
 
     def note(self, message, seconds=2.5):
         self.message = str(message)
@@ -179,11 +184,12 @@ class Desk:
 
     def reset_view(self):
         self.doc = self.saved = None
+        self.pair = self.compare_lane = None
         self.speed, self.notice, self.tail = 1., 0., 0.
         self.cursor, self.focus = 0, None
 
     def open_receipt(self, file):
-        doc = json.loads(Path(file).read_text())
+        doc = read_receipt(file)
         film = Timeline.replay(doc, self.registry)
         self.reset_view()
         self.film, self.ticket = film, film.race.ticket
@@ -217,15 +223,16 @@ class Desk:
             self.note("Receipt could not be saved • " + str(exc), 12.)
         self.screen = "results"
 
-    def watch(self, start=0, focus=None, speed=1.):
+    def watch(self, start=0, focus=None, speed=1., comparison=False):
         self.focus = focus
-        self.cursor = bound(int(start // FRAME) * FRAME, 0, self.race.ms)
+        self.compare_lane = (self.vote or 0) if comparison else None
+        self.cursor = bound(int(start // FRAME) * FRAME, 0, self.review_end)
         self.screen, self.speed, self.tail = "replay", speed, 0.
         self.notice = 0.
 
     def step(self, count=1):
         if self.screen in ("replay", "review"):
-            self.cursor = bound(self.cursor + count * FRAME, 0, self.race.ms)
+            self.cursor = bound(self.cursor + count * FRAME, 0, self.review_end)
             self.screen = "review"
         elif self.screen == "paused" and count == 1:
             self.film.advance()
@@ -246,16 +253,19 @@ class Desk:
             self.tail = 0.
             return
         self.tail += sec * 1000 * self.speed
-        while self.tail + 1e-8 >= FRAME:
-            self.tail -= FRAME
+        # A review may also show the authentic intermediate 10 ms pose.
+        # Ten is a multiple of every native substep in the catalog.
+        quantum = 10 if self.screen == "replay" and self.speed < 1 else FRAME
+        while self.tail + 1e-8 >= quantum:
+            self.tail -= quantum
             if self.screen == "live":
                 self.film.advance()
                 if self.race.done:
                     self.screen = "score"
                     return
             else:
-                self.cursor = min(self.race.ms, self.cursor + FRAME)
-                if self.cursor == self.race.ms:
+                self.cursor = min(self.review_end, self.cursor + quantum)
+                if self.cursor == self.review_end:
                     self.screen = "review"
                     return
 
@@ -422,16 +432,22 @@ class Desk:
             if action == "pause":
                 self.screen = {"live":"paused", "paused":"live",
                                "replay":"review", "review":"replay"}[s]
-                if self.screen == "replay" and self.cursor >= self.race.ms:
+                if self.screen == "replay" and self.cursor >= self.review_end:
                     self.cursor = 0
             elif action == "speed":
                 self.speed = .25 if self.speed == 1. else 1.
             elif action == "step":
                 self.step(a)
             elif action == "focus":
-                self.focus = None if self.focus == a else a
+                if self.compare_lane is not None:
+                    self.compare_lane = a
+                else:
+                    self.focus = None if self.focus == a else a
+            elif action == "jump" and self.compare_lane is not None:
+                self.cursor = max(0, self.pair.cues[a]-1000)
+                self.screen = "replay"
             elif action == "seek" and s in ("review", "replay"):
-                self.cursor = bound(round(a * self.race.ms/FRAME)*FRAME, 0, self.race.ms)
+                self.cursor = bound(round(a * self.review_end/FRAME)*FRAME, 0, self.review_end)
                 self.screen = "review"
             elif s in ("live", "paused"):
                 if action == "cue":
@@ -445,7 +461,11 @@ class Desk:
                 self.screen = "home"
                 self.film = None
         elif s == "results":
-            if action == "full":
+            if action == "compare" and self.doc["applied"]:
+                if self.pair is None:
+                    self.pair = remove_crowd(self.film)
+                self.watch(max(0,self.pair.cues[0]-1200),comparison=True)
+            elif action == "full":
                 self.watch()
             elif action == "finish":
                 self.watch(self.race.ms-2400, speed=.25)
@@ -504,8 +524,8 @@ class Desk:
                     i = ("g","i","d","a","b").index(k)
                     if i < len(self.cues):
                         self.act("cue",self.cues[i][1])
-        elif s == "results" and k in ("space","r","s"):
-            self.act(dict(space="full", r="again",s="finish")[k])
+        elif s == "results" and k in ("space","r","s","c"):
+            self.act(dict(space="full", r="again",s="finish",c="compare")[k])
 
     def blur(self):
         self.screen = {"count":"paused","live":"paused","replay":"review"}.get(self.screen,self.screen)
