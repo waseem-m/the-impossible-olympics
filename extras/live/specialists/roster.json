@@ -1,0 +1,668 @@
+{
+  "events": {
+    "pool": [
+      "Point",
+      "Centre",
+      "Surge"
+    ],
+    "earth": [
+      "stride",
+      "flat",
+      "all"
+    ],
+    "cat": [
+      "catBase",
+      "catSecond",
+      "catRace"
+    ],
+    "walk": [
+      "walkBase",
+      "walkSecond",
+      "walkRace"
+    ],
+    "moon": [
+      "stride",
+      "all",
+      "moon"
+    ],
+    "ice": [
+      "stride",
+      "all",
+      "ice"
+    ],
+    "leg": [
+      "stride",
+      "all",
+      "leg"
+    ],
+    "mix": [
+      "stride",
+      "all",
+      "mix"
+    ]
+  },
+  "lab": {
+    "cat": "catSecond",
+    "walk": "walkSecond"
+  },
+  "runners": {
+    "catBase": {
+      "name": "Blitz",
+      "tag": "Flat track",
+      "file": "4f1fa514f97e5194a97400e23dd9b31b3d9a829dab1fba02b71d57dd03a87fbb.pt",
+      "cfg": {
+        "task": "cat",
+        "parent": true,
+        "root": false,
+        "high": true
+      },
+      "source": "Blitz",
+      "sha256": "4f1fa514f97e5194a97400e23dd9b31b3d9a829dab1fba02b71d57dd03a87fbb"
+    },
+    "catSecond": {
+      "name": "Gauge",
+      "tag": "Height specialist",
+      "file": "84a34504b3bbdc50ea7983041cdc5665010b802d88e0e6c395ff7b1842c81acf.pt",
+      "cfg": {
+        "task": "cat",
+        "high": true,
+        "seed": 12604,
+        "init": "results/finish/usual/128.pt",
+        "lr": 0.00042,
+        "rounds": 1152,
+        "interval": 128,
+        "gamma": 0.99,
+        "lam": 0.95,
+        "tight": 0.32,
+        "gain": 1.6,
+        "std": 0.078,
+        "hit": 5,
+        "bonus": 12,
+        "lift": 9,
+        "launch": 4,
+        "tilt_stop": false,
+        "enrich": false,
+        "height": "varied",
+        "compact": false,
+        "precision": true,
+        "restart": false,
+        "floor": 3.7e-05,
+        "economy": 27,
+        "tallies": true,
+        "clip": 0.18,
+        "tolerance": 0.085,
+        "margin": 0.145,
+        "epochs": 6,
+        "bars_cm": [
+          10,
+          42
+        ],
+        "factor": 0.22,
+        "value_scale": 1,
+        "fast_away": true,
+        "finish_bonus": 0,
+        "height_reference": 0.4,
+        "height_basis": 0.4,
+        "fixed_reference": true,
+        "through": 23,
+        "precision_weight": 0.95,
+        "ascent": 1,
+        "energy": 6,
+        "reserve": 0.03,
+        "excess_cost": 40,
+        "max_excess": 0.29,
+        "bands_cm": [
+          [
+            10,
+            15
+          ],
+          [
+            12,
+            25
+          ],
+          [
+            21,
+            33
+          ],
+          [
+            30,
+            42
+          ]
+        ]
+      },
+      "source": "flying/repeat/1152",
+      "sha256": "84a34504b3bbdc50ea7983041cdc5665010b802d88e0e6c395ff7b1842c81acf"
+    },
+    "catRace": {
+      "name": "Vault",
+      "tag": "High specialist",
+      "file": "29067f77e7b09f3a243499bf344ae61be005b382cbf8914b0393fb52070d1c0c.pt",
+      "cfg": {
+        "task": "cat",
+        "high": true,
+        "seed": 12601,
+        "init": "results/finish/usual/128.pt",
+        "lr": 0.00042,
+        "rounds": 1152,
+        "interval": 128,
+        "gamma": 0.99,
+        "lam": 0.95,
+        "tight": 0.32,
+        "gain": 1.6,
+        "std": 0.078,
+        "hit": 5,
+        "bonus": 12,
+        "lift": 9,
+        "launch": 4,
+        "tilt_stop": false,
+        "enrich": false,
+        "height": "varied",
+        "compact": false,
+        "precision": true,
+        "restart": false,
+        "floor": 3.7e-05,
+        "economy": 27,
+        "tallies": true,
+        "clip": 0.18,
+        "tolerance": 0.085,
+        "margin": 0.145,
+        "epochs": 6,
+        "bars_cm": [
+          10,
+          42
+        ],
+        "factor": 0.22,
+        "value_scale": 1,
+        "fast_away": true,
+        "finish_bonus": 0,
+        "height_reference": 0.4,
+        "height_basis": 0.4,
+        "fixed_reference": true,
+        "through": 23,
+        "precision_weight": 0.95,
+        "ascent": 1,
+        "energy": 6,
+        "reserve": 0.03,
+        "excess_cost": 40,
+        "max_excess": 0.29,
+        "bands_cm": [
+          [
+            10,
+            15
+          ],
+          [
+            12,
+            25
+          ],
+          [
+            21,
+            33
+          ],
+          [
+            30,
+            42
+          ]
+        ]
+      },
+      "source": "flying/gauge/384",
+      "sha256": "29067f77e7b09f3a243499bf344ae61be005b382cbf8914b0393fb52070d1c0c"
+    },
+    "walkBase": {
+      "name": "Stride",
+      "tag": "Flat track",
+      "file": "5c33878ac5e09ecdd176842fe82ba3265a9aa53ed38832e1205cf1b8fd7f5c0f.pt",
+      "cfg": {
+        "task": "walk",
+        "parent": true,
+        "root": false,
+        "high": true
+      },
+      "source": "Walker",
+      "sha256": "5c33878ac5e09ecdd176842fe82ba3265a9aa53ed38832e1205cf1b8fd7f5c0f"
+    },
+    "walkSecond": {
+      "name": "Leap",
+      "tag": "Height specialist",
+      "file": "97441c5f9508dc7ee5feb30b5eeaede73e86d95c1e8f0ceb1bf62c2ca7b28578.pt",
+      "cfg": {
+        "task": "walk",
+        "init": "results/horizon/fast/256.pt",
+        "seed": 13101,
+        "high": true,
+        "wide": true,
+        "lr": 0.000103,
+        "floor": 9e-06,
+        "std": 0.046,
+        "rounds": 1664,
+        "interval": 128,
+        "streams": 8,
+        "epochs": 5,
+        "gamma": 0.997,
+        "lam": 0.993,
+        "tallies": true,
+        "gain": 1.5,
+        "bonus": 1440,
+        "beyond": 840,
+        "hit": 575,
+        "fall": 455,
+        "upright": 1.4,
+        "survival": 3,
+        "factor": 0.009,
+        "value_scale": 1.8,
+        "timing": true,
+        "through": 1280,
+        "ascent": 45,
+        "precision_weight": 0.88,
+        "bars_cm": [
+          10,
+          42
+        ],
+        "compact": false,
+        "fast_away": true,
+        "height": "varied",
+        "restart": true,
+        "restart_stride": 220,
+        "margin": 0.286,
+        "landing": true,
+        "balance": 0.8,
+        "clip": 0.168,
+        "excess_cost": 2110,
+        "economy": 2430,
+        "tolerance": 0.168,
+        "max_excess": 0.32,
+        "energy": 31,
+        "reserve": 0.1,
+        "height_reference": 0.4,
+        "fixed_reference": true,
+        "height_basis": 0.4,
+        "bands_cm": [
+          [
+            10,
+            16
+          ],
+          [
+            10,
+            27
+          ],
+          [
+            18,
+            31
+          ],
+          [
+            24,
+            35
+          ],
+          [
+            29,
+            42
+          ]
+        ],
+        "phase": true,
+        "proximity": 18,
+        "room": 0.185,
+        "clock_floor": 0.5
+      },
+      "source": "allowance/room0/1280",
+      "sha256": "97441c5f9508dc7ee5feb30b5eeaede73e86d95c1e8f0ceb1bf62c2ca7b28578"
+    },
+    "walkRace": {
+      "name": "Spring",
+      "tag": "High specialist",
+      "file": "259953799288d071003443c492b8a3e014895904f965f0588273a4073c047d97.pt",
+      "cfg": {
+        "task": "walk",
+        "init": "results/horizon/fast/128.pt",
+        "seed": 13111,
+        "high": true,
+        "wide": true,
+        "lr": 2.7e-05,
+        "floor": 3.3e-06,
+        "std": 0.06,
+        "rounds": 1792,
+        "interval": 128,
+        "streams": 8,
+        "epochs": 6,
+        "gamma": 0.998,
+        "lam": 0.995,
+        "tallies": true,
+        "gain": 1.5,
+        "bonus": 1575,
+        "beyond": 645,
+        "hit": 425,
+        "fall": 470,
+        "upright": 1.4,
+        "survival": 4.25,
+        "factor": 0.005,
+        "value_scale": 1.03,
+        "timing": true,
+        "through": 1180,
+        "ascent": 90,
+        "precision_weight": 0.08,
+        "bars_cm": [
+          10,
+          42
+        ],
+        "compact": false,
+        "fast_away": true,
+        "height": "varied",
+        "restart": false,
+        "restart_stride": 220,
+        "margin": 0.16,
+        "landing": true,
+        "balance": 1.1,
+        "clip": 0.16,
+        "proximity": 24,
+        "room": 0.23,
+        "phase": true,
+        "pace": 10.2,
+        "bandwidth": 0.76,
+        "target_speed": 4.14,
+        "finish_bonus": 1925,
+        "batch": 512,
+        "size": 4096,
+        "clock_floor": 0.5,
+        "bands_cm": [
+          [
+            10,
+            30
+          ],
+          [
+            18,
+            34
+          ],
+          [
+            30,
+            42
+          ],
+          [
+            31,
+            42
+          ],
+          [
+            32,
+            42
+          ],
+          [
+            35,
+            42
+          ]
+        ],
+        "range_preview": true,
+        "entry_risk": 0,
+        "preview_extent": 9.2
+      },
+      "source": "cadence/long/1280",
+      "sha256": "259953799288d071003443c492b8a3e014895904f965f0588273a4073c047d97"
+    },
+    "stride": {
+      "name": "Stride",
+      "tag": "Flat track",
+      "file": "5c33878ac5e09ecdd176842fe82ba3265a9aa53ed38832e1205cf1b8fd7f5c0f.pt",
+      "cfg": {
+        "task": "physics",
+        "parent": true,
+        "root": false,
+        "high": false
+      },
+      "source": "Walker",
+      "sha256": "5c33878ac5e09ecdd176842fe82ba3265a9aa53ed38832e1205cf1b8fd7f5c0f"
+    },
+    "flat": {
+      "name": "Tempo",
+      "tag": "More Earth",
+      "file": "65dbef65ae81f3917056ad23f4aef80e1e2e5d7623ab557de5707352a04e686f.pt",
+      "cfg": {
+        "task": "physics",
+        "init": "results/physics2/balance/1920.pt",
+        "seed": 11681,
+        "lr": 9e-05,
+        "floor": 1.2e-05,
+        "std": 0.16,
+        "rounds": 1408,
+        "interval": 128,
+        "survival": 4,
+        "fall": 15,
+        "upright": 3,
+        "calm": 0.38,
+        "alert": true,
+        "scheduled": 0.48,
+        "lam": 0.965,
+        "gamma": 0.992,
+        "factor": 0.15,
+        "value_scale": 0.15,
+        "tallies": true,
+        "epochs": 7,
+        "course": "earth"
+      },
+      "source": "physics4/earth/1408",
+      "sha256": "65dbef65ae81f3917056ad23f4aef80e1e2e5d7623ab557de5707352a04e686f"
+    },
+    "all": {
+      "name": "Switch",
+      "tag": "All conditions",
+      "file": "dd20970a6ab80f4e39591a7d2693b7fa4170dd7ed835562dd322610c557990a1.pt",
+      "cfg": {
+        "task": "physics",
+        "init": "results/physics8/branch/1920.pt",
+        "seed": 12976,
+        "lr": 3.1e-05,
+        "floor": 2e-06,
+        "std": 0.083,
+        "rounds": 1920,
+        "interval": 128,
+        "streams": 8,
+        "survival": 4.5,
+        "fall": 65,
+        "upright": 2.25,
+        "calm": 0.32,
+        "alert": true,
+        "scheduled": 0.45,
+        "lam": 0.984,
+        "gamma": 0.9965,
+        "factor": 0.14,
+        "value_scale": 1.15,
+        "tallies": true,
+        "epochs": 6,
+        "course": "varied",
+        "enrich": true,
+        "clip": 0.155,
+        "balance_readings": true,
+        "spin_cost": 1.1,
+        "pace": 0,
+        "target_speed": 3.25,
+        "bandwidth": 1.1
+      },
+      "source": "balance/steady/896",
+      "sha256": "dd20970a6ab80f4e39591a7d2693b7fa4170dd7ed835562dd322610c557990a1"
+    },
+    "moon": {
+      "name": "Orbit",
+      "tag": "Event specialist",
+      "file": "3f1f683ae5dfaf3fb4215183475c2998df34a6eeee532f1ab7ea8b4849209a48.pt",
+      "cfg": {
+        "task": "physics",
+        "init": "results/physics6/moon/768.pt",
+        "seed": 12971,
+        "lr": 1.7e-05,
+        "floor": 2e-06,
+        "std": 0.06,
+        "rounds": 1408,
+        "interval": 128,
+        "streams": 8,
+        "survival": 4.5,
+        "fall": 65,
+        "upright": 2.25,
+        "calm": 0.21,
+        "alert": true,
+        "scheduled": 0.26,
+        "lam": 0.984,
+        "gamma": 0.9965,
+        "factor": 0.14,
+        "value_scale": 1.15,
+        "tallies": true,
+        "epochs": 6,
+        "course": "moon",
+        "enrich": false,
+        "clip": 0.155,
+        "balance_readings": true,
+        "spin_cost": 0.92,
+        "pace": 2.85,
+        "target_speed": 3.25,
+        "bandwidth": 1.1
+      },
+      "source": "balance/moon/640",
+      "sha256": "3f1f683ae5dfaf3fb4215183475c2998df34a6eeee532f1ab7ea8b4849209a48"
+    },
+    "ice": {
+      "name": "Glide",
+      "tag": "Event specialist",
+      "file": "8f047f25ed213ca087671426711367f743605f656cd87185082802d0ba753d59.pt",
+      "cfg": {
+        "task": "physics",
+        "init": "results/physics4/ice/896.pt",
+        "seed": 12972,
+        "lr": 2.3e-05,
+        "floor": 2e-06,
+        "std": 0.074,
+        "rounds": 1408,
+        "interval": 128,
+        "streams": 8,
+        "survival": 4.5,
+        "fall": 65,
+        "upright": 2.25,
+        "calm": 0.21,
+        "alert": true,
+        "scheduled": 0.26,
+        "lam": 0.984,
+        "gamma": 0.9965,
+        "factor": 0.14,
+        "value_scale": 1.15,
+        "tallies": true,
+        "epochs": 6,
+        "course": "ice",
+        "enrich": false,
+        "clip": 0.155,
+        "balance_readings": true,
+        "spin_cost": 0,
+        "pace": 2.85,
+        "target_speed": 3.25,
+        "bandwidth": 1.1
+      },
+      "source": "balance/iceFree/1152",
+      "sha256": "8f047f25ed213ca087671426711367f743605f656cd87185082802d0ba753d59"
+    },
+    "leg": {
+      "name": "Relay",
+      "tag": "Event specialist",
+      "file": "0479234c67e3a1e0c051c3d2b706aae6dd3535017828c558954889db76c8615a.pt",
+      "cfg": {
+        "task": "physics",
+        "init": "results/physics8/open/2048.pt",
+        "seed": 12956,
+        "lr": 1.45e-05,
+        "floor": 2e-06,
+        "std": 0.042,
+        "rounds": 1280,
+        "interval": 128,
+        "epochs": 5,
+        "survival": 4.5,
+        "fall": 80,
+        "upright": 2.9,
+        "calm": 0.35,
+        "alert": true,
+        "scheduled": 0.15,
+        "lam": 0.98,
+        "gamma": 0.995,
+        "factor": 0.14,
+        "value_scale": 1,
+        "tallies": true,
+        "course": "leg",
+        "clip": 0.154,
+        "pace": 1.85,
+        "target_speed": 3.3,
+        "bandwidth": 1.3,
+        "enrich": true
+      },
+      "source": "noise/legLow/896",
+      "sha256": "0479234c67e3a1e0c051c3d2b706aae6dd3535017828c558954889db76c8615a"
+    },
+    "mix": {
+      "name": "Flux",
+      "tag": "Event specialist",
+      "file": "d3273d23d01287f413b1556a0d43989f10b5ed01c9c22b9efe715a9828365bfb.pt",
+      "cfg": {
+        "task": "physics",
+        "init": "results/physics8/medley/128.pt",
+        "seed": 13134,
+        "lr": 8.5e-06,
+        "floor": 1.2e-06,
+        "std": 0.044,
+        "rounds": 1408,
+        "interval": 128,
+        "epochs": 6,
+        "survival": 5.5,
+        "fall": 100,
+        "upright": 2.9,
+        "calm": 0.28,
+        "alert": true,
+        "lam": 0.986,
+        "gamma": 0.996,
+        "factor": 0.14,
+        "value_scale": 1,
+        "tallies": true,
+        "course": "mix",
+        "clip": 0.149,
+        "pace": 4.6,
+        "target_speed": 3.35,
+        "bandwidth": 0.82,
+        "streams": 8,
+        "enrich": true,
+        "move_by": 0
+      },
+      "source": "timed/mixExact/1408",
+      "sha256": "d3273d23d01287f413b1556a0d43989f10b5ed01c9c22b9efe715a9828365bfb"
+    },
+    "Point": {
+      "name": "Point",
+      "tag": "Root reward",
+      "file": "972abe9f253075eb499943ba54fac0d485d2a29f5e309cd703ea542e7c9398b9.pt",
+      "cfg": {
+        "task": "pool",
+        "parent": true,
+        "root": true,
+        "high": false
+      },
+      "source": "Root",
+      "sha256": "972abe9f253075eb499943ba54fac0d485d2a29f5e309cd703ea542e7c9398b9"
+    },
+    "Centre": {
+      "name": "Centre",
+      "tag": "Body reward",
+      "file": "07f85229f60e0710f734c4c5f7f4e7ab719a2c7dbede95f965f0d172f98827d6.pt",
+      "cfg": {
+        "task": "pool",
+        "parent": true,
+        "root": false,
+        "high": false
+      },
+      "source": "COM",
+      "sha256": "07f85229f60e0710f734c4c5f7f4e7ab719a2c7dbede95f965f0d172f98827d6"
+    },
+    "Surge": {
+      "name": "Surge",
+      "tag": "Body + lane cost",
+      "file": "097bc092223665f70c2d47d9b99c206bfdeeccd3700124a190ed365bb93d82e7.pt",
+      "cfg": {
+        "task": "pool",
+        "lr": 0.0003,
+        "seed": 11013,
+        "rounds": 640,
+        "interval": 80,
+        "inputs": "lane",
+        "drift": 0.07
+      },
+      "source": "swim2/lane2/640",
+      "sha256": "097bc092223665f70c2d47d9b99c206bfdeeccd3700124a190ed365bb93d82e7"
+    }
+  }
+}

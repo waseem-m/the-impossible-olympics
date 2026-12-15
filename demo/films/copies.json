@@ -118,5 +118,21 @@
     "frames": 1647,
     "seconds": 32.94,
     "bytes": 2636722
+  },
+  "gauge-jumps": {
+    "master_sha256": "621a90ad9e041a48ec31c8bdb86b21b3b1cc27ac58044081a53f2cfc967ccdd3",
+    "copy_sha256": "a7d8f37cf985c0c6578a7cea2d7d2b438818b3be39d4cfe4a4f63aed51aae732",
+    "audio_sha256": "e9fa14dcd0c1c6de98d66fbf1b7d55b0f4acdf52fcf9ed1479fb8f471e73eb14",
+    "frames": 1198,
+    "seconds": 23.96,
+    "bytes": 1971991
+  },
+  "leap-jumps": {
+    "master_sha256": "c116e75297af1d14b7dad0067311383283a73be3053fe323168718c4af7e8477",
+    "copy_sha256": "87131e3f628389c6270f62afa7e0f53426e03dcc291cfe0487665b38cbee5655",
+    "audio_sha256": "d0907b487f4fa6c0c8a617bfecf8072f579ad8acbf153714b1cab8c04cb6846e",
+    "frames": 1292,
+    "seconds": 25.84,
+    "bytes": 2082364
   }
 }

@@ -1,0 +1,5 @@
+task,label,source,n,all_seven,also_separated,flagged,unresolved,affected_starts
+cat,race,flying/gauge/384,100,68,65,3,0,94013 94040 94091
+cat,teach,flying/repeat/1152,100,70,65,6,0,94024 94033 94036 94038 94051
+walk,race,cadence/long/1280,100,27,27,0,0,
+walk,teach,allowance/room0/1280,100,0,0,0,0,

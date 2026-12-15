@@ -24,7 +24,7 @@ ACCENT=ink("f9c277")
 
 
 class RunFilm:
-    def __init__(self,records,task,key):
+    def __init__(self,records,task,key,specialist=False):
         plan=json.loads((records/"plan.json").read_text())
         entries=[o for o in plan["entries"] if o[1]==task]
         assert len(entries)==1 and plan["complete"] and not plan["fast"]
@@ -36,6 +36,12 @@ class RunFilm:
         self.task,self.key=task,key
         self.scale=117 if task=="cat" else 91
         self.modelname=source
+        self.athlete = None
+        if specialist:
+            roster=json.loads((ROOT/"live"/"specialists"/"roster.json").read_text())
+            selected=roster["runners"][roster["lab"][task]]
+            assert key==81001 and sha(f)==selected["sha256"]
+            self.athlete=selected["name"]
         self.env=e=environment(cfg)
         e.reset(options=dict(key=key,height="varied"))
         self.dt=e.model.opt.timestep
@@ -128,6 +134,8 @@ class RunFilm:
         s=self.scale
         label="CAT" if self.task=="cat" else "BIPED"
         title="SAME 40 CM HURDLE" if swapped else "THREE REAL HEIGHTS"
+        if self.athlete:
+            label=self.athlete.upper()+"    /    "+label
         marque(im,title,subtitle="THE HEIGHT TEST    /    "+label,length=810)
         note="SELECTED EXAMPLE" if self.key!=81001 else "FILMED START"
         chip(im,f"{note}    /    {self.key}",855,22,466,gold,navy,24)
@@ -180,7 +188,8 @@ class RunFilm:
             if freeze or post:
                 slash(im,1504,base-174,505,143,navy,33)
                 if freeze and jump:
-                    txt(im,f'{100*float(row["peak_gap"]):.0f} cm gap',1560,base-130,37,MINT,face="BlackItalic")
+                    precision=1 if self.athlete else 0
+                    txt(im,f'{100*float(row["peak_gap"]):.{precision}f} cm gap',1560,base-130,37,MINT,face="BlackItalic")
                     txt(im,f'{float(row["flight"]):.2f} s in flight',1560,base-78,25,COLD)
                 else:
                     txt(im,"Bar hit" if post else "No jump",1560,base-125,36,RED,face="BlackItalic")
@@ -212,6 +221,8 @@ class RunFilm:
             record=dict(key=self.key,task=self.task,source=self.modelname,selection=self.key!=81001,
                         branches=[self.rows[n] for n in dict.fromkeys((*CORRECT,*FALSE))],
                         start=self.first,dt=self.dt,speed=.25,intro=self.intro,length=self.length,freeze=self.stats)
+            if self.athlete:
+                record["athlete"]=self.athlete
             encode(name,self.total,self.frame,beats,stills=indices,evidence=record)
         self.env.close()
 
@@ -223,6 +234,7 @@ if __name__=="__main__":
     p.add_argument("name")
     p.add_argument("--key",type=int,default=81001)
     p.add_argument("--preview",action="store_true")
+    p.add_argument("--specialist",action="store_true",help="Check against the selected height specialist and display its name")
     a=p.parse_args()
-    RunFilm(OUT/"examples"/a.folder,a.task,a.key).make(a.name,a.preview)
+    RunFilm(OUT/"examples"/a.folder,a.task,a.key,a.specialist).make(a.name,a.preview)
 

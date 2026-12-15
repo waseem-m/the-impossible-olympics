@@ -206,6 +206,35 @@ assert.equal(els["run-picker"].hidden,true);
 assert.equal(scripts.length,0);
 }
 
+// Test both foot capsule endpoints, including radii. A valid SVG alone
+// cannot detect the high-jumping athlete disappearing above the crop.
+let pairedFrames=0;
+for(const db of Object.values(window.TRACKS)){
+  const feet=db.task==="cat"?[4,7]:[3,6], r=db.task==="cat"?.046:.06;
+  for(let h=10;h<=42;h++)for(const physical of [true,false]){
+    const c=fieldView.compare(db,h,physical);
+    const n=Math.max(...c.lanes.map(l=>l.poses.length));
+    for(let i=0;i<n;i++){
+      const view=fieldView.footView(db,c,i);
+      const {scale,centre,drop}=view;
+      for(const lane of c.lanes){
+        const pose=lane.poses[Math.min(i,lane.poses.length-1)];
+        for(const j of feet)for(let k=4*j;k<=4*j+2;k+=2){
+          const x=752+(pose[k]/1000-centre)*scale,y=267-drop-pose[k+1]/1000*scale;
+          assert.ok(x-r*scale>=290&&x+r*scale<=1206&&y-r*scale>=0&&y+r*scale<=267);
+        }
+      }
+      pairedFrames++;
+    }
+  }
+}
+const film=window.TRACKS["walk-shuffled-81001"];
+if(film){
+  assert.equal(film.clips[31].cm,41);
+  assert(film.clips[31].lanes.every(l=>l.jump));
+  assert(film.clips[32].lanes[0].jump&&film.clips[32].lanes[1].hit);
+}
+console.log("Foot camera kept both athletes’ feet visible in",pairedFrames,"paired frames.");
 let outputs=0;
 for(const record of Object.values(window.MEANS.tracks)){
   assert.equal(record.mu.length,33);

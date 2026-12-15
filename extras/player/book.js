@@ -77,10 +77,14 @@
       const max=Math.max(1,...split.map(Math.abs));
       split.forEach((v,i)=>{plot+=strip(names[i],f(v)+" m",
         span(v<0?"H":c.event!=="earth"&&c.event!=="mix"&&i===2?"J":"P",100*Math.abs(v)/max,names[i]))});
+      if(m.post2!==undefined){
+        const label=c.event==="mix"?"15–17 s":"12–14 s";
+        metric="Restoration ("+label+") "+f(m.post2)+" m. ";
+      }
       for(const [key,title] of [["finish","Finish"],["goal","Strict"]]){
         const count=sum(a,r=>r[key]);plot+=strip(title,count+" / "+n,span("J",100*count/n,title));
       }
-      metric="Mean metres during each interval, including all falls. Bars compare magnitudes within this policy. Orange is backward. "+
+      metric=(metric||"")+"Mean metres during each interval, including all falls. Bars compare magnitudes within this policy. Orange is backward. "+
         (c.event==="mix"?"Earth → Moon → ice → Earth.":c.event==="earth"?"Conditions stay constant.":"Green at 12–14 s measures the first two seconds back on Earth.");
       explain="Leads count changes of the loaded leading foot. The strict goal also requires a full race, 50 m and late lead changes. "+
         (c.lanes.silent?"No alert hides the specialist’s advance warning while keeping current physics observable.":"");
@@ -104,21 +108,35 @@
   function paired(c,who,open,i){
     const jump=bars(c),pool=c.task==="pool";
     const names=jump?c.course[i].map(([d,h])=>h+' cm<span class="cell">'+d+" m</span>"):
-      pool?["Body m","Root m","Drift m"]:[...segments(c.event),"Leads","Late"];
+      pool?["Body m","Root m","Drift m"]:[...segments(c.event),...(c.event==="mix"&&c.lanes[who].runs[i].post2!==undefined?["15–17 s*"]:[]),"Leads","Late"];
     const head="<th>Policy</th>"+names.map(s=>"<th>"+s+"</th>").join("")+(pool?"":"<th>Total m</th><th>20 s</th>");
     const body=field(c,open).map(k=>{
       const r=c.lanes[k].runs[i];
       const cells=jump?[...r.bars].map((s,j)=>'<span class="box '+s+'" title="Bar '+(j+1)+' · '+COLORS[s]+'" aria-label="'+COLORS[s]+'">'+s+"</span>"):
-        pool?[r.metres,r.root,r.rms_drift].map(v=>f(v,3)):[...r.splits.map(x=>f(x,1)),r.changes,r.late];
+        pool?[r.metres,r.root,r.rms_drift].map(v=>f(v,3)):[...r.splits.map(x=>f(x,1)),...(c.event==="mix"&&r.post2!==undefined?[f(r.post2,2)]:[]),r.changes,r.late];
       if(!pool)cells.push(f(r.metres,1),r.finish?"Yes":"Fall");
       return '<tr class="'+(k===who?"active":"")+'"><th scope="row">'+safe(labels(k))+"</th>"+cells.map(x=>"<td>"+x+"</td>").join("")+"</tr>";
     });
     const detail=jump?"J = verified jump · H = hit · P = other clean pass · C = crossed without a full pass · – = no crossing or contact. The headers show each height and its position.":
       pool?"All three values are in metres. Body displacement decides the race.":
-      "Distances are in metres. Late counts changes during the last five seconds. Splits can differ from the total by rounding.";
+      "Distances are in metres. Late counts changes during the last five seconds. Splits can differ from the total by rounding."+
+      (c.event==="mix"&&c.lanes[who].runs[i].post2!==undefined?" *15–17 s is part of 15–20 s. It measures the first two seconds back on Earth.":"");
     return {table:"<table><thead><tr>"+head+"</tr></thead><tbody>"+body.join("")+"</tbody></table>",detail};
   }
 
+  // The small checkout carries the displayed results, with seven decimals.
+  // Its local download exports the chosen controller without a web request.
+  function csvLink(book,c,who){
+    const lane=c.lanes[who],r=lane.runs[0];
+    const keys=Object.keys(r).filter(k=>k!=="splits");
+    const edges=c.event==="mix"?[0,5,10,15,20]:[0,5,12,14,20];
+    const splits=(r.splits||[]).map((v,j)=>"m_"+edges[j]+"_"+edges[j+1]+"s");
+    const headings=["key","event","level","label","source",...keys,...splits];
+    const matrix=lane.runs.map((v,j)=>[book.keys[j],c.event,c.level,who,lane.source,
+                                      ...keys.map(k=>v[k]),...(v.splits||[])]);
+    const csv=[headings,...matrix].map(row=>row.map(k=>'"'+String(k).replace(/"/g,'""')+'"').join(",")).join("\r\n")+"\r\n";
+    return "data:text/csv;charset=utf-8,"+encodeURIComponent(csv);
+  }
   function mount(book,query){
     const $=k=>document.getElementById(k);
     const wanted=query.get("event");
@@ -133,7 +151,7 @@
       $("detail").textContent=details.detail;
       const ref=$("replay-link");
       if(ref){
-        ref.hidden=!bars(c)||!!book.practice;
+        ref.hidden=!bars(c)||!!book.practice||!!book.compact;
         const tag=who.startsWith("race")?"race":"teach";
         const model=tag==="race"?"high-course":"height";
         ref.innerHTML=ref.hidden?"":'<a href="challenge.html?start='+book.keys[idx]+'&amp;athlete='+c.task+'-'+tag+'">Try the '+model+' specialist on this start</a> · The first bar is set to three different heights.';
@@ -159,7 +177,11 @@
       $("ranking").innerHTML=main(c,who,open);
       $("pick").textContent=labels(who);
       $("checkpoint").textContent=c.lanes[who].source;
-      $("download").href="results/comparison/"+c.task+"/starts.csv";
+      if(book.compact){
+        $("download").href=csvLink(book,c,who);
+        $("download").download=[c.event,c.level,who].filter(Boolean).join("-").replace(/[^a-z0-9_-]/gi,"-")+".csv";
+        $("download").textContent="Policy CSV";
+      }else $("download").href="results/comparison/"+c.task+"/starts.csv";
       const row=focus(c,who);
       $("plot").innerHTML=row.plot;
       ["metric","legend","explain"].forEach(k=>$(k).textContent=row[k]);

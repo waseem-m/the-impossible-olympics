@@ -5,7 +5,7 @@
 *.js diff
 *.css diff
 *.html diff
-*.csv diff
+*.csv diff whitespace=cr-at-eol
 *.json diff
 *.pt binary
 *.npz binary

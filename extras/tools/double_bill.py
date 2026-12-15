@@ -29,7 +29,10 @@ GAMES=[
     ("leg","Biped with a weak leg","The three left motors deliver 35% of the command from 5 to 12 seconds. Watch the two seconds after restoration."),
     ("mix","Biped medley","Four equal legs. Earth, Moon, ice, Earth. Can the specialist keep its footing through the transitions?")]
 OPTIONS=[
+    ("gauge-jumps","Gauge reads the hurdle","Gauge clears three heights. Keep a real 40 cm hurdle in every lane. Will both lower readings cause a hit?"),
+    ("leap-jumps","Leap reads the hurdle","The biped clears a 40 cm hurdle even when told 12 cm here. On 100 different starts it cleared 60 with the low reading and 100 with an accurate one."),
     ("pool-lens","Which point wins?","Freeze at one second and rescore the swimmers by the ring and the cross."),
+    ("one-centimetre","One centimetre","Pause at 4.688 s on the stadium clock. The positions still match. Can the trailing foot clear both boxes?"),
     ("photo-review","You be the judge","Two bipeds read 12 cm on a 40 cm obstacle. Predict what happens to the trailing foot."),
     ("reversal","Truth or twelve?","Vote at the second race. The same policy can win on one course and lose on the next."),
     ("collision-test","Does the hurdle push back?","Hold commands fixed and compare the physical and non-colliding versions."),
@@ -56,12 +59,12 @@ def stats(folder,n):
         r,=[v for v in events if (v["task"],v["label"],v["event"],v["level"])==(t,label,ev,lev)]
         assert int(r["n"])==n
         return r
-    race={body:[float(row(body,l,body,"high")["jumps"]) for l in ("raceFixed","race")]
+    race={body:[float(row(body,l,body,"high")["jumps"]) for l in ("raceFixed","raceTall","race")]
           for body in ("cat","walk")}
     def result(ev,label):
         r=row("physics",label,ev)
         return [float(r["finish"]),float(r["metres"])]
-    runs={k:[result(k,l) for l in ("Walker","special")] for k in ("moon","ice","leg","mix")}
+    runs={k:[result(k,l) for l in ("Walker","common","special")] for k in ("moon","ice","leg","mix")}
     s,=[v for v in get("seed_means") if v["task"]=="pool" and v["treatment"]=="velocity"
         and v["control"]=="root" and v["metric"]=="metres"]
     assert int(s["n_seeds"])==5
@@ -114,7 +117,7 @@ def transfer(src,folder,smoke):
     (home/"booth.js").write_text(hook((home/"booth.js").read_text()))
     for file in ("lineup.js","tour.css"):
         shutil.copyfile(ROOT/"tools"/file,home/file)
-    scorecard=stats(ROOT/"results/checks/rehearsal2/stats",2) if smoke else stats(ROOT/"results/analysis",100)
+    scorecard=stats(ROOT/"results/checks/rehearsal3/stats",2) if smoke else stats(ROOT/"results/analysis",100)
     (home/"scores.js").write_text("window.SPECIAL="+json.dumps(scorecard,ensure_ascii=False)+";\n")
     if not smoke:
         for name,clip in [("jump","Classroom_90")]+[("race-"+k,"race-"+k) for k,_,_ in GAMES]+[(k,k) for k,_,_ in OPTIONS]:
@@ -129,10 +132,22 @@ def transfer(src,folder,smoke):
         (folder/"START_HERE.html").write_text('<!doctype html><html lang="en"><meta charset="utf-8">'
             '<meta http-equiv="refresh" content="0;url=classroom/index.html"><title>The Impossible Olympics</title>'
             '<a href="classroom/index.html">Open the complete show</a></html>\n')
+    check_routes(home,smoke)
+
+
+def check_routes(home,smoke=False):
+    """Check every route against the actual files with the same clock as the player."""
     cmd=["node",str(ROOT/"tools/tour_check.js"),str(home)]
+    durations={}
     if smoke:
         cmd.append("--smoke")
-    subprocess.run(cmd,check=True)
+    else:
+        for path in sorted((home.parent/"stadium/video").glob("*.mp4")):
+            raw=subprocess.check_output(["ffprobe","-v","error","-of","csv=p=0",
+                                         "-show_entries","format=duration",str(path)])
+            durations[path.stem]=float(raw)
+        assert len(durations)==len(OLD)+1+len(OPTIONS)+len(GAMES)
+    subprocess.run(cmd,input=json.dumps(durations),text=True,check=True)
 
 
 def pack(folder,target):

@@ -95,6 +95,13 @@ def render(root,compact,final):
         else:
             clear=round(n*float(row["all_jumps"]))
             result=f"{athlete} cleared all seven and finished {clear}/{n} times."
+            sensitivity=base/"checks/clearance/sensitivity.csv"
+            if final or sensitivity.is_file():
+                with sensitivity.open(newline="") as f:
+                    check,=[r for r in csv.DictReader(f) if r["task"]==task and r["label"]==label]
+                assert check["source"]==row["source"] and int(check["all_seven"])==clear
+                if int(check["also_separated"]) < clear:
+                    result+=f' {check["also_separated"]}/{n} also passed a check between physics steps.'
         href=assets+f"/scorebook.html?event={task}&amp;policy={label}"
         if level:
             href+="&amp;level="+level
@@ -111,6 +118,13 @@ def render(root,compact,final):
     races_ready=final or all(key in data for key,_,_ in GAMES)
     first=GAMES if races_ready else [GAMES[0],TESTS[1],TESTS[2]]
     rest=TESTS if races_ready else [TESTS[0],*TESTS[3:]]
+    if "gauge-jumps" in data and "leap-jumps" in data:
+        rest=[TESTS[0],
+              ("gauge-jumps","Gauge · Cat","The selected height specialist at 12, 26 and 40 cm"),
+              ("leap-jumps","Leap · Biped","Same runner, three readings, then one tall bar"),
+              TESTS[3],TESTS[1],TESTS[2],
+              ("one-centimetre","One centimetre","The same take-off facing 41 and 42 cm"),
+              TESTS[4],TESTS[5]]
     def row(items):
         return '<div class="clips">'+''.join(card(*item) for item in items)+'</div>'
     def link(href,title):
@@ -137,10 +151,15 @@ def render(root,compact,final):
             assets+"/films/one-centimetre.mp4",'<span>▶</span> One centimetre &nbsp; / &nbsp; 41 vs 42 cm')
         close+=link(assets+"/height.html?start=walk-shuffled-81001&amp;mode=sensor&amp;cm=42&amp;at=impact",
                     "Inspect the contact")
+        if "Classroom_90" in data:
+            close+=link(assets+"/films/Classroom_90.mp4",'<span>▶</span> 90-second height test')
         for key,caption in (("steps-cat","Cat hurdles up close"),("steps-walk","Biped hurdles up close")):
             if key in data:
                 close+=link(assets+"/films/"+key+".mp4",'<span>▶</span> '+caption)
         close+="</div>"
+    if not compact and (root/"extras/films/Height_Test.json").exists():
+        close+='<div class="worlds" style="margin-top:10px">'+link(
+            assets+"/films/Height_Test.mp4",'<span>▶</span> The full height experiment &nbsp; / &nbsp; 6:45')+"</div>"
     report=link("extras/output/pdf/Specialist_Events.pdf","Specialist report") if final else ""
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -151,7 +170,7 @@ def render(root,compact,final):
 <div class="title">THE IMPOSSIBLE OLYMPICS</div></div><nav>{''.join(top)}</nav></header>
 <div class="intro"><div><div class="kicker">DEVELOPMENT EXHIBITION &nbsp; / &nbsp; {'720' if compact else '1080'}P &nbsp; / &nbsp; 50 FPS</div>
 <h1>Swimming &amp; hurdles</h1>
-<p>Click a picture to play the film. Choose <b>In player</b> for the audience question and the result.</p></div>
+<p>The races share start 81001. Click a picture to play, or choose <b>In player</b> for the audience question and result.</p></div>
 <a href="{action}" class="cta"><span>▶ &nbsp; {label}</span></a></div>
 {row(first)}
 {close}

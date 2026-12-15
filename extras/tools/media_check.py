@@ -173,6 +173,21 @@ def validate(item):
             assert int(detail[0]["cross"])==item["cross"]
             evidence.extend(geometry(name+" "+str(item["m"]),"walk",lane["q"],detail[:1]))
             count+=1
+    elif name=="one-centimetre":
+        from centimetre import Film, DT
+        replayed=Film()
+        assert replayed.proof==raw and len(replayed.frames)==d["frames"]
+        a,b,c=raw["traces"]
+        assert [r["sample"]["reading_cm"] for r in (a,b,c)]==[12,12,42]
+        assert [r["sample"]["height_cm"] for r in (a,b,c)]==[41,42,42]
+        assert [r["sample"]["jump"] for r in (a,b,c)]==[1,0,1]
+        assert [r["sample"]["impact"] for r in (a,b,c)]==[-1,2344,-1]
+        assert abs(a["nearest_mm"]-6.66)<.01 and a["closest_tick"]==2347
+        for phase in (0,1):
+            part=[frame for frame in replayed.frames if frame[0]==phase]
+            assert all(0<=y[1]-x[1]<=2 for x,y in zip(part,part[1:]))
+            assert part[-1][1]>max((c if phase else a)["sample"]["landed"],0)+.2/DT
+        count=3
     elif name=="photo-review":
         from photo import tapes,schedule
         from geometry import axes,distance

@@ -52,6 +52,17 @@ def clock(im,ticket,t,w,manual,sub=""):
     chip(im,mark,903,23,482,white if not w else gold,navy,25)
 
 
+def distance_decision(frames,scores):
+    """Explain a close finish only when distance really broke the tie."""
+    i,j=sorted(range(len(scores)),key=scores.__getitem__,reverse=True)[:2]
+    a,b=scores[i],scores[j]
+    gap=round(100*(a[-1]-b[-1]))
+    if a[:-1]!=b[:-1] or not (a[0] and a[2] and 0<gap<=100):
+        return ""
+    return (f"Both made {a[0]} verified jump"+("s" if a[0]!=1 else "")+
+            f".   {frames[i].lane.name} edged {frames[j].lane.name} by {gap} cm on distance.")
+
+
 def header(im,ticket,frames,phase,lap):
     headline,caption=PROMPTS[ticket.event]
     if ticket.event=="cat" and ticket.height!="high":
@@ -87,7 +98,7 @@ def header(im,ticket,frames,phase,lap):
         else:
             if ticket.bars:
                 scores=[(f.lane.info["jumps"],f.lane.info["clean"],int(not f.fallen),round(f.x,2)) for f in frames]
-                caption="Verified jumps first, then clean passes, finishing upright and distance."
+                caption=distance_decision(frames,scores) or "Verified jumps first, then clean passes, finishing upright and distance."
             elif ticket.task=="pool":
                 scores=[(round(f.x,2),) for f in frames]
                 caption="Travel of the whole body, measured at its centre of mass."
@@ -230,6 +241,45 @@ def lens(im,f,t,world):
     corner[-5:]=colors[i]
 
 
+def finish_lens(im,frames,t):
+    # Keep the original lane order as the measured positions cross.
+    # All bounds and world positions come from the two current poses.
+    a,b=sorted(frames,key=lambda f:f.x,reverse=True)[:2]
+    if a.x-b.x>2.25 or min(a.clean,b.clean)<5:
+        return False
+    frame=im[158:381,1315:1904]
+    frame[:]=navy
+    box=frame[4:-5,5:-5]
+    box[:]=NIGHT
+    mid=(a.x+b.x)/2
+    s=min(82.,65./max(1.,max(float(f.pose[:,:,1].max()) for f in (a,b))+.18))
+    xc=338
+    for x in range(floor(mid-5),ceil(mid+6)):
+        k=round(xc+(x-mid)*s)
+        if 136<k<574:
+            cv.line(box,(k,37),(k,202),ink("204163"),1,AA)
+    for v in range(37,200,10):
+        cv.line(box,(xc,v),(xc,v+4),gold,1,AA)
+    txt(box,"DISTANCE LENS",16,19,18,white,face="BlackItalic")
+    gap=abs(round(a.x*100)-round(b.x*100))
+    txt(box,f"GAP   {gap} cm",559,19,19,gold,1,"BlackItalic",235)
+    for ground,f in zip((109,195),sorted((a,b),key=lambda f:f.lane.i)):
+        lane=f.lane
+        x=xc+(f.x-mid)*s
+        col=colors[lane.i]
+        cv.line(box,(140,ground),(576,ground),white,1,AA)
+        points=f.pose*[s,-s]+[xc-mid*s,ground]
+        athlete(box,"cat",points,col,s,base=ground,root=x,t=t)
+        for j,(bx,h) in enumerate(lane.mask):
+            px=xc+(bx-mid)*s
+            if 146<px<575:
+                draw_bar(box,px,ground,h,s,"hit" if j in f.hits else "clear" if j in f.passed else None)
+        cv.drawMarker(box,(round(x),ground+5),col,cv.MARKER_DIAMOND,10,2,AA)
+        txt(box,lane.name.upper(),18,ground-37,20,col,face="BlackItalic",width=112)
+        txt(box,f"{f.x:.2f} m",18,ground-12,19,white,face="Heavy")
+    return True
+
+
 def pool_card(im,f):
     l=f.lane
     root=l.q[f.j][0]-l.q[0][0]
@@ -350,7 +400,13 @@ class Field:
             if swim:
                 pool_card(im,frames[0])
             elif focus is not None:
-                lens(im,frames[focus],t,w)
+                target=frames[focus]
+                if film and target.fallen:
+                    target=max(live,key=lambda f:f.x)
+                paired=(film and ticket.task=="cat" and not ticket.lab and t>=ticket.seconds-3
+                        and finish_lens(im,frames,t))
+                if not paired:
+                    lens(im,target,t,w)
             if ticket.task=="physics":
                 start=next((a*race.dt for a,z in reversed(race.timeline) if a*race.dt<=t+1.e-8),0.)
                 warning=race.warning_at(t)

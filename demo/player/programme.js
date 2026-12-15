@@ -223,5 +223,35 @@ window.PROGRAMME=[
     "thumb": "player/posters/one-centimetre.jpg",
     "seconds": 32.9,
     "details": "films/one-centimetre.json"
+  },
+  {
+    "name": "gauge-jumps",
+    "kind": "Filmed start",
+    "group": "Jumping",
+    "short": "Gauge · Cat",
+    "title": "How much higher is the second jump?",
+    "question": "One height specialist at 12, 26 and 40 cm. Then keep the obstacle at 40 cm and change only the reading.",
+    "prompt": "Watch for a bigger gap under the feet. Does either lower reading lead to a hit?",
+    "evidence": "With accurate readings Gauge clears all three. At the solid 40 cm hurdle, both lower readings cause contact. Peak floor gaps were 34.6, 35.3, 54.8 cm. Over 100 other starts, the true 40 cm reading yielded 95 jumps and the 12 cm reading yielded 0.",
+    "mp4": "films/gauge-jumps.mp4",
+    "art": "films/stills/gauge-jumps-0596.jpg",
+    "thumb": "player/posters/gauge-jumps.jpg",
+    "seconds": 24.0,
+    "details": "films/gauge-jumps.json"
+  },
+  {
+    "name": "leap-jumps",
+    "kind": "Filmed start",
+    "group": "Jumping",
+    "short": "Leap · Biped",
+    "title": "Does reading a hurdle correctly always change the score?",
+    "question": "One height specialist at 12, 26 and 40 cm. Then keep the obstacle at 40 cm and change only the reading.",
+    "prompt": "Watch for a bigger gap under the feet. Does either lower reading lead to a hit?",
+    "evidence": "Leap jumps higher with each reading, but clears the 40 cm hurdle even when told 12 cm on this start. Peak floor gaps were 57.9, 65.5, 75.0 cm. Over 100 other starts, the true 40 cm reading yielded 100 jumps and the 12 cm reading yielded 60.",
+    "mp4": "films/leap-jumps.mp4",
+    "art": "films/stills/leap-jumps-0643.jpg",
+    "thumb": "player/posters/leap-jumps.jpg",
+    "seconds": 25.8,
+    "details": "films/leap-jumps.json"
   }
 ];

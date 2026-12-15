@@ -70,6 +70,8 @@ def compact(dataset,keylist):
                         assert base["splits"][2]==float(r["post2"])
                     else:
                         assert float(r["x17"])-float(r["x15"])==float(r["post2"])
+                    if event!="earth":
+                        base["post2"]=float(r["post2"])
                 lane["runs"].append(base)
             if hurdles:
                 if card["course"]:

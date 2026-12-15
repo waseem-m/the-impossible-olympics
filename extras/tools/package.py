@@ -7,6 +7,7 @@ import json
 from pathlib import Path, PurePosixPath
 import stat
 import subprocess
+from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED, ZIP_STORED
 
 
@@ -45,7 +46,8 @@ def include(path, full, art):
         return rel.as_posix() in art
     if rel.parts[0] == "results":
         explicit=rel.parts[:3] in (("results","selection","shortlist"),
-                                    ("results","selection","reversal"))
+                                    ("results","selection","reversal"),
+                                    ("results","selection","pool"))
         return ((rel.parts[1] in PUBLIC or explicit) and
                 path.suffix in {".csv", ".json", ".md", ".txt", ".sha256"})
     return True
@@ -87,6 +89,17 @@ def add_archive(target, full, paths):
                     dest.write(chunk)
                     h.update(chunk)
             digests.append(f"{h.hexdigest()}  {name}\n")
+        if not full and not (ROOT/"tests/fixtures").exists():
+            # A classroom copy omits the training directory. Keep the same
+            # early regression inputs as the standalone source checkout.
+            from source_edition import fixtures
+            with TemporaryDirectory() as temporary:
+                staging = Path(temporary)
+                fixtures(staging/"tests"/"fixtures")
+                for path in walk(staging):
+                    name=path.relative_to(staging).as_posix()
+                    archive.writestr(meta(name),path.read_bytes())
+                    digests.append(f"{sha(path)}  {name}\n")
         archive.writestr(meta(LIST),"".join(digests).encode("utf8"))
     print("Wrote", target, len(digests), "files", round(target.stat().st_size/1e6,2), "MB", flush=True)
     check_zip(target,full)

@@ -9,3 +9,11 @@ Earlier exploratory checks use the 901xx, 91xxx and early 92xxx starts. Some are
 
 See `tools/shortlist.py`. On exact ties retain the earlier-listed candidate. Denominators for later descriptive comparisons remain as in COMPARISON.md and RESPONSE.md. The same sensors and movement rules apply regardless of selection.
 
+
+## How the candidate list is made
+
+The list is a human selection from development screens. There is no algorithmic claim that it contains every strong checkpoint. For each task we consider high performers, nearby checkpoints and alternatives from different practice settings, including shorter and longer continuations. A runner with a clear height-dependent movement is eligible as a teacher even when its seven-bar total is weaker. We consider repeated checks on other development starts where available. A checkpoint is one candidate. It does not create a new independent training repetition. Several candidates may share a parent.
+
+[Screen summaries](../results/checks/screens/summary.csv) show the evidence by source file. The same course can appear more than once. Each row describes its own sample. The recorded first-bar development screens end up to 2.4 seconds after the reading. Their provisional demo counts can change with a complete simulation. Earlier five-branch diagnostics do not enter these summaries. World screens sometimes omit the strict gait measurement. Missing entries stay blank. The [48-start rankings](../results/selection/shortlist/rank.csv) use complete simulations and collect all necessary measurements. The [swimmer selection](../results/selection/pool/summary.csv) uses its own earlier 24-start block. See SELECTION.md.
+
+Only the manual candidate list and the swimmer checkpoint have been chosen at this point. The nine roles in the final round use the rules above. The 81001 film, the fine-height sweep, the training-duration curves and all 100 comparison starts are excluded from the ranking.

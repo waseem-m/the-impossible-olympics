@@ -34,6 +34,7 @@ SEQUENCES={
         ("verdict-walk","Biped | 100 paired approaches"),
         ("height-shuffled-81001","Biped | The same score with twice the lift"),
         ("photo-review","Biped | Judge the collision at full resolution"),
+        ("one-centimetre","Biped | One more centimetre"),
         ("timing","Biped | When to lift the foot"),
         ("half-metre","Biped | A different stride"),
         ("seven","Biped | What one highlight hides"),
@@ -159,6 +160,7 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--smoke",action="store_true")
     p.add_argument("--check",action="store_true")
+    p.add_argument("--out",type=Path,default=BASE,help="Fresh destination for reassembly. Sources stay in films.")
     p.add_argument("names",nargs="*")
     a=p.parse_args()
     if a.smoke:
@@ -167,4 +169,4 @@ if __name__=="__main__":
                 build("Practice",SEQUENCES["Height_Test"][:2],Path(tmp),verify_only)
     else:
         for name in (a.names or SEQUENCES):
-            build(name,SEQUENCES[name],BASE,a.check)
+            build(name,SEQUENCES[name],a.out.resolve(),a.check)
