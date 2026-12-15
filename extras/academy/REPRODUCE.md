@@ -12,7 +12,7 @@ python3 academy/check_pilots.py
 python3 academy/workload.py --check academy/evidence/workload.json
 ./live/run -m unittest -v academy.test_plan academy.test_academy academy.test_examine \
   academy.test_analysis academy.test_signals academy.test_projection academy.test_validate \
-  academy.test_workload academy.test_cases
+  academy.test_workload academy.test_cases academy.test_early
 ./run -m academy.validate
 ./run -m academy.theatre --verify
 node academy/check_theatre.js academy/classroom/index.html
@@ -81,6 +81,15 @@ sha256sum --check --quiet academy/evidence/confirm.sha256
 ```
 
 For concurrent grading use `--seeds` on `academy.examine` with complete, non-overlapping blocks. The released study started grading completed cohorts during training. Each grade file is exclusive to one seed and protected by its own digest. Once all grades exist, run the packing and analysis commands once. The transfer analysis starts new training branches from the specified mean weights. Critics, exploration spreads and optimizer state reset. The [protocol](PROTOCOL.md) lists their separate budgets.
+
+To overlap transfer practice with other primary fits, optionally run the command below when all seven schedules for both specified seeds are complete. Choose disjoint seed numbers for each invocation. `academy.early` checks the original ledgers and calls the same `transfer.fit` function on exactly the seven planned restarts per seed. It refuses to touch an existing restart directory. It neither scores branches nor writes aggregate tables.
+
+```bash
+sha256sum --check --quiet results/academy/confirm.sha256
+nice -n 10 ./run -m academy.early --seeds 3301 3302 --workers 1
+```
+
+Wait for all such fits to finish before running the full `academy.transfer` command above. It checks and reuses completed restart files, completes any remaining seeds and scores the entire cohort together. The sequential route with only `academy.transfer` has the same jobs. Keep spare CPU capacity for the desktop when running training, grading and live races together.
 
 Compare reproduced numerical tables with `academy/evidence/summary/`, `signals/`, `rate-test/` and `transfer/`. Time columns and archive hashes can depend on the machine. Raw archives remain local. The compact evidence uses numeric and string arrays readable with `allow_pickle=False`.
 
