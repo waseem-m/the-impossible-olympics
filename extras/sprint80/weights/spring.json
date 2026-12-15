@@ -1,0 +1,86 @@
+{
+  "source": "cadence/long/1280",
+  "cfg": {
+    "task": "walk",
+    "init": "results/horizon/fast/128.pt",
+    "seed": 13111,
+    "high": true,
+    "wide": true,
+    "lr": 2.7e-05,
+    "floor": 3.3e-06,
+    "std": 0.06,
+    "rounds": 1792,
+    "interval": 128,
+    "streams": 8,
+    "epochs": 6,
+    "gamma": 0.998,
+    "lam": 0.995,
+    "tallies": true,
+    "gain": 1.5,
+    "bonus": 1575,
+    "beyond": 645,
+    "hit": 425,
+    "fall": 470,
+    "upright": 1.4,
+    "survival": 4.25,
+    "factor": 0.005,
+    "value_scale": 1.03,
+    "timing": true,
+    "through": 1180,
+    "ascent": 90,
+    "precision_weight": 0.08,
+    "bars_cm": [
+      10,
+      42
+    ],
+    "compact": false,
+    "fast_away": true,
+    "height": "varied",
+    "restart": false,
+    "restart_stride": 220,
+    "margin": 0.16,
+    "landing": true,
+    "balance": 1.1,
+    "clip": 0.16,
+    "proximity": 24,
+    "room": 0.23,
+    "phase": true,
+    "pace": 10.2,
+    "bandwidth": 0.76,
+    "target_speed": 4.14,
+    "finish_bonus": 1925,
+    "batch": 512,
+    "size": 4096,
+    "clock_floor": 0.5,
+    "bands_cm": [
+      [
+        10,
+        30
+      ],
+      [
+        18,
+        34
+      ],
+      [
+        30,
+        42
+      ],
+      [
+        31,
+        42
+      ],
+      [
+        32,
+        42
+      ],
+      [
+        35,
+        42
+      ]
+    ],
+    "range_preview": true,
+    "entry_risk": 0,
+    "preview_extent": 9.2
+  },
+  "sha": "259953799288d071003443c492b8a3e014895904f965f0588273a4073c047d97"
+}

@@ -1,0 +1,18 @@
+{
+  "Cat_80m": {
+    "master_sha256": "d2a1b2156515215c31bb94b2cb41ea2b3163b99a428f03e1c35c36451be26d8a",
+    "copy_sha256": "a47137eb16649f977f36687ac0984e1f3f1a52c97255fbfc093a63998a7b93da",
+    "audio_sha256": "357439b72d7c663c3c2fbfb8406425ed08c7c7853b4ce4793b229a79d100df00",
+    "frames": 1913,
+    "seconds": 38.26,
+    "bytes": 4149700
+  },
+  "The_Cost_of_a_Jump": {
+    "master_sha256": "4acd7425fed596b4a6e6418788bc227394201d4ec13a22fd611cbb3abc2873fe",
+    "copy_sha256": "5e0d0e7579ace41bb7556bea6db06d5914024f409f56af12c8ea10576ca604f9",
+    "audio_sha256": "ac002fb0b77724b6879add90b041c54dbbe650134c6bd1b3ba3705f86fa431bb",
+    "frames": 1340,
+    "seconds": 26.8,
+    "bytes": 2361852
+  }
+}

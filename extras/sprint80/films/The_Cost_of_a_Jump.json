@@ -1,0 +1,154 @@
+{
+  "name": "The_Cost_of_a_Jump",
+  "frames": 1340,
+  "fps": 50,
+  "sha256": "4acd7425fed596b4a6e6418788bc227394201d4ec13a22fd611cbb3abc2873fe",
+  "beats": [
+    [
+      0,
+      "intro"
+    ],
+    [
+      100,
+      "go"
+    ],
+    [
+      520,
+      "end"
+    ],
+    [
+      670,
+      "intro"
+    ],
+    [
+      770,
+      "go"
+    ],
+    [
+      1190,
+      "end"
+    ]
+  ],
+  "data": [
+    {
+      "key": "253000",
+      "bar": "1",
+      "height": "12",
+      "read": "12",
+      "ghost": "0",
+      "prefix": "9ffda0695f8a255b529b02ae8f47b69fb8c7f3d5a41c750e8d2959c862fea6b6",
+      "entry": "234",
+      "cross": "330",
+      "passed": "346",
+      "off": "309",
+      "land": "358",
+      "exit": "425",
+      "peak": "0.3162747824670897",
+      "flight": "0.48",
+      "jump": "1",
+      "entry_v": "2.998448",
+      "exit_v": "4.11825",
+      "time": "1956"
+    },
+    {
+      "key": "253000",
+      "bar": "1",
+      "height": "12",
+      "read": "26",
+      "ghost": "0",
+      "prefix": "9ffda0695f8a255b529b02ae8f47b69fb8c7f3d5a41c750e8d2959c862fea6b6",
+      "entry": "234",
+      "cross": "335",
+      "passed": "351",
+      "off": "310",
+      "land": "366",
+      "exit": "427",
+      "peak": "0.41258516875909584",
+      "flight": "0.54",
+      "jump": "1",
+      "entry_v": "2.998448",
+      "exit_v": "5.108435",
+      "time": ""
+    },
+    {
+      "key": "253000",
+      "bar": "1",
+      "height": "12",
+      "read": "40",
+      "ghost": "0",
+      "prefix": "9ffda0695f8a255b529b02ae8f47b69fb8c7f3d5a41c750e8d2959c862fea6b6",
+      "entry": "234",
+      "cross": "336",
+      "passed": "354",
+      "off": "312",
+      "land": "371",
+      "exit": "437",
+      "peak": "0.5640363396388964",
+      "flight": "0.58",
+      "jump": "1",
+      "entry_v": "2.998448",
+      "exit_v": "3.116695",
+      "time": "2088"
+    },
+    {
+      "key": "253000",
+      "bar": "1",
+      "height": "40",
+      "read": "12",
+      "ghost": "0",
+      "prefix": "9ffda0695f8a255b529b02ae8f47b69fb8c7f3d5a41c750e8d2959c862fea6b6",
+      "entry": "234",
+      "cross": "330",
+      "passed": "-1",
+      "off": "309",
+      "land": "-1",
+      "exit": "-1",
+      "peak": "0.3085464980591106",
+      "flight": "0.28",
+      "jump": "0",
+      "entry_v": "2.998448",
+      "exit_v": "",
+      "time": ""
+    },
+    {
+      "key": "253000",
+      "bar": "1",
+      "height": "40",
+      "read": "26",
+      "ghost": "0",
+      "prefix": "9ffda0695f8a255b529b02ae8f47b69fb8c7f3d5a41c750e8d2959c862fea6b6",
+      "entry": "234",
+      "cross": "335",
+      "passed": "351",
+      "off": "310",
+      "land": "366",
+      "exit": "427",
+      "peak": "0.41258516875909584",
+      "flight": "0.54",
+      "jump": "1",
+      "entry_v": "2.998448",
+      "exit_v": "5.108435",
+      "time": ""
+    },
+    {
+      "key": "253000",
+      "bar": "1",
+      "height": "40",
+      "read": "40",
+      "ghost": "0",
+      "prefix": "9ffda0695f8a255b529b02ae8f47b69fb8c7f3d5a41c750e8d2959c862fea6b6",
+      "entry": "234",
+      "cross": "336",
+      "passed": "354",
+      "off": "312",
+      "land": "371",
+      "exit": "437",
+      "peak": "0.5640363396388964",
+      "flight": "0.58",
+      "jump": "1",
+      "entry_v": "2.998448",
+      "exit_v": "3.116695",
+      "time": "2088"
+    }
+  ]
+}
