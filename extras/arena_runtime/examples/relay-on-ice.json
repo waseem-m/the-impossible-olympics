@@ -1,0 +1,33 @@
+{
+  "event": "ice",
+  "names": [
+    "Relay",
+    "Flux",
+    "Jolt"
+  ],
+  "key": 45870212,
+  "seconds": 20,
+  "physics": {
+    "gravity": 90
+  },
+  "plan": [
+    [
+      4800,
+      {
+        "gravity": 90,
+        "grip": 12
+      }
+    ],
+    [
+      11200,
+      {
+        "gravity": 90,
+        "drive": 55
+      }
+    ],
+    [
+      15600,
+      {}
+    ]
+  ]
+}
