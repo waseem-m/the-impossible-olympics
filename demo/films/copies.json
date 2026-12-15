@@ -54,5 +54,69 @@
     "frames": 704,
     "seconds": 14.08,
     "bytes": 1144229
+  },
+  "race-cat": {
+    "master_sha256": "d3cfd285ec3397f352f3257d2e143f90a1fb190b4e01f1626458958e96dde577",
+    "copy_sha256": "91ca830afdf9f1ec2b1ff1defdfdb499238353f02c2ce3f8a5638c62f536b6fc",
+    "audio_sha256": "7098c1324f1e0a37e77e37b7c88038d3bb943cd43a7edd6b527501ba7fa352b3",
+    "frames": 1525,
+    "seconds": 30.5,
+    "bytes": 3562882
+  },
+  "race-walk": {
+    "master_sha256": "972c1940d88c3f2c5f84d5d8f64b651b890eda3359148a92a172c6208b9896ad",
+    "copy_sha256": "5ea50f5bb3784ccb6eb27789e8ad119b9176f5a554e8557de91cdad4f5c37858",
+    "audio_sha256": "7098c1324f1e0a37e77e37b7c88038d3bb943cd43a7edd6b527501ba7fa352b3",
+    "frames": 1525,
+    "seconds": 30.5,
+    "bytes": 3317634
+  },
+  "race-earth": {
+    "master_sha256": "df994970f0e68759b62e97c31ab8de08e6a3dbde9bff51eca38ad74afae17abb",
+    "copy_sha256": "a6a6b49116019c2993af2eb9c845d7a870bd90e64985859a231f701073dca090",
+    "audio_sha256": "7098c1324f1e0a37e77e37b7c88038d3bb943cd43a7edd6b527501ba7fa352b3",
+    "frames": 1525,
+    "seconds": 30.5,
+    "bytes": 3385391
+  },
+  "race-moon": {
+    "master_sha256": "b565876adf55eb25d653ca41dc837fe52a5f378f487af5058e20e193a506f27c",
+    "copy_sha256": "b1a5890bde1d595d57ebbfd364b99fbf797c1378891fc1fbca60139013234681",
+    "audio_sha256": "3560acc622adc5a8e1d72fb9e7c8dc08694a18c80e8649f555bfb4d941eb7546",
+    "frames": 1525,
+    "seconds": 30.5,
+    "bytes": 3396315
+  },
+  "race-ice": {
+    "master_sha256": "b445c6d81c5dbd7752ee331ea4ab50d8380b73ce9342847d8a2f4b98685304d0",
+    "copy_sha256": "32d36be10c907a05d9d3e03e36e989fd683f5b1fb9b6405cfe03d9ce64aa2ab7",
+    "audio_sha256": "d0c47775b5808fc2821b28697aded3fd3ad55f4555506c785384bccd9668d2ce",
+    "frames": 1525,
+    "seconds": 30.5,
+    "bytes": 3276971
+  },
+  "race-leg": {
+    "master_sha256": "92786c3ff974a7cfd615eca8022c9d7347e00ba2291c0292903c65280488c54e",
+    "copy_sha256": "766d43aed33e44422d63a359924ae98a63e8d1905f1614af8dcd80cb4fe45040",
+    "audio_sha256": "99e7a0ed94c6b2ce3ca4156d887e5f3ef01ed01bfc6bae35b056bf920dd009fb",
+    "frames": 1525,
+    "seconds": 30.5,
+    "bytes": 3236928
+  },
+  "race-mix": {
+    "master_sha256": "60e1a0f374a24ad8aab82543b29f8369f77b600288ec940548971dac8e435885",
+    "copy_sha256": "c2d1f4bef011e42adbfa5cb683edae86994e9eeefb231464159caab9bef22a7b",
+    "audio_sha256": "eb9ff25ff64bd8284fcfa8a680fa52d40e15801cc0ac86ce9e079a3b8b96abb9",
+    "frames": 1525,
+    "seconds": 30.5,
+    "bytes": 3689100
+  },
+  "one-centimetre": {
+    "master_sha256": "265e2a01862918191ad55dfb2bdfb71128cd2d2cbdf59117cea8f151d2f36898",
+    "copy_sha256": "65cdef5e273f9885416146d0debafa473761d06870f0e6b900326511864a1cbd",
+    "audio_sha256": "9db171dac6a736886f245bdacfac640cdafd4abf227537754807ef9f37fbd7b4",
+    "frames": 1647,
+    "seconds": 32.94,
+    "bytes": 2636722
   }
 }

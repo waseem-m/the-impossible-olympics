@@ -16,6 +16,14 @@ After extracting the checkout, open **`finals/classroom/index.html`** and select
 
 Open **`demo/videos.html`** after extraction for an offline player with slow-motion footage, questions and results. For a single film, download an MP4 directly from [the video folder](demo/films/).
 
+**Full races** &nbsp; [Swimming](demo/films/race-pool.mp4) · [Cat hurdles](demo/films/race-cat.mp4) · [Biped hurdles](demo/films/race-walk.mp4)
+
+**Biped running** &nbsp; [Earth](demo/films/race-earth.mp4) · [Low gravity](demo/films/race-moon.mp4) · [Ice](demo/films/race-ice.mp4) · [Weak leg](demo/films/race-leg.mp4) · [Medley](demo/films/race-mix.mp4)
+
+All eight races use development start 81001. Each 20-second simulation has three independent lanes. Open [WATCH.html](WATCH.html) in a downloaded copy to see all eight.
+
+[One centimetre](demo/films/one-centimetre.mp4) shows what happens when a 41 cm barrier becomes a 42 cm barrier and the athlete gets the same height reading.
+
 | Swimming | Jumping | Contact |
 | --- | --- | --- |
 | [Three swimmers](demo/films/race-pool.mp4) | [Cat · 12, 26, 40 cm](demo/films/height-gauge-81001.mp4) | [Foot camera](demo/films/photo-review.mp4) |

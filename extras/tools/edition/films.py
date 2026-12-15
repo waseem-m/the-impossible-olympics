@@ -8,7 +8,7 @@ from shutil import copy2
 HOME = Path(__file__).resolve().parents[2]
 FIRST = ("race-pool", "pool-lens", "height-gauge-81001", "height-shuffled-81001", "seven",
          "photo-review", "collision-test")
-GAMES = ("race-cat", "race-walk", "race-earth", "race-moon", "race-ice", "race-leg", "race-mix")
+GAMES = ("race-cat", "race-walk", "race-earth", "race-moon", "race-ice", "race-leg", "race-mix", "one-centimetre")
 
 
 def prepare(dest, final=False):
@@ -86,14 +86,17 @@ def install(demo, final=False):
             item["short"] = {"height-gauge-81001":"Cat · Three heights",
                              "height-shuffled-81001":"Biped · Three heights",
                              "seven":"Biped · Seven high bars"}[key]
-        if key in ("photo-review", "collision-test"):
+        if key in ("photo-review", "collision-test", "one-centimetre"):
             item["group"] = "Contacts"
         rows.append(item)
     copy(compact/"copies.json", demo/"films/copies.json")
     for name in ("program.css", "program.js"):
         copy(HOME/"player"/name, demo/"player"/name)
     (demo/"player/programme.js").write_text("window.PROGRAMME="+json.dumps(rows,indent=2,ensure_ascii=False)+";\n")
-    (demo/"videos.html").write_text(page())
+    body = page()
+    if final:
+        body = body.replace('Field lab</a>', 'Field lab</a><a href="scorebook.html">Scorebook</a>')
+    (demo/"videos.html").write_text(body)
 
 
 if __name__ == "__main__":

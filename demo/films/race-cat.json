@@ -1,0 +1,605 @@
+{
+  "name": "race-cat",
+  "frames": 1525,
+  "fps": 50,
+  "sha256": "d3cfd285ec3397f352f3257d2e143f90a1fb190b4e01f1626458958e96dde577",
+  "beats": [
+    [
+      0,
+      "intro"
+    ],
+    [
+      150,
+      "tick"
+    ],
+    [
+      200,
+      "tick"
+    ],
+    [
+      250,
+      "tick"
+    ],
+    [
+      300,
+      "go"
+    ],
+    [
+      1300,
+      "end"
+    ]
+  ],
+  "data": {
+    "version": "extra-1",
+    "ticket": {
+      "event": "cat",
+      "key": 81001,
+      "seconds": 20,
+      "height": "high",
+      "lab": 0
+    },
+    "inputs": [],
+    "changes": [
+      [
+        0,
+        0
+      ]
+    ],
+    "results": [
+      {
+        "seconds": 20.0,
+        "finish": 1,
+        "metres": 11.300675350957013,
+        "contacts": 1,
+        "solver_clean": 0,
+        "passed": 0,
+        "clean": 0,
+        "upright": 0.9855072463768116,
+        "hits": 1,
+        "jumps": 0,
+        "longest": 0.0,
+        "max_gap": 0.32181160995942387,
+        "max_torso": 1.0944824998820577,
+        "all_jumps": 0,
+        "key": 81001,
+        "event": "cat",
+        "athlete": "Blitz",
+        "source": "Blitz",
+        "sha256": "4f1fa514f97e5194a97400e23dd9b31b3d9a829dab1fba02b71d57dd03a87fbb",
+        "reward": 7.300675350957013,
+        "effort": 3.043111801147461,
+        "saturation": 0.27291666666666664,
+        "digest": "71190e7a057f82fdf61e493304a964f16d1865c83e85f5ccd5bebe50d11a5a30"
+      },
+      {
+        "seconds": 20.0,
+        "finish": 1,
+        "metres": 77.62644104151214,
+        "contacts": 0,
+        "solver_clean": 7,
+        "passed": 7,
+        "clean": 7,
+        "upright": 1.0,
+        "hits": 0,
+        "jumps": 7,
+        "longest": 0.61,
+        "max_gap": 0.5821257051085877,
+        "max_torso": 1.2956118573910658,
+        "all_jumps": 1,
+        "key": 81001,
+        "event": "cat",
+        "athlete": "Gauge",
+        "source": "flying/repeat/1152",
+        "sha256": "84a34504b3bbdc50ea7983041cdc5665010b802d88e0e6c395ff7b1842c81acf",
+        "reward": 95.50440191214764,
+        "effort": 3.624567985534668,
+        "saturation": 0.43416666666666665,
+        "digest": "25f394190f779a23e25da5928ef43fd19fd075afb9645bdee0d3cbabe5af794c"
+      },
+      {
+        "seconds": 20.0,
+        "finish": 1,
+        "metres": 77.96888099541316,
+        "contacts": 0,
+        "solver_clean": 7,
+        "passed": 7,
+        "clean": 7,
+        "upright": 1.0,
+        "hits": 0,
+        "jumps": 7,
+        "longest": 0.6,
+        "max_gap": 0.5405235915432881,
+        "max_torso": 1.241842258743496,
+        "all_jumps": 1,
+        "key": 81001,
+        "event": "cat",
+        "athlete": "Vault",
+        "source": "flying/gauge/384",
+        "sha256": "29067f77e7b09f3a243499bf344ae61be005b382cbf8914b0393fb52070d1c0c",
+        "reward": 95.24959356725084,
+        "effort": 3.645402193069458,
+        "saturation": 0.4395833333333333,
+        "digest": "dfc94ad0f36ffb50cbbf5b0bd3c53826a2420c926a27e25b5d70836873a656c5"
+      }
+    ],
+    "bars": [
+      [
+        [
+          12.0,
+          0.38
+        ],
+        [
+          22.0,
+          0.34
+        ],
+        [
+          29.0,
+          0.4
+        ],
+        [
+          38.0,
+          0.32
+        ],
+        [
+          50.0,
+          0.35
+        ],
+        [
+          60.0,
+          0.35
+        ],
+        [
+          71.0,
+          0.33
+        ]
+      ],
+      [
+        [
+          12.0,
+          0.38
+        ],
+        [
+          22.0,
+          0.34
+        ],
+        [
+          29.0,
+          0.4
+        ],
+        [
+          38.0,
+          0.32
+        ],
+        [
+          50.0,
+          0.35
+        ],
+        [
+          60.0,
+          0.35
+        ],
+        [
+          71.0,
+          0.33
+        ]
+      ],
+      [
+        [
+          12.0,
+          0.38
+        ],
+        [
+          22.0,
+          0.34
+        ],
+        [
+          29.0,
+          0.4
+        ],
+        [
+          38.0,
+          0.32
+        ],
+        [
+          50.0,
+          0.35
+        ],
+        [
+          60.0,
+          0.35
+        ],
+        [
+          71.0,
+          0.33
+        ]
+      ]
+    ],
+    "decisions": 400,
+    "scores": [
+      [
+        {
+          "bar": 1,
+          "x": 12,
+          "height": 0.38,
+          "cross": -1,
+          "hit": 314,
+          "passed": -1,
+          "clean": 0,
+          "jump": 0,
+          "off": -1,
+          "land": -1,
+          "check": -1,
+          "stable": 0,
+          "flight": 0.0,
+          "gap": 0.0,
+          "apex": 0.0,
+          "force": 3527.3243245849467
+        },
+        {
+          "bar": 2,
+          "x": 22,
+          "height": 0.34,
+          "cross": -1,
+          "hit": -1,
+          "passed": -1,
+          "clean": 0,
+          "jump": 0,
+          "off": -1,
+          "land": -1,
+          "check": -1,
+          "stable": 0,
+          "flight": 0.0,
+          "gap": 0.0,
+          "apex": 0.0,
+          "force": 0.0
+        },
+        {
+          "bar": 3,
+          "x": 29,
+          "height": 0.4,
+          "cross": -1,
+          "hit": -1,
+          "passed": -1,
+          "clean": 0,
+          "jump": 0,
+          "off": -1,
+          "land": -1,
+          "check": -1,
+          "stable": 0,
+          "flight": 0.0,
+          "gap": 0.0,
+          "apex": 0.0,
+          "force": 0.0
+        },
+        {
+          "bar": 4,
+          "x": 38,
+          "height": 0.32,
+          "cross": -1,
+          "hit": -1,
+          "passed": -1,
+          "clean": 0,
+          "jump": 0,
+          "off": -1,
+          "land": -1,
+          "check": -1,
+          "stable": 0,
+          "flight": 0.0,
+          "gap": 0.0,
+          "apex": 0.0,
+          "force": 0.0
+        },
+        {
+          "bar": 5,
+          "x": 50,
+          "height": 0.35,
+          "cross": -1,
+          "hit": -1,
+          "passed": -1,
+          "clean": 0,
+          "jump": 0,
+          "off": -1,
+          "land": -1,
+          "check": -1,
+          "stable": 0,
+          "flight": 0.0,
+          "gap": 0.0,
+          "apex": 0.0,
+          "force": 0.0
+        },
+        {
+          "bar": 6,
+          "x": 60,
+          "height": 0.35,
+          "cross": -1,
+          "hit": -1,
+          "passed": -1,
+          "clean": 0,
+          "jump": 0,
+          "off": -1,
+          "land": -1,
+          "check": -1,
+          "stable": 0,
+          "flight": 0.0,
+          "gap": 0.0,
+          "apex": 0.0,
+          "force": 0.0
+        },
+        {
+          "bar": 7,
+          "x": 71,
+          "height": 0.33,
+          "cross": -1,
+          "hit": -1,
+          "passed": -1,
+          "clean": 0,
+          "jump": 0,
+          "off": -1,
+          "land": -1,
+          "check": -1,
+          "stable": 0,
+          "flight": 0.0,
+          "gap": 0.0,
+          "apex": 0.0,
+          "force": 0.0
+        }
+      ],
+      [
+        {
+          "bar": 1,
+          "x": 12,
+          "height": 0.38,
+          "cross": 363,
+          "hit": -1,
+          "passed": 383,
+          "clean": 1,
+          "jump": 1,
+          "off": 338,
+          "land": 392,
+          "check": 412,
+          "stable": 1,
+          "flight": 0.52,
+          "gap": 0.5042798744376927,
+          "apex": 1.1330319529675097,
+          "force": 0.0
+        },
+        {
+          "bar": 2,
+          "x": 22,
+          "height": 0.34,
+          "cross": 628,
+          "hit": -1,
+          "passed": 644,
+          "clean": 1,
+          "jump": 1,
+          "off": 605,
+          "land": 659,
+          "check": 679,
+          "stable": 1,
+          "flight": 0.53,
+          "gap": 0.4465872580275594,
+          "apex": 1.179972179446947,
+          "force": 0.0
+        },
+        {
+          "bar": 3,
+          "x": 29,
+          "height": 0.4,
+          "cross": 813,
+          "hit": -1,
+          "passed": 831,
+          "clean": 1,
+          "jump": 1,
+          "off": 786,
+          "land": 849,
+          "check": 869,
+          "stable": 1,
+          "flight": 0.61,
+          "gap": 0.5821257051085877,
+          "apex": 1.2512312147219513,
+          "force": 0.0
+        },
+        {
+          "bar": 4,
+          "x": 38,
+          "height": 0.32,
+          "cross": 1040,
+          "hit": -1,
+          "passed": 1056,
+          "clean": 1,
+          "jump": 1,
+          "off": 1020,
+          "land": 1077,
+          "check": 1097,
+          "stable": 1,
+          "flight": 0.56,
+          "gap": 0.48404111045931714,
+          "apex": 1.139952064068408,
+          "force": 0.0
+        },
+        {
+          "bar": 5,
+          "x": 50,
+          "height": 0.35,
+          "cross": 1332,
+          "hit": -1,
+          "passed": 1348,
+          "clean": 1,
+          "jump": 1,
+          "off": 1310,
+          "land": 1366,
+          "check": 1386,
+          "stable": 1,
+          "flight": 0.55,
+          "gap": 0.4952738897158437,
+          "apex": 1.2287779854208392,
+          "force": 0.0
+        },
+        {
+          "bar": 6,
+          "x": 60,
+          "height": 0.35,
+          "cross": 1565,
+          "hit": -1,
+          "passed": 1579,
+          "clean": 1,
+          "jump": 1,
+          "off": 1546,
+          "land": 1596,
+          "check": 1616,
+          "stable": 1,
+          "flight": 0.49,
+          "gap": 0.4270284126493308,
+          "apex": 1.1487310245182214,
+          "force": 0.0
+        },
+        {
+          "bar": 7,
+          "x": 71,
+          "height": 0.33,
+          "cross": 1834,
+          "hit": -1,
+          "passed": 1850,
+          "clean": 1,
+          "jump": 1,
+          "off": 1808,
+          "land": 1867,
+          "check": 1887,
+          "stable": 1,
+          "flight": 0.58,
+          "gap": 0.5016221156313524,
+          "apex": 1.2956118573910658,
+          "force": 0.0
+        }
+      ],
+      [
+        {
+          "bar": 1,
+          "x": 12,
+          "height": 0.38,
+          "cross": 363,
+          "hit": -1,
+          "passed": 382,
+          "clean": 1,
+          "jump": 1,
+          "off": 333,
+          "land": 384,
+          "check": 404,
+          "stable": 1,
+          "flight": 0.49,
+          "gap": 0.4883428398422694,
+          "apex": 1.0793234746242935,
+          "force": 0.0
+        },
+        {
+          "bar": 2,
+          "x": 22,
+          "height": 0.34,
+          "cross": 618,
+          "hit": -1,
+          "passed": 633,
+          "clean": 1,
+          "jump": 1,
+          "off": 596,
+          "land": 651,
+          "check": 671,
+          "stable": 1,
+          "flight": 0.54,
+          "gap": 0.46780178480596474,
+          "apex": 1.1220820645634817,
+          "force": 0.0
+        },
+        {
+          "bar": 3,
+          "x": 29,
+          "height": 0.4,
+          "cross": 810,
+          "hit": -1,
+          "passed": 830,
+          "clean": 1,
+          "jump": 1,
+          "off": 779,
+          "land": 841,
+          "check": 861,
+          "stable": 1,
+          "flight": 0.6,
+          "gap": 0.5331890249985937,
+          "apex": 1.2143650651837579,
+          "force": 0.0
+        },
+        {
+          "bar": 4,
+          "x": 38,
+          "height": 0.32,
+          "cross": 1030,
+          "hit": -1,
+          "passed": 1045,
+          "clean": 1,
+          "jump": 1,
+          "off": 1008,
+          "land": 1065,
+          "check": 1085,
+          "stable": 1,
+          "flight": 0.56,
+          "gap": 0.5134186721301599,
+          "apex": 1.241842258743496,
+          "force": 0.0
+        },
+        {
+          "bar": 5,
+          "x": 50,
+          "height": 0.35,
+          "cross": 1308,
+          "hit": -1,
+          "passed": 1325,
+          "clean": 1,
+          "jump": 1,
+          "off": 1287,
+          "land": 1337,
+          "check": 1357,
+          "stable": 1,
+          "flight": 0.49,
+          "gap": 0.473902388770896,
+          "apex": 1.0980610967076743,
+          "force": 0.0
+        },
+        {
+          "bar": 6,
+          "x": 60,
+          "height": 0.35,
+          "cross": 1555,
+          "hit": -1,
+          "passed": 1571,
+          "clean": 1,
+          "jump": 1,
+          "off": 1533,
+          "land": 1592,
+          "check": 1612,
+          "stable": 1,
+          "flight": 0.58,
+          "gap": 0.5405235915432881,
+          "apex": 1.223262396681231,
+          "force": 0.0
+        },
+        {
+          "bar": 7,
+          "x": 71,
+          "height": 0.33,
+          "cross": 1831,
+          "hit": -1,
+          "passed": 1848,
+          "clean": 1,
+          "jump": 1,
+          "off": 1810,
+          "land": 1864,
+          "check": 1884,
+          "stable": 1,
+          "flight": 0.52,
+          "gap": 0.4755660188299465,
+          "apex": 1.1195414944474564,
+          "force": 0.0
+        }
+      ]
+    ]
+  }
+}
