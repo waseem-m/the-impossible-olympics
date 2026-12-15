@@ -46,6 +46,15 @@ details{margin-top:12px;border-top:1px solid var(--line);padding-top:14px}summar
 .legendlist i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px}
 .line{height:4px;background:var(--line);width:100%}input{accent-color:var(--sun);width:100%}
 .duo>div{flex:1}.duo{gap:20px;margin-top:12px}.duo strong{font-size:19px}
+.trace{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) 275px;gap:20px;align-items:center}
+.trace aside{background:#081b33;border:1px solid var(--line);border-radius:10px;padding:18px}
+.trace h3{margin:4px 0 15px}.trace .bar{font-size:16px;margin-top:10px}.trace .big{font-size:22px}
+.trace svg{display:block;width:100%;min-width:490px;font-size:14px;fill:var(--light);font-weight:800}
+.trace input{display:block;margin:5px 0 2px}
+.traincontrols{display:flex;flex-wrap:wrap;gap:10px;margin-top:17px}
+.traincontrols select{font-size:15px;padding:6px}
+.trace small{font-size:11px}#diagnosis{color:var(--light);font-size:15px;margin-top:12px}
+@media(max-width:900px){.trace{grid-template-columns:minmax(0,1fr)}.trace aside{padding:12px}}
 footer{font-size:13px;padding:0 2px 18px;overflow-wrap:anywhere}
 @media(max-width:740px){.chooser,.note,.bar,header,.duo{align-items:stretch;flex-direction:column}.bar p{font-size:14px}.chooser label{display:flex;justify-content:space-between;align-items:center}section,.deck{padding:15px}main{padding:13px 3px}.axis{font-size:10px}}
 @media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}main{width:1350px;zoom:.66}section,.deck{break-inside:avoid}button:not(.cell){display:none}}
@@ -80,7 +89,29 @@ footer{font-size:13px;padding:0 2px 18px;overflow-wrap:anywhere}
 <div id="retention"></div>
 <p class="caption">A blank comparison means there was no separate initial block for that skill. A student who never acquired a skill cannot lose it under this rule. A behavioural loss leaves open what could be relearned.</p>
 </section>
-<footer><strong>The Impossible Olympics</strong> &nbsp; · &nbsp; Independent development starts only &nbsp; · &nbsp; Zero policy updates during testing<br><span id="hash"></span></footer></main>
+<section id="practice">
+<div class="over">04 &nbsp; / &nbsp; Inside PPO</div>
+<div class="bar"><h2>How much did the athletes explore?</h2>
+<select id="measure" aria-label="Training diagnostic">
+<option value="spread">Sampling spread</option>
+<option value="motor">Motor limits</option>
+<option value="ratio">PPO ratio clipping</option>
+</select></div>
+<p id="definition"></p>
+<div class="trace">
+<div class="scroll"><div style="min-width:490px"><svg id="history" viewBox="0 0 800 224" role="img" aria-label="Two coaches over 128 units of training"></svg>
+<input id="period" type="range" min="0" max="16" step="1" value="16" aria-label="Inspect eight-unit training period"></div></div>
+<aside aria-live="polite"><small id="overline"></small><h3 id="window"></h3>
+<div class="bar" style="color:var(--a)"><b id="coach-first"></b><output class="big" id="value-first"></output></div>
+<div class="bar" style="color:var(--b)"><b id="coach-second"></b><output class="big" id="value-second"></output></div>
+<p id="diagnosis"></p></aside></div>
+<div class="traincontrols">
+<label style="color:var(--a)">Solid<select id="train-left"></select></label>
+<label style="color:var(--b)">Dashed<select id="train-right"></select></label>
+<label>Show<select id="train-cohort"></select></label></div>
+<p class="caption">Move the slider to inspect a training period. Coach and student selections apply throughout this page. These are training diagnostics. Random actions can produce similar movements, and a large spread alone cannot tell us whether the athlete discovers useful states. Exams always use the clipped mean.</p>
+</section>
+<footer><strong>The Impossible Olympics</strong> &nbsp; · &nbsp; Independent development starts only &nbsp; · &nbsp; Zero policy updates during testing<br><span id="hash"></span><br><span id="training-hash"></span></footer></main>
 <script>
 "use strict";
 const DATA=REPORT_DATA;
@@ -161,15 +192,75 @@ function lessonView(){
 function stop(){
  if(timer!==null)clearInterval(timer);timer=null;el("play").textContent="Play training"
 }
-function refresh(){stop();graduation();lessonView();memory()}
+const metrics={
+ spread:[
+  "Each motor samples around its own learned mean during practice. This is the average of the six Gaussian standard deviations at a checkpoint, before limiting the commands.",
+  "Starting spread 0.500. The policy learns all six spreads with no entropy bonus."],
+ motor:[
+  "Share of sampled motor commands outside the range −1 to +1. The simulator clips these to the nearest limit. A shift in either the mean or the spread can change this rate.",
+  "4,718,592 motor samples per student in each period."],
+ ratio:[
+  "Share of training samples whose new-to-old probability density ratio lies outside 0.8 to 1.2. This measures policy updates. Motor limits are a separate operation.",
+  "5,505,024 ratio checks per student in each period, counting seven passes through each rollout."]
+};
+function practice(){
+ const key=el("measure").value,first=Number(key!=="spread"),idx=picked();
+ const fmt=value=>key==="spread"?value.toFixed(3):pc(value);
+ const pos=el("period");
+ pos.min=first;
+ pos.style.marginLeft="calc("+(7.5+first*5.625)+"% - 8px)";
+ pos.style.width="calc("+(90-first*5.625)+"% + 16px)";
+ if(+pos.value<first)pos.value=first;
+ const j=+pos.value,unit=DATA.curve[j];
+ const both=ids.map(id=>DATA.training[el(id).value]);
+ const values=both.map(rows=>DATA.curve.map((u,k)=>k<first?null:sum(idx.map(i=>rows[i][key][k]))/idx.length));
+ const scale=Math.ceil(Math.max(...Object.values(DATA.training).flatMap(rows=>rows.flatMap(r=>r[key])))*10)/10 || .1;
+ const x=k=>60+45*k,y=v=>189-170*v/scale;
+ const label=(a,b,t,align="middle")=>'<text text-anchor="'+align+'" x="'+a+'" y="'+b+'">'+t+'</text>';
+ let img="";
+ for(let k=0;k<=4;k++){
+  const val=scale*k/4,b=y(val);
+  img+='<path d="M60 '+b+' H780" stroke="#335075"/>'+label(53,b+5,fmt(val),"end");
+  img+=label(x(4*k),213,4*k===0?"Unit 0":DATA.curve[k*4]);
+ }
+ const X=x(j);
+ img+='<path d="M'+X+' 14 V189" stroke="#ffd34e" stroke-width="2"/>';
+ for(const [i,row] of values.entries()){
+  const color=i?"#ff935b":"#41ddf7",dash=i?' stroke-dasharray="7 5"':"";
+  const points=row.slice(first).map((v,k)=>x(k+first)+","+y(v)).join(" ");
+  img+='<polyline fill="none" stroke="'+color+'" stroke-width="3.5"'+dash+' points="'+points+'"/>';
+  img+='<circle cx="'+X+'" cy="'+y(row[j])+'" r="'+(i?5:8)+'" fill="'+color+'" stroke="#081b33" stroke-width="1.5"/>';
+  const id=i?"second":"first";
+  el("coach-"+id).textContent=(i?"┄  ":"━  ")+DATA.names[el(ids[i]).value];
+  el("value-"+id).textContent=fmt(row[j]);
+ }
+ el("history").innerHTML=img;
+ el("definition").textContent=metrics[key][0];
+ el("diagnosis").textContent=metrics[key][1];
+ el("overline").textContent=idx.length===1?"Student "+DATA.seeds[idx[0]]:"Mean of "+idx.length+" students";
+ el("window").textContent=first?"Units "+(unit-7)+" to "+unit:unit?"End of unit "+unit:"Before training";
+}
+function refresh(){
+ stop();
+ for(const id of [...ids,"cohort"])el("train-"+id).value=el(id).value;
+ graduation();lessonView();memory();practice()
+}
 function compare(a,b,t){
  el("left").value=a;el("right").value=b;el("task").value=t;el("step").value=16;refresh()
 }
-function reset(){el("cohort").value="all";compare("academy","revisit","stand")}
-fill("cohort",{all:"All training seeds"});for(let s of DATA.seeds)el("cohort").add(new Option("Student "+s,String(s)));
-for(const id of ids)fill(id,DATA.names);
+function reset(){el("cohort").value="all";el("measure").value="spread";el("period").value=16;compare("academy","revisit","stand")}
+for(const prefix of ["","train-"]){
+ fill(prefix+"cohort",{all:"All training seeds"});
+ for(let s of DATA.seeds)el(prefix+"cohort").add(new Option("Student "+s,String(s)));
+ for(const id of ids)fill(prefix+id,DATA.names);
+}
+for(const id of [...ids,"cohort"])el("train-"+id).onchange=()=>{
+ el(id).value=el("train-"+id).value;refresh()
+};
 fill("task",Object.fromEntries(DATA.skills.map(t=>[t,lesson[t][0]])));
 el("restore").onclick=reset;
+el("measure").onchange=practice;
+el("period").oninput=practice;
 el("ref").onclick=()=>compare("academy","revisit","recover");
 el("skip").onclick=()=>compare("academy","no-up","stride");
 el("order").onclick=()=>compare("academy","run-first","run");
@@ -186,5 +277,6 @@ el("play").onclick=()=>{
 };
 el("key").innerHTML=Object.values(lesson).map(([v,c])=>'<span><i style="background:'+c+'"></i>'+v+'</span>').join("");
 el("hash").textContent="Exam archive SHA-256 "+DATA.source;
+el("training-hash").textContent="Training diagnostics SHA-256 "+DATA.diagnostics;
 reset();
 </script></body></html>

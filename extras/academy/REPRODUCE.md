@@ -12,8 +12,9 @@ python3 academy/check_pilots.py
 python3 academy/workload.py --check academy/evidence/workload.json
 ./live/run -m unittest -v academy.test_plan academy.test_academy academy.test_examine \
   academy.test_analysis academy.test_signals academy.test_projection academy.test_validate \
-  academy.test_workload academy.test_cases academy.test_early academy.test_umpire
+  academy.test_workload academy.test_cases academy.test_early academy.test_umpire academy.test_exploration
 ./run -m academy.validate
+./run -m academy.book academy/evidence/confirm.npz academy/classroom/Report_Card.html --verify
 ./run -m academy.theatre --verify
 node academy/check_theatre.js academy/classroom/index.html
 node academy/check_lab.js academy/classroom/Academy.html
@@ -59,6 +60,7 @@ settings=(--slots 384 --floor .00004 --hold .50 --gamma .993 --lam .965 --interv
 ./run -m academy.train confirm --arms "${coaches[@]}" --seeds "${blocks[@]}" \
   --workers 16 --lr .00022 "${settings[@]}"
 ./run -m academy.checks confirm --seeds "${blocks[@]}" --slots 384
+./run -m academy.exploration results/academy
 for first in 3301 3303; do
   ./run -m academy.train sensitivity --arms "${coaches[@]}" --seeds "$first" "$((first+1))" \
     --workers 4 --lr .00034 "${settings[@]}"
@@ -92,6 +94,16 @@ nice -n 10 ./run -m academy.early --seeds 3301 3302 --workers 1
 Wait for all such fits to finish before running the full `academy.transfer` command above. It checks and reuses completed restart files, completes any remaining seeds and scores the entire cohort together. The sequential route with only `academy.transfer` has the same jobs. Keep spare CPU capacity for the desktop when running training, grading and live races together.
 
 Compare reproduced numerical tables with `academy/evidence/summary/`, `signals/`, `rate-test/` and `transfer/`. Time columns and archive hashes can depend on the machine. Raw archives remain local. The compact evidence uses numeric and string arrays readable with `allow_pickle=False`.
+
+### Exploration diagnostics
+
+Section 04 of the report card uses [eight-unit windows](exploration.py) in the primary training logs. This descriptive view was added during the experiment. It has no effect on policy selection, the study plan or the four main comparisons. The [exploration table](evidence/exploration.csv) and primary training ledger must sit beside the exam archive when generating the report card.
+
+* **Sampling spread** uses all six learned standard deviations from the checkpoint at each boundary, including 0.50 at initialization. The figure displays their arithmetic mean. We checked this against the policy logger at all 16 later boundaries. The per-motor column order follows the [body XML](../live/models/walker2d.xml).
+* **Motor limits** counts scalar action samples with magnitude above one in the preceding eight units. This uses 384 rollouts × 2,048 decisions × 6 motors per student. An extreme mean can drive saturation even as the spread shrinks.
+* **PPO ratio clipping** counts joint action ratios outside the interval [0.8, 1.2] across minibatches. The [optimizer](../vendor/stable_baselines3/ppo/ppo.py) evaluates each rollout sample in seven epochs, for 5,505,024 checks per student in the same period. A ratio outside this range need not select the clipped objective. That depends on the sign of the advantage.
+
+The checker recovers integer counts from the logged fractions, verifies that each update has the expected denominator and checks reconstructed averages against each full-run ledger entry. With only the public files, `./run -m academy.exploration academy/evidence --verify` checks the totals and final spread. Regenerating all intermediate values requires the original training logs and policy checkpoints. Action noise, clipping and coverage of useful states are different quantities. These diagnostics cannot establish whether increasing exploration would help.
 
 ### Classroom exports
 

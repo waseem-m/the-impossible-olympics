@@ -6,6 +6,7 @@ import numpy as np
 
 from academy.analysis import Review,ARMS,EARLY,CURVE,EXAMS,PROBE,PASSKEYS
 from academy.environment import HOME
+from academy import exploration
 from academy.replay import NAMES
 from academy.timetable import plan
 from academy.train import sha
@@ -42,21 +43,33 @@ def chart_data(review):
                 opportunities=len(PASSKEYS),panel=len(PROBE),slots=review.slots,effects=effects)
 
 
-def publish(src,dest):
-    r = Review(src)
-    assert len(r.seeds)==16 and r.slots==384
+def render(src, r):
     d = chart_data(r)
     d["source"] = sha(src)
+    log = src.with_name("exploration.csv")
+    d["training"] = exploration.read(log, exploration.index(src.with_name("confirm-ledger.csv")), r.seeds)
+    d["diagnostics"] = sha(log)
     template = (HOME/"book.html.in").read_text()
     assert template.count("REPORT_DATA")==1
-    release = template.replace("REPORT_DATA",json.dumps(d,separators=(",",":"),allow_nan=False))
-    dest.write_text(release)
-    print(len(r.data),"exam records",len(d["seeds"]),"seed pairs per contrast",sha(dest))
+    return template.replace("REPORT_DATA",json.dumps(d,separators=(",",":"),allow_nan=False))
+
+
+def publish(src, dest, verify=False):
+    r = Review(src)
+    assert r.seeds == list(exploration.SEEDS) and r.slots == 384
+    page = render(src, r)
+    if verify:
+        assert dest.read_text() == page
+    else:
+        with dest.open("x") as f:
+            f.write(page)
+    print(len(r.data),"exam records",len(r.seeds),"seed pairs per contrast",sha(dest))
 
 
 if __name__=="__main__":
     p = argparse.ArgumentParser()
     p.add_argument("exam",type=Path)
     p.add_argument("dest",type=Path)
+    p.add_argument("--verify",action="store_true")
     a = p.parse_args()
-    publish(a.exam,a.dest)
+    publish(a.exam,a.dest,a.verify)

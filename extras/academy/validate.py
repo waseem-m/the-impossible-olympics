@@ -13,7 +13,7 @@ import shutil
 import numpy as np
 from scipy.stats import t as student
 
-from academy import check_pilots, rates, signals, transfer
+from academy import check_pilots, exploration, rates, signals, transfer
 from academy.analysis import Review, FAMILY
 from academy.environment import HOME, LESSONS
 from academy.examine import menu, PASSKEYS, SEEDS
@@ -272,6 +272,7 @@ def check(data):
         for p in dest.glob("*.csv"):
             assert sha(p) == sha(data / "summary" / p.name), p.name
     main = check_ledger(data / "confirm-ledger.csv", SEEDS)
+    exploration.read(data / "exploration.csv", main)
     sources = check_public(main)
     native(data / "umpire", root, main)
     n = commands(data / "signals", sources)

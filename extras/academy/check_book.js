@@ -2,7 +2,7 @@
 const fs=require("node:fs"),vm=require("node:vm"),assert=require("node:assert/strict");
 const page=fs.readFileSync(process.argv[2],"utf8"),els={};
 for(const [_,id] of page.matchAll(/ id="([a-z0-9-]+)"/gi)){
- assert(!els[id]);els[id]={options:[],value:"",add(v){this.options.push(v)}}
+ assert(!els[id]);els[id]={options:[],style:{},value:"",add(v){this.options.push(v)}}
 }
 let next;
 const check=`
@@ -19,9 +19,27 @@ for(const s of ["all",...DATA.seeds]){
     }
     check(!el("standings").innerHTML.includes("NaN"));
     check(!el("retention").innerHTML.includes("undefined"));
+    for(const key of ["spread","motor","ratio"]){
+      el("measure").value=key;
+      el("period").value=0;el("measure").onchange();
+      check(+el("period").value===(key==="spread"?0:1));
+      if(key==="spread")check(el("value-first").textContent==="0.500");
+      el("period").value=16;el("period").oninput();
+      check(el("history").innerHTML.split("<polyline").length===3);
+      check(!/NaN|undefined|Infinity/.test(el("history").innerHTML));
+      const rows=DATA.training[armNames[i]];
+      const actual=picked().map(j=>rows[j][key][16]);
+      const v=actual.reduce((a,b)=>a+b,0)/actual.length;
+      check(el("value-first").textContent===(key==="spread"?v.toFixed(3):pc(v)));
+    }
   }
 }
 el("restore").onclick();check(el("cohort").value==="all");
+el("train-cohort").value=String(DATA.seeds[0]);el("train-cohort").onchange();
+check(picked().length===1&&picked()[0]===0);
+el("train-left").value="mix";el("train-left").onchange();
+check(el("left").value==="mix");
+el("restore").onclick();check(el("train-left").value==="academy"&&el("train-cohort").value==="all");
 for(const b of ["ref","skip","order"])el(b).onclick();
 el("a").onclick({target:{dataset:{k:"4",s:"3"}}});
 check(state().age===32&&state().skill==="Vertical jump");
@@ -41,4 +59,4 @@ for(const a of armNames){
 vm.runInNewContext(page.split("<script>")[1].split("</script>")[0]+check,{
  document:{getElementById:id=>els[id]},Option:class{},check:assert,
  setInterval:f=>{next=f;return 1},clearInterval:()=>{next=null},run:()=>next()});
-assert.equal(next,null);console.log("Report card, student filters, memory tests and linked selection verified");
+assert.equal(next,null);console.log("Report card, student filters, retention, exploration and linked selection verified");
