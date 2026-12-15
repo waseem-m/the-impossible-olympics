@@ -179,7 +179,7 @@ def summary_card(p,events,n):
     p.text(W-M,51,"SPECIALIST EVENTS",11,SLANT,GOLD,1)
     p.text(M,116,"How high is high enough?",40,HEAVY,PAPER,w=CW)
     p.para(135,"A runner sees a hurdle. Does it change the jump, and does the change help? "
-           "We trained two bodies on real obstacles, then gave each the wrong height reading.",pt=14.1,lead=18.4,col=MUTE)
+           "We trained two simulated runners on solid hurdles, then gave each the wrong reading.",pt=14.1,lead=18.4,col=MUTE)
     y=p.image(202,FILM/"height-gauge-81001-0596.jpg")
     p.text(M,y+17,"ONE CAT, THREE HEIGHTS     /     STANDARD FILMED START 81001",9.7,HEAVY,GOLD)
     y=p.para(y+29,"Each lane freezes at its own peak. The lift changes visibly. A single beautiful jump "
@@ -203,19 +203,19 @@ def summary_card(p,events,n):
 
 def hurdle_page(p,events,diffs,base,n):
     y=p.begin("Results   /   High hurdles","How many jumps actually count?",
-        f"Each entrant faced the same {n} high courses. There were seven chances per course. "
-        "Choosing an athlete for winning races and choosing one for showing height control are different decisions.")
+        f"Each entrant faced the same {n} courses with seven high hurdles. We selected race and height "
+        "specialists separately, before running these races.")
     cells=[]
-    for task,labels in [("cat",["Blitz","Atlas","Jolt","race","teach","raceFixed"]),
-                        ("walk",["Walker","race","teach","raceFixed"])]:
+    for task,labels in [("cat",["Blitz","Atlas","Jolt","race","teach","raceLowCue","raceFixed","raceTall"]),
+                        ("walk",["Walker","race","teach","raceLowCue","raceFixed","raceTall"])]:
         for tag in labels:
             r=find(events,task=task,label=tag,level="high")
-            name={"race":"Race specialist","teach":"Height specialist","Walker":"Stride","raceFixed":"Race • fixed 26"}.get(tag,tag)
+            name={"race":"Race specialist","teach":"Height specialist","Walker":"Stride","raceFixed":"Race • fixed 26","raceTall":"Race • fixed 40","raceLowCue":"Race • fixed 12"}.get(tag,tag)
             cells.append([BODY[task]+"  /  "+name,val(r,"jumps"),val(r,"clean"),val(r,"hits"),
                           pct(r["all_jumps"]),pct(r["finish"]),val(r,"metres",1)])
     y=p.table(y,["Policy","Jump","Clean","Hit","All seven","Finish","Metres"],cells,
-              [159,52,52,45,75,64,68],pt=10.1,step=20.4,emph=(3,7))
-    y=p.note(y+6,"Jump, clean and hit are counts per race. All seven also requires finishing. Cats have no early fall termination. Fixed 26 gives the race specialist a constant 26 cm reading, preserving actual heights and distances.")
+              [159,52,52,45,75,64,68],pt=10.1,step=19.25,emph=(3,9))
+    y=p.note(y+6,"Jump, clean and hit are counts per race. All seven also requires finishing. Cats have no early fall termination. Fixed readings keep the race policy and barriers identical. Only the reported height changes to 12, 26 or 40 cm.")
     y=p.heading(y+13,"Where do the jumps disappear?")
     start=M+119
     w=(CW-119)/7
@@ -237,10 +237,11 @@ def hurdle_page(p,events,diffs,base,n):
     def gain(task,target):
         r=find(diffs,task=task,event="high",runner="race",control=target,metric="jumps")
         return signed(r["difference"],2)+" (SE "+val(r,"se")+")"
-    y=p.callout(y+13,"Changing one reading with the rest held fixed",
-         "Accurate height changed the mean jump count relative to a constant reading by "+
-         gain("cat","raceFixed")+" for the cat and "+gain("walk","raceFixed")+" for the biped. "
-         "SE is the standard error of paired differences across starting states. It does not measure training variability.")
+    y=p.callout(y+13,"Accurate readings helped most against a constant 12 cm",
+         "Extra jumps from true readings compared with 12, 26 and 40 cm, in that order. "
+         "Cat "+", ".join(gain("cat",c) for c in ("raceLowCue","raceFixed","raceTall"))+
+         ". Biped "+", ".join(gain("walk",c) for c in ("raceLowCue","raceFixed","raceTall"))+
+         ". Paired SE measures variation over starts for one frozen runner.")
     p.end()
 
 
@@ -409,8 +410,12 @@ def matched_cat(p,pairs,seed_means,cues):
            for h in ("high","varied")]
     y=p.table(y,heads,table,widths,step=20.7,emph=(0,2))
     y=p.note(y+6,"Three further continuation seeds, 768 batches each. Range fixes the height during this continuation. No precision removes only the extra reward for economical clearance. A positive difference favours the accurate, precision-rewarded version.")
-    controls=[r for r in cues if r["subset"]=="all" and r["gate"]=="1" and r["label"] not in (*ROLE,"film","timing")]
-    assert controls and all(float(r["gap_cm"])==0 and float(r["benefit"])==0 and int(r["control_response"])==0 for r in controls)
+    # Controllers used for timing, margin and ordering analyses do see height.
+    # Only the two explicit range-only controls should have an exact null effect.
+    controls=[r for r in cues if r["subset"]=="all" and r["gate"]=="1" and r["label"]=="range"]
+    assert sorted((r["task"],r["source"]) for r in controls)==[
+        ("cat","matchedcat/range0/1280"),("walk","timing/fixed/1536")]
+    assert all(float(r["gap_cm"])==0 and float(r["benefit"])==0 and int(r["control_response"])==0 for r in controls)
     y=p.callout(y+14,"Could the measurement pipeline itself produce a height effect?",
         f"Each of {len(controls)} negative-control policies lacks a changing height input. Switching the reported height alone changed no "
         "pre-impact command and no high-bar verdict. The two marker trajectories also matched exactly. This checks the probe. It cannot rule out selection bias in choosing a showcase policy.")
@@ -1370,7 +1375,7 @@ def spacing_page(p,counts,paired,ep):
         lo=(248,250,253)
         col="#"+"".join(f"{round(a+v*(b-a)):02x}" for a,b in zip(lo,hi))
         p.box(x+1,y,33,17.7,col)
-        p.text(x+17.5,y+12.5,str(n),10,HEAVY,PAPER if v>.59 else INK,.5)
+        p.text(x+17.5,y+12.5,str(n),10,HEAVY,PAPER if v>.74 else "#031027",.5)
     x=M+124
     p.box(M,y,CW,21,NAVY)
     p.text(M+7,y+14,"Starting runner",9.4,BOLD,PAPER)
@@ -1413,7 +1418,7 @@ def photo_page(p,cues,summary):
     assert (a["hit"]-a["cross"])*2==86 and round(b["nearest_mm"],1)==16.2
     y=p.image(y,FILM/"photo-review-0323.jpg")
     y=p.note(y+5,"Both times are real. Slope (orange) reaches this point at 5.926 s and Shuffle (blue) at 4.550 s. They are different policies. The right lens shows physical capsule shapes. The dotted line is the top of the 40 cm box.")
-    y=p.para(y+10,"Orange has 40.9 cm of space underneath, but its trailing foot touches the box 86 ms later. Blue has just 28.2 cm underneath. Its lower foot is still behind the box and comes up in time. Its nearest surface gets within 16.2 mm. With the correct reading, both make a verified jump.")
+    y=p.para(y+10,"Orange has 40.9 cm of space underneath, but its trailing foot hits in the step 86–88 ms later. Blue has just 28.2 cm underneath. Its lower foot is still behind the box and comes up in time. Its nearest surface gets within 16.2 mm. With the correct reading, both make a verified jump.")
     y=p.heading(y+12,"Check both policies on 100 new starts")
     lines=[]
     for r,label,who in ((a,"film","Slope"),(b,"mixedFilm","Shuffle")):
@@ -1425,7 +1430,13 @@ def photo_page(p,cues,summary):
     y=p.table(y,["Runner","Δ cm","SE","True","Told 12","Help","Hurt","Graded"],lines,
               [83,59,53,58,69,60,56,77],step=21.8,pt=10.4,emph=(1,))
     y=p.note(y+6,"Δ cm compares peak floor gaps at markers with readings of 40 and 12 cm, with paired SE. True and Told 12 use a 40 cm box. Help and Hurt count opposite outcomes on that box. Graded requires three marker crossings, two successive increases of at least 1 cm and three real jumps on 12, 26 and 40 cm obstacles.")
-    p.note(y+8,"The films were selected to show the distinction. They use intermediate checkpoints, not a controlled test of how practice order affected learning. The trial evidence includes every one of the 100 new starts.")
+    edge=load(ROOT/"films/one-centimetre.json")["data"]["traces"]
+    assert [e["sample"]["height_cm"] for e in edge]==[41,42,42]
+    assert [e["sample"]["jump"] for e in edge]==[1,0,1]
+    assert all(e["sample"]["fell"] for e in edge)
+    p.note(y+8,"In One centimetre, Shuffle reads 12 cm. It clears 41 cm by 6.7 mm at the closest sampled pose. "
+        "Raise the box to 42 cm and it hits. A correct reading rescues that jump. All three runs end in falls later. "
+        "These selected examples illustrate timing. The practice-order test uses matched training runs.")
     p.end()
 
 def late_page(p,stats):
@@ -1467,7 +1478,7 @@ def late_page(p,stats):
     p.end()
 
 
-def between_page(p,solid):
+def between_page(p,solid,screen,film):
     y=p.begin("Physics checks   /   Between ticks","Could a foot slip through a hurdle?",
         "Checking a few frames can miss a collision. Even the simulator works at discrete times. "
         "For the credited jumps we asked a narrower question about the geometry between successive poses.")
@@ -1496,10 +1507,19 @@ def between_page(p,solid):
     y=p.table(y,["Role","Jumps","Midpoints","Clear","Overlap","Unresolved"],grid,
             [119,66,87,66,80,97],step=22,pt=10.6,emph=(0,2))
     y=p.note(y+7,"Midpoints counts extra poses. Clear requires a strictly positive lower bound above 10⁻⁸ m at every link and interval. A negative sample below −10⁻⁸ m indicates overlap. The calculation stops at depth 16 or 8,192 new poses per jump.")
-    p.note(y+9,"This test uses double precision and a specific interpolation of joint positions. The engine integrates contacts in finite steps. A numerical bound for the interpolation cannot establish the exact path of a real robot. The secondary check never changes the awards. See design/BETWEEN.md and tests/test_between.py.")
+    def change(task,label):
+        r=find(screen,task=task,label=label)
+        assert int(r["n"])==100
+        return r["all_seven"]+" → "+r["also_separated"]
+    extra=sum(b["interpolation"]!="separated" for b in film)
+    y=p.para(y+9,"<b>What if all seven also had to pass this check?</b> Perfect runs in 100 starts, "
+        "from official to stricter count. Cat race "+change("cat","race")+", cat height "+change("cat","teach")+
+        ", biped race "+change("walk","race")+", biped height "+change("walk","teach")+
+        ". Across the two full hurdle films, "+str(extra)+" of "+str(len(film))+" credited jumps were flagged.",pt=10.8,lead=14.1)
+    p.note(y+8,"This post hoc sensitivity check leaves the awards unchanged. A chosen interpolation of joint positions can differ from the path the physics would follow at a finer step. See design/BETWEEN.md and tools/clearance.py.")
     p.end()
 
-def overview(p,events,cues,summary,seeds,n):
+def overview(p,events,cues,summary,seeds,n,screen,timing):
     y=p.begin("Results at a glance","Can one policy choose its jump?",
         "Give the same body the same run-up twice. Keep a real 40 cm hurdle in both lanes. "
         "In one run tell it the truth. In the other say 12 cm. We can now ask whether the information helps on identical terrain.")
@@ -1512,12 +1532,14 @@ def overview(p,events,cues,summary,seeds,n):
                      r["benefit_positive"],r["benefit_negative"]])
     y=p.table(y,["Body","Lift cm","Graded","True","Told 12","Gained","Lost"],rows,
         [85,73,75,63,79,71,69],step=25,pt=11.)
-    y=p.note(y+7,f"Counts use {n} fresh starts per height finalist. Lift measures how much the peak space under the body changes on otherwise flat ground. Graded requires more space at each step from 12 through 26 to 40 cm, plus three real jumps. The last four columns use the same solid 40 cm box.")
+    y=p.note(y+7,f"Gauge and Leap each face {n} fresh starts. Lift compares 40 and 12 cm readings on flat ground. Graded requires a rise of at least 1 cm at each step from 12 to 26 to 40 cm at a marker, plus verified jumps over all three solid heights. The last four columns use the same 40 cm box.")
     y=p.heading(y+14,"Repeated jumps raise the stakes")
     a,b=[find(events,task=t,level="high",label="race") for t in BODY]
-    y=p.para(y,f"The race finalists faced seven solid barriers 30–42 cm high in 20 seconds. "
-             f"The cat cleared all seven with verified landings and finished on <b>{round(float(a['all_jumps'])*n)} of {n}</b> starts. "
-             f"The biped did so on <b>{round(float(b['all_jumps'])*n)} of {n}</b>. A clean first jump cannot guarantee that the next stride lines up with another obstacle.")
+    ca,bi=[find(screen,task=t,label="race")["also_separated"] for t in BODY]
+    y=p.para(y,f"The race finalists Vault and Spring faced seven barriers 30–42 cm high in 20 seconds. They cleared all seven and "
+             f"finished on <b>{round(float(a['all_jumps'])*n)} of {n}</b> starts for the cat and "
+             f"<b>{round(float(b['all_jumps'])*n)} of {n}</b> for the biped. Requiring separation between physics steps too "
+             f"gives {ca} and {bi} under the interpolation on page 41. A constant high reading was competitive on this course (page 13).")
     y=p.heading(y+15,"Can a biped run under changing physics?")
     rows=[]
     for event in ("moon","ice","leg","mix"):
@@ -1531,14 +1553,17 @@ def overview(p,events,cues,summary,seeds,n):
     s=find(seeds,task="pool",treatment="velocity",metric="metres")
     assert int(s["n_seeds"])==5
     y=p.para(y,f"Scoring travel by the centre of mass exposes a difference. With matched training, swimmers rewarded for body travel averaged <b>{val(s,'a')} m</b>. Those rewarded for the front reference point averaged <b>{val(s,'b')} m</b> of body travel. These means weight five training seeds equally.")
+    moon=find(timing,event="moon",label="event")
+    m=int(moon["n"])
+    early,usual,late=[round(m*float(moon[col+"_finish"])) for col in ("early","usual","late")]
     p.callout(y+13,"What these results establish",
-        "The hurdle and running results describe specific policies after a large development search. Repeated starts test those weights. They cannot establish the reliability of retraining, superiority of PPO or safety on a real robot. All comparisons here are separate from the original championship.")
+        f"These counts test selected weights across starts. Retraining could give different results. Timing matters. On {m} additional starts, the Moon specialist finished {usual} times on schedule, {early} with an early change and {late} with a late change (page 39). This development study is separate from the original championship.")
     p.end()
 
 
 def guide(p):
     y=p.begin("Reader’s guide","Choose your route",
-        "Open START_HERE.html for the films. The 90-second cut pairs two filmed approaches with fresh-start results. "
+        "Open WATCH.html in the project or START_HERE.html in the full archive. The 90-second cut pairs two filmed approaches with further tests. "
         "For a quick read, try pages 2, 13, 15, 34, 36 and 43. For a technical defence, use the sections below.")
     groups=[
         ("The problem and PPO",4,6,"Observations, rewards, exploration and training budgets"),
@@ -1693,7 +1718,7 @@ def build(destination):
     geom=chk("ground/geometry")
     p=Page(destination)
     summary_card(p,ev,n)
-    overview(p,ev,cues,response,summary,n)
+    overview(p,ev,cues,response,summary,n,chk("clearance/sensitivity"),chk("timing/summary"))
     guide(p)
     intro(p)
     formulation(p,ev)
@@ -1731,7 +1756,7 @@ def build(destination):
     mechanics(p,ep,ev)
     timing_page(p,chk("timing/summary"),ep)
     resolution(p,geom,chk("sensitivity/sensitivity"))
-    between_page(p,geom)
+    between_page(p,geom,chk("clearance/sensitivity"),chk("clearance/films"))
     context_page(p)
     interpretation(p)
     reproduction_page(p,doc,digest)

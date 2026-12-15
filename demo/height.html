@@ -11,11 +11,14 @@
 <main class="wrap">
 <header class="brand"><div class="stripes"><i></i><i></i><i></i></div>
 <div class="event">THE IMPOSSIBLE OLYMPICS <span>FIELD LAB</span></div>
-<nav><a href="index.html">Field lab</a><a href="practice-quiz.html">Call the jump</a><a href="progress.html">Training room</a><a href="#guide">How it works</a></nav></header>
+<nav><a href="index.html">Field lab</a><a href="practice-quiz.html">Call the jump</a><a href="progress.html">Training room</a><a href="scorebook.html">Scorebook</a><a href="#guide">How it works</a></nav></header>
 <div class="heading"><div><h1>Can a runner read the bar?</h1>
 <p id="question">One policy, two real hurdles. How much higher does the blue runner jump?</p></div>
 <div class="actions pickers"><label for="start">Replay</label><select id="start">
 <option value="cat-gauge-81001">Cat  ·  Height practice</option>
+<option value="cat-final-81001">Cat  ·  Selected height specialist</option>
+<option value="walk-final-81001">Biped  ·  Selected height specialist</option>
+<option value="walk-shuffled-81001">Biped  ·  Three-height film</option>
 <option value="walk-slope-81001">Biped  ·  Height practice</option>
 </select><div id="run-picker" hidden><label for="runup">Run-up</label> <select id="runup" aria-describedby="load-note"></select></div></div></div>
 <div id="load-note" role="status" hidden></div>
@@ -100,7 +103,7 @@
 <p>The same trained policy drives both copies. They start in identical physical states and see the same distance to a solid, 11 cm deep hurdle. The height reading appears at the first decision within 3.6 m. In the first test, both copies see the true height of their own hurdle. The lower hurdle stays at 12 cm. In the second, both hurdles have the chosen height but the lower copy always reads 12 cm. Select 12 cm in either experiment and every recorded state matches.</p>
 <p>Try 12 cm and then 40 cm. Select <b>Foot camera</b> to see the simulated shapes near the floor on a 10 cm grid. Hats and other costume parts are decorative. Positions in this view are rounded to a millimetre. Press <b>At bar</b> to compare the body positions at the same instant. If a runner hits the hurdle, <b>First hit</b> opens the foot camera at the nearest recorded frame. The contact label comes from the simulator at full resolution. A different motor command before first contact is evidence of a response to the sensor. A better score is a separate result. A high jump can also be a bad choice. <b>Pin clock</b> keeps the same instant while you change the height, up to the end of the shorter replay window. The first reading is 0.12 s after the clip begins.</p>
 <p>Only a clean full-body passage, at least 80 ms in flight through the first torso crossing and a stable foot landing count as a verified jump. A momentary bounce off a bar receives no credit. The jump labels use the full race, even though the viewer shows just the approach and landing.</p>
-<p>This page loads previously simulated trajectories for all 33 heights. Each pose comes from a MuJoCo integration step, sampled at 100 Hz. No learning, simulation or network connection is required during playback. Both examples use start 81001. These replays do not measure the training success rate.</p>
+<p>This page loads previously simulated trajectories for all 33 heights. Each pose comes from a MuJoCo integration step, sampled at 100 Hz. No learning, simulation or network connection is required during playback. These examples all use start 81001. These replays do not measure the training success rate.</p>
 </div>
 <p id="source" class="source"></p>
 </details>
@@ -108,7 +111,10 @@
 <noscript>Enable local JavaScript to play the interactive recordings.</noscript>
 </main>
 <script src="player/lab/walk-slope-81001.js"></script>
+<script src="player/lab/walk-shuffled-81001.js"></script>
 <script src="player/lab/cat-gauge-81001.js"></script>
+<script src="player/lab/cat-final-81001.js"></script>
+<script src="player/lab/walk-final-81001.js"></script>
 <script src="player/means.js"></script>
 <script src="player/first-command.js"></script>
 <script src="player/joints.js"></script>

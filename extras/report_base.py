@@ -2,11 +2,14 @@
 from pathlib import Path
 import sys
 from math import ceil
+from io import BytesIO
 from PIL import Image
 from html import escape
 
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT/".report-deps"))
+from reportlab import rl_config
+from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import A4
@@ -15,6 +18,9 @@ from reportlab.platypus import Paragraph
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 
+# Binary streams keep the portable report compact. All text, charts and
+# table rules stay vector objects. Film masters are distributed separately.
+rl_config.useA85 = 0
 W,H=A4
 M=40
 CW=W-2*M
@@ -99,9 +105,24 @@ class Page:
         return y+h
 
     def image(self,y,fn,x=M,w=CW):
+        # Only size the embedded print copy. Preserve original JPEG data
+        # when already at or below 300 dpi and keep coloured text at 4:4:4.
         with Image.open(ROOT/fn) as im:
             height=w*im.height/im.width
-        self.c.drawImage(path(fn),x,H-y-height,w,height,preserveAspectRatio=True,mask="auto")
+            limit=ceil(300*w/72)
+            asset=path(fn)
+            if im.width>limit or im.format!="JPEG":
+                if "A" in im.getbands():
+                    sheet=Image.new("RGB", im.size, "white")
+                    sheet.paste(im,mask=im.getchannel("A"))
+                else:
+                    sheet=im.convert("RGB")
+                sheet.thumbnail((limit,ceil(300*height/72)),Image.Resampling.LANCZOS)
+                buf=BytesIO()
+                sheet.save(buf,"JPEG",quality=93,subsampling=0,optimize=True)
+                buf.seek(0)
+                asset=ImageReader(buf)
+        self.c.drawImage(asset,x,H-y-height,w,height,preserveAspectRatio=True)
         return y+height
 
     def brand(self,x,y,scale=1.,light=False):

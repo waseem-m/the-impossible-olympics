@@ -64,15 +64,41 @@ const fieldView=(()=>{
   }
   // Crop the current collision geometry. The exported positions are capsule
   // endpoints in millimetres. The same camera and scale serve both lanes.
-  function feet(db,clip,frame){
-    const inkColor="#abc6df";
-    const at=lane=>Math.min(frame,lane.poses.length-1);
-    const root=q=>(q[0]+q[2])/2000;
-    const positions=clip.lanes.map(l=>root(l.poses[at(l)]));
+  const bounds=new WeakMap();
+  const root=q=>(q[0]+q[2])/2000;
+  function envelope(cat,lane){
+    if(bounds.has(lane))return bounds.get(lane);
+    const ft=cat?[16,28]:[12,24],rad=cat?.046:.060;
+    let up=.46,down=.045,side=.55;
+    for(const p of lane.poses){
+      const x=root(p);
+      for(const j of ft){
+        up=Math.max(up,p[j+1]/1000+rad,p[j+3]/1000+rad);
+        down=Math.max(down,rad-p[j+1]/1000,rad-p[j+3]/1000);
+        side=Math.max(side,Math.abs(p[j]/1000-x)+rad,Math.abs(p[j+2]/1000-x)+rad);
+      }
+    }
+    const box={up,down,side};
+    bounds.set(lane,box);
+    return box;
+  }
+  function footView(db,clip,frame){
+    // Fit the full height of both sets of feet for the whole replay. Only
+    // horizontal separation can require further widening during playback.
+    const [a,b]=clip.lanes.map(l=>envelope(db.task==="cat",l));
+    const up=Math.max(a.up,b.up),down=Math.max(a.down,b.down);
+    const positions=clip.lanes.map(l=>root(l.poses[Math.min(frame,l.poses.length-1)]));
     const mid=(positions[0]+positions[1])*.5;
     const centre=Math.sign(mid)*Math.max(0,Math.abs(mid)-.34);
     const span=Math.abs(positions[0]-positions[1]);
-    const scale=Math.min(307,840/(span+1.96));
+    const extent=span/2+.34+Math.max(a.side,b.side);
+    const scale=Math.min(307,448/extent,252/(up+down));
+    return {scale,centre,drop:8+scale*down};
+  }
+  function feet(db,clip,frame){
+    const inkColor="#abc6df";
+    const at=lane=>Math.min(frame,lane.poses.length-1);
+    const {scale,centre,drop}=footView(db,clip,frame);
     const x=v=>fmt(752+(v-centre)*scale),bx=x(0);
     const cat=db.task==="cat";
     const radii=cat?[46,46,46,46,46,46,46,46]:[50,50,40,60,50,40,60];
@@ -86,10 +112,9 @@ const fieldView=(()=>{
     art+=txt(1466,93,20,"START "+db.key+(db.key===81001?"   /   STANDARD":"   /   SELECTED"),gold,"end");
     for(let r=0;r<2;r++){
       const row=clip.lanes[r],i=at(row),p=row.poses[i],status=stateAt(row,i);
-      const base=397+305*r,c=r?("#ff8646"):ice;
+      const top=150+305*r,bottom=top+267,base=bottom-drop,c=r?("#ff8646"):ice;
       const h=r&&clip.physical?12:clip.cm,reading=r?12:clip.cm;
       const z=base-scale*h/100,flag=status==="hit"?hot:status==="passed"?mint:gold;
-      const top=base-247,bottom=base+20;
       const rect=(x0,y,w,a,fill)=>'<rect x="'+fmt(x0)+'" y="'+fmt(y)+'" width="'+fmt(w)+'" height="'+fmt(a)+'" fill="'+fill+'"/>';
       art+='<defs><clipPath id="zone'+r+'">'+rect(290,top,916,267,"white")+'</clipPath></defs>';
       art+=rect(0,top,1500,267,navy)+rect(291,top,915,267,"#122f50");
@@ -101,14 +126,14 @@ const fieldView=(()=>{
       art+=txt(1469,top+114,41,Math.max(0,row.z[i]*.1).toFixed(1)+" cm","#fff","end",true);
       const out=status==="hit"?"BAR HIT":row.jump&&i>=row.land&&row.land>=0&&status==="passed"?"JUMP":status==="passed"?"PASSED":i===row.poses.length-1&&row.fellEarly?"FELL":"IN PLAY";
       art+=txt(1469,top+201,26,out,status?flag:c,"end",true);
-      if(scale>=170)for(let j=0;j*scale*.1<=238;j+=2)art+=txt(272,base-j*scale*.1+5,15,j*10,inkColor,"end");
+      for(let j=0;j*scale*.1<=base-top-8;j+=scale>=132?2:4)art+=txt(272,base-j*scale*.1+5,15,j*10,inkColor,"end");
       art+='<g clip-path="url(#zone'+r+')">';
       if(scale>=82){
         for(let i0=Math.floor((centre-472/scale)*10);i0<=(centre+472/scale)*10;i0++){
           const u=x(i0/10);
           art+=line([u,top],[u,bottom],1,"#294765");
         }
-        for(let j=1;j*scale*.1<=245;j++){
+        for(let j=1;j*scale*.1<=base-top;j++){
           const y=base-j*scale*.1;
           art+=line([290,y],[1206,y],1,"#395672");
         }
@@ -183,6 +208,6 @@ const fieldView=(()=>{
     }
     return art;
   }
-  return {draw,compare,art:{robot,biped,bar,fmt,box,txt,line,dot,poly}};
+  return {draw,compare,footView,art:{robot,biped,bar,fmt,box,txt,line,dot,poly}};
 })();
 if(typeof module!=="undefined")module.exports=fieldView;

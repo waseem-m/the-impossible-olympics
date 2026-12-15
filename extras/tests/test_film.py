@@ -54,3 +54,37 @@ class ReplayFiles(unittest.TestCase):
         self.meta.unlink()
         with self.assertRaisesRegex(ValueError, "beside"):
             load_replay(self.movie)
+
+
+class FinishClip(unittest.TestCase):
+    def test_distance_only_explains_an_actual_tiebreak(self):
+        from types import SimpleNamespace as Box
+        from extra_screen import distance_decision
+        frames=[Box(lane=Box(name=n)) for n in ("North","West","East")]
+        a,b,c=(7,7,1,76.58),(6,7,1,81.4),(7,7,1,76.24)
+        self.assertIn("North edged East by 34 cm",distance_decision(frames,[a,b,c]))
+        self.assertIn("East edged North by 34 cm",distance_decision(frames,[c,b,a]))
+        for z in (a, (7,7,1,75.56), (7,7,0,76.57), (6,7,1,76.53)):
+            self.assertEqual(distance_decision(frames,[a,b,z]),"")
+
+    def test_distance_view_paints_from_real_poses_and_checks_span(self):
+        import numpy as np
+        from extra_screen import finish_lens
+        from extra_meet import Ticket, Race, entrant
+        # The lens uses tick zero of the supplied baseline. Move only the
+        # in-memory camera test inputs to probe row order and visual bounds.
+        lane=entrant("Base","Base","cat","Blitz")
+        entries=[dict(lane,name=name) for name in ("Red","First","Last")]
+        race=Race(Ticket(event="cat"),entries)
+        try:
+            frames=race.frames(0)
+            for f in frames:
+                f.passed=set(range(6))
+            canvas=np.zeros((1080,1920,3),np.uint8)
+            self.assertTrue(finish_lens(canvas,frames,0))
+            self.assertTrue(canvas[158:381,1315:1904].any())
+            self.assertFalse(canvas[381:].any())
+            frames[0].x=6.
+            self.assertFalse(finish_lens(canvas,frames,0))
+        finally:
+            race.close()

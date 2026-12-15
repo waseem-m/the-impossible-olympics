@@ -8,7 +8,7 @@ from shutil import copy2
 HOME = Path(__file__).resolve().parents[2]
 FIRST = ("race-pool", "pool-lens", "height-gauge-81001", "height-shuffled-81001", "seven",
          "photo-review", "collision-test")
-GAMES = ("race-cat", "race-walk", "race-earth", "race-moon", "race-ice", "race-leg", "race-mix", "one-centimetre")
+GAMES = ("race-cat", "race-walk", "race-earth", "race-moon", "race-ice", "race-leg", "race-mix", "one-centimetre", "gauge-jumps", "leap-jumps")
 
 
 def prepare(dest, final=False):
@@ -81,6 +81,8 @@ def install(demo, final=False):
         if key in ("race-pool", "pool-lens"):
             item["group"] = "Swimming"
             item["short"] = "The freestyle" if key == "race-pool" else "Which point wins?"
+        if key in ("gauge-jumps", "leap-jumps"):
+            item["group"] = "Jumping"
         if key.startswith("height-") or key == "seven":
             item["group"] = "Jumping"
             item["short"] = {"height-gauge-81001":"Cat · Three heights",

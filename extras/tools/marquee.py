@@ -92,6 +92,30 @@ def build(preview):
             mp4=video.relative_to(ROOT).as_posix(),art=frame.relative_to(ROOT).as_posix(),
             thumb=small.relative_to(ROOT).as_posix(),seconds=90,details=record.relative_to(ROOT).as_posix()))
 
+    for task,clip,title,question,before in (
+            ("cat","gauge-jumps","Gauge · Cat","How much higher is the second jump?",
+             "With accurate readings Gauge clears all three. At the solid 40 cm hurdle, both lower readings cause contact."),
+            ("walk","leap-jumps","Leap · Biped","Does reading a hurdle correctly always change the score?",
+             "Leap jumps higher with each reading, but clears the 40 cm hurdle even when told 12 cm on this start.")):
+        record=FILMS/(clip+".json")
+        if preview and not record.exists():
+            continue
+        description=json.loads(record.read_text())
+        data=description["data"]
+        with (ROOT/"results/analysis/response_summary.csv").open(newline="") as f:
+            trial,=[r for r in csv.DictReader(f) if r["task"]==task and r["label"]=="teach"]
+        assert data["athlete"]==title.split()[0] and trial["source"]==data["source"]
+        assert data["key"]==81001 and trial["n"]=="100"
+        b={r["branch"]:r for r in data["branches"]}
+        across=[int(b[k]["jump"]) for k in ("low","mid","high","under","fixedHigh")]
+        assert across==([1,1,1,0,0] if task=="cat" else [1,1,1,1,1])
+        gaps=", ".join(f'{100*float(b[k]["peak_gap"]):.1f}' for k in ("low","mid","high"))
+        put(clip,"The height test",title,question,
+            "One height specialist at 12, 26 and 40 cm. Then keep the obstacle at 40 cm and change only the reading.",
+            "Watch for a bigger gap under the feet. Does either lower reading lead to a hit?",
+            f"{before} Peak floor gaps were {gaps} cm. Over 100 other starts, the true 40 cm reading yielded "
+            f'{trial["actual40"]} jumps and the 12 cm reading yielded {trial["under40"]}.',
+            description["frames"]//2-3)
     put("height-gauge-81001","The height test","Can it read the bar?","How high is high enough?",
         "One cat clears three heights. Now raise every obstacle to 40 cm and keep its three readings.",
         "The two lower jumps both peak above their own bars. Will either one still work when the obstacle is taller?",
@@ -155,6 +179,10 @@ def build(preview):
             "Two different biped policies read 12 cm on a 40 cm box. Their replays line up at torso crossing.",
             "Pause when the timer reaches zero. Orange has a 40.9 cm floor gap and blue has just 28.2 cm. Who will touch the obstacle?",
             "Orange makes contact 86 ms after the torso crosses. Blue brings its trailing foot up in time and clears the box by 16.2 mm. With the true reading both clear it. These are separate runs from start 81001.",323,"Foot camera")
+    put("one-centimetre","The height test","One centimetre","Can one centimetre change a jump?",
+        "One frozen biped reads 12 cm. The physical bars are 41 and 42 cm. Its approach is identical in both lanes.",
+        "Pause at 4.688 s on the stadium clock. Will the trailing foot touch the taller hurdle?",
+        "The robot clears 41 cm by 6.7 mm at its nearest sampled pose. On 42 cm the solver records a hit in the next 2 ms. The correct reading restores the jump. All three runs end in falls later on this course.",396,"Selected height comparison")
     if not preview or (FILMS/"half-metre.json").exists():
         study=json.loads((FILMS/"half-metre.json").read_text())["data"]
         close,far=study["heats"]
