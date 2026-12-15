@@ -90,7 +90,7 @@ def adjudicate(e):
     x = float(q[-1,0])
     rest = int(full and final_rest(q))
     bars = []
-    jump = peak = apex = changes = 0
+    jump = peak = apex = changes = late = leads = 0
     at = land = hit = -1
     time = None
     passed = 0
@@ -107,8 +107,16 @@ def adjudicate(e):
         if e.jump:
             jump,peak,apex,at,land = vertical(q,gap,floor)
             success = bool(rest and jump)
-        elif e.skill=="run":
-            success = bool(full and x>=16.)
+        elif e.skill in ("run","endure"):
+            # Geometric lead switches. These are not force measurements.
+            sep = p[:,3,:,0].mean(axis=1)-p[:,6,:,0].mean(axis=1)
+            lead = support*(sep*support>=.1)
+            def switches(arr):
+                block = np.convolve(arr,np.ones(16),mode="valid")
+                return int(np.count_nonzero(np.diff(block[abs(block)==16])))
+            leads = switches(lead)
+            late = switches(lead[-round(e.limit*.25)*4:])
+            success = bool(full and x>=e.limit*DT*2)
         else:
             e.passages = []
             contacts = []
@@ -153,7 +161,8 @@ def adjudicate(e):
     return dict(key=e.key,skill=e.skill,success=int(success),status=status,stop=stop,
                 finish=time,metres=round(x,5),fall=fall,hit=hit,rest=rest,jumps=jump,
                 prefix=passed,peak=round(peak,5),apex=round(apex,5),off=at,land=land,
-                supports=changes,exposed=int(e.skill=="recover" and stop>e.push_t*4)),bars
+                supports=changes,leads=leads,late=late,
+                exposed=int(e.skill=="recover" and stop>e.push_t*4)),bars
 
 
 @lru_cache(maxsize=1)

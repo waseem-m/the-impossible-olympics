@@ -20,7 +20,7 @@ N = 64
 
 
 def layout(skill, key):
-    if skill in STILL or skill == "run":
+    if skill in STILL or skill in ("run", "endure"):
         return ()
     heights = ORDERS[key % 6]
     if skill == "tour":
@@ -43,6 +43,8 @@ def profile(skill):
     # The same command on flat ground, markers and solid courses.
     if skill == "long":
         return 3750, 80.
+    if skill == "endure":
+        return 2500, math.inf
     if skill in STILL:
         return 375, math.inf
     if skill == "run":
@@ -74,6 +76,8 @@ class Lesson(gym.Env):
         self.observation_space = gym.spaces.Box(-np.inf, np.inf, (N,), np.float32)
         self.action_space = gym.spaces.Box(-1., 1., (6,), np.float32)
         self.record = record
+        if version not in (1,2):
+            raise ValueError(version)
         self.version = version
         self.model = None
 
@@ -108,6 +112,8 @@ class Lesson(gym.Env):
         self.hits = set()
         self.last_pass = -2000
         self.pass_clean = 0
+        self.lead = self.streak = self.supports = 0
+        self.anchor = 0.
         if self.record:
             self.trace = np.empty((self.limit*4+1, 9))
             self.trace[0] = q
@@ -190,10 +196,39 @@ class Lesson(gym.Env):
             self.stop = self.t*4
         return (self.x-old_x)/DT
 
+    def alternate(self):
+        """Approximate support feedback from the solver. Exam scores use recorded poses."""
+        d = self.data
+        right,left = self.feet
+        r = l = False
+        for j in range(d.ncon):
+            a,b = d.contact[j].geom
+            if a == self.fid or b == self.fid:
+                other = b if a==self.fid else a
+                r |= other==right
+                l |= other==left
+        lead = 0
+        if r != l:
+            diff = d.geom_xpos[right,0]-d.geom_xpos[left,0]
+            lead = 1 if r and diff>.10 else (-1 if l and diff<-.10 else 0)
+        self.streak = self.streak+lead if self.streak*lead>0 else lead
+        if (self.fallen or abs(self.streak)<4 or self.lead==lead
+                or (self.lead and self.x-self.anchor<.25)):
+            return 0.
+        self.supports += int(self.lead!=0)
+        reward = 24. if self.lead else 0.
+        self.lead,self.anchor = lead,self.x
+        return reward
+
     def movement(self, speed):
         q, v = self.data.qpos, self.data.qvel
         # Use the same flat objective for run, markers and hurdles.
         r = 1.45+speed-1.35*q[2]**2-.3*(q[1]-1.2)**2
+        if self.version==2:
+            r += self.alternate()
+            # Extra survival value after a crossing, including an imperfect landing.
+            if self.t-self.last_pass<=90:
+                r += 2.-min(2.,q[2]**2+.03*v[2]**2)
         j = self.next
         if j < len(self.bars):
             p, h = self.bars[j]
@@ -235,6 +270,9 @@ class Lesson(gym.Env):
             near = max(0., 1.-abs(self.t-115)/70.)
             reach = near*(.62*min(1., gap/.31)+.38*max(0., min(1., (q[1]-1.21)/.25)))
             r += 520.*max(0., reach-self.best)+2.*max(0., min(1., v[1]/2.3))*near
+            if self.version==2:
+                r += 3.*near*min(1.,max(0.,v[1]/2.3))
+                r += 140.*max(0.,reach-self.best)
             self.best = max(self.best, reach)
         return r
 

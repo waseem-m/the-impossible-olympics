@@ -13,6 +13,7 @@ import stable_baselines3 as sb
 from stable_baselines3.common.vec_env import DummyVecEnv
 import torch
 from academy.environment import Lesson, HOME, OUT, LESSONS
+from academy import timetable
 from running import WALK_XML
 
 SLOT = 32768
@@ -28,7 +29,7 @@ def sha(path):
 def schedule(name, slots, seed):
     if name in LESSONS:
         return [name]*slots
-    raise ValueError(name)
+    return timetable.schedule(name, slots, seed)
 
 
 class Practice(Lesson):
@@ -40,6 +41,7 @@ class Practice(Lesson):
         self.student = seed
         self.episodes = Counter()
         self.stats = Counter()
+        self.presented = np.zeros(len(LESSONS),dtype=np.int64)
 
     def reset(self, *, seed=None, options=None):
         super().reset(seed=seed)
@@ -54,11 +56,13 @@ class Practice(Lesson):
     def step(self, action):
         o,r,end,_,info = super().step(action)
         self.counter += 1
+        self.presented[LESSONS.index(self.skill)] += 1
         cut = not end and self.counter % SPAN == 0
         if end or cut:
             self.stats.update(dict(episodes=1,falls=int(self.fallen),cuts=int(cut),
                                    metres=self.x,hits=len(self.hits),passages=self.next,
-                                   full=int(end and not self.fallen),peak=self.best))
+                                   full=int(end and not self.fallen),peak=self.best,
+                                   changes=self.supports))
         return o,r,end,cut,info
 
 
@@ -71,17 +75,19 @@ def fit(job):
     order = schedule(name, args.slots, seed)
     assert len(order)==args.slots
     updates = len(order)*SLOT//BATCH
+    marks = ({i*args.slots//128 for i in timetable.snapshots(name)}
+             if name in timetable.ARMS else set())
     def rate(remaining):
         if args.floor == args.lr:
             return args.lr
-        return args.floor+(args.lr-args.floor)*remaining
+        return args.floor+(args.lr-args.floor)*min(1.,remaining/(1.-args.hold))
     settings = dict(n_steps=BATCH//STREAMS, batch_size=args.batch, n_epochs=args.epochs,
                     gamma=args.gamma, gae_lambda=args.lam, clip_range=.2, ent_coef=0.,
                     vf_coef=.5, max_grad_norm=.5, normalize_advantage=args.normalize,
                     device="cpu", seed=seed, use_sde=False)
     vec = DummyVecEnv([lambda i=i: Practice(order, seed, i, args.version) for i in range(STREAMS)])
     metrics = "value_loss policy_gradient_loss approx_kl clip_fraction std explained_variance".split()
-    stats = "episodes falls cuts metres hits passages full peak".split()
+    stats = "episodes falls cuts metres hits passages full peak changes".split()
     class Audit(sb.PPO):
         def train(self):
             i = self.num_timesteps//BATCH
@@ -101,7 +107,7 @@ def fit(job):
             if i*BATCH%SLOT == 0:
                 assert all(e.counter == (slot+1)*SPAN for e in vec.envs)
                 fp.flush()
-                if (slot+1)%args.interval == 0 or i==updates:
+                if (slot+1)%args.interval == 0 or i==updates or slot+1 in marks:
                     torch.save(self.policy.state_dict(),out/f"{slot+1}.pt")
                     print(name,seed,slot+1,order[slot],round(monotonic()-start,1),flush=True)
     net = dict(net_arch=dict(pi=[64,64],vf=[64,64]), activation_fn=torch.nn.Tanh,
@@ -116,13 +122,18 @@ def fit(job):
     meta = dict(settings=settings,options=vars(args),order=order,torch=torch.__version__,
                 sb3=sb.__version__,mujoco=mujoco.__version__,model=str(model.policy),
                 initial=sha(out/"0.pt"),xml=sha(WALK_XML),
-                source={k:sha(HOME/k) for k in ["environment.py","train.py"]})
+                source={k:sha(HOME/k) for k in ["environment.py","train.py","timetable.py"]})
     (out/"setup.json").write_text(json.dumps(meta,indent=2))
     with (out/"progress.csv").open("x") as fp:
         log = csv.writer(fp,lineterminator="\n")
         log.writerow(["update","steps","wall","skill","reward","saturation",*metrics,*stats])
         model.learn(updates*BATCH)
     assert model.num_timesteps == len(order)*SLOT
+    exposure = sum(e.presented for e in vec.envs)
+    assert exposure.tolist()==[order.count(task)*SLOT for task in LESSONS]
+    (out/"complete.json").write_text(json.dumps(dict(decisions=dict(zip(LESSONS,exposure.tolist())),
+        episodes=sum((e.episodes for e in vec.envs),Counter())-Counter({order[-1]:STREAMS}),
+        wall=monotonic()-start,final=sha(out/f"{len(order)}.pt")),indent=2))
     vec.close()
     return name,seed,round(monotonic()-start,1)
 
@@ -138,6 +149,7 @@ def parse():
     p.add_argument("--std",type=float,default=.50)
     p.add_argument("--lr",type=float,default=.00032)
     p.add_argument("--floor",type=float,default=.00032)
+    p.add_argument("--hold",type=float,default=0.)
     p.add_argument("--batch",type=int,default=256)
     p.add_argument("--epochs",type=int,default=7)
     p.add_argument("--gamma",type=float,default=.99)
