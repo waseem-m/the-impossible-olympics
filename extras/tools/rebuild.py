@@ -77,6 +77,11 @@ def fresh(dest):
             copy2(path,dest/path.name)
     for name in ("tools","tests","design","stadium","vendor","core","live"):
         copytree(ROOT/name,dest/name,ignore=ignore_patterns("lock.json","logs","specialists","__pycache__","*.pyc"))
+    # Provide the same read-only test inputs as the standalone checkout.
+    # They live under tests and cannot be mistaken for new practice outputs.
+    if not (dest/"tests/fixtures").is_dir() and (OUT/"examples/gauge-check").is_dir():
+        from source_edition import fixtures
+        fixtures(dest/"tests/fixtures")
     (dest/"logs").mkdir()
     (dest/"tmp").mkdir()
     save(dest/"REBUILD.json",dict(original=str(ROOT),frozen_base=list(BASE),python=sys.executable))
@@ -119,7 +124,7 @@ def execute(names,workers,train):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--copy",type=Path,help="create a clean workspace with just the original base policies")
+    p.add_argument("--copy",type=Path,help="create a clean workspace with base policies and isolated test inputs")
     p.add_argument("--train",action="store_true",help="run the selected training plan in the fresh copy")
     p.add_argument("-j",type=int,default=4)
     p.add_argument("names",nargs="*",help="job names, e.g. adapt/low, without the round number")

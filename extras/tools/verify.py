@@ -71,6 +71,62 @@ def dossier(root, lock, full):
     return cast
 
 
+def rank_value(row):
+    role = row["role"]
+    if role == "teach":
+        hits = sum(int(row[key]) for key in ("actual12","actual26","actual40"))
+        gain = int(row["actual40"]) - int(row["under40"])
+        eligible = int(gain>0 and float(row["gap_cm"])>0)
+        require((int(row["help"]), int(row["eligible"])) == (gain,eligible), "teaching criteria")
+        return eligible, int(row["demos"]), hits, gain, int(row["rising"])
+    fields = ("jumps","clean","finish","metres") if role == "race" else ("finish","metres","goal")
+    return tuple(float(row[k]) for k in fields)
+
+
+def champion(group, candidates):
+    require([r["source"] for r in group]==candidates and len(set(candidates))==len(candidates),
+            "candidate order")
+    ranked = sorted(group, key=rank_value, reverse=True)
+    require([int(r["place"]) for r in ranked]==list(range(1,len(candidates)+1)), "role ranking")
+    return ranked[0]["source"]
+
+
+def selection(root, cast):
+    """Recover assigned roles from the published development summaries."""
+    folder = root/"results/selection/shortlist"
+    card = read(folder/"lineup.json")
+    candidates = read(folder/"candidate_plan.json")
+    plan = read(root/"design/shortlist.json")
+    choice = read(root/"design/choices.json")
+    require(card["keys"] == candidates["keys"] == list(range(92301,92349)), "selection starts")
+    require(plan == card["plan"] == candidates["sources"], "candidate list")
+    matches(root,"design/shortlist.json",candidates["shortlist"])
+    matches(folder,"rank.csv",card["hashes"]["rank.csv"])
+    matches(root/"results/checks/screens","summary.csv",
+            read(root/"results/checks/screens/manifest.json")["sha256"])
+    scores = list(table(folder/"rank.csv"))
+    require(len(scores)==sum(len(c) for t in plan.values() for c in t.values()),"ranking size")
+    for task, roles in plan.items():
+        for role, names in roles.items():
+            group = [r for r in scores if r["task"]==task and r["role"]==role]
+            expected = 48 * (5 if role=="common" else 1)
+            require(all(int(r["n"])==expected for r in group),"ranking denominator")
+            winner = champion(group, names)
+            if task=="physics":
+                result = choice["physics"]["all" if role=="common" else "special"][role]
+                lane = "all" if role=="common" else role
+            else:
+                result = choice[task][role]
+                lane = choice["broadcast"]["lab"][task] if role=="teach" else task+"Race"
+            require(winner==card["roles"][task][role]==result==cast["runners"][lane]["source"],lane)
+    pool = [r for r in table(folder.parent/"pool/summary.csv") if r["label"].startswith("lane")]
+    require(sorted(r["label"] for r in pool)==[f"lane{i}" for i in range(5)] and
+            all(int(r["n"])==24 for r in pool), "swimmer ranking")
+    leader = max(pool, key=lambda r:float(r["metres"])-float(r["rms_drift"]))
+    require(leader["source"] == cast["runners"]["Surge"]["source"], "swimmer selection")
+    print(f"Verified {len(scores)} ranked entries, five swimmers and the assignment of the show athletes.")
+
+
 def score(row):
     """Check scoring using the split distances and counts written independently of this script."""
     who = (row["event"], row["key"], row.get("source"))
@@ -202,6 +258,7 @@ def main():
     args = p.parse_args()
     lock = read(ROOT/"design/lock.json")
     cast = dossier(ROOT, lock, args.edition == "research")
+    selection(ROOT,cast)
     github = args.edition == "github"
     screenings(ROOT.parent/"demo/films" if github else ROOT/"films", cast, args.replay)
     if not github:

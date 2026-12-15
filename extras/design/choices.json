@@ -1,0 +1,191 @@
+{
+  "physics": {
+    "all": {
+      "common": "balance/steady/896",
+      "flat": "physics4/earth/1408",
+      "plain": "physics4/plain/1408"
+    },
+    "special": {
+      "moon": "balance/moon/640",
+      "ice": "balance/iceFree/1152",
+      "leg": "noise/legLow/896",
+      "mix": "timed/mixExact/1408"
+    },
+    "extra": {
+      "slowSurvivor": [
+        "physics9/pace/128",
+        [
+          "leg"
+        ]
+      ],
+      "fastSurvivor": [
+        "physics8/open/2048",
+        [
+          "leg"
+        ]
+      ]
+    }
+  },
+  "broadcast": {
+    "runners": {
+      "catBase": [
+        "Blitz",
+        "Flat track",
+        "cat",
+        "Blitz"
+      ],
+      "catSecond": [
+        "Gauge",
+        "Height specialist",
+        "cat",
+        "flying/repeat/1152"
+      ],
+      "catRace": [
+        "Vault",
+        "High specialist",
+        "cat",
+        "flying/gauge/384"
+      ],
+      "walkBase": [
+        "Stride",
+        "Flat track",
+        "walk",
+        "Walker"
+      ],
+      "walkSecond": [
+        "Leap",
+        "Height specialist",
+        "walk",
+        "allowance/room0/1280"
+      ],
+      "walkRace": [
+        "Spring",
+        "High specialist",
+        "walk",
+        "cadence/long/1280"
+      ],
+      "stride": [
+        "Stride",
+        "Flat track",
+        "physics",
+        "Walker"
+      ],
+      "flat": [
+        "Tempo",
+        "More Earth",
+        "physics",
+        "physics4/earth/1408"
+      ],
+      "all": [
+        "Switch",
+        "All conditions",
+        "physics",
+        "balance/steady/896"
+      ],
+      "moon": [
+        "Orbit",
+        "Event specialist",
+        "physics",
+        "balance/moon/640"
+      ],
+      "ice": [
+        "Glide",
+        "Event specialist",
+        "physics",
+        "balance/iceFree/1152"
+      ],
+      "leg": [
+        "Relay",
+        "Event specialist",
+        "physics",
+        "noise/legLow/896"
+      ],
+      "mix": [
+        "Flux",
+        "Event specialist",
+        "physics",
+        "timed/mixExact/1408"
+      ],
+      "Point": [
+        "Point",
+        "Root reward",
+        "pool",
+        "Root"
+      ],
+      "Centre": [
+        "Centre",
+        "Body reward",
+        "pool",
+        "COM"
+      ],
+      "Surge": [
+        "Surge",
+        "Body + lane cost",
+        "pool",
+        "swim2/lane2/640"
+      ]
+    },
+    "events": {
+      "pool": [
+        "Point",
+        "Centre",
+        "Surge"
+      ],
+      "earth": [
+        "stride",
+        "flat",
+        "all"
+      ],
+      "cat": [
+        "catBase",
+        "catSecond",
+        "catRace"
+      ],
+      "walk": [
+        "walkBase",
+        "walkSecond",
+        "walkRace"
+      ],
+      "moon": [
+        "stride",
+        "all",
+        "moon"
+      ],
+      "ice": [
+        "stride",
+        "all",
+        "ice"
+      ],
+      "leg": [
+        "stride",
+        "all",
+        "leg"
+      ],
+      "mix": [
+        "stride",
+        "all",
+        "mix"
+      ]
+    },
+    "lab": {
+      "cat": "catSecond",
+      "walk": "walkSecond"
+    }
+  },
+  "cat": {
+    "race": "flying/gauge/384",
+    "teach": "flying/repeat/1152",
+    "negative": {
+      "range": "matchedcat/range0/1280"
+    },
+    "other": {}
+  },
+  "walk": {
+    "race": "cadence/long/1280",
+    "teach": "allowance/room0/1280",
+    "negative": {
+      "range": "timing/fixed/1536"
+    },
+    "other": {}
+  }
+}

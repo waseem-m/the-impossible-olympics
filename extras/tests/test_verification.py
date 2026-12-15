@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from tools.verify import score, barriers
+from tools.verify import score, barriers, champion
 
 
 class Archive(unittest.TestCase):
@@ -19,6 +19,18 @@ class Archive(unittest.TestCase):
         score(dict(result, event="mix", post2=8))
         with self.assertRaises(ValueError):
             score(dict(result, late=3))
+
+    def test_rank_rejects_tie_reordering_and_mislabeled_help(self):
+        r = dict(role="teach",source="A",actual12=6,actual26=7,actual40=6,under40=5,
+                 demos=3,gap_cm=2,help=1,eligible=1,rising=6,place=1)
+        b = dict(r,source="B",place=2)
+        self.assertEqual(champion([r,b],["A","B"]),"A")
+        for group in ([dict(r,place=2),dict(b,place=1)],
+                      [dict(r,under40=6),b], [dict(r,gap_cm=0),b], [b,r]):
+            with self.assertRaises(ValueError):
+                champion(group,["A","B"])
+        c = dict(b,demos=5,place=1)
+        self.assertEqual(champion([dict(r,place=2),c],["A","B"]),"B")
 
     def test_centre_and_root_have_separate_scores(self):
         result = dict(event="pool", key=1, metres=5.5, root=5.25, root_bias=-.25,

@@ -1,0 +1,204 @@
+{
+  "roles": {
+    "physics": {
+      "common": "balance/steady/896",
+      "moon": "balance/moon/640",
+      "ice": "balance/iceFree/1152",
+      "leg": "noise/legLow/896",
+      "mix": "timed/mixExact/1408"
+    },
+    "cat": {
+      "race": "flying/gauge/384",
+      "teach": "flying/repeat/1152"
+    },
+    "walk": {
+      "race": "cadence/long/1280",
+      "teach": "allowance/room0/1280"
+    }
+  },
+  "keys": [
+    92301,
+    92302,
+    92303,
+    92304,
+    92305,
+    92306,
+    92307,
+    92308,
+    92309,
+    92310,
+    92311,
+    92312,
+    92313,
+    92314,
+    92315,
+    92316,
+    92317,
+    92318,
+    92319,
+    92320,
+    92321,
+    92322,
+    92323,
+    92324,
+    92325,
+    92326,
+    92327,
+    92328,
+    92329,
+    92330,
+    92331,
+    92332,
+    92333,
+    92334,
+    92335,
+    92336,
+    92337,
+    92338,
+    92339,
+    92340,
+    92341,
+    92342,
+    92343,
+    92344,
+    92345,
+    92346,
+    92347,
+    92348
+  ],
+  "plan": {
+    "cat": {
+      "race": [
+        "order/catshuffle0/128",
+        "finish/usual/128",
+        "flying/gauge/768",
+        "flying/repeat/256",
+        "flying/repeat/1152",
+        "flying/repeat/1024",
+        "flying/gauge/384",
+        "flying/gauge/512",
+        "finish/repeat/128",
+        "flying/free/1024",
+        "flying/free/1152",
+        "order/catshuffle1/896",
+        "flying/gauge/1024",
+        "sprint/pace/768"
+      ],
+      "teach": [
+        "flying/gauge/1024",
+        "flying/repeat/768",
+        "flying/repeat/1024",
+        "flying/gauge/896",
+        "flying/gauge/768",
+        "flying/repeat/1152",
+        "flying/gauge/128",
+        "flying/gauge/384",
+        "flying/free/640",
+        "flying/repeat/128",
+        "order/catshuffle0/768",
+        "order/catshuffle1/896"
+      ]
+    },
+    "walk": {
+      "race": [
+        "cadence/long/1280",
+        "cadence/near/1792",
+        "spacing/zero1/1280",
+        "length/slow0/3328",
+        "clock/long/1920",
+        "clock/long/3072",
+        "clock/long/2944",
+        "cadence/long/1152",
+        "cadence/nearCost/1152",
+        "spacing/zero0/1280",
+        "length/slow1/3072",
+        "length/usual1/1280",
+        "length/slow0/3584",
+        "spacing/zero1/384",
+        "length/slow2/4096",
+        "length/slow2/3840",
+        "length/usual2/3840",
+        "length/slow1/4096"
+      ],
+      "teach": [
+        "order/walkshuffle1/384",
+        "allowance/room0/512",
+        "allowance/room1/768",
+        "allowance/tight1/512",
+        "allowance/room0/768",
+        "allowance/room0/1408",
+        "order/walkshuffle0/384",
+        "order/walkshuffle0/512",
+        "allowance/room0/1280",
+        "allowance/tight1/1664",
+        "spacing/zero2/768",
+        "order/walkshuffle1/128",
+        "clock/gauge/512"
+      ]
+    },
+    "physics": {
+      "common": [
+        "balance/steady/1536",
+        "balance/steady/768",
+        "balance/steady/640",
+        "balance/steady/896",
+        "balance/steady/1408",
+        "physics8/branch/1920",
+        "physics8/branch/896",
+        "balance/common/1792",
+        "balance/common/1408"
+      ],
+      "moon": [
+        "balance/moon/896",
+        "balance/moon/640",
+        "noise/moonLow/768",
+        "noise/moonLow/1152",
+        "timed/moonExact/896",
+        "timed/moonMove/640",
+        "physics6/moon/768",
+        "noise/moonWide/384",
+        "balance/moonFree/1152"
+      ],
+      "ice": [
+        "timed/iceExact/1280",
+        "timed/iceExact/256",
+        "balance/iceFree/1152",
+        "balance/iceFree/896",
+        "balance/iceFree/640",
+        "noise/iceWide/896",
+        "noise/iceLow/768",
+        "physics4/ice/896",
+        "physics7/ice/384"
+      ],
+      "leg": [
+        "noise/legWide/1280",
+        "noise/legLow/896",
+        "balance/leg/1280",
+        "balance/leg/512",
+        "physics9/pace/128",
+        "timed/legExact/1280",
+        "balance/legFree/1152",
+        "timed/legMove/128",
+        "physics8/open/2048"
+      ],
+      "mix": [
+        "timed/mixExact/128",
+        "timed/mixExact/1408",
+        "timed/mixExact/1024",
+        "timed/mixExact/896",
+        "physics8/medley/128",
+        "timed/mixMove/256",
+        "timed/mixMove/128",
+        "timed/mixMove/1280",
+        "physics6/steady/896"
+      ]
+    }
+  },
+  "hashes": {
+    "track/starts.csv": "493301e8a49587f2aaef632fdf198470260573cf72bfc075374deb786d7474b7",
+    "track/bars.csv": "e185d8ab1ccde9a0badb5efd83286102a0286871c58401c3a0fb4ea1333c7b5e",
+    "cue1/branches.csv": "41d6ba8778e36951d73add719127d5fd9a9ce31c6aee4f72e4627a8fa8032366",
+    "cue1/paired.csv": "cf68ec3eafe063310b7014bbb0a74572e214aa8ccfb8b9d8d21d48e83a0ad2c2",
+    "rank.csv": "0fa81f3ce322780bb791b394972ac834a6bf5c3829e838c42d9faadae998811e"
+  }
+}
