@@ -1,0 +1,18 @@
+.late #heat{font-size:15px;min-width:138px}
+.late .range{display:flex;justify-content:space-between;font-size:13px;color:#b3cae7;margin:-3px 0 14px}
+.late .range span:nth-child(2){margin:0 auto 0 5px}
+.late #place{font-size:15px;line-height:1.45;margin-bottom:16px}
+.late .history{margin-top:20px;padding:17px 20px;background:#0c223f;border:1px solid var(--edge);border-radius:13px}
+.late .history h2{font-size:20px}
+.late #charts p{font-size:16px;line-height:1.46;margin-top:10px}
+.late #cells{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:9px;margin-top:14px}
+.late #cells button{display:flex;gap:7px;flex-direction:column;text-align:left;padding:10px 12px;border-color:#35567a;background:#102e51}
+.late #cells button[aria-pressed=true]{border-color:var(--ice);box-shadow:inset 0 0 0 1px var(--ice);background:#13496a}
+.late #cells b{color:var(--ice);font-size:clamp(18px,1.3vw,25px)}
+.late #cells .bar{height:8px;border-radius:4px;display:block;background:#081833;width:100%}
+.late #cells i{display:block;height:8px;border-radius:4px;background:var(--ice)}
+.late #cells button:hover{border-color:var(--gold)}
+.late #charts[hidden]{display:none}
+.late #timing{margin-bottom:5px;color:white}
+@media(max-width:1060px){.late #cells{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:620px){.late #cells{grid-template-columns:repeat(2,minmax(0,1fr))}.late .history{padding:11px}.late .history .read{flex-wrap:wrap;gap:10px}.late .history h2{font-size:17px}}

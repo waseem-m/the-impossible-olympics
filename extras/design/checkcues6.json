@@ -1,0 +1,27 @@
+[
+ [
+  "budget/slope/256",
+  "walk",
+  "budget/slope/256"
+ ],
+ [
+  "budget/calm/256",
+  "walk",
+  "budget/calm/256"
+ ],
+ [
+  "touch/frozen/640",
+  "walk",
+  "touch/frozen/640"
+ ],
+ [
+  "rotate/heights/256",
+  "walk",
+  "rotate/heights/256"
+ ],
+ [
+  "timing/fixed/512",
+  "walk",
+  "timing/fixed/512"
+ ]
+]

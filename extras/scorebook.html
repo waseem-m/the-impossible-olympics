@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every start | The Impossible Olympics</title>
+<link rel="stylesheet" href="player/venue.css">
+<link rel="stylesheet" href="player/book.css">
+</head>
+<body><main class="wrap book">
+<header class="brand"><div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="event">THE IMPOSSIBLE OLYMPICS <span>SCOREBOOK</span></div>
+<nav><a href="START_HERE.html">Films</a><a href="challenge.html">Call the jump</a><a href="height.html">Height slider</a><a href="output/pdf/Specialist_Events.pdf">Report</a></nav></header>
+<div class="heading"><div><h1>Every start counts</h1>
+<p id="description">Matched 20-second races on fresh development starts.</p></div>
+<div class="actions"><label for="show">Event</label><select id="show">
+<option value="cat">Cat hurdles</option><option value="walk">Biped hurdles</option><option value="pool">The freestyle</option>
+<option value="moon">Moon Bounce</option><option value="ice">Butter Track</option><option value="leg">Sleepy Leg</option>
+<option value="mix">The Medley</option><option value="earth">Earth Dash</option></select>
+<label for="level" id="levelTitle">Course</label><select id="level">
+<option value="high">High · 30–42 cm</option><option value="varied">Varied · 10–42 cm</option>
+<option value="low">Low · 5–12 cm</option><option value="tower">Extra high · 45–55 cm</option></select></div></div>
+<div class="racegrid">
+<section class="panel overview" aria-label="Average results">
+<div class="read"><h2>Same starts, different policies</h2><button type="button" id="expand" aria-expanded="false" aria-controls="ranking">All policies</button></div>
+<div class="tablebox" id="ranking"></div>
+<p class="notice" id="explain"></p>
+</section>
+<section class="panel focus">
+<div class="read"><h2 id="pick"></h2><a id="download" href="results/">CSV</a></div>
+<p class="source" id="checkpoint"></p>
+<div id="plot"></div><p id="metric" class="notice"></p>
+</section></div>
+<section class="panel explorer">
+<div class="read"><div><h2 id="matrixTitle">Choose any start</h2>
+<p class="source" id="legend"></p></div><div class="actions">
+<button id="back" aria-label="Previous start">←</button>
+<output id="key" aria-live="polite"></output><button id="forward" aria-label="Next start">→</button>
+</div></div>
+<div class="comparegrid"><div id="starts" role="group" aria-label="Matched starting states"></div>
+<div class="startbox"><div id="paired" class="tablebox"></div><p class="notice" id="detail"></p><p class="notice" id="replay-link"></p></div></div>
+</section>
+<details><summary>How to read these results</summary>
+<div class="explain"><p><b>Matched means.</b> A start ID gives every athlete of that body the same course and starting conditions. The rows average across starts, including failures. A single trained controller tested 100 times still represents one training run. The films use a different, familiar start.</p>
+<p><b>Hurdles.</b> A verified jump needs a full clean pass, a measured flight, a landing and stability. Touching the box disqualifies the jump. Each course has seven hurdles. Seven clean passes alone might include steps over an obstacle. A 20 s finish alone does not mean all seven were reached.</p>
+<p><b>Physics.</b> The strict gait goal needs a full finish, 50 m, at least 20 changes of the loaded leading foot and four in the last five seconds. Single changes occur at 5 s and revert at 12 s. Recovery covers exactly 12–14 s. Later positions stay fixed after a fall. The Medley uses four 5 s legs.</p>
+<p><b><a href="swim.html">Swimming</a>.</b> The racing score is forward displacement of the entire robot’s centre of mass. The root is the origin of the torso frame. Bending can move it relative to the whole-body centre. Drift is root mean square sideways displacement of the centre of mass, calculated within each race.</p></div></details>
+<p class="source">Development comparison · <a href="METHODS.md">Measurement definitions</a> · <a href="results/analysis/">Paired estimates</a> · <a href="design/choices.json">Policy choices</a></p>
+<noscript>Open the summary CSV files in results/comparison or read the PDF for the full results.</noscript>
+</main><script src="player/score-data.js"></script><script src="player/book.js"></script></body></html>

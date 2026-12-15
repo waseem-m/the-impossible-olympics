@@ -1,0 +1,27 @@
+[
+ [
+  "adapt/low/128",
+  "walk",
+  "adapt/low/128"
+ ],
+ [
+  "adapt/low/256",
+  "walk",
+  "adapt/low/256"
+ ],
+ [
+  "adapt/uniform/128",
+  "walk",
+  "adapt/uniform/128"
+ ],
+ [
+  "adapt/uniform/256",
+  "walk",
+  "adapt/uniform/256"
+ ],
+ [
+  "settle/stride/256",
+  "walk",
+  "settle/stride/256"
+ ]
+]

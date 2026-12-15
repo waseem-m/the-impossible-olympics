@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The warning test • The Impossible Olympics</title>
+<link rel="stylesheet" href="player/venue.css">
+<link rel="stylesheet" href="player/basin.css">
+<style>
+.weather .track {aspect-ratio:1500/920;background-size:100% 100%}
+.weather #cinema:fullscreen .track{width:min(100vw,calc((100vh - 148px)*1.63))}
+.weather select{max-width:100%}
+.weather #advance{width:100%; margin:6px 0 14px}
+.weather .letter{font-weight:900;color:var(--ice)}
+.weather .letter.silent{color:var(--orange)}
+.weather .letter.earth{color:#d89aff}
+.weather .block p+p{margin-top:8px}
+.weather .panel .selector{margin:12px 0 0;gap:6px}
+.weather .panel .selector button{font-size:15px;padding:5px}
+.weather .actions select{font-size:18px; min-height:43px;margin-right:3px}
+.weather .who{font-size:15px}
+.weather #status{min-height:64px}
+</style>
+</head>
+<body>
+<main class="wrap swim weather">
+<header class="brand">
+<div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="event">THE IMPOSSIBLE OLYMPICS <span>WORLD SWITCH</span></div>
+<nav><a href="START_HERE.html#race-mix">Full race</a><a href="swim.html">Pool</a><a href="challenge.html">Call the jump</a><a href="START_HERE.html">Cinema</a></nav>
+</header>
+<div class="heading">
+<div><h1>Would two seconds of warning help?</h1>
+<p>Same biped, same weights, same starting state. Watch for the first difference before the change.</p></div>
+<div class="actions"><label for="event">Event</label><select id="event">
+<option value="moon">Moon Bounce</option>
+<option value="ice">Butter Track</option>
+<option value="leg">Sleepy Leg</option>
+<option value="mix">The Medley</option>
+</select></div>
+</div>
+<div class="layout">
+<section class="cinema" id="cinema">
+<svg role="img" aria-label="Three recordings of the same Walker2d policy" viewBox="0 0 1500 920" id="world" class="track"></svg>
+<div class="transport">
+<button type="button" class="accent" id="play">Play</button>
+<input type="range" id="seek" min="0" max="1000" step="1" value="0" aria-label="Replay position">
+<button type="button" id="switch">Change</button>
+<button type="button" id="finish">Finish</button>
+<select id="speed" aria-label="Replay speed"><option value=".25">¼ speed</option><option value=".5">½ speed</option><option value="1" selected>Real time</option><option value="2">2× speed</option></select>
+<button id="big" type="button" aria-label="Full screen" title="Full screen (F)">⛶</button>
+</div>
+<div class="teaser" id="status">Open this page from the full local folder.</div>
+</section>
+<aside class="panel">
+<h2>Three ways to run</h2>
+<section class="block">
+<p><span class="letter">Warned</span> gets two seconds of notice about every switch.</p>
+<p><span class="letter silent">Silent</span> feels the same changes. We muted the warning.</p>
+<p><span class="letter earth">Earth</span> stays on Earth without any warning.</p>
+</section>
+<section class="block">
+<h3><label for="advance">When should physics change?</label></h3>
+<select id="advance">
+<option value="-2">Two seconds early</option>
+<option value="0" selected>Normal timing</option>
+<option value="2">Two seconds late</option></select>
+<p id="plan"></p>
+<div class="selector" role="group" aria-label="Replay shortcuts">
+<button id="notice">Warning</button>
+<button id="before">Before switch</button>
+<button id="restore">Return</button>
+<button id="after">After return</button></div>
+</section>
+<section class="block">
+<h3>Camera</h3>
+<div class="selector" role="group" aria-label="Choose a view">
+<button id="shared" aria-pressed="true">Race</button>
+<button id="individual" aria-pressed="false">Close up</button></div>
+<p id="lens" style="margin-top:12px">All three lanes share one horizontal scale.</p>
+</section>
+</aside>
+</div>
+<section class="underwater">
+<div><h2>The decisive moment</h2><p id="first"></p><p id="sources"></p></div>
+<div><h2>Why run the Earth lane?</h2><p>Orange and purple receive identical information until the first switch. Their difference after that measures what the changed physics does to a runner without advance notice. Compare blue to orange to see the effect of providing the public warning.</p></div>
+<div><h2>One example</h2><p>Each event has its own specialist. The clock and the current conditions remain available. Removing an expected warning tests how the policy uses it. Training without announcements is a separate comparison. Practice preview on development start 81001.</p></div>
+</section>
+<footer>Actual positions at 50 Hz · Speed over the last 0.20 s or less · Space to play · ← → for one frame · C to change view · F for full screen</footer>
+<noscript>For playback without JavaScript please open the event films.</noscript>
+</main>
+<script src="player/practice/worlds/races.js" id="recordings"></script>
+<script src="player/joints.js"></script>
+<script src="player/notice.js"></script>
+<script src="player/weather.js"></script>
+</body>
+</html>

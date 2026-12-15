@@ -1,0 +1,138 @@
+{
+  "swim2/driftFree0": {
+    "task": "pool",
+    "lr": 0.0003,
+    "seed": 11011,
+    "rounds": 640,
+    "interval": 80,
+    "inputs": "lane"
+  },
+  "swim2/root1": {
+    "task": "pool",
+    "lr": 0.0003,
+    "seed": 11012,
+    "rounds": 640,
+    "interval": 80,
+    "root": true
+  },
+  "swim2/velocity1": {
+    "task": "pool",
+    "lr": 0.0003,
+    "seed": 11012,
+    "rounds": 640,
+    "interval": 80
+  },
+  "swim2/lane1": {
+    "task": "pool",
+    "lr": 0.0003,
+    "seed": 11012,
+    "rounds": 640,
+    "interval": 80,
+    "inputs": "lane",
+    "drift": 0.07
+  },
+  "swim2/driftFree1": {
+    "task": "pool",
+    "lr": 0.0003,
+    "seed": 11012,
+    "rounds": 640,
+    "interval": 80,
+    "inputs": "lane"
+  },
+  "swim2/root2": {
+    "task": "pool",
+    "lr": 0.0003,
+    "seed": 11013,
+    "rounds": 640,
+    "interval": 80,
+    "root": true
+  },
+  "swim2/velocity2": {
+    "task": "pool",
+    "lr": 0.0003,
+    "seed": 11013,
+    "rounds": 640,
+    "interval": 80
+  },
+  "swim2/lane2": {
+    "task": "pool",
+    "lr": 0.0003,
+    "seed": 11013,
+    "rounds": 640,
+    "interval": 80,
+    "inputs": "lane",
+    "drift": 0.07
+  },
+  "swim2/driftFree2": {
+    "task": "pool",
+    "lr": 0.0003,
+    "seed": 11013,
+    "rounds": 640,
+    "interval": 80,
+    "inputs": "lane"
+  },
+  "swim2/root3": {
+    "task": "pool",
+    "lr": 0.0003,
+    "seed": 11014,
+    "rounds": 640,
+    "interval": 80,
+    "root": true
+  },
+  "swim2/velocity3": {
+    "task": "pool",
+    "lr": 0.0003,
+    "seed": 11014,
+    "rounds": 640,
+    "interval": 80
+  },
+  "swim2/lane3": {
+    "task": "pool",
+    "lr": 0.0003,
+    "seed": 11014,
+    "rounds": 640,
+    "interval": 80,
+    "inputs": "lane",
+    "drift": 0.07
+  },
+  "swim2/driftFree3": {
+    "task": "pool",
+    "lr": 0.0003,
+    "seed": 11014,
+    "rounds": 640,
+    "interval": 80,
+    "inputs": "lane"
+  },
+  "swim2/root4": {
+    "task": "pool",
+    "lr": 0.0003,
+    "seed": 11015,
+    "rounds": 640,
+    "interval": 80,
+    "root": true
+  },
+  "swim2/velocity4": {
+    "task": "pool",
+    "lr": 0.0003,
+    "seed": 11015,
+    "rounds": 640,
+    "interval": 80
+  },
+  "swim2/lane4": {
+    "task": "pool",
+    "lr": 0.0003,
+    "seed": 11015,
+    "rounds": 640,
+    "interval": 80,
+    "inputs": "lane",
+    "drift": 0.07
+  },
+  "swim2/driftFree4": {
+    "task": "pool",
+    "lr": 0.0003,
+    "seed": 11015,
+    "rounds": 640,
+    "interval": 80,
+    "inputs": "lane"
+  }
+}

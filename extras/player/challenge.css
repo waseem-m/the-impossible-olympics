@@ -1,0 +1,39 @@
+.quiz .heading>div:first-child{max-width:min(830px,65vw)}
+.quiz .track{aspect-ratio:1500/864;background-image:url("challenge/stadium.jpg");background-position:center;background-size:100% 100%;touch-action:pan-y}
+.quiz .layout{grid-template-columns:minmax(0,1fr) clamp(306px,24vw,372px)}
+.quiz .teaser{line-height:1.52;min-height:72px}
+.quiz .teaser strong{color:var(--fresh)}
+.quiz #big{font-size:22px;min-width:40px;line-height:.9}
+.quiz button:disabled{opacity:.55;cursor:default}
+.pick{display:flex;align-items:center;gap:9px}
+.pick select{min-width:97px;font-size:16px}
+.quiz fieldset{border:0;padding:0;margin:19px 0}
+.quiz legend{font-size:16px;font-weight:900;margin:0 0 10px;padding:0;letter-spacing:.01em}
+#tests,#votes{display:grid;gap:8px}
+#tests{grid-template-columns:repeat(2,minmax(0,1fr))}
+#votes{grid-template-columns:repeat(4,minmax(0,1fr))}
+#tests button{padding:11px 10px 12px;text-align:left}
+#tests b{font-size:15px;display:block;font-weight:900}
+#tests span{display:block;color:#a3c2df;font-size:13px;font-weight:700;line-height:1.26;margin-top:6px}
+#tests button[aria-pressed=true]{border-color:var(--ice);background:#0a4567;color:#fff;box-shadow:inset 0 0 0 1px var(--ice)}
+#tests button[aria-pressed=true] span{color:#caf3ff}
+#votes button{font-size:24px;font-style:italic;padding:8px;}
+#votes button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--ink);opacity:1}
+#votes button.right{border:2px solid var(--fresh);background:#065749;color:white;opacity:1}
+#show{width:100%;font-size:18px}
+#shortcuts{font-size:14px;color:#adc6df;margin-top:11px}
+#explain{display:grid;grid-template-columns:1.2fr 1.2fr 1fr;border-top:1px solid var(--edge);margin-top:20px;gap:28px;padding:18px 2px 10px}
+#explain h2{font-size:19px;color:#fff;margin-bottom:7px}
+#explain p{font-size:15px;line-height:1.48}
+#weights{display:inline-block;max-width:100%;font-size:14px;overflow-wrap:anywhere;color:var(--ice)}
+#cinema:fullscreen{background:var(--ink);display:flex;align-items:center;justify-content:center;flex-direction:column;border-radius:0}
+#cinema:fullscreen .track{flex-shrink:0;width:min(100vw,calc((100vh - 156px)*1.736))}
+#cinema:fullscreen .transport,#cinema:fullscreen .teaser{width:100%}
+@media(max-width:1150px){.quiz .heading>div:first-child{max-width:100%}.quiz .transport{padding:9px 8px}.quiz .panel{padding:14px}.quiz .layout{grid-template-columns:minmax(0,1fr) 286px}.quiz fieldset{margin:13px 0}#tests button{padding:10px 7px}.quiz .transport button,.quiz .transport select{padding:7px 9px}}
+@media(max-width:890px){.quiz .layout{grid-template-columns:minmax(0,1fr)}.quiz .panel{padding:16px}#explain{grid-template-columns:1fr;gap:15px}.quiz .teaser{min-height:58px}.quiz .heading{margin:14px 0}}
+@media(max-width:560px){.quiz .brand nav{gap:12px}.quiz .wrap{width:97vw}.quiz .actions{flex-wrap:wrap}.quiz #athlete{max-width:100%}.quiz .transport input{min-width:118px}.quiz .transport #cue{margin-right:auto}.quiz .heading p{font-size:15px}}
+
+#peaks[aria-pressed=true]{border-color:var(--fresh);background:#065749;color:white}
+.quiz .transport{flex-wrap:wrap}
+@media(max-width:1150px){.quiz .transport{gap:6px}.quiz .transport input{min-width:95px}.quiz .transport button,.quiz .transport select{font-size:14px}}
+@media(max-width:770px){.quiz .transport input{flex-basis:50%}}

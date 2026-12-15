@@ -1,0 +1,4 @@
+# What happens after the first hop?
+
+In the initial short, six-start ladder three biped checkpoints each jumped over a 32 cm bar once. None jumped over a 40 cm bar. The strongest of these jumps in the up/864 screening trace gave a 0.407 m peak gap and 0.518 seconds of flight. The biped later fell. Follow this clue using more practice and alternative conditions with the same parent. In one formulation pay a portion of the pass credit 0.28 seconds after the last capsule passes if the runner is still upright, remains clear and has reached at least half a metre beyond the bar. It is possible to achieve this feedback without meeting the separate jump test. The reward introduces a pending-payment state that the policy cannot see. Preserve the earlier height mix in one case and investigate slightly lower and higher mixes in others. Do not change the standard 30–42 cm course.
+

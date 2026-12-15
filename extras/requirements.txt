@@ -1,0 +1,20 @@
+# Python 3.12.15. For portable CPU use torch 2.11.0 from the PyTorch CPU index.
+# The tested CPU runs used an installed 2.11.0+cu130 build.
+torch==2.11.0
+mujoco==3.12.0
+numpy==2.3.1
+cloudpickle==3.1.2
+typing-extensions==4.16.0
+matplotlib==3.10.8
+pillow==12.3.0
+imageio==2.37.2
+packaging==26.0
+absl-py==2.4.0
+glfw==2.10.0
+etils==1.13.0
+pyopengl==3.1.10
+# Used to render and check the exhibition. The tested cv2 module was
+# opencv-python-headless-noffmpeg 4.14.0.94rc3, the decoder is the system ffmpeg.
+opencv-python-headless>=4.10,<5
+scipy==1.17.0
+# Additional source dependencies in vendor, import via ./run.

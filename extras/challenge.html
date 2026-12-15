@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Call the jump • The Impossible Olympics</title>
+<link rel="stylesheet" href="player/venue.css">
+<link rel="stylesheet" href="player/challenge.css">
+</head>
+<body>
+<main class="wrap quiz">
+<header class="brand">
+<div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="event">THE IMPOSSIBLE OLYMPICS <span>CALL THE JUMP</span></div>
+<nav><a href="START_HERE.html">Cinema</a><a href="height.html">Height slider</a><a href="late.html">The late call</a><a href="scorebook.html">Scorebook</a></nav>
+</header>
+<div class="heading">
+<div><h1 id="question">How many jumps will count?</h1>
+<p id="prompt">One athlete, three copies, one starting state. Make your prediction.</p></div>
+<div class="actions">
+<label for="athlete">Athlete</label>
+<select id="athlete">
+<option value="cat-teach">Cat • Height specialist</option>
+<option value="walk-teach">Biped • Height specialist</option>
+<option value="cat-race">Cat • Race specialist</option>
+<option value="walk-race">Biped • Race specialist</option></select>
+</div></div>
+<div class="layout">
+<section class="cinema" id="cinema">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three genuine hurdle approaches" id="race" class="track" viewBox="0 0 1500 864"></svg>
+<div class="transport">
+<button class="accent" id="play" type="button" title="Play or pause (Space)">Play</button>
+<input type="range" id="seek" step="1" min="0" max="1" value="0" aria-label="Replay position">
+<button type="button" id="cue" title="Pause at the first reading">Reading</button>
+<button id="focus" type="button" title="First impact or flight peak">Close look</button>
+<button id="peaks" type="button" aria-pressed="false" title="Compare the three peaks (P)">Peak poses</button>
+<select id="speed" aria-label="Replay speed"><option value=".125">⅛ speed</option><option selected value=".25">¼ speed</option><option value=".5">½ speed</option><option value="1">Real time</option></select>
+<button id="big" title="Full screen (F)" aria-label="Full screen" type="button">⛶</button>
+</div>
+<div class="teaser" id="verdict" aria-live="polite">Choose a number or play without a prediction.</div>
+</section>
+<aside class="panel">
+<div class="read"><label for="heat">Start</label><div class="pick">
+<select id="heat"></select>
+<button type="button" id="random">Draw one</button></div></div>
+<fieldset id="tests"><legend>What changes?</legend>
+<button data-mode="actual" aria-pressed="true"><b>Three heights</b><span>12, 26 and 40 cm</span></button>
+<button data-mode="tall" aria-pressed="false"><b>One tall hurdle</b><span>40 cm in each lane</span></button>
+<button data-mode="small" aria-pressed="false"><b>One low hurdle</b><span>12 cm in each lane</span></button>
+<button data-mode="marker" aria-pressed="false"><b>No hurdle</b><span>Only a marker</span></button>
+</fieldset>
+<fieldset id="votes"><legend>Make a prediction</legend>
+<button data-vote="0" aria-pressed="false">0</button>
+<button data-vote="1" aria-pressed="false">1</button>
+<button data-vote="2" aria-pressed="false">2</button>
+<button data-vote="3" aria-pressed="false">3</button>
+</fieldset>
+<button class="accent" id="show">Watch the jump</button>
+<p id="shortcuts">Press 0–3 to predict. Space plays or pauses. Use ← or → for one frame. P compares peak poses.</p>
+</aside>
+</div>
+<section id="explain">
+<div><h2>What counts?</h2><p id="rule"></p></div>
+<div><h2>Does it usually work?</h2><p id="sums">Watch one attempt to see the comparison across starts.</p></div>
+<div><h2>Which policy?</h2><p><code id="weights"></code></p><p id="origin"></p></div>
+</section>
+<footer><a href="results/comparison/cue1/branches.csv">Recorded outcomes</a> · <a href="output/pdf/Specialist_Events.pdf">Field report</a> · Separate development exhibition · No changes to the athletes during playback</footer>
+<noscript>JavaScript is required for this offline replay. The films are also available in the films directory.</noscript>
+</main>
+<script src="player/challenge/index.js"></script>
+<script src="player/joints.js"></script>
+<script src="player/three.js"></script>
+<script src="player/challenge.js"></script>
+</body></html>

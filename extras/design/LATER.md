@@ -1,0 +1,5 @@
+# Does the cue still matter later?
+
+The first obstacle is the primary test of the height response. Also probe the third and fifth hurdles on the same varied tracks. Use the same policy, all preceding solid barriers, the same start, and all later heights. Vary only the intended bar and its measurement. Reconstruct all branches from the start and assert equality up to the selected reading. The later marker test removes collision only at that selected bar, never at earlier barriers.
+
+A runner falling before it sees the selected bar cannot respond. Keep that failure in the overall comparison. In a separate summary, condition on observing the cue, which is determined before changing the reading. Show the actual denominator. Conditioning on clearing on either branch would be selective. Because each start produces repeated measures across gates, report the results per gate. Do not pool them as independent trials. Use 12 cm and 40 cm real interventions and their contact-free diagnostics. The classroom controls allow any of the seven hurdles subject to exactly the same rule.

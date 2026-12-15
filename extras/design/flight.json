@@ -1,0 +1,455 @@
+{
+  "flight/focus": {
+    "task": "walk",
+    "init": "results/runup/track/1024.pt",
+    "seed": 12891,
+    "high": true,
+    "wide": true,
+    "lr": 0.000215,
+    "floor": 0.000022,
+    "std": 0.078,
+    "rounds": 1280,
+    "interval": 128,
+    "streams": 8,
+    "epochs": 6,
+    "gamma": 0.996,
+    "lam": 0.985,
+    "tallies": true,
+    "gain": 1.5,
+    "bonus": 790,
+    "beyond": 475,
+    "hit": 310,
+    "fall": 95,
+    "upright": 1.4,
+    "survival": 2.25,
+    "factor": 0.037,
+    "value_scale": 0.6,
+    "timing": true,
+    "through": 1350,
+    "ascent": 35,
+    "precision_weight": 0.95,
+    "bars_cm": [
+      10,
+      42
+    ],
+    "compact": false,
+    "fast_away": true,
+    "height": "varied",
+    "restart": true,
+    "restart_stride": 220,
+    "margin": 0.127,
+    "landing": true,
+    "balance": 0.8,
+    "clip": 0.168,
+    "excess_cost": 3150,
+    "economy": 1660,
+    "tolerance": 0.092,
+    "max_excess": 0.35,
+    "energy": 106,
+    "reserve": 0.037,
+    "height_reference": 0.4,
+    "fixed_reference": true,
+    "height_basis": 0.4,
+    "bands_cm": [
+      [
+        10,
+        14
+      ],
+      [
+        10,
+        22
+      ],
+      [
+        15,
+        26
+      ],
+      [
+        17,
+        32
+      ],
+      [
+        25,
+        42
+      ]
+    ],
+    "starts": "results/starts/flight",
+    "fraction": 0.81,
+    "one_gate": 0.76
+  },
+  "flight/free": {
+    "task": "walk",
+    "init": "results/runup/track/1024.pt",
+    "seed": 12892,
+    "high": true,
+    "wide": true,
+    "lr": 0.000142,
+    "floor": 0.000022,
+    "std": 0.055,
+    "rounds": 1280,
+    "interval": 128,
+    "streams": 8,
+    "epochs": 6,
+    "gamma": 0.996,
+    "lam": 0.985,
+    "tallies": true,
+    "gain": 1.5,
+    "bonus": 1100,
+    "beyond": 475,
+    "hit": 310,
+    "fall": 95,
+    "upright": 1.4,
+    "survival": 2.25,
+    "factor": 0.037,
+    "value_scale": 0.6,
+    "timing": true,
+    "through": 1740,
+    "ascent": 35,
+    "precision_weight": 0.95,
+    "bars_cm": [
+      10,
+      42
+    ],
+    "compact": false,
+    "fast_away": true,
+    "height": "varied",
+    "restart": true,
+    "restart_stride": 220,
+    "margin": 0.105,
+    "landing": true,
+    "balance": 1.2,
+    "clip": 0.168,
+    "excess_cost": 3550,
+    "economy": 2100,
+    "tolerance": 0.082,
+    "max_excess": 0.35,
+    "energy": 55,
+    "reserve": 0.037,
+    "height_reference": 0.4,
+    "fixed_reference": true,
+    "height_basis": 0.4,
+    "bands_cm": [
+      [
+        10,
+        14
+      ],
+      [
+        10,
+        22
+      ],
+      [
+        15,
+        26
+      ],
+      [
+        17,
+        32
+      ],
+      [
+        25,
+        42
+      ]
+    ],
+    "starts": "results/starts/flight",
+    "fraction": 0.81,
+    "one_gate": 0.76,
+    "proximity": 14,
+    "room": 0.15
+  },
+  "flight/step": {
+    "task": "walk",
+    "init": "results/runup/track/1024.pt",
+    "seed": 12893,
+    "high": true,
+    "wide": true,
+    "lr": 0.000129,
+    "floor": 0.000022,
+    "std": 0.061,
+    "rounds": 1280,
+    "interval": 128,
+    "streams": 8,
+    "epochs": 6,
+    "gamma": 0.996,
+    "lam": 0.985,
+    "tallies": true,
+    "gain": 1.5,
+    "bonus": 790,
+    "beyond": 820,
+    "hit": 310,
+    "fall": 95,
+    "upright": 1.4,
+    "survival": 2.25,
+    "factor": 0.037,
+    "value_scale": 0.6,
+    "timing": true,
+    "through": 1590,
+    "ascent": 35,
+    "precision_weight": 0.95,
+    "bars_cm": [
+      10,
+      42
+    ],
+    "compact": true,
+    "fast_away": true,
+    "height": "varied",
+    "restart": true,
+    "restart_stride": 220,
+    "margin": 0.133,
+    "landing": true,
+    "balance": 0.8,
+    "clip": 0.168,
+    "excess_cost": 2500,
+    "economy": 1660,
+    "tolerance": 0.092,
+    "max_excess": 0.35,
+    "energy": 72,
+    "reserve": 0.037,
+    "height_reference": 0.4,
+    "fixed_reference": true,
+    "height_basis": 0.4,
+    "bands_cm": [
+      [
+        10,
+        20
+      ],
+      [
+        15,
+        30
+      ],
+      [
+        25,
+        42
+      ],
+      [
+        30,
+        42
+      ]
+    ]
+  },
+  "flight/center": {
+    "task": "walk",
+    "init": "results/runup/track/1024.pt",
+    "seed": 12894,
+    "high": true,
+    "wide": true,
+    "lr": 0.00018,
+    "floor": 0.000022,
+    "std": 0.083,
+    "rounds": 1280,
+    "interval": 128,
+    "streams": 8,
+    "epochs": 6,
+    "gamma": 0.996,
+    "lam": 0.985,
+    "tallies": true,
+    "gain": 1.5,
+    "bonus": 1100,
+    "beyond": 475,
+    "hit": 310,
+    "fall": 95,
+    "upright": 1.4,
+    "survival": 2.25,
+    "factor": 0.037,
+    "value_scale": 0.6,
+    "timing": true,
+    "through": 1740,
+    "ascent": 35,
+    "precision_weight": 0.95,
+    "bars_cm": [
+      10,
+      42
+    ],
+    "compact": false,
+    "fast_away": true,
+    "height": "varied",
+    "restart": true,
+    "restart_stride": 220,
+    "margin": 0.135,
+    "landing": true,
+    "balance": 1.2,
+    "clip": 0.168,
+    "excess_cost": 3550,
+    "economy": 2100,
+    "tolerance": 0.082,
+    "max_excess": 0.35,
+    "energy": 118,
+    "reserve": 0.037,
+    "height_reference": 0.4,
+    "fixed_reference": true,
+    "height_basis": 0.32,
+    "bands_cm": [
+      [
+        10,
+        14
+      ],
+      [
+        10,
+        22
+      ],
+      [
+        15,
+        26
+      ],
+      [
+        17,
+        32
+      ],
+      [
+        25,
+        42
+      ]
+    ],
+    "starts": "results/starts/flight",
+    "fraction": 0.81,
+    "one_gate": 0.76,
+    "proximity": 0,
+    "room": 0.15
+  },
+  "flight/flow": {
+    "task": "walk",
+    "init": "results/runup/track/1024.pt",
+    "seed": 12895,
+    "high": true,
+    "wide": true,
+    "lr": 0.000039,
+    "floor": 0.000022,
+    "std": 0.09,
+    "rounds": 1280,
+    "interval": 128,
+    "streams": 8,
+    "epochs": 6,
+    "gamma": 0.996,
+    "lam": 0.985,
+    "tallies": true,
+    "gain": 1.5,
+    "bonus": 790,
+    "beyond": 820,
+    "hit": 310,
+    "fall": 95,
+    "upright": 1.4,
+    "survival": 2.25,
+    "factor": 0.037,
+    "value_scale": 0.6,
+    "timing": true,
+    "through": 1200,
+    "ascent": 35,
+    "precision_weight": 0.6,
+    "bars_cm": [
+      10,
+      42
+    ],
+    "compact": true,
+    "fast_away": true,
+    "height": "varied",
+    "restart": true,
+    "restart_stride": 220,
+    "margin": 0.14,
+    "landing": true,
+    "balance": 0.8,
+    "clip": 0.168,
+    "excess_cost": 1600,
+    "economy": 750,
+    "tolerance": 0.092,
+    "max_excess": 0.35,
+    "energy": 37,
+    "reserve": 0.037,
+    "height_reference": 0.4,
+    "fixed_reference": false,
+    "height_basis": 0.4,
+    "bands_cm": [
+      [
+        10,
+        20
+      ],
+      [
+        15,
+        30
+      ],
+      [
+        25,
+        42
+      ],
+      [
+        30,
+        42
+      ]
+    ]
+  },
+  "flight/constant": {
+    "task": "walk",
+    "init": "results/runup/track/1024.pt",
+    "seed": 12891,
+    "high": true,
+    "wide": true,
+    "lr": 0.000215,
+    "floor": 0.000022,
+    "std": 0.078,
+    "rounds": 1280,
+    "interval": 128,
+    "streams": 8,
+    "epochs": 6,
+    "gamma": 0.996,
+    "lam": 0.985,
+    "tallies": true,
+    "gain": 1.5,
+    "bonus": 790,
+    "beyond": 475,
+    "hit": 310,
+    "fall": 95,
+    "upright": 1.4,
+    "survival": 2.25,
+    "factor": 0.037,
+    "value_scale": 0.6,
+    "timing": true,
+    "through": 1350,
+    "ascent": 35,
+    "precision_weight": 0.95,
+    "bars_cm": [
+      10,
+      42
+    ],
+    "compact": false,
+    "fast_away": true,
+    "height": "varied",
+    "restart": true,
+    "restart_stride": 220,
+    "margin": 0.127,
+    "landing": true,
+    "balance": 0.8,
+    "clip": 0.168,
+    "excess_cost": 3150,
+    "economy": 1660,
+    "tolerance": 0.092,
+    "max_excess": 0.35,
+    "energy": 106,
+    "reserve": 0.037,
+    "height_reference": 0.4,
+    "fixed_reference": true,
+    "height_basis": 0.4,
+    "bands_cm": [
+      [
+        10,
+        14
+      ],
+      [
+        10,
+        22
+      ],
+      [
+        15,
+        26
+      ],
+      [
+        17,
+        32
+      ],
+      [
+        25,
+        42
+      ]
+    ],
+    "starts": "results/starts/flight",
+    "fraction": 0.81,
+    "one_gate": 0.76,
+    "range_only": true
+  }
+}

@@ -1,0 +1,405 @@
+{
+  "flying/gauge": {
+    "task": "cat",
+    "high": true,
+    "seed": 12601,
+    "init": "results/finish/usual/128.pt",
+    "lr": 0.00042,
+    "rounds": 1152,
+    "interval": 128,
+    "gamma": 0.99,
+    "lam": 0.95,
+    "tight": 0.32,
+    "gain": 1.6,
+    "std": 0.078,
+    "hit": 5,
+    "bonus": 12,
+    "lift": 9,
+    "launch": 4,
+    "tilt_stop": false,
+    "enrich": false,
+    "height": "varied",
+    "compact": false,
+    "precision": true,
+    "restart": false,
+    "floor": 0.000037,
+    "economy": 27,
+    "tallies": true,
+    "clip": 0.18,
+    "tolerance": 0.085,
+    "margin": 0.145,
+    "epochs": 6,
+    "bars_cm": [
+      10,
+      42
+    ],
+    "factor": 0.22,
+    "value_scale": 1,
+    "fast_away": true,
+    "finish_bonus": 0,
+    "height_reference": 0.4,
+    "height_basis": 0.4,
+    "fixed_reference": true,
+    "through": 23,
+    "precision_weight": 0.95,
+    "ascent": 1,
+    "energy": 6,
+    "reserve": 0.03,
+    "excess_cost": 40,
+    "max_excess": 0.29,
+    "bands_cm": [
+      [
+        10,
+        15
+      ],
+      [
+        12,
+        25
+      ],
+      [
+        21,
+        33
+      ],
+      [
+        30,
+        42
+      ]
+    ]
+  },
+  "flying/first": {
+    "task": "cat",
+    "high": true,
+    "seed": 12602,
+    "init": "results/adaptive1/jump/1280.pt",
+    "lr": 0.00031,
+    "rounds": 1152,
+    "interval": 128,
+    "gamma": 0.99,
+    "lam": 0.95,
+    "tight": 0.32,
+    "gain": 1.6,
+    "std": 0.078,
+    "hit": 5,
+    "bonus": 18,
+    "lift": 11,
+    "launch": 7,
+    "tilt_stop": false,
+    "enrich": false,
+    "height": "varied",
+    "compact": true,
+    "precision": true,
+    "restart": true,
+    "floor": 0.000037,
+    "economy": 24,
+    "tallies": true,
+    "clip": 0.18,
+    "tolerance": 0.1,
+    "margin": 0.19,
+    "epochs": 6,
+    "bars_cm": [
+      10,
+      42
+    ],
+    "factor": 0.22,
+    "value_scale": 1,
+    "fast_away": true,
+    "finish_bonus": 0,
+    "height_reference": 0.4,
+    "height_basis": 0.26,
+    "fixed_reference": true,
+    "through": 0,
+    "precision_weight": 0.95,
+    "ascent": 1,
+    "energy": 3.5,
+    "reserve": 0.03,
+    "excess_cost": 40,
+    "max_excess": 0.29,
+    "bands_cm": [
+      [
+        10,
+        15
+      ],
+      [
+        12,
+        25
+      ],
+      [
+        21,
+        33
+      ],
+      [
+        30,
+        42
+      ]
+    ]
+  },
+  "flying/ordinary": {
+    "task": "cat",
+    "high": true,
+    "seed": 12603,
+    "init": "results/catfinal/ordinary0/576.pt",
+    "lr": 0.00025,
+    "rounds": 1152,
+    "interval": 128,
+    "gamma": 0.99,
+    "lam": 0.95,
+    "tight": 0.32,
+    "gain": 1.6,
+    "std": 0.078,
+    "hit": 5,
+    "bonus": 15,
+    "lift": 9,
+    "launch": 4,
+    "tilt_stop": false,
+    "enrich": false,
+    "height": "varied",
+    "compact": false,
+    "precision": true,
+    "restart": true,
+    "floor": 0.000037,
+    "economy": 22,
+    "tallies": true,
+    "clip": 0.18,
+    "tolerance": 0.105,
+    "margin": 0.16,
+    "epochs": 6,
+    "bars_cm": [
+      10,
+      42
+    ],
+    "factor": 0.22,
+    "value_scale": 1,
+    "fast_away": true,
+    "finish_bonus": 0,
+    "height_reference": 0.4,
+    "height_basis": 0.4,
+    "fixed_reference": true,
+    "through": 0,
+    "precision_weight": 0.95,
+    "ascent": 1,
+    "energy": 0,
+    "reserve": 0.03,
+    "excess_cost": 40,
+    "max_excess": 0.29,
+    "bands_cm": [
+      [
+        10,
+        15
+      ],
+      [
+        12,
+        25
+      ],
+      [
+        21,
+        33
+      ],
+      [
+        30,
+        42
+      ]
+    ]
+  },
+  "flying/constant": {
+    "task": "cat",
+    "high": true,
+    "seed": 12601,
+    "init": "results/finish/usual/128.pt",
+    "lr": 0.00042,
+    "rounds": 1152,
+    "interval": 128,
+    "gamma": 0.99,
+    "lam": 0.95,
+    "tight": 0.32,
+    "gain": 1.6,
+    "std": 0.078,
+    "hit": 5,
+    "bonus": 12,
+    "lift": 9,
+    "launch": 4,
+    "tilt_stop": false,
+    "enrich": false,
+    "height": "varied",
+    "compact": false,
+    "precision": true,
+    "restart": false,
+    "floor": 0.000037,
+    "economy": 27,
+    "tallies": true,
+    "clip": 0.18,
+    "tolerance": 0.085,
+    "margin": 0.145,
+    "epochs": 6,
+    "bars_cm": [
+      10,
+      42
+    ],
+    "factor": 0.22,
+    "value_scale": 1,
+    "fast_away": true,
+    "finish_bonus": 0,
+    "height_reference": 0.4,
+    "height_basis": 0.4,
+    "fixed_reference": true,
+    "through": 23,
+    "precision_weight": 0.95,
+    "ascent": 1,
+    "energy": 6,
+    "reserve": 0.03,
+    "excess_cost": 40,
+    "max_excess": 0.29,
+    "bands_cm": [
+      [
+        10,
+        15
+      ],
+      [
+        12,
+        25
+      ],
+      [
+        21,
+        33
+      ],
+      [
+        30,
+        42
+      ]
+    ],
+    "range_only": true
+  },
+  "flying/repeat": {
+    "task": "cat",
+    "high": true,
+    "seed": 12604,
+    "init": "results/finish/usual/128.pt",
+    "lr": 0.00042,
+    "rounds": 1152,
+    "interval": 128,
+    "gamma": 0.99,
+    "lam": 0.95,
+    "tight": 0.32,
+    "gain": 1.6,
+    "std": 0.078,
+    "hit": 5,
+    "bonus": 12,
+    "lift": 9,
+    "launch": 4,
+    "tilt_stop": false,
+    "enrich": false,
+    "height": "varied",
+    "compact": false,
+    "precision": true,
+    "restart": false,
+    "floor": 0.000037,
+    "economy": 27,
+    "tallies": true,
+    "clip": 0.18,
+    "tolerance": 0.085,
+    "margin": 0.145,
+    "epochs": 6,
+    "bars_cm": [
+      10,
+      42
+    ],
+    "factor": 0.22,
+    "value_scale": 1,
+    "fast_away": true,
+    "finish_bonus": 0,
+    "height_reference": 0.4,
+    "height_basis": 0.4,
+    "fixed_reference": true,
+    "through": 23,
+    "precision_weight": 0.95,
+    "ascent": 1,
+    "energy": 6,
+    "reserve": 0.03,
+    "excess_cost": 40,
+    "max_excess": 0.29,
+    "bands_cm": [
+      [
+        10,
+        15
+      ],
+      [
+        12,
+        25
+      ],
+      [
+        21,
+        33
+      ],
+      [
+        30,
+        42
+      ]
+    ]
+  },
+  "flying/free": {
+    "task": "cat",
+    "high": true,
+    "seed": 12605,
+    "init": "results/finish/usual/128.pt",
+    "lr": 0.000027,
+    "rounds": 1152,
+    "interval": 128,
+    "gamma": 0.99,
+    "lam": 0.95,
+    "tight": 0.32,
+    "gain": 1.6,
+    "std": 0.064,
+    "hit": 5,
+    "bonus": 20,
+    "lift": 9,
+    "launch": 4,
+    "tilt_stop": false,
+    "enrich": false,
+    "height": "varied",
+    "compact": false,
+    "precision": true,
+    "restart": false,
+    "floor": 0.0000035,
+    "economy": 17,
+    "tallies": true,
+    "clip": 0.18,
+    "tolerance": 0.085,
+    "margin": 0.162,
+    "epochs": 6,
+    "bars_cm": [
+      10,
+      42
+    ],
+    "factor": 0.22,
+    "value_scale": 1,
+    "fast_away": true,
+    "finish_bonus": 0,
+    "height_reference": 0.4,
+    "height_basis": 0.4,
+    "fixed_reference": false,
+    "through": 23,
+    "precision_weight": 0.95,
+    "ascent": 1,
+    "energy": 2,
+    "reserve": 0.03,
+    "excess_cost": 40,
+    "max_excess": 0.29,
+    "bands_cm": [
+      [
+        10,
+        15
+      ],
+      [
+        12,
+        25
+      ],
+      [
+        21,
+        33
+      ],
+      [
+        30,
+        42
+      ]
+    ]
+  }
+}

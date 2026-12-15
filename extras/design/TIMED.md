@@ -1,0 +1,17 @@
+# Does a human-style runner learn the race clock?
+
+The best individual screens gave 28 Moon finishes in 32 starts, 26 on ice, 32 with reduced leg drive (below 50 m) and 29 in a medley. Each schedule is announced. A runner could anticipate a change from the clock or from its regular rhythm. The silent and announcement-training checks established in ALERT.md are separate questions. Here the warning is always given to both learning arms.
+
+For each of four events run a matched pair from a single existing checkpoint that showed promising development performance on that event. The strength, durations, full 20 s horizon, observation, parent, reward, PPO settings and budget of each pair are identical. Each installation of an event decides its time at reset. In one arm, use the ordinary 5 to 12 s window, or 5, 10 and 15 s transitions in the medley. In the other, add a shared random offset to every change, uniformly sampled from −200 through +200 decisions (±1.6 s). Both schedules always allow two seconds for public announcements before every transition and two seconds after restoration. The planned duration spent in every world is unchanged. Neither actual exposure nor the trajectories are matched, because a fall ends an episode.
+
+Each of the eight continuations trains for 1,408 updates of 2,048 decisions using Gaussian PPO. Parent selection predates this test. Each primary pair uses the final checkpoints at the standard timing on all 100 starts. Treat the four events separately. The same continuation seed and network initialization within each pair do not supply replication across training seeds. The normal selection process can choose a different checkpoint. There are no changes to the earlier five-event study.
+
+## Test outside the practice interval
+
+After locking the roster, compare both endpoints, the selected event specialist, shared runner and Earth baseline at offsets of −2, 0 and +2 seconds on 48 more starts 92651–92698. Advance or delay every transition and its warning together. All entrants receive their usual signals. Score 20-second finishes, distance, strict goal and distance in the two seconds following scheduled restoration. Include all falls, with position frozen. Measure each event on each start at all three times. Verify the ordinary timing against an independent run through the standard evaluator. Report separate outcomes, plus the mean of the two shifted finish indicators per start and the change from the standard schedule. Include paired standard errors over starts. Preserve both endpoints even if one is also a named specialist.
+
+Changing the time of a disturbance changes the athlete’s physical state at that instant. Sensitivity can reflect the approach, available recovery time or phase of the gait. It is not a clean test of the clock channel in isolation. Do not use any offset test for learning or selection.
+
+## Recovery measurement
+
+For single events use the scheduled end b and compute x(b + 2 s) − x(b). At 125 decisions per second the second cut is 250 decisions later. For medleys the restoration is at 15 s in the standard schedule, so the relevant difference is x(17) − x(15). Existing practice screens before this revision included a generic 12–14 s split called post2 for every event. It occurs **during ice** in the medley, and no old medley study interpreted it as a recovery. Keep the old data intact and validate the revised interval in every main comparison. Use the scheduled splits only for scheduled races. In manually interrupted exhibitions the recorded sequence takes precedence.

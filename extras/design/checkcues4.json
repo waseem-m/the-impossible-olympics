@@ -1,0 +1,37 @@
+[
+ [
+  "adapt/low/384",
+  "walk",
+  "adapt/low/384"
+ ],
+ [
+  "adapt/low/512",
+  "walk",
+  "adapt/low/512"
+ ],
+ [
+  "adapt/uniform/384",
+  "walk",
+  "adapt/uniform/384"
+ ],
+ [
+  "adapt/uniform/512",
+  "walk",
+  "adapt/uniform/512"
+ ],
+ [
+  "settle/high/640",
+  "walk",
+  "settle/high/640"
+ ],
+ [
+  "settle/stride/640",
+  "walk",
+  "settle/stride/640"
+ ],
+ [
+  "touch/full/256",
+  "walk",
+  "touch/full/256"
+ ]
+]

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Before class | The Impossible Olympics</title>
+<link rel="stylesheet" href="player/venue.css">
+<style>
+.wrap{max-width:1150px}
+h1{margin:26px 0 10px}
+h2{margin-bottom:8px}
+p{margin-bottom:12px;line-height:1.5}
+.setup{display:grid;grid-template-columns:1.3fr 1fr;gap:22px;margin-top:24px;align-items:start}
+.video{display:block;aspect-ratio:16/9;width:100%;background:black}
+.transport{padding:14px;flex-wrap:wrap}
+.teaser{min-height:62px}
+.panel p{font-size:16px}
+#results{padding:12px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#results a{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;background:#112c50;color:white;border-radius:7px;text-decoration:none}
+#results a:focus,#results a:hover{outline:2px solid var(--ice)}
+#results b{color:var(--gold);font-size:14px;margin-left:auto}
+#results .pass b{color:var(--fresh)}
+#results .fail b{color:#ff9981}
+#status{font-weight:700;margin:10px 0}
+progress{width:100%;height:14px;accent-color:var(--ice)}
+#probe-host{position:absolute;top:-10px;left:-10px;width:2px;height:2px;overflow:hidden}
+@media(max-width:850px){.setup,#results{grid-template-columns:1fr}}
+</style></head>
+<body>
+<main class="wrap">
+<header class="brand">
+<div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="event">THE IMPOSSIBLE OLYMPICS <span>BEFORE CLASS</span></div>
+<nav><a href="START_HERE.html">Open the cinema →</a></nav>
+</header>
+<h1>Can the back row see and hear it?</h1>
+<p>Extract the entire folder before you try this on the presentation computer. This check runs locally.</p>
+<div class="setup">
+<div class="cinema">
+<video id="sample" class="video" controls playsinline preload="metadata" aria-label="Five-second sound and motion test"></video>
+<div class="transport"><button type="button" class="accent" id="listen">Play 5 seconds</button>
+<button type="button" id="full">Full screen</button>
+<a href="films/photo-review.mp4">Open the foot camera</a></div>
+<p class="teaser" id="guide" role="status">Listen for the stadium sound. The films have no narration. Use the video controls to adjust the volume.</p>
+</div>
+<section class="panel">
+<h2>Try the audience controls</h2>
+<p>Open <a href="height.html">the height slider</a>. Move from 12 to 40 cm. Choose <b>Same height, false reading</b>. The orange reading stays at 12 cm.</p>
+<p>In <a href="late.html">The late call</a> press <b>At switch</b> and then try 0.6 m. In <a href="challenge.html">Call the jump</a> vote with 0 to 3.</p>
+<p>For the short talk, use <a href="films/Classroom_90.mp4">the 90-second cut</a>. For the races, use <a href="films/Extra_Events.mp4">the eight-event reel</a>.</p>
+</section>
+</div>
+<section>
+<h2>Check the recordings</h2>
+<p>The test reads each clip’s duration, checks 1920 × 1080 dimensions and seeks to a frame near the end. It also checks the individual posters. If the browser cannot decode a film, try the linked file in a local H.264 player.</p>
+<button id="run" type="button">Check all films</button>
+<p id="status" role="status"></p>
+<progress id="meter" value="0" max="1" aria-label="Recordings checked"></progress>
+<div id="results"></div>
+</section>
+<div id="probe-host" aria-hidden="true"></div>
+<footer><a href="START_HERE.html">Cinema</a> · <a href="SHOW.md">Presenter notes</a> · <a href="REPRODUCE.md">Reproduction guide</a></footer>
+<noscript>Enable JavaScript for this local check, or play an individual MP4 directly.</noscript>
+</main>
+<script src="player/programme.js"></script>
+<script src="player/ready.js"></script>
+</body></html>

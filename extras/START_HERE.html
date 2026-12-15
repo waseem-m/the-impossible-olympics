@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Impossible Olympics | Specialist Events</title>
+<link rel="stylesheet" href="player/venue.css">
+<link rel="stylesheet" href="player/program.css">
+</head>
+<body>
+<main class="wrap program">
+<header class="brand">
+<div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="event">THE IMPOSSIBLE OLYMPICS <span>EXTRA EVENTS</span></div>
+<nav><a href="challenge.html">Call the jump</a><a href="progress.html">Training room</a><a href="height.html">Height slider</a><a href="scorebook.html">Scorebook</a><a href="#live">Play live</a>
+<a href="output/pdf/Specialist_Events.pdf">Report</a></nav>
+</header>
+<div class="subheading"><div class="cap" id="section">DEVELOPMENT EXHIBITION</div>
+<div class="keyhelp">Space &nbsp; Play &nbsp; / &nbsp; ← → &nbsp; Switch film &nbsp; / &nbsp; F &nbsp; Full screen</div></div>
+<div class="theater">
+<section class="show">
+<div class="viewport"><video id="film" controls playsinline preload="metadata" aria-label="Selected race">
+The offline films are available as MP4 files in the films folder.</video>
+<button id="begin" aria-label="Play selected film"><span></span></button></div>
+<div class="cue"><div><h1 id="title">Can a runner read the bar?</h1>
+<p class="prompt" id="question">Pick a film or try a height in the interactive experiment.</p>
+</div><button id="next" class="accent">Next film &nbsp;→</button></div>
+<div class="facts">
+<div class="insight"><span id="result-label">Ask the room</span><p id="idea"></p></div>
+<div class="insight" id="answer" hidden><span>Read the evidence</span><p id="result"></p></div>
+<div class="reveal"><button id="reveal" aria-expanded="false" aria-controls="answer">Show result</button>
+<a href="films/" id="direct">Open MP4</a><a id="data" href="results/">Data</a></div>
+</div></section>
+<aside aria-label="Choose a film" class="program-list">
+<div class="index-head"><div>Programme</div><span id="index"></span></div>
+<div class="options" id="list"></div>
+<a class="shortcut" href="height.html"><div>Change the height&nbsp; ↗</div><span>33 heights · 9 run-ups · Two readings</span></a>
+</aside></div>
+<div class="under" id="live">
+<section><h2>Let the room choose</h2>
+<p><a href="course.html">Seven hurdles</a> runs a complete race. Let someone choose any of 100 starts. Press 1–7 for blue’s slow-motion jumps. Hold Shift to see orange instead.</p>
+<p><a href="films/reversal.mp4">Truth or twelve?</a> One biped runs twice on each of two courses. Orange always reads 12 cm. After the first race, vote on the second.</p>
+<p><a href="films/photo-review.mp4">You be the judge</a>. Two bipeds get the wrong reading. Freeze the race when each torso reaches the bar and vote on who clears it.</p>
+<p><a href="challenge.html">Call the jump</a> draws from 100 development starts. Predict how many of the three landings will count. Then keep the athlete and start, put a 40 cm bar in every lane and vote again.</p>
+<p><a href="height.html?start=place-biped-81001-120&amp;x=10&amp;cm=40">Watch the biped at 10 m</a>. Move the bar to <b>10.5 m</b> using Run-up. Can a shorter hurdle save the jump?</p>
+<p>Begin at <a href="progress.html">zero extra updates</a>, then move the practice slider. Ask someone to call out a height from 10 to 42 cm. In the <a href="height.html">height test</a>, pause at the bar. Choose <b>Same height, false reading</b> to show the same bar to both runners. Try the <a href="height.html?start=walk-slope-81001&amp;mode=sensor&amp;cm=40&amp;at=impact">biped’s foot camera</a> at the moment of contact.</p></section>
+<section><h2>Play a full reel</h2>
+<p><a href="films/Classroom_90.mp4">The 90-second test</a> pairs two slow-motion films with results from 100 starts each. <a href="films/Height_Test.mp4">The height test</a> follows one question from practice through the landing check. <a href="films/Extra_Events.mp4">The extra events</a> includes both hurdle races, swimming and all five biped events. Each file has chapters.</p>
+<h2>Run the simulator</h2>
+<p>On Linux, open a terminal in this folder and run <code>./play</code>. Press <kbd>C</kbd> to design all seven hurdles. Use <kbd>X</kbd> to move the first one. Use <kbd>V</kbd> for three copies of one runner, <kbd>B</kbd> to select a hurdle and <kbd>↑</kbd> or <kbd>↓</kbd> to choose the reading. Press <kbd>?</kbd> for all controls.</p></section>
+<section><h2>Change a single condition</h2>
+<p><a href="late.html">The late call</a>. Keep the hurdle at 40 cm and correct a false reading partway through the approach. Can an athlete still save the jump?</p>
+<p><a href="weather.html?event=leg">The warning test</a> runs one biped with two seconds of notice, without notice and on unchanged Earth. Pause just before the switch and compare the strides.</p>
+<p><a href="swim.html">Which point wins?</a> Pause at one second. Measure the root, then the whole body. Skip to the finish to see if the lead lasts.</p>
+<h2>Check the ruling</h2>
+<p>Every jump needs a clean pass by the whole body, flight during the crossing and an upright foot landing. The films show one start at a time. Read the <a href="output/pdf/Specialist_Events.pdf">illustrated results</a>, <a href="METHODS.md">methods</a> or <a href="results/analysis/events.csv">event table</a> for the comparisons.</p></section>
+</div>
+<footer><a href="check.html">Picture and sound check</a> · <a href="SHOW.md">Presenter notes</a> · Separate development exhibition · Frozen policies · 20-second events · Synthetic stadium sound, no spoken narration · Works offline</footer>
+<noscript>Use the MP4 files in the films directory for playback without JavaScript.</noscript>
+</main>
+<script src="player/programme.js"></script>
+<script src="player/program.js"></script>
+</body>
+</html>

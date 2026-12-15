@@ -1,0 +1,7 @@
+# Can the runner learn to land independently of the take-off?
+
+Use training states captured at the first controller period with the whole body past the barrier and no contacts so far. Capture before learning the future outcome. Keep all clean passes including those followed by an immediate fall. Record all starts excluded because of an impact or an early stop. Use an intact integration state with the previous obstacle, time, pass, and pending follow-up bonus restored. Check 16 more decisions against an uninterrupted simulation, stopping checks at a fall. Record verification cost separately.
+
+Let a practice episode begin in that state or at the blocks. The incoming policy still acts every period from its first observation. For some jobs freeze the old actor mapping and train only first-layer coefficients associated with recent passage and the exploration scales. In that formulation new features are zero until the body passes a hurdle. Confirm on separate development starts that at a given pre-passage observation the clipped mean is exactly equal to the initial expanded network. The critic always learns. Include a variant that updates the whole policy.
+
+This is an experiment on starting states and observable feedback. Nothing about the next hurdle, about a later crash or about any prior motor commands is supplied. Test each finalist from ordinary full starts, using the original seven physical obstacles. Separate the chance of a first successful jump from the chance of being able to continue.

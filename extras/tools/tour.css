@@ -1,0 +1,16 @@
+/* Extra styles only for the combined presentation. */
+#viewport[data-current=start] .hero nav {gap:1.6cqw;font-size:1.68cqw}
+#viewport[data-current=start] .hero nav button:first-child {font-size:1.86cqw}
+#viewport[data-current=start] .hero small a {font-size:1.35cqw}
+.final-show .col {gap:1.2cqw;min-width:0}
+.final-show .col h3 {font-size:2.42cqw}
+.final-show .col p {font-size:1.95cqw}
+.final-show .col .fine {font-size:1.48cqw}
+.final-show table {font-variant-numeric:tabular-nums;white-space:nowrap;width:100%;text-align:right;border-collapse:collapse}
+.final-show th,.final-show td {padding:.85cqw .25cqw;font-size:1.82cqw;font-weight:800;border-bottom:.12cqw solid var(--rule)}
+.final-show th {font-size:1.44cqw;color:var(--mist)}
+.final-show th:first-child,.final-show td:first-child {text-align:left}
+.final-show .kicker {font-size:1.38cqw;margin-bottom:.6cqw}
+.final-show .actions .answer a {color:var(--blue)}
+.final-show .actions .answer button {white-space:nowrap}
+

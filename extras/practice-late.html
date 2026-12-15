@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The late call | The Impossible Olympics</title>
+<link rel="stylesheet" href="player/venue.css">
+<link rel="stylesheet" href="player/challenge.css">
+<link rel="stylesheet" href="player/late.css">
+<style>.late .track{background-image:url("player/practice/challenge/stadium.jpg")}</style>
+</head>
+<body>
+<main class="wrap quiz late">
+<header class="brand">
+<div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="event">THE IMPOSSIBLE OLYMPICS <span>THE LATE CALL</span></div>
+<nav><a href="START_HERE.html">Cinema</a><a href="height.html">Height slider</a><a href="practice-quiz.html">Call the jump</a></nav>
+</header>
+<div class="heading">
+<div><h1>How late can you save the jump?</h1>
+<p>All three bars stay at 40 cm. Only the blue copy gets a new height reading.</p></div>
+<div class="actions"><label for="athlete">Height specialist</label>
+<select id="athlete"><option value="cat">Cat</option><option value="walk">Biped</option></select></div>
+</div>
+<div class="layout">
+<section class="cinema" id="cinema">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The same runner with two constant readings and one changing reading" id="race" class="track" viewBox="0 0 1500 864"></svg>
+<div class="transport">
+<button class="accent" id="play" type="button">Play</button>
+<input type="range" id="seek" step="1" min="0" max="1" value="0" aria-label="Replay position">
+<button type="button" id="cue">First reading</button>
+<button type="button" id="change">At switch</button>
+<button id="focus" type="button">At bar</button>
+<button id="score" type="button">Result</button>
+<select id="speed" aria-label="Replay speed"><option value=".125">⅛ speed</option><option selected value=".25">¼ speed</option><option value=".5">½ speed</option><option value="1">Real time</option></select>
+<button id="big" title="Full screen (F)" aria-label="Full screen" type="button">⛶</button>
+</div>
+<div class="teaser" id="verdict" role="status">Loading the recorded approach…</div>
+</section>
+<aside class="panel">
+<div class="read"><label for="heat">Start</label><select id="heat"></select></div>
+<fieldset id="tests"><legend>What does blue see?</legend>
+<button id="truth" data-before="12" aria-pressed="true"><b>Correct it</b><span>12 → 40 cm</span></button>
+<button id="trick" data-before="40" aria-pressed="false"><b>Mislead it</b><span>40 → 12 cm</span></button>
+</fieldset>
+<div class="read"><label for="delay">Distance left</label><output for="delay" id="value"></output></div>
+<input type="range" min="0" max="7" value="2" id="delay" aria-describedby="place">
+<div class="range"><span>Never</span><span>At the bar</span><span>First reading</span></div>
+<p id="place">The dashed line marks the requested switch. Blue updates at the first control step on or past that line.</p>
+<button class="accent" id="show">Watch the approach</button>
+<p id="shortcuts">Space pauses or resumes. Step with ← or →. Press F for full screen.</p>
+</aside></div>
+<section class="history">
+<div class="read"><h2>How often did blue clear it?</h2><button id="reveal" aria-expanded="false" aria-controls="charts">Reveal results</button></div>
+<div hidden id="charts"><p id="origin"></p><div id="cells"></div><p id="means"></p></div>
+</section>
+<section id="explain">
+<div><h2>Keep an eye on the feet</h2><p>The top and bottom copies always read 12 and 40 cm for this hurdle. At zero distance the torso has reached the bar. The trailing foot may still be behind it.</p></div>
+<div><h2>Look for the first response</h2><p id="timing"></p><p>Labels update on the first displayed frame at or after the change. The 50 Hz replay uses recorded poses. The simulation checks every physics step.</p></div>
+<div><h2>One frozen policy</h2><p><code id="weights"></code></p><p id="policy">All three start in the same state. Changing a reading is an experiment on a trained policy. No learning happens in this replay.</p></div>
+</section>
+<footer><a href="design/LATE.md">Protocol</a> · <a href="results/checks/late_practice/starts.csv">Raw trials</a> · <a href="results/checks/late_practice/summary.csv">Paired differences</a> · <span id="edition">Development practice</span></footer>
+<noscript>JavaScript is required to play these local recordings.</noscript>
+</main>
+<script src="player/practice/late/index.js"></script>
+<script src="player/joints.js"></script>
+<script src="player/three.js"></script>
+<script src="player/late.js"></script>
+</body></html>

@@ -1,0 +1,13 @@
+# Can the biped add a weak-leg response without forgetting the other events?
+
+An announced all-event runner, physics7/all/512, finished 12/12 Earth, 8/12 Moon, 8/12 ice, 4/12 medley and 0/12 leg races in an exploratory check. In many runs the first weak leg immediately ended a successful gait. A good weak-leg runner reached only 46 m in a full race. These are different problems from fine-tuning one event to completion.
+
+Keep the same Gaussian PPO rule. In a restricted experiment, let the actor learn only the coefficients that multiply the chosen world's observation, body-products and incoming warning and timer. The current-world product uses the same 18 body features scaled by the input gain of the current observation. This gives 21 columns per specified world. These features vanish when that world is neither active nor announced. The critic and exploration scales are not frozen. During evaluation use the same clipped policy mean in all events. There is no policy switch, manual recovery, change in physical commands or extra control logic.
+
+Compare open and fixed with the same PPO hyperparameters, initialization, seed, events and budget. Include a higher learning rate for a restricted continuation. Test leg and medley continuations from different starting policies. One further variant starts with weak-leg experience, learns Moon and ice responses and also practises the other events. It is possible that these runs learn very little without being able to modify their normal gait. Report the outcome regardless.
+
+Check every saved actor for exact equality of all frozen coefficients. In events where the selected columns are inactive, verify equal decisions at every visited state between the expanded step-zero mean and the final mean. For the 83-input starting actors the old weights must match as well. For expansions from 29 to 83, zero new columns can still change floating-point summation in the linear maps. Verify against the 83-input step zero. When one phase is changed, the state visited at later phases can change, even if the mapping there did not.
+
+
+Before launching the batch, 32 more full development starts on 92001–92032 in results/selection/phys10 changed two starting choices. The common runner at update 1024 survived 30, 16, 23, 0 and 14 races out of 32 on Earth, Moon, ice, weak leg and medley. It survived more races overall than the earlier one at 512 and still had no successes with the weak leg. Use 1024 for branch, open and fixed. The medley starting actor at physics6/steady/896 survived 22 of 32, ahead of 15 at 768. Use 896 for both medley continuations. Even the 30 survivors of physics4/leg/384 failed the stricter 50 m gait test. Any improvements will be assessed separately from the original survival measure.
+

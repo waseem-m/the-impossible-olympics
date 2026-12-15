@@ -1,0 +1,93 @@
+{
+  "cfg": {
+    "task": "physics",
+    "init": "results/physics6/steady/896.pt",
+    "seed": 12624,
+    "lr": 0.00017,
+    "floor": 1.6e-05,
+    "std": 0.093,
+    "rounds": 2048,
+    "interval": 128,
+    "survival": 5,
+    "fall": 35,
+    "upright": 3.5,
+    "calm": 0.65,
+    "alert": true,
+    "scheduled": 0.18,
+    "lam": 0.975,
+    "gamma": 0.994,
+    "factor": 0.15,
+    "value_scale": 1,
+    "tallies": true,
+    "epochs": 6,
+    "course": "mix",
+    "enrich": true,
+    "clip": 0.18,
+    "only_worlds": [
+      "moon",
+      "ice"
+    ],
+    "relocate_warning": true
+  },
+  "args": {
+    "n_steps": 128,
+    "batch_size": 256,
+    "n_epochs": 6,
+    "gamma": 0.994,
+    "learning_rate": 0.00017,
+    "gae_lambda": 0.975,
+    "clip_range": 0.18,
+    "ent_coef": 0.0,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "normalize_advantage": false,
+    "use_sde": false,
+    "target_kl": null,
+    "clip_range_vf": null,
+    "device": "cpu",
+    "seed": 12624
+  },
+  "initial": "6f14ec8b0c7df27417629c88039db8d057fa81d24fbe1d8ca115c09fdd7f07d7",
+  "net": "ActorCriticPolicy(\n  (features_extractor): FlattenExtractor(\n    (flatten): Flatten(start_dim=1, end_dim=-1)\n  )\n  (pi_features_extractor): FlattenExtractor(\n    (flatten): Flatten(start_dim=1, end_dim=-1)\n  )\n  (vf_features_extractor): FlattenExtractor(\n    (flatten): Flatten(start_dim=1, end_dim=-1)\n  )\n  (mlp_extractor): MlpExtractor(\n    (policy_net): Sequential(\n      (0): Linear(in_features=83, out_features=64, bias=True)\n      (1): Tanh()\n      (2): Linear(in_features=64, out_features=64, bias=True)\n      (3): Tanh()\n    )\n    (value_net): Sequential(\n      (0): Linear(in_features=83, out_features=64, bias=True)\n      (1): Tanh()\n      (2): Linear(in_features=64, out_features=64, bias=True)\n      (3): Tanh()\n    )\n  )\n  (action_net): Linear(in_features=64, out_features=6, bias=True)\n  (value_net): Linear(in_features=64, out_features=1, bias=True)\n)",
+  "optimizer": "Adam (\nParameter Group 0\n    amsgrad: False\n    betas: (0.9, 0.999)\n    capturable: False\n    decoupled_weight_decay: False\n    differentiable: False\n    eps: 1e-05\n    foreach: None\n    fused: None\n    lr: 0.00017\n    maximize: False\n    weight_decay: 0\n)",
+  "source_hashes": {
+    "practice.py": "0a621ce59b1740678e74e9a0f2e5a9e55b85f19cfeb7be496beace036941d93e",
+    "live/pilots.py": "5daba4967ebe7aac1939194b6719043603bfba87171e434f5f4317a9b34815db",
+    "live/actors.py": "bfe0a4c481e33df4262b3ec628fc602d8c1a9558ef486448c39a948b8523da44",
+    "live/meet.py": "f9250e412444b4396f3e56acfcd6a943a7d3eea2e6f06d76177e722804e3e5b3",
+    "core/arena.py": "62c2e51cfd8f0d200beafa63f0e747f2527daebbb2fadecd45267cc884e5ba3d",
+    "running.py": "5407e18a6d8d072feddb1afa8930ad554b6995e3df53b29926bd3c5135858453",
+    "walk.py": "3553195d0bfe4d266d963bf7d0698e0cb4ee2147b7bd1b6a71d47fef22566c3e",
+    "live/models/walker2d.xml": "ac13373c7ac9003a5311c4704b314ed11149b3dd7600bbc02770487300f9ad2d",
+    "vendor/gymnasium/envs/mujoco/assets/half_cheetah.xml": "11797a5d69e8ac955e89ca6fdd3a0087f1c990094fda401ac51420de1b6c5494"
+  },
+  "parent": "440fea8caf784e3c94a3134e808419146485ad5440cb9d3b821cd2291d745136",
+  "torch": "2.11.0+cu130",
+  "mujoco": "3.12.0",
+  "sb3": "2.9.2",
+  "numpy": "2.3.1",
+  "gym": "1.3.0",
+  "screen": [
+    [
+      90101,
+      "earth"
+    ],
+    [
+      90102,
+      "moon"
+    ],
+    [
+      90103,
+      "ice"
+    ],
+    [
+      90104,
+      "leg"
+    ],
+    [
+      90105,
+      "mix"
+    ]
+  ],
+  "steps": 4194304
+}

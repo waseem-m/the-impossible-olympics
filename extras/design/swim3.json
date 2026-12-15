@@ -1,0 +1,87 @@
+{
+  "swim3/root0": {
+    "task": "pool",
+    "seed": 11011,
+    "lr": 0.0003,
+    "rounds": 640,
+    "interval": 80,
+    "root": true,
+    "gamma": 1
+  },
+  "swim3/velocity0": {
+    "task": "pool",
+    "seed": 11011,
+    "lr": 0.0003,
+    "rounds": 640,
+    "interval": 80,
+    "gamma": 1
+  },
+  "swim3/root1": {
+    "task": "pool",
+    "lr": 0.0003,
+    "seed": 11012,
+    "rounds": 640,
+    "interval": 80,
+    "root": true,
+    "gamma": 1
+  },
+  "swim3/velocity1": {
+    "task": "pool",
+    "lr": 0.0003,
+    "seed": 11012,
+    "rounds": 640,
+    "interval": 80,
+    "gamma": 1
+  },
+  "swim3/root2": {
+    "task": "pool",
+    "lr": 0.0003,
+    "seed": 11013,
+    "rounds": 640,
+    "interval": 80,
+    "root": true,
+    "gamma": 1
+  },
+  "swim3/velocity2": {
+    "task": "pool",
+    "lr": 0.0003,
+    "seed": 11013,
+    "rounds": 640,
+    "interval": 80,
+    "gamma": 1
+  },
+  "swim3/root3": {
+    "task": "pool",
+    "lr": 0.0003,
+    "seed": 11014,
+    "rounds": 640,
+    "interval": 80,
+    "root": true,
+    "gamma": 1
+  },
+  "swim3/velocity3": {
+    "task": "pool",
+    "lr": 0.0003,
+    "seed": 11014,
+    "rounds": 640,
+    "interval": 80,
+    "gamma": 1
+  },
+  "swim3/root4": {
+    "task": "pool",
+    "lr": 0.0003,
+    "seed": 11015,
+    "rounds": 640,
+    "interval": 80,
+    "root": true,
+    "gamma": 1
+  },
+  "swim3/velocity4": {
+    "task": "pool",
+    "lr": 0.0003,
+    "seed": 11015,
+    "rounds": 640,
+    "interval": 80,
+    "gamma": 1
+  }
+}

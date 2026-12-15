@@ -1,0 +1,25 @@
+.swim .track{aspect-ratio:1500/910;background-image:url("pool/lane.jpg");background-size:100% 100%;touch-action:pan-y;display:block}
+.swim .layout{grid-template-columns:minmax(0,1fr) clamp(307px,24vw,374px)}
+.swim h2{font-size:20px}
+.swim h3{font-size:16px;color:var(--gold);margin:0 0 8px}
+.swim .block{margin-top:15px;border-top:1px solid var(--edge);padding-top:15px}
+.block p,.underwater p{font-size:15px;line-height:1.47}
+.swim .read,.selector{margin-top:13px}
+.swim .read label{font-size:15px}
+.selector{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.selector button[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+#root[aria-pressed=true]{background:#e3f4ff;border-color:#e3f4ff}
+#measure{margin:10px 0;width:100%}
+#ruling h3,#result b{color:var(--fresh)}
+#sources{font-size:13px;color:var(--muted);margin-top:7px;overflow-wrap:anywhere}
+#big{font-size:21px;min-width:40px;line-height:.8}
+#cinema:fullscreen{display:flex;flex-direction:column;justify-content:center;align-items:center;background:var(--ink);border:0;border-radius:0}
+#cinema:fullscreen .track{width:min(100vw,calc((100vh - 148px)*1.648));flex-shrink:0}
+#cinema:fullscreen .transport,#cinema:fullscreen .teaser{width:100%}
+.underwater{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--edge);gap:30px;margin-top:23px;padding:18px 0}
+.underwater h2{font-size:18px;color:white;margin:0 0 8px}
+.underwater b{color:white}
+@media(max-width:1150px){.swim .transport{gap:8px}.swim .panel{padding:14px}.block p{font-size:14px}.swim .block{margin-top:12px;padding-top:12px}}
+@media(max-width:940px){.swim .layout,.underwater{grid-template-columns:minmax(0,1fr)}.underwater{gap:16px}.swim .transport input{min-width:90px}}
+@media(max-width:540px){.swim .transport input{flex-basis:53%}.swim .transport #finish{margin-right:auto}.swim .brand nav{gap:12px}}
+

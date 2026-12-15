@@ -1,0 +1,498 @@
+{
+  "length/slow0": {
+    "task": "walk",
+    "init": "results/clock/steady/384.pt",
+    "seed": 13151,
+    "high": true,
+    "wide": true,
+    "lr": 0.000007,
+    "std": 0.061,
+    "rounds": 4096,
+    "interval": 256,
+    "streams": 8,
+    "epochs": 6,
+    "gamma": 0.9987,
+    "lam": 0.996,
+    "tallies": true,
+    "gain": 1.5,
+    "bonus": 1650,
+    "beyond": 820,
+    "hit": 480,
+    "fall": 625,
+    "upright": 1.4,
+    "survival": 5.25,
+    "factor": 0.0038,
+    "value_scale": 0.86,
+    "timing": true,
+    "through": 1290,
+    "ascent": 90,
+    "precision_weight": 0.2,
+    "bars_cm": [
+      10,
+      42
+    ],
+    "compact": false,
+    "fast_away": true,
+    "height": "varied",
+    "restart": false,
+    "restart_stride": 220,
+    "margin": 0.148,
+    "landing": true,
+    "balance": 1.1,
+    "clip": 0.16,
+    "proximity": 24,
+    "room": 0.23,
+    "phase": true,
+    "pace": 10,
+    "bandwidth": 0.83,
+    "target_speed": 4.19,
+    "finish_bonus": 2570,
+    "batch": 512,
+    "size": 4096,
+    "clock_floor": 0.5,
+    "bands_cm": [
+      [
+        10,
+        28
+      ],
+      [
+        17,
+        39
+      ],
+      [
+        27,
+        42
+      ],
+      [
+        30,
+        42
+      ],
+      [
+        31,
+        42
+      ],
+      [
+        33,
+        42
+      ]
+    ],
+    "range_preview": true,
+    "entry_reward": 920
+  },
+  "length/usual0": {
+    "task": "walk",
+    "init": "results/clock/steady/384.pt",
+    "seed": 13151,
+    "high": true,
+    "wide": true,
+    "lr": 0.000028,
+    "std": 0.061,
+    "rounds": 4096,
+    "interval": 256,
+    "streams": 8,
+    "epochs": 6,
+    "gamma": 0.9987,
+    "lam": 0.996,
+    "tallies": true,
+    "gain": 1.5,
+    "bonus": 1650,
+    "beyond": 820,
+    "hit": 480,
+    "fall": 625,
+    "upright": 1.4,
+    "survival": 5.25,
+    "factor": 0.0038,
+    "value_scale": 0.86,
+    "timing": true,
+    "through": 1290,
+    "ascent": 90,
+    "precision_weight": 0.2,
+    "bars_cm": [
+      10,
+      42
+    ],
+    "compact": false,
+    "fast_away": true,
+    "height": "varied",
+    "restart": false,
+    "restart_stride": 220,
+    "margin": 0.148,
+    "landing": true,
+    "balance": 1.1,
+    "clip": 0.16,
+    "proximity": 24,
+    "room": 0.23,
+    "phase": true,
+    "pace": 10,
+    "bandwidth": 0.83,
+    "target_speed": 4.19,
+    "finish_bonus": 2570,
+    "batch": 512,
+    "size": 4096,
+    "clock_floor": 0.5,
+    "bands_cm": [
+      [
+        10,
+        28
+      ],
+      [
+        17,
+        39
+      ],
+      [
+        27,
+        42
+      ],
+      [
+        30,
+        42
+      ],
+      [
+        31,
+        42
+      ],
+      [
+        33,
+        42
+      ]
+    ],
+    "range_preview": true,
+    "entry_reward": 920
+  },
+  "length/slow1": {
+    "task": "walk",
+    "init": "results/clock/steady/384.pt",
+    "seed": 13152,
+    "high": true,
+    "wide": true,
+    "lr": 0.000007,
+    "std": 0.061,
+    "rounds": 4096,
+    "interval": 256,
+    "streams": 8,
+    "epochs": 6,
+    "gamma": 0.9987,
+    "lam": 0.996,
+    "tallies": true,
+    "gain": 1.5,
+    "bonus": 1650,
+    "beyond": 820,
+    "hit": 480,
+    "fall": 625,
+    "upright": 1.4,
+    "survival": 5.25,
+    "factor": 0.0038,
+    "value_scale": 0.86,
+    "timing": true,
+    "through": 1290,
+    "ascent": 90,
+    "precision_weight": 0.2,
+    "bars_cm": [
+      10,
+      42
+    ],
+    "compact": false,
+    "fast_away": true,
+    "height": "varied",
+    "restart": false,
+    "restart_stride": 220,
+    "margin": 0.148,
+    "landing": true,
+    "balance": 1.1,
+    "clip": 0.16,
+    "proximity": 24,
+    "room": 0.23,
+    "phase": true,
+    "pace": 10,
+    "bandwidth": 0.83,
+    "target_speed": 4.19,
+    "finish_bonus": 2570,
+    "batch": 512,
+    "size": 4096,
+    "clock_floor": 0.5,
+    "bands_cm": [
+      [
+        10,
+        28
+      ],
+      [
+        17,
+        39
+      ],
+      [
+        27,
+        42
+      ],
+      [
+        30,
+        42
+      ],
+      [
+        31,
+        42
+      ],
+      [
+        33,
+        42
+      ]
+    ],
+    "range_preview": true,
+    "entry_reward": 920
+  },
+  "length/usual1": {
+    "task": "walk",
+    "init": "results/clock/steady/384.pt",
+    "seed": 13152,
+    "high": true,
+    "wide": true,
+    "lr": 0.000028,
+    "std": 0.061,
+    "rounds": 4096,
+    "interval": 256,
+    "streams": 8,
+    "epochs": 6,
+    "gamma": 0.9987,
+    "lam": 0.996,
+    "tallies": true,
+    "gain": 1.5,
+    "bonus": 1650,
+    "beyond": 820,
+    "hit": 480,
+    "fall": 625,
+    "upright": 1.4,
+    "survival": 5.25,
+    "factor": 0.0038,
+    "value_scale": 0.86,
+    "timing": true,
+    "through": 1290,
+    "ascent": 90,
+    "precision_weight": 0.2,
+    "bars_cm": [
+      10,
+      42
+    ],
+    "compact": false,
+    "fast_away": true,
+    "height": "varied",
+    "restart": false,
+    "restart_stride": 220,
+    "margin": 0.148,
+    "landing": true,
+    "balance": 1.1,
+    "clip": 0.16,
+    "proximity": 24,
+    "room": 0.23,
+    "phase": true,
+    "pace": 10,
+    "bandwidth": 0.83,
+    "target_speed": 4.19,
+    "finish_bonus": 2570,
+    "batch": 512,
+    "size": 4096,
+    "clock_floor": 0.5,
+    "bands_cm": [
+      [
+        10,
+        28
+      ],
+      [
+        17,
+        39
+      ],
+      [
+        27,
+        42
+      ],
+      [
+        30,
+        42
+      ],
+      [
+        31,
+        42
+      ],
+      [
+        33,
+        42
+      ]
+    ],
+    "range_preview": true,
+    "entry_reward": 920
+  },
+  "length/slow2": {
+    "task": "walk",
+    "init": "results/allowance/room1/384.pt",
+    "seed": 13153,
+    "high": true,
+    "wide": true,
+    "lr": 0.000007,
+    "std": 0.057,
+    "rounds": 4096,
+    "interval": 256,
+    "streams": 8,
+    "epochs": 6,
+    "gamma": 0.9987,
+    "lam": 0.996,
+    "tallies": true,
+    "gain": 1.5,
+    "bonus": 1650,
+    "beyond": 820,
+    "hit": 480,
+    "fall": 625,
+    "upright": 1.4,
+    "survival": 5.25,
+    "factor": 0.0038,
+    "value_scale": 0.62,
+    "timing": true,
+    "through": 1290,
+    "ascent": 90,
+    "precision_weight": 0.64,
+    "bars_cm": [
+      10,
+      42
+    ],
+    "compact": false,
+    "fast_away": true,
+    "height": "varied",
+    "restart": false,
+    "restart_stride": 220,
+    "margin": 0.235,
+    "landing": true,
+    "balance": 1.1,
+    "clip": 0.16,
+    "proximity": 24,
+    "room": 0.23,
+    "phase": true,
+    "pace": 10,
+    "bandwidth": 0.83,
+    "target_speed": 4.19,
+    "finish_bonus": 2570,
+    "batch": 512,
+    "size": 4096,
+    "clock_floor": 0.5,
+    "bands_cm": [
+      [
+        10,
+        28
+      ],
+      [
+        17,
+        39
+      ],
+      [
+        27,
+        42
+      ],
+      [
+        30,
+        42
+      ],
+      [
+        31,
+        42
+      ],
+      [
+        33,
+        42
+      ]
+    ],
+    "range_preview": true,
+    "entry_reward": 920,
+    "height_reference": 0.4,
+    "height_basis": 0.4,
+    "excess_cost": 1100,
+    "economy": 1160,
+    "tolerance": 0.138,
+    "max_excess": 0.32,
+    "energy": 43,
+    "reserve": 0.066
+  },
+  "length/usual2": {
+    "task": "walk",
+    "init": "results/allowance/room1/384.pt",
+    "seed": 13153,
+    "high": true,
+    "wide": true,
+    "lr": 0.000028,
+    "std": 0.057,
+    "rounds": 4096,
+    "interval": 256,
+    "streams": 8,
+    "epochs": 6,
+    "gamma": 0.9987,
+    "lam": 0.996,
+    "tallies": true,
+    "gain": 1.5,
+    "bonus": 1650,
+    "beyond": 820,
+    "hit": 480,
+    "fall": 625,
+    "upright": 1.4,
+    "survival": 5.25,
+    "factor": 0.0038,
+    "value_scale": 0.62,
+    "timing": true,
+    "through": 1290,
+    "ascent": 90,
+    "precision_weight": 0.64,
+    "bars_cm": [
+      10,
+      42
+    ],
+    "compact": false,
+    "fast_away": true,
+    "height": "varied",
+    "restart": false,
+    "restart_stride": 220,
+    "margin": 0.235,
+    "landing": true,
+    "balance": 1.1,
+    "clip": 0.16,
+    "proximity": 24,
+    "room": 0.23,
+    "phase": true,
+    "pace": 10,
+    "bandwidth": 0.83,
+    "target_speed": 4.19,
+    "finish_bonus": 2570,
+    "batch": 512,
+    "size": 4096,
+    "clock_floor": 0.5,
+    "bands_cm": [
+      [
+        10,
+        28
+      ],
+      [
+        17,
+        39
+      ],
+      [
+        27,
+        42
+      ],
+      [
+        30,
+        42
+      ],
+      [
+        31,
+        42
+      ],
+      [
+        33,
+        42
+      ]
+    ],
+    "range_preview": true,
+    "entry_reward": 920,
+    "height_reference": 0.4,
+    "height_basis": 0.4,
+    "excess_cost": 1100,
+    "economy": 1160,
+    "tolerance": 0.138,
+    "max_excess": 0.32,
+    "energy": 43,
+    "reserve": 0.066
+  }
+}

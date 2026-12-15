@@ -1,0 +1,5 @@
+# Condition-specific responses in the biped
+
+At physics6/steady/768 the runner completed 9 of 12 medleys. In the other three it fell on the Moon twice and on ice once. It had a public warning. Test whether extra features help it handle a different body pose in each world. The additional features are copies of the current 18 body readings that are active on Moon, ice and weak left drive respectively. The current sensor already identifies these worlds. No extra schedule information enters the policy. Preserve the old announcement coefficients at initialization and zero the new columns in both networks.
+
+Test these with relatively small further updates. Include a matched medley continuation without the extra features. Train one common runner for all worlds and an additional run on Earth from the same parent. The four event specialists can have different parents. Each specialist will be tested with and without advance information. Record changes in speed, alternating steps and survival, not just the farthest outcome.

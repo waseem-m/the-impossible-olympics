@@ -1,0 +1,9 @@
+# Change the distribution of starting states
+
+The original policy sometimes learns a useful airborne movement but loses the stride that gets it to the next hurdle. The first 40 cm biped example did not reproduce across ten additional initial states. Long stretches of flat running dominate the sampled decisions. Test whether allocating more training to approaches helps.
+
+- Take intact MuJoCo integration states just as the first bar becomes visible (within 3.6 m). Generate them with the frozen earlier biped on 256 independent training starts from the training key range. Record failures separately. Verify each retained start for ten more decisions by restoring a second simulation. No jumps, commands, returns or value predictions are supplied as learning targets. Record the simulation cost separately.
+- Sample some resets from this initial-state distribution. Resample obstacle heights independently, with real collidable geometry. The policy sees the true clock and acts from the first observation. Other resets use the original full course. Evaluation always starts at the blocks.
+- Test an observation copy of the ordinary body readings and a bias that are zero whenever the obstacle sensor is out of range. In one formulation, treat the old flat-running weights as a fixed function and learn only first-layer coefficients for the additional sensory channels and the Gaussian exploration spreads. The critic remains trainable. This still produces one neural policy mapping observations directly to continuous motor commands. It cannot switch to a second controller. Compare against full-course practice and a fully adjustable policy. Attribute results to the entire training configuration.
+- This is a choice of the state distribution and policy function class. Only trajectories of the current Gaussian PPO policy contribute to PPO gradients. These practice starts are never used in comparison or presentation.
+

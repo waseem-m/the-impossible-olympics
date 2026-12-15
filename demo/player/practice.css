@@ -1,0 +1,15 @@
+#count{font-weight:900;font-size:16px;margin:14px 0 5px;color:var(--gold)}
+#chart{margin:8px 0 3px}
+#chart svg{width:100%;display:block;overflow:visible}
+#legend,#tally>div{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:15px}
+#legend b:first-child,#tally>div+div strong{color:var(--orange)}
+#legend b:nth-child(2){color:var(--fresh)}
+#legend b:last-child,#tally strong{color:var(--ice)}
+#explain{margin-top:9px}
+#tally>div{margin-top:8px}
+#tally strong{font-size:20px}
+.actions button[aria-pressed=true]{color:var(--ink);background:var(--gold)}
+#lens[aria-pressed=true]{border-color:var(--ice);color:var(--ice)}
+#updates{font-size:clamp(19px,1.5vw,26px)}
+@media (max-width:970px){.panel{display:grid;grid-template-columns:1fr}.layout{grid-template-columns:minmax(0,1fr)}#chart{max-width:430px}#legend{max-width:420px}}
+

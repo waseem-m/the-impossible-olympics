@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learning to read a hurdle | The Impossible Olympics</title>
+<link rel="stylesheet" href="player/venue.css">
+<link rel="stylesheet" href="player/practice.css">
+</head>
+<body>
+<main class="wrap">
+<header class="brand"><div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="event">THE IMPOSSIBLE OLYMPICS <span>TRAINING ROOM</span></div>
+<nav><a href="START_HERE.html">Films</a><a href="challenge.html">Call the jump</a><a href="height.html">Height slider</a><a href="scorebook.html">Scorebook</a></nav>
+</header>
+<div class="heading"><div><h1>When did it learn to jump lower?</h1>
+<p>Start with an athlete that can jump. Move the practice slider to let it learn the difference between heights.</p></div>
+<div class="actions"><button id="cat" aria-pressed="true">Cat</button><button id="walk" aria-pressed="false">Biped</button></div></div>
+<div class="layout">
+<section class="cinema">
+<div class="experiment" role="group" aria-label="Choose the paired race">
+<button id="physical" aria-pressed="true">40 vs 12 cm</button>
+<button id="middle" aria-pressed="false">26 vs 12 cm</button>
+<button id="sensor" aria-pressed="false">Same 40 cm, false reading</button>
+</div>
+<svg id="track" class="track" viewBox="0 0 1500 760" role="img" aria-label="Two simultaneous first hurdle approaches, start 81001"></svg>
+<div class="transport">
+<button class="accent" id="play">Play</button><button id="again">Reset</button>
+<input id="time" type="range" min="0" max="250" step="1" aria-label="Replay position">
+<button id="cross">At bar</button><button id="collision" hidden>First hit</button>
+<button id="lens" aria-pressed="false">Foot camera</button>
+<select id="rate" aria-label="Speed"><option value=".25">¼ speed</option><option value=".5">½ speed</option><option value="1">Real time</option></select></div>
+<p class="teaser" id="clip"></p>
+</section>
+<aside class="panel">
+<div class="read"><label for="practice">Practice</label><output id="updates" for="practice">0 updates</output></div>
+<input id="practice" type="range" min="0" max="10" step="1" value="0" aria-label="Practice checkpoint">
+<div class="presets"><button id="first">Start</button><button id="prev" aria-label="Previous checkpoint">−</button><button id="more" aria-label="Next checkpoint">+</button><button id="last">Final</button></div>
+<p class="subline" id="count"></p>
+<p class="notice">Moving this slider keeps the race clock fixed. Blue and orange are copies of the same policy.</p>
+<div class="separate">
+<h2>On 24 other starts</h2>
+<p>Mean peak floor gap at a marker with no collision. Change the reading on the same approach.</p>
+<div id="chart" role="img" aria-label="Peak floor gaps at three indicated heights"></div>
+<div id="legend"><b>12 cm</b><b>26 cm</b><b>40 cm</b></div>
+<p class="subline" id="explain"></p>
+</div><div class="separate">
+<h2>Now add a real 40 cm bar</h2><div id="tally" aria-live="polite"></div>
+</div></aside>
+</div>
+<div class="study">
+<div class="heading"><div><h2>The high jump was already there</h2>
+<p>Watch what happens to the smaller jumps as practice accumulates.</p></div>
+<a href="height.html">Try 33 physical heights ↗</a></div>
+<div class="explain"><p>The athlete begins this practice with the same command for every height reading in a given pose. A new set of inputs measures the difference from 40 cm. The weights on those inputs start at zero. PPO learns them from real attempts at mixed heights. It also learns how much action noise to sample.</p>
+<p>At 40 cm the new inputs remain zero. We deliberately held the older policy weights fixed. The high jump is protected by design. What the controller learns to change, how much, and whether that helps it clear a bar are open questions.</p>
+<p>The video shows the standard start 81001. The chart and counts instead use 24 fixed development starts. Each checkpoint is evaluated with its mean action and no noise. The two runs here were chosen during exploration. See the scorebook for the separately selected competitors.</p></div>
+<p id="source" class="source"></p>
+</div>
+</main>
+<script src="player/joints.js"></script>
+<script src="player/updates.js"></script>
+<script src="player/practice.js"></script>
+</body>
+</html>
+

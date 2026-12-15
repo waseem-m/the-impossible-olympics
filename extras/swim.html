@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which point wins? • The Impossible Olympics</title>
+<link rel="stylesheet" href="player/venue.css">
+<link rel="stylesheet" href="player/basin.css">
+</head>
+<body>
+<main class="wrap swim">
+<header class="brand">
+<div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="event">THE IMPOSSIBLE OLYMPICS <span>THE POOL</span></div>
+<nav><a href="START_HERE.html#race-pool">Full race</a><a href="challenge.html">Call the jump</a><a href="scorebook.html">Scorebook</a><a href="START_HERE.html">Cinema</a></nav>
+</header>
+<div class="heading">
+<div><h1>Which point wins the race?</h1>
+<p>Pause at one second. Switch the measuring point. Does the early leader change?</p></div>
+<div class="actions"><label for="seed">Training pair</label><select id="seed" aria-label="Training seed"></select></div>
+</div>
+<div class="layout">
+<section class="cinema" id="cinema">
+<svg role="img" aria-label="Two genuine swimming trajectories" viewBox="0 0 1500 910" id="pool" class="track"></svg>
+<div class="transport">
+<button type="button" class="accent" id="play">Play</button>
+<input type="range" id="seek" min="0" max="1000" step="1" value="0" aria-label="Replay position">
+<button type="button" id="one">1 s</button>
+<button type="button" id="finish">Finish</button>
+<select id="speed" aria-label="Replay speed"><option value=".25">¼ speed</option><option value=".5">½ speed</option><option value="1" selected>Real time</option><option value="2">2× speed</option></select>
+<button id="big" type="button" aria-label="Full screen" title="Full screen (F)">⛶</button>
+</div>
+<div class="teaser" id="status">Open the complete local folder to load this replay.</div>
+</section>
+<aside class="panel">
+<h2>Two kinds of change</h2>
+<section class="block">
+<h3>1 &nbsp; Choose trained policies</h3>
+<p>Each pair starts with identical weights. Orange learned to move the white ring. Blue learned to move the gold cross.</p>
+<div class="read"><label for="learn">Training discount</label>
+<select id="learn"><option value=".99">γ = 0.99</option><option value="1">γ = 1</option></select></div>
+</section>
+<section class="block">
+<h3>2 &nbsp; Rescore the same swim</h3>
+<p>These controls change the numbers while keeping both trajectories intact.</p>
+<div class="selector" role="group" aria-label="Point to score"><button id="body" aria-pressed="false">Body</button><button id="root" aria-pressed="true">Root</button></div>
+<select id="measure" aria-label="Score from the recording">
+<option value="distance">Forward distance</option>
+<option value=".99">Return × Δt, γ = 0.99</option>
+<option value="1">Return × Δt, γ = 1</option></select>
+<p id="unit"></p>
+</section>
+<section class="block" id="ruling" aria-live="polite">
+<h3>20-second race</h3><p id="result">Try both measurements. The official race always uses whole-body metres.</p>
+</section>
+</aside>
+</div>
+<section class="underwater">
+<div><h2>The moving target</h2><p>The <b>root</b> is the origin of the front link’s reference frame. It sits half a metre behind that link’s rear joint. The links can fold away from this point. The <b>body</b> marker follows the centre of mass. Both start at zero distance in the chart.</p></div>
+<div><h2>Why it matters in RL</h2><p>The reward is forward velocity minus a small cost for the two motor commands. Discounting by 0.99 every 40 ms gives the final step under 1% of the first step’s weight. Even so, a policy can fall short on the very objective it learned.</p></div>
+<div><h2>One filmed start</h2><p>This exhibition uses start 81001 and the last update of each matched training pair. See the <a href="results/checks/discount/pairs.csv">five-seed comparison</a> and <a href="design/DISCOUNT.md">calculation</a> for the other starts. A swimmer has three simulated links and two motors.</p>
+<p id="sources"></p></div>
+</section>
+<footer>Separate development exhibition · 50 Hz playback from MuJoCo · Score updates every 40 ms · Space to play · ← → for a frame · F for full screen</footer>
+<noscript>Open the freestyle film in the films folder for playback without JavaScript.</noscript>
+</main>
+<script src="player/pool/tapes.js"></script>
+<script src="player/joints.js"></script>
+<script src="player/lanes.js"></script>
+<script src="player/basin.js"></script>
+</body>
+</html>

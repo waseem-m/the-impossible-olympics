@@ -1,0 +1,62 @@
+{
+  "physics2/new": {
+    "task": "physics",
+    "seed": 11611,
+    "lr": 0.0003,
+    "rounds": 2048,
+    "interval": 128,
+    "early": true,
+    "survival": 2,
+    "fall": 6,
+    "upright": 2,
+    "enrich": true,
+    "lam": 0.95,
+    "gain": 1
+  },
+  "physics2/context": {
+    "task": "physics",
+    "seed": 11611,
+    "lr": 0.00018,
+    "rounds": 2048,
+    "interval": 128,
+    "early": true,
+    "survival": 2,
+    "fall": 6,
+    "upright": 2,
+    "enrich": true,
+    "lam": 0.95,
+    "gain": 1,
+    "init": "Walker",
+    "std": 0.24
+  },
+  "physics2/plain": {
+    "task": "physics",
+    "seed": 11612,
+    "lr": 0.0003,
+    "rounds": 2048,
+    "interval": 128,
+    "early": true,
+    "survival": 2,
+    "fall": 6,
+    "upright": 2,
+    "enrich": false,
+    "lam": 0.95,
+    "gain": 1
+  },
+  "physics2/balance": {
+    "task": "physics",
+    "seed": 11611,
+    "lr": 0.00022,
+    "rounds": 2048,
+    "interval": 128,
+    "early": true,
+    "survival": 4,
+    "fall": 6,
+    "upright": 2,
+    "enrich": false,
+    "lam": 0.95,
+    "gain": 1,
+    "init": "Walker",
+    "std": 0.36
+  }
+}

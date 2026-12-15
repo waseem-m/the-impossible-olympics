@@ -1,0 +1,24 @@
+# Allow byte-for-byte checks against the source release on every platform.
+* -text
+*.md diff
+*.py diff
+*.js diff
+*.css diff
+*.html diff
+*.csv diff
+*.json diff
+*.pt binary
+*.npz binary
+*.ttf binary
+*.png binary
+*.jpg binary
+*.pdf binary
+**/vendor/** linguist-vendored
+**/player/lab/*.js linguist-generated
+**/player/practice/** linguist-generated
+**/classroom/facts.js linguist-generated
+**/classroom/fonts.css linguist-generated
+**/player/pool/tapes.js linguist-generated
+**/player/updates.js linguist-generated
+**/player/means.js linguist-generated
+**/player/grid-data.js linguist-generated

@@ -1,0 +1,23 @@
+{
+  "rounds": [
+    0,
+    384,
+    832
+  ],
+  "chosen": {
+    "round": 832,
+    "steps": 1703936,
+    "completed": 10,
+    "median_m": 53.43033545215114,
+    "median_s": 20.0,
+    "long_finishes": 28
+  },
+  "final": {
+    "round": 1536,
+    "steps": 3145728,
+    "completed": 1,
+    "median_m": 9.225107440622054,
+    "median_s": 3.7640000000000002,
+    "long_finishes": null
+  }
+}

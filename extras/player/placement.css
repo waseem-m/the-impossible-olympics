@@ -1,0 +1,56 @@
+.pickers{flex-wrap:wrap;gap:10px}
+#run-picker select{margin-left:6px}
+#load-note{background:var(--ink);padding:10px 16px;border-left:4px solid var(--gold);margin-bottom:15px}
+#work-area[inert]{opacity:.6}
+#positions .key{display:flex;gap:16px}
+.map-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(335px,28vw,430px);gap:20px;margin:18px 0}
+.map-grid article{padding:20px 22px}
+.map-grid p{font-size:15px}
+.pan-map{overflow:auto;padding:4px;margin:12px -4px 4px}
+#move-map{display:grid;min-width:665px;grid-template-columns:46px repeat(33,minmax(0,1fr));column-gap:2px;row-gap:4px;align-items:center}
+#move-map button{border:0;color:var(--ink);position:relative;display:grid;grid-template-rows:1fr 1fr;gap:2px;border-radius:3px;min-width:0;min-height:29px;height:clamp(29px,2.15vw,36px);padding:0;background:transparent}
+#move-map button span{background:#7391af;border-radius:2px}
+#move-map button .made{background:var(--fresh)}
+#move-map button .touch{background:#f58b61;background-image:linear-gradient(132deg,transparent 45%,#a24732 46%,#a24732 54%,transparent 55%)}
+#move-map .cm-label,#move-map .x-label{font-size:13px;color:#adc9de;text-align:center;font-weight:700}
+#move-map .x-label{text-align:left}
+#move-map span.current{color:var(--gold);font-weight:900}
+#move-map button[aria-pressed=true],#move-map button:focus-visible,#move-map button:hover{outline:3px solid white;outline-offset:0;z-index:1;box-shadow:0 0 0 5px #102841}
+#move-map button:focus-visible{outline-color:var(--gold)}
+#map-reading{color:var(--gold);font-weight:700;min-height:42px;line-height:1.35}
+#position-counts table{margin-top:14px;width:100%;border-collapse:collapse;color:#fff;text-align:center;font-weight:700;font-size:15px}
+#position-counts th,#position-counts td{padding:7px 3px;font-variant-numeric:tabular-nums}
+#position-counts thead{color:var(--ice)}
+#position-counts thead th:last-child{color:var(--orange)}
+#position-counts tbody th{color:var(--sky);text-align:left}
+#position-counts tbody tr{border-top:2px solid var(--board)}
+#position-counts tbody tr.current{outline:2px solid var(--gold)}
+#position-counts td{width:18%}
+@media(max-width:1130px){.map-grid{grid-template-columns:1fr}.map-grid article{padding:16px}.map-grid #position-counts{max-width:660px}}
+@media(max-width:640px){.pickers select{padding:8px;max-width:73vw}.map-grid article{padding:14px 12px}.map-grid p{font-size:14px}#position-counts th,#position-counts td{padding:6px 1px;font-size:14px}}
+
+.command{margin:18px 0 12px;border:1px solid #395576;border-radius:10px;background:#0d2241;color:#d3e2f7}
+.command summary{padding:15px 20px;cursor:pointer;font-size:18px;font-weight:900;color:var(--ice)}
+.command-content{border-top:1px solid var(--edge);padding:6px 20px 18px}
+.command-content h2{color:white}
+.command-content p{margin-top:6px;font-size:15px}
+.command-content .heading{margin:14px 0 12px}
+.command .read-command{font-weight:900;color:#fff3bf;font-size:16px;margin:12px 0}
+.command-scroll{overflow:auto;margin-top:14px}
+.command table{table-layout:fixed;min-width:785px;width:100%;border-collapse:collapse;font-size:16px;text-align:right;font-variant-numeric:tabular-nums}
+.command thead th{font-size:15px;color:white;background:#0a1a31;border-radius:0}
+.command th,.command td{padding:8px 12px;border-bottom:1px solid var(--edge)}
+.command th:first-child{width:16%;text-align:left;color:white}
+.command th:nth-child(5){width:24%;text-align:center}
+.command-choose,.dials{display:flex;align-items:center;gap:12px;font-weight:900}
+.command-choose{margin-bottom:8px;flex-wrap:wrap}
+.dials{margin-bottom:10px}
+.dials input{max-width:460px;flex:1}
+.dials output,.dials label,.command .ice{color:var(--ice);font-weight:900}
+.dials span,.command .orange{color:var(--orange);font-weight:900}
+.signal{position:relative;width:100%;height:9px;margin:2px auto;background:#263e5a}
+.signal:after{content:"";position:absolute;left:50%;top:0;height:100%;border-left:1px solid white}
+.signal span{position:absolute;bottom:0;height:100%;min-width:1px;background:var(--ice)}
+.signal.amber span{background:var(--orange)}
+@media(max-width:720px){.command-content,.command summary{padding:12px}.dials{font-size:15px;flex-wrap:wrap}.command-content h2{font-size:21px}}
+

@@ -1,0 +1,16 @@
+*.pyc
+__pycache__/
+.mpl/
+.venv/
+/logs/
+/results/
+/films/
+/figures/
+/release/
+/selections/
+*.zip
+*.mp4
+*.bundle
+
+/.report-deps/
+/tmp/

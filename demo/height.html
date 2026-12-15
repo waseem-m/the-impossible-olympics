@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Height Test | The Impossible Olympics</title>
+<link rel="stylesheet" href="player/venue.css">
+<link rel="stylesheet" href="player/placement.css">
+</head>
+<body>
+<main class="wrap">
+<header class="brand"><div class="stripes"><i></i><i></i><i></i></div>
+<div class="event">THE IMPOSSIBLE OLYMPICS <span>FIELD LAB</span></div>
+<nav><a href="index.html">Field lab</a><a href="practice-quiz.html">Call the jump</a><a href="progress.html">Training room</a><a href="#guide">How it works</a></nav></header>
+<div class="heading"><div><h1>Can a runner read the bar?</h1>
+<p id="question">One policy, two real hurdles. How much higher does the blue runner jump?</p></div>
+<div class="actions pickers"><label for="start">Replay</label><select id="start">
+<option value="cat-gauge-81001">Cat  ·  Height practice</option>
+<option value="walk-slope-81001">Biped  ·  Height practice</option>
+</select><div id="run-picker" hidden><label for="runup">Run-up</label> <select id="runup" aria-describedby="load-note"></select></div></div></div>
+<div id="load-note" role="status" hidden></div>
+<div class="layout" id="work-area">
+<section class="cinema">
+<div class="experiment" role="group" aria-label="Choose the comparison">
+<button id="physical" aria-pressed="true">1 &nbsp; Different heights</button>
+<button id="sensor" aria-pressed="false">2 &nbsp; Same height, false reading</button>
+</div>
+<svg class="track" id="track" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 760" role="img" aria-label="Two simultaneous replays. Blue reads the true height and orange always reads twelve centimetres."></svg>
+<div class="transport">
+<button class="accent" id="play">Play</button><button id="again" title="Go back to the approach">Reset</button>
+<input type="range" min="0" max="180" value="0" step="1" id="time" aria-label="Replay position">
+<button id="cross" title="Go to the blue runner’s first crossing">At bar</button>
+<button id="impact" title="Inspect the first recorded collision in either lane" hidden>First hit</button>
+<button id="lens" aria-pressed="false">Foot camera</button>
+<select id="rate" aria-label="Playback speed"><option value=".25">¼ speed</option><option value=".5">½ speed</option><option value="1">Real time</option></select>
+</div>
+<div class="teaser" id="caption"></div>
+</section>
+<aside class="panel">
+<div class="read"><label id="which" for="height">Blue hurdle</label><output id="reading" for="height">40 cm</output></div>
+<input type="range" id="height" min="10" max="42" step="1" value="40">
+<div class="presets"><button data-cm="12">12 cm</button><button data-cm="26">26 cm</button><button data-cm="32">32 cm</button><button data-cm="40">40 cm</button></div>
+<button id="pin" title="Keep the same instant while changing the height or comparison" aria-pressed="false">Pin clock</button> <span id="pin-text" aria-live="polite">Jump to each crossing</span>
+<div class="score" aria-live="polite" id="score"></div>
+<div class="notice">Peak gap measures the lowest body point above the ground within 1 m of the bar. It is shown only for verified jumps.</div>
+<div class="separate">
+<h2>Try every height</h2><p id="legend">Each column is one centimetre. The lower lane runs at 12 cm.</p>
+<div class="duels" id="verdict"></div>
+<div class="key"><span class="ok">Jump</span><span class="hit">Contact</span><span class="neutral">Other</span></div>
+</div>
+</aside>
+</div>
+<details class="command" id="command" hidden>
+<summary>Inside the policy &nbsp; / &nbsp; Which motors change at the first reading?</summary>
+<section class="command-content">
+<div class="heading"><div><h2>One pose, two height readings</h2>
+<p id="command-time"></p></div><button id="watch-command">Show this instant ↑</button></div>
+<div class="dials"><label for="command-height">Blue</label><input type="range" id="command-height" min="10" max="42" step="1" value="40">
+<output for="command-height" id="cm-value"></output><span>Orange reads 12 cm</span></div>
+<div class="command-choose">
+<button id="greedy" class="accent">Recorded commands</button>
+<button id="sample">Draw a training example</button>
+<span aria-live="polite" id="draw-number"></span></div>
+<p id="which-input"></p>
+<div class="command-scroll"><table aria-label="The six policy outputs and motor limits">
+<thead><tr><th>Joint</th><th>Spread σ</th><th class="ice" id="raw-blue">Blue mean</th><th class="orange" id="raw-orange">Orange mean</th><th>−1 &nbsp; &nbsp; &nbsp; Command &nbsp; &nbsp; &nbsp; +1</th><th class="ice">Blue</th><th class="orange">Orange</th></tr></thead>
+<tbody id="command-table"></tbody></table></div>
+<p class="read-command" id="command-result" aria-live="polite"></p>
+<p>The Gaussian policy has a mean for each measurement and a learned spread for each motor. During practice, a fresh sample drives each decision. During the replay the athlete uses the mean. In both cases the simulator limits each command to the interval from −1 to +1. A motor can receive identical commands for two different network outputs.</p>
+<p>Draw a sample to try the two means with the same six random numbers. This calculation uses the saved spreads. It leaves the race and all jump scores unchanged. Values are normalized commands before the model’s joint gearing. <a href="../extras/design/FIRST_COMMAND.md">Method</a></p>
+</section></details>
+<section class="study" id="grid" hidden>
+<div class="heading"><div><h2>Does the effect repeat across 24 starts?</h2>
+<p id="grid-source"></p></div>
+<div class="actions"><label for="policy">Tested policy</label><select id="policy"></select></div></div>
+<div class="sweep-cursor"><label for="probe-height">Choose a height</label>
+<input id="probe-height" type="range" min="10" max="42" step="1" value="40">
+<output id="grid-cm" for="probe-height">40 cm</output></div>
+<div class="plots">
+<article>
+<h3>1 &nbsp; Does it lift higher?</h3>
+<p>The hurdle is a marker. It cannot push the body upward. The sensor still reports its height.</p>
+<svg id="shape" viewBox="0 0 648 310" role="img" aria-label="Mean peak floor gap in centimetres versus sensor reading"></svg>
+<div class="code"><span class="blue">Mean gap in cm</span><span>Dashed line at 12 cm reading</span></div>
+<div id="lift-reading" class="data"></div><p id="lift-detail"></p>
+</article>
+<article>
+<h3>2 &nbsp; Does that help?</h3>
+<p>A solid hurdle is back in both lanes. Only the reading changes between the two trials at each height.</p>
+<svg id="success" viewBox="0 0 648 310" role="img" aria-label="Verified jump percentage at each solid hurdle with the true reading or a fixed twelve centimetre reading"></svg>
+<div class="code"><span class="blue">True reading</span><span class="red">Fixed 12 cm reading</span></div>
+<div id="actual-reading" class="data"></div><p id="actual-detail"></p>
+</article>
+</div>
+<p class="tiny">These first-hurdle trials use different starts from the films. Select a point or use the slider. Peak gap is measured within one metre of the marker, with zero for an unreached window. Shading spans one standard error (SE) across starts. The same policy runs at all heights. The 33 points share starts and are correlated.</p>
+</section>
+<details id="guide">
+<summary>What is changing?</summary>
+<div class="explain">
+<p>The same trained policy drives both copies. They start in identical physical states and see the same distance to a solid, 11 cm deep hurdle. The height reading appears at the first decision within 3.6 m. In the first test, both copies see the true height of their own hurdle. The lower hurdle stays at 12 cm. In the second, both hurdles have the chosen height but the lower copy always reads 12 cm. Select 12 cm in either experiment and every recorded state matches.</p>
+<p>Try 12 cm and then 40 cm. Select <b>Foot camera</b> to see the simulated shapes near the floor on a 10 cm grid. Hats and other costume parts are decorative. Positions in this view are rounded to a millimetre. Press <b>At bar</b> to compare the body positions at the same instant. If a runner hits the hurdle, <b>First hit</b> opens the foot camera at the nearest recorded frame. The contact label comes from the simulator at full resolution. A different motor command before first contact is evidence of a response to the sensor. A better score is a separate result. A high jump can also be a bad choice. <b>Pin clock</b> keeps the same instant while you change the height, up to the end of the shorter replay window. The first reading is 0.12 s after the clip begins.</p>
+<p>Only a clean full-body passage, at least 80 ms in flight through the first torso crossing and a stable foot landing count as a verified jump. A momentary bounce off a bar receives no credit. The jump labels use the full race, even though the viewer shows just the approach and landing.</p>
+<p>This page loads previously simulated trajectories for all 33 heights. Each pose comes from a MuJoCo integration step, sampled at 100 Hz. No learning, simulation or network connection is required during playback. Both examples use start 81001. These replays do not measure the training success rate.</p>
+</div>
+<p id="source" class="source"></p>
+</details>
+<footer>Development exhibition · 20 second policies · Press Space to play or pause · Use the arrow keys on the height slider to move by 1 cm.</footer>
+<noscript>Enable local JavaScript to play the interactive recordings.</noscript>
+</main>
+<script src="player/lab/walk-slope-81001.js"></script>
+<script src="player/lab/cat-gauge-81001.js"></script>
+<script src="player/means.js"></script>
+<script src="player/first-command.js"></script>
+<script src="player/joints.js"></script>
+<script src="player/grid-data.js"></script>
+<script src="player/grid.js"></script>
+<script src="player/height.js"></script>
+</body>
+</html>

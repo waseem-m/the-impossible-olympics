@@ -1,0 +1,7 @@
+# Which motor sees the difference?
+
+At the first real decision with the height sensor active, the two bodies have exactly matched positions, velocities and histories. Inspect a selected display policy from the offline examples. Compare its diagonal Gaussian means for all 33 height readings. Clip each command at ±1. The action density used in training is defined on the raw sample. The deterministic competition sends clipped means. Distinguish a changed raw output, a changed delivered command, a changed body movement and a verified jump.
+
+Replay the common physical prefix from reset with the real first bar placement. Verify each stored state-prefix hash at the first reading. Recompute the six pre-clipping outputs from the two tanh layers and compare their clipped values to the recorded-policy inference routine. On one actual high-bar step per recording check the MuJoCo commands. Joint names and ordering come from the model's actuators.
+
+Provide a separate, explicitly labelled draw calculator. Freeze the final standard deviations, use a bank of shared six-component standard Gaussian variates with a public seed, add the scaled variates to the two policy means, then clip. The two readings use the identical noise vector in this illustration. Training used fresh stochastic samples and sometimes different standard deviations. No sampled command in this calculator runs a simulation or changes a film. All motion in the replay still comes from the actual evaluation controller. No samples become training data or selection criteria.

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seven hurdles | The Impossible Olympics</title>
+<link rel="stylesheet" href="player/venue.css">
+<link rel="stylesheet" href="player/courses.css">
+</head>
+<body>
+<main class="wrap route">
+<header class="brand">
+<div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="event">THE IMPOSSIBLE OLYMPICS <span>SEVEN HURDLES</span></div>
+<nav><a href="index.html">Field lab</a><a href="height.html">Height slider</a><a href="practice-quiz.html">Call the jump</a><a href="practice-late.html">The late call</a></nav>
+</header>
+<div class="heading">
+<div><h1>One run, seven decisions</h1>
+<p id="kind">Both copies share a course. Can the height reading change a race?</p></div>
+<div class="actions">
+<label>Body<select id="body"><option value="cat">Cat</option><option value="walk">Biped</option></select></label>
+<label>Course<select id="level"><option value="high">High · 30–42 cm</option><option value="varied">Mixed · 10–42 cm</option></select></label>
+<label>Start<select id="heat"></select></label>
+<button id="draw" title="Draw another recorded start">Draw</button></div></div>
+<div class="race-panel">
+<section class="cinema" id="screen">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="track" id="race" viewBox="0 0 1600 900" role="img" aria-label="Complete replay with two independent copies of the course"></svg>
+<div class="transport">
+<button class="accent" id="play">Play</button>
+<input id="seek" type="range" step="1" min="0" max="1000" value="0" aria-label="Replay position">
+<button id="back" title="Return to the start">Reset</button>
+<select id="speed" aria-label="Playback speed"><option value=".125">⅛ speed</option><option value=".25">¼ speed</option><option value=".5">½ speed</option><option value="1" selected>Real time</option></select>
+<select id="camera" aria-label="Camera"><option value="race">Full race</option><option value="blue">Follow blue</option><option value="orange">Follow orange</option><option value="solo0">Blue solo</option><option value="solo1">Orange solo</option></select>
+<button id="big" aria-label="Full screen" title="Full screen (F)">⛶</button>
+</div>
+<div class="teaser" id="status" role="status">Opening the recording…</div>
+</section>
+<aside class="panel">
+<label class="picker blue">Blue · True readings<select id="runner">
+<option value="race">Race specialist</option><option value="teach">Height specialist</option>
+</select></label>
+<label class="picker orange">Orange · Compare with<select id="other">
+<option value="Tall">Same runner · Always 40</option>
+<option value="Fixed">Same runner · Always 26</option>
+<option value="LowCue">Same runner · Always 12</option>
+<option value="other">Other finalist · True</option>
+</select></label>
+<div class="read"><h2>Inspect a jump</h2><button id="reveal" aria-pressed="false">Results</button></div>
+<p id="help">Choose a lane at any hurdle for the slow-motion approach.</p>
+<div class="course-grid" id="jumps"></div>
+<button id="duel">Return to full race</button>
+</aside>
+</div>
+<section class="notes">
+<div><h2>How to watch</h2><p>Play the full race, then choose a hurdle to follow just one athlete. Use the camera menu to see both at the same instant. Press 1–7 for blue, hold Shift for orange. Space pauses and ← → step a frame.</p></div>
+<div><h2>What the colours mean</h2><p>Gold marks an untouched hurdle. Red means a collision. A verified jump turns the marker green after a clean passage, flight and stable landing. Scores can take a moment to update.</p></div>
+<div><h2>Source</h2><p id="weights"></p><p id="origin"></p></div>
+</section>
+<footer><a href="results/checks/courses_preview/records.csv">Trial records</a> · <a href="../extras/design/WORK.md">Sensor comparison</a> · Separate development exhibition · All poses from MuJoCo</footer>
+<noscript>Enable JavaScript to see the recordings. Video alternatives are available in the films folder.</noscript>
+</main>
+<script src="player/practice/courses/index.js"></script>
+<script src="player/joints.js"></script>
+<script src="player/seven.js"></script>
+<script src="player/courses.js"></script>
+</body>
+</html>

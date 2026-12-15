@@ -1,0 +1,436 @@
+{
+  "budget/slope": {
+    "task": "walk",
+    "init": "results/timing/margin/640.pt",
+    "seed": 12431,
+    "high": true,
+    "lr": 0.00044,
+    "floor": 0.000035,
+    "std": 0.102,
+    "rounds": 1024,
+    "interval": 128,
+    "streams": 8,
+    "epochs": 6,
+    "gamma": 0.996,
+    "lam": 0.985,
+    "tallies": true,
+    "gain": 1.5,
+    "bonus": 350,
+    "beyond": 300,
+    "hit": 205,
+    "fall": 60,
+    "upright": 1.25,
+    "survival": 0.8,
+    "factor": 0.034,
+    "value_scale": 0.6,
+    "timing": true,
+    "through": 1850,
+    "ascent": 0,
+    "precision_weight": 1,
+    "bars_cm": [
+      10,
+      42
+    ],
+    "compact": false,
+    "height": "varied",
+    "restart": true,
+    "height_reference": 0.4,
+    "fixed_reference": true,
+    "fast_away": true,
+    "starts": "results/starts/landing",
+    "fraction": 0.9,
+    "bands_cm": [
+      [
+        10,
+        14
+      ],
+      [
+        10,
+        18
+      ],
+      [
+        15,
+        25
+      ],
+      [
+        20,
+        33
+      ],
+      [
+        32,
+        42
+      ]
+    ],
+    "economy": 1800,
+    "tolerance": 0.075,
+    "margin": 0.075,
+    "excess_cost": 4500,
+    "max_excess": 0.35,
+    "restart_stride": 100,
+    "height_basis": 0.26,
+    "one_gate": 0.55,
+    "energy": 106,
+    "reserve": 0.028
+  },
+  "budget/calm": {
+    "task": "walk",
+    "init": "results/timing/margin/640.pt",
+    "seed": 12432,
+    "high": true,
+    "lr": 0.00025,
+    "floor": 0.000035,
+    "std": 0.066,
+    "rounds": 1024,
+    "interval": 128,
+    "streams": 8,
+    "epochs": 6,
+    "gamma": 0.996,
+    "lam": 0.985,
+    "tallies": true,
+    "gain": 1.5,
+    "bonus": 350,
+    "beyond": 300,
+    "hit": 205,
+    "fall": 60,
+    "upright": 1.25,
+    "survival": 0.8,
+    "factor": 0.034,
+    "value_scale": 0.6,
+    "timing": true,
+    "through": 1850,
+    "ascent": 0,
+    "precision_weight": 1,
+    "bars_cm": [
+      10,
+      42
+    ],
+    "compact": false,
+    "height": "varied",
+    "restart": true,
+    "height_reference": 0.4,
+    "fixed_reference": true,
+    "fast_away": true,
+    "starts": "results/starts/landing",
+    "fraction": 0.9,
+    "bands_cm": [
+      [
+        10,
+        15
+      ],
+      [
+        10,
+        13
+      ],
+      [
+        12,
+        17
+      ],
+      [
+        17,
+        28
+      ],
+      [
+        28,
+        42
+      ]
+    ],
+    "economy": 1800,
+    "tolerance": 0.075,
+    "margin": 0.075,
+    "excess_cost": 4500,
+    "max_excess": 0.35,
+    "restart_stride": 100,
+    "height_basis": 0.12,
+    "one_gate": 0.55,
+    "energy": 165,
+    "reserve": 0.028
+  },
+  "budget/price": {
+    "task": "walk",
+    "init": "results/timing/margin/640.pt",
+    "seed": 12433,
+    "high": true,
+    "lr": 0.00044,
+    "floor": 0.000035,
+    "std": 0.102,
+    "rounds": 1024,
+    "interval": 128,
+    "streams": 8,
+    "epochs": 6,
+    "gamma": 0.996,
+    "lam": 0.985,
+    "tallies": true,
+    "gain": 1.5,
+    "bonus": 350,
+    "beyond": 300,
+    "hit": 205,
+    "fall": 60,
+    "upright": 1.25,
+    "survival": 0.8,
+    "factor": 0.034,
+    "value_scale": 0.6,
+    "timing": true,
+    "through": 1850,
+    "ascent": 0,
+    "precision_weight": 1,
+    "bars_cm": [
+      10,
+      42
+    ],
+    "compact": false,
+    "height": "varied",
+    "restart": true,
+    "height_reference": 0.4,
+    "fixed_reference": true,
+    "fast_away": true,
+    "starts": "results/starts/landing",
+    "fraction": 0.9,
+    "bands_cm": [
+      [
+        10,
+        14
+      ],
+      [
+        10,
+        18
+      ],
+      [
+        15,
+        25
+      ],
+      [
+        20,
+        33
+      ],
+      [
+        32,
+        42
+      ]
+    ],
+    "economy": 1350,
+    "tolerance": 0.075,
+    "margin": 0.085,
+    "excess_cost": 4500,
+    "max_excess": 0.35,
+    "restart_stride": 100,
+    "height_basis": null,
+    "one_gate": 0.55,
+    "energy": 185,
+    "reserve": 0.028
+  },
+  "budget/gratis": {
+    "task": "walk",
+    "init": "results/timing/margin/640.pt",
+    "seed": 12431,
+    "high": true,
+    "lr": 0.00044,
+    "floor": 0.000035,
+    "std": 0.102,
+    "rounds": 1024,
+    "interval": 128,
+    "streams": 8,
+    "epochs": 6,
+    "gamma": 0.996,
+    "lam": 0.985,
+    "tallies": true,
+    "gain": 1.5,
+    "bonus": 350,
+    "beyond": 300,
+    "hit": 205,
+    "fall": 60,
+    "upright": 1.25,
+    "survival": 0.8,
+    "factor": 0.034,
+    "value_scale": 0.6,
+    "timing": true,
+    "through": 1850,
+    "ascent": 0,
+    "precision_weight": 1,
+    "bars_cm": [
+      10,
+      42
+    ],
+    "compact": false,
+    "height": "varied",
+    "restart": true,
+    "height_reference": 0.4,
+    "fixed_reference": true,
+    "fast_away": true,
+    "starts": "results/starts/landing",
+    "fraction": 0.9,
+    "bands_cm": [
+      [
+        10,
+        14
+      ],
+      [
+        10,
+        18
+      ],
+      [
+        15,
+        25
+      ],
+      [
+        20,
+        33
+      ],
+      [
+        32,
+        42
+      ]
+    ],
+    "economy": 1800,
+    "tolerance": 0.075,
+    "margin": 0.075,
+    "excess_cost": 4500,
+    "max_excess": 0.35,
+    "restart_stride": 100,
+    "height_basis": 0.26,
+    "one_gate": 0.55,
+    "energy": 0,
+    "reserve": 0.028
+  },
+  "budget/second": {
+    "task": "walk",
+    "init": "results/timing/margin/640.pt",
+    "seed": 12439,
+    "high": true,
+    "lr": 0.00044,
+    "floor": 0.000035,
+    "std": 0.102,
+    "rounds": 1024,
+    "interval": 128,
+    "streams": 8,
+    "epochs": 6,
+    "gamma": 0.996,
+    "lam": 0.985,
+    "tallies": true,
+    "gain": 1.5,
+    "bonus": 350,
+    "beyond": 300,
+    "hit": 205,
+    "fall": 60,
+    "upright": 1.25,
+    "survival": 0.8,
+    "factor": 0.034,
+    "value_scale": 0.6,
+    "timing": true,
+    "through": 1850,
+    "ascent": 0,
+    "precision_weight": 1,
+    "bars_cm": [
+      10,
+      42
+    ],
+    "compact": false,
+    "height": "varied",
+    "restart": true,
+    "height_reference": 0.4,
+    "fixed_reference": true,
+    "fast_away": true,
+    "starts": "results/starts/landing",
+    "fraction": 0.9,
+    "bands_cm": [
+      [
+        10,
+        14
+      ],
+      [
+        10,
+        18
+      ],
+      [
+        15,
+        25
+      ],
+      [
+        20,
+        33
+      ],
+      [
+        32,
+        42
+      ]
+    ],
+    "economy": 1800,
+    "tolerance": 0.075,
+    "margin": 0.075,
+    "excess_cost": 4500,
+    "max_excess": 0.35,
+    "restart_stride": 100,
+    "height_basis": 0.26,
+    "one_gate": 0.55,
+    "energy": 106,
+    "reserve": 0.028
+  },
+  "budget/tune": {
+    "task": "walk",
+    "init": "results/timing/margin/640.pt",
+    "seed": 12440,
+    "high": true,
+    "lr": 0.000065,
+    "floor": 0.000007,
+    "std": 0.09,
+    "rounds": 1024,
+    "interval": 128,
+    "streams": 8,
+    "epochs": 6,
+    "gamma": 0.996,
+    "lam": 0.985,
+    "tallies": true,
+    "gain": 1.5,
+    "bonus": 350,
+    "beyond": 300,
+    "hit": 205,
+    "fall": 60,
+    "upright": 1.25,
+    "survival": 0.8,
+    "factor": 0.034,
+    "value_scale": 0.6,
+    "timing": true,
+    "through": 1850,
+    "ascent": 0,
+    "precision_weight": 1,
+    "bars_cm": [
+      10,
+      42
+    ],
+    "compact": false,
+    "height": "varied",
+    "restart": true,
+    "height_reference": 0.4,
+    "fixed_reference": false,
+    "fast_away": true,
+    "starts": "results/starts/landing",
+    "fraction": 0.62,
+    "bands_cm": [
+      [
+        10,
+        16
+      ],
+      [
+        15,
+        30
+      ],
+      [
+        27,
+        42
+      ],
+      [
+        35,
+        42
+      ]
+    ],
+    "economy": 1800,
+    "tolerance": 0.075,
+    "margin": 0.075,
+    "excess_cost": 4500,
+    "max_excess": 0.35,
+    "restart_stride": 100,
+    "height_basis": 0.26,
+    "one_gate": 0,
+    "energy": 88,
+    "reserve": 0.028
+  }
+}

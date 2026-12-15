@@ -1,0 +1,10 @@
+# Would we trust the highlights alone?
+
+Each fixed example on 81001 shows a single controller responding to sensor changes. For the short classroom reel use `flying/gauge/384` and `budget/slope/128`. The individual films, slider runs and the choice of these two controllers predate the comparison. They include striking cases and do not establish prevalence.
+
+Check these exact two policies on the first-bar comparison across all 100 fresh starts. Use the label `film`, even if a policy happens to win one of the other roles. Never count the same checkpoint twice as additional training evidence. The extension comparisons remain those in COMPARISON.md. The summary for each film will show how many verified jumps on the actual 40 cm box followed an accurate reading and how many followed a false 12 cm reading. It will also show the mean 40-minus-12 cm response in peak floor gap when that obstacle cannot make contact.
+
+Use the disabled-marker trials at 81001 to compare the two readings on one stretch of ground. Label the marker and the ghosts explicitly. There is no jump verdict on either marker trial. Keep a shared clock when overlaying the two trajectories, and distinguish the timing of any freezes. Report full physical successes separately.
+## A useful counterexample to the second film
+
+An intermediate biped from the order experiment, `order/walkshuffle1/384`, showed an unusually clear graded response on the practice screen. On the same filmed start 81001 it lifted 43, 64 and 86 cm in the vicinity of the first 12, 26 and 40 cm hurdles. In a second playback on three identical **40 cm** boxes, even the lowest jump succeeded. As a result this extra film illustrates a larger change in motion with *no change* in first-bar score on the filmed start. Report its first-bar outcomes under `mixedFilm` on the same 100 fresh starts, separately from the main film, the last checkpoint of the order experiment, and the selected teaching role. Repeated appearances of the same checkpoint do not create independent evidence. The short 90-second reel retains the two original examples.

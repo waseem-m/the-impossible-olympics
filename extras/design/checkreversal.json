@@ -1,0 +1,22 @@
+[
+  [
+    "actual",
+    "walk",
+    "cadence/nearCost/1152"
+  ],
+  [
+    "low",
+    "walk",
+    "low-gauge/cadence/nearCost/1152"
+  ],
+  [
+    "mid",
+    "walk",
+    "fixed-gauge/cadence/nearCost/1152"
+  ],
+  [
+    "high",
+    "walk",
+    "tall-gauge/cadence/nearCost/1152"
+  ]
+]

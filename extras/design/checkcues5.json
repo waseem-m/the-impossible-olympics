@@ -1,0 +1,37 @@
+[
+ [
+  "budget/slope/128",
+  "walk",
+  "budget/slope/128"
+ ],
+ [
+  "budget/calm/128",
+  "walk",
+  "budget/calm/128"
+ ],
+ [
+  "adapt/low/768",
+  "walk",
+  "adapt/low/768"
+ ],
+ [
+  "adapt/low/1024",
+  "walk",
+  "adapt/low/1024"
+ ],
+ [
+  "adapt/uniform/896",
+  "walk",
+  "adapt/uniform/896"
+ ],
+ [
+  "adapt/uniform/1024",
+  "walk",
+  "adapt/uniform/1024"
+ ],
+ [
+  "rotate/heights/128",
+  "walk",
+  "rotate/heights/128"
+ ]
+]

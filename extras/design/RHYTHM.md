@@ -1,0 +1,7 @@
+# Is a good leap just a well-placed stride?
+
+A development check after 128 updates of timing/margin gave verified 40 cm jumps on 5 of the first 10 validation starts. But all three at 9 m missed even at 12 cm. Many of the others cleared every height with similar flight. A mixed-height success can be a stride-length effect. Include results by first-bar position for the two finalists of each morphology.
+
+Use the same visible readings plus the products of local body inputs with measured height. No new information is provided. Try allocating more practice to genuine approaches as in APPROACH.md, using a fresh set of 256 training keys from this new parent. Include both heights near the ends of the range frequently and intermediate heights as well. Provide some reward for carrying forward speed after a clean pass, capped at the first three metres beyond that bar. A bonus per new metre from 0.55 to 3 m only applies after the complete body passes. Stopping, sliding backwards or oscillating cannot repeat a payment.
+
+One pair holds all earlier actor layers fixed except approach-input coefficients in the first layer, with a comparison of accurate height and a constant reading. Another pair lets the whole network learn. A cost for excess height has an approximately linear effect up to 30 cm above the desired margin. Compare with a taller training mix that rewards clearance without a precision goal. The high course never changes. Using true height in a training reward does not mean the comparison policy is told that height during a race.

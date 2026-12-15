@@ -1,0 +1,9 @@
+{
+  "seed": 101,
+  "epoch": 2048,
+  "hashes": {
+    "Blitz": "4f1fa514f97e5194a97400e23dd9b31b3d9a829dab1fba02b71d57dd03a87fbb",
+    "Atlas": "521a604b818fa5e991e9236132f4366073f34b7d5d58dd3542dd55ce63219269",
+    "Jolt": "6ecb0b4794b5b35b5680324156826282b763dfbeb03938a36ea9571f1006167e"
+  }
+}

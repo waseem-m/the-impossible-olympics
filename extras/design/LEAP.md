@@ -1,0 +1,6 @@
+# Does sustained flight help?
+
+Short exercises rewarded the highest point of an approach. Many biped controllers touched the bar with a trailing foot. Test rewarding the integral of floor clearance and body elevation over *new* forward distance. This pays for *staying* above the ground while moving forward. Some trials begin with level sprinting alone, followed by new training on obstacles if a useful jumping gait develops. Raw height is the minimum underneath all capsules. The mass term uses the centre of mass of the biped. A visitor can fall, fail to land or hit the hurdle despite earning reward. The competition metric is unchanged.
+
+Compare action definitions in this exploratory family. The ordinary version has six Gaussian torques. The linked variant learns three torques, each applied to corresponding joints on both legs. A third variant has six commands, three common components and three differences, clipped to the unchanged motor limits after combination. All six motors, joint limits, gravity, contact dynamics and body dimensions are identical across these trials. Shared commands may make hopping easier at the expense of an alternating gait. Show that limitation if successful. This is still continuous Gaussian PPO. The change defines the action space. There is no built-in action for a jump.
+

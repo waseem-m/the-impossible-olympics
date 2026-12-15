@@ -1,0 +1,50 @@
+{
+  "swim1/more": {
+    "task": "pool",
+    "seed": 11011,
+    "lr": 0.0001,
+    "rounds": 640,
+    "interval": 80,
+    "init": "COM"
+  },
+  "swim1/velocity": {
+    "task": "pool",
+    "seed": 11011,
+    "lr": 0.0003,
+    "rounds": 640,
+    "interval": 80
+  },
+  "swim1/root": {
+    "task": "pool",
+    "seed": 11011,
+    "lr": 0.0003,
+    "rounds": 640,
+    "interval": 80,
+    "root": true
+  },
+  "swim1/scale": {
+    "task": "pool",
+    "seed": 11011,
+    "lr": 0.0003,
+    "rounds": 640,
+    "interval": 80,
+    "inputs": "scale"
+  },
+  "swim1/heading": {
+    "task": "pool",
+    "seed": 11011,
+    "lr": 0.0003,
+    "rounds": 640,
+    "interval": 80,
+    "inputs": "angles"
+  },
+  "swim1/lane": {
+    "task": "pool",
+    "seed": 11011,
+    "lr": 0.0003,
+    "rounds": 640,
+    "interval": 80,
+    "inputs": "lane",
+    "drift": 0.07
+  }
+}

@@ -1,0 +1,6 @@
+# High-course reliability
+
+After the first cat validation on 16 starts, the best candidate averaged 4.75 verified jumps on the high course. It jumped at all three heights on the standard film start. Several runners were stranded after the first impact because their practice stopped when they hit the hurdle. Keep those candidates. Test additional practice in which the cat can attempt subsequent hurdles after contact, and a training distribution with more large obstacles. Also test the original restart rule. The demonstration of height dependence can use a different runner from the most reliable high-course specialist. Label both.
+
+In the short first-bar screen the measurement ends 2.4 seconds after the cue. For the final assessment, run to the true stop, keep any later contacts, and adjudicate the first bar using exactly the same rule as full races. For height, take the peak of the minimum capsule-to-floor distance within 1 m on either side of the first bar, through first exit to the right. Report missed approaches separately and the common 2.4 second window as a diagnostic. A missed window contributes zero. The marker experiment uses a disabled first gate only. The three heights in films are genuine raised solid obstacles. Keep the original range-only and flat controls.
+

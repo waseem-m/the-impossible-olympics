@@ -1,0 +1,83 @@
+{
+  "cfg": {
+    "task": "cat",
+    "high": true,
+    "seed": 11422,
+    "init": "Blitz",
+    "lr": 0.00035,
+    "rounds": 1280,
+    "interval": 80,
+    "gamma": 0.99,
+    "lam": 0.95,
+    "tight": 0.15,
+    "gain": 1.6,
+    "std": 0.4,
+    "hit": 2,
+    "bonus": 16,
+    "lift": 14,
+    "launch": 10,
+    "tilt_stop": true,
+    "enrich": false,
+    "height": "varied",
+    "compact": true,
+    "precision": true,
+    "restart": true
+  },
+  "args": {
+    "n_steps": 128,
+    "batch_size": 256,
+    "n_epochs": 8,
+    "gamma": 0.99,
+    "learning_rate": 0.00035,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.0,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "normalize_advantage": false,
+    "use_sde": false,
+    "target_kl": null,
+    "clip_range_vf": null,
+    "device": "cpu",
+    "seed": 11422
+  },
+  "initial": "5725547f589cb1282dd607bb6640c58702b0cbe14ee0e357a356b1c0d3e8ab0d",
+  "net": "ActorCriticPolicy(\n  (features_extractor): FlattenExtractor(\n    (flatten): Flatten(start_dim=1, end_dim=-1)\n  )\n  (pi_features_extractor): FlattenExtractor(\n    (flatten): Flatten(start_dim=1, end_dim=-1)\n  )\n  (vf_features_extractor): FlattenExtractor(\n    (flatten): Flatten(start_dim=1, end_dim=-1)\n  )\n  (mlp_extractor): MlpExtractor(\n    (policy_net): Sequential(\n      (0): Linear(in_features=36, out_features=64, bias=True)\n      (1): Tanh()\n      (2): Linear(in_features=64, out_features=64, bias=True)\n      (3): Tanh()\n    )\n    (value_net): Sequential(\n      (0): Linear(in_features=36, out_features=64, bias=True)\n      (1): Tanh()\n      (2): Linear(in_features=64, out_features=64, bias=True)\n      (3): Tanh()\n    )\n  )\n  (action_net): Linear(in_features=64, out_features=6, bias=True)\n  (value_net): Linear(in_features=64, out_features=1, bias=True)\n)",
+  "optimizer": "Adam (\nParameter Group 0\n    amsgrad: False\n    betas: (0.9, 0.999)\n    capturable: False\n    decoupled_weight_decay: False\n    differentiable: False\n    eps: 1e-05\n    foreach: None\n    fused: None\n    lr: 0.00035\n    maximize: False\n    weight_decay: 0\n)",
+  "source_hashes": {
+    "practice.py": "05df862f980e415a81498d1f1b08d1d0bda5135d43de17317eee980af224bb05",
+    "live/pilots.py": "5daba4967ebe7aac1939194b6719043603bfba87171e434f5f4317a9b34815db",
+    "live/actors.py": "bfe0a4c481e33df4262b3ec628fc602d8c1a9558ef486448c39a948b8523da44",
+    "live/meet.py": "f9250e412444b4396f3e56acfcd6a943a7d3eea2e6f06d76177e722804e3e5b3",
+    "core/arena.py": "62c2e51cfd8f0d200beafa63f0e747f2527daebbb2fadecd45267cc884e5ba3d",
+    "running.py": "fb116200401851585f8926ac13541aead3d2a226e00fe704c32e6f658a1de1e3",
+    "walk.py": "ae1c56332416163069f0b042c7c1067c946da77768d473b73d10daf99fb9a746",
+    "live/models/walker2d.xml": "ac13373c7ac9003a5311c4704b314ed11149b3dd7600bbc02770487300f9ad2d",
+    "vendor/gymnasium/envs/mujoco/assets/half_cheetah.xml": "11797a5d69e8ac955e89ca6fdd3a0087f1c990094fda401ac51420de1b6c5494"
+  },
+  "parent": "4f1fa514f97e5194a97400e23dd9b31b3d9a829dab1fba02b71d57dd03a87fbb",
+  "torch": "2.11.0+cu130",
+  "mujoco": "3.12.0",
+  "sb3": "2.9.2",
+  "numpy": "2.3.1",
+  "gym": "1.3.0",
+  "screen": [
+    [
+      90101,
+      "cat"
+    ],
+    [
+      90102,
+      "cat"
+    ],
+    [
+      90103,
+      "cat"
+    ],
+    [
+      90104,
+      "cat"
+    ]
+  ],
+  "steps": 2621440
+}

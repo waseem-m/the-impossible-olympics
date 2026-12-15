@@ -1,0 +1,139 @@
+{
+  "cfg": {
+    "task": "walk",
+    "init": "results/runup/track/1024.pt",
+    "seed": 12891,
+    "high": true,
+    "wide": true,
+    "lr": 0.000215,
+    "floor": 2.2e-05,
+    "std": 0.078,
+    "rounds": 1280,
+    "interval": 128,
+    "streams": 8,
+    "epochs": 6,
+    "gamma": 0.996,
+    "lam": 0.985,
+    "tallies": true,
+    "gain": 1.5,
+    "bonus": 790,
+    "beyond": 475,
+    "hit": 310,
+    "fall": 95,
+    "upright": 1.4,
+    "survival": 2.25,
+    "factor": 0.037,
+    "value_scale": 0.6,
+    "timing": true,
+    "through": 1350,
+    "ascent": 35,
+    "precision_weight": 0.95,
+    "bars_cm": [
+      10,
+      42
+    ],
+    "compact": false,
+    "fast_away": true,
+    "height": "varied",
+    "restart": true,
+    "restart_stride": 220,
+    "margin": 0.127,
+    "landing": true,
+    "balance": 0.8,
+    "clip": 0.168,
+    "excess_cost": 3150,
+    "economy": 1660,
+    "tolerance": 0.092,
+    "max_excess": 0.35,
+    "energy": 106,
+    "reserve": 0.037,
+    "height_reference": 0.4,
+    "fixed_reference": true,
+    "height_basis": 0.4,
+    "bands_cm": [
+      [
+        10,
+        14
+      ],
+      [
+        10,
+        22
+      ],
+      [
+        15,
+        26
+      ],
+      [
+        17,
+        32
+      ],
+      [
+        25,
+        42
+      ]
+    ],
+    "starts": "results/starts/flight",
+    "fraction": 0.81,
+    "one_gate": 0.76
+  },
+  "args": {
+    "n_steps": 256,
+    "batch_size": 256,
+    "n_epochs": 6,
+    "gamma": 0.996,
+    "learning_rate": 0.000215,
+    "gae_lambda": 0.985,
+    "clip_range": 0.168,
+    "ent_coef": 0.0,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "normalize_advantage": false,
+    "use_sde": false,
+    "target_kl": null,
+    "clip_range_vf": null,
+    "device": "cpu",
+    "seed": 12891
+  },
+  "initial": "389a7bdfda4669036c47b4394d8ae23dc566643b8bcb75d3396630ee1d0976fe",
+  "net": "ActorCriticPolicy(\n  (features_extractor): FlattenExtractor(\n    (flatten): Flatten(start_dim=1, end_dim=-1)\n  )\n  (pi_features_extractor): FlattenExtractor(\n    (flatten): Flatten(start_dim=1, end_dim=-1)\n  )\n  (vf_features_extractor): FlattenExtractor(\n    (flatten): Flatten(start_dim=1, end_dim=-1)\n  )\n  (mlp_extractor): MlpExtractor(\n    (policy_net): Sequential(\n      (0): Linear(in_features=199, out_features=64, bias=True)\n      (1): Tanh()\n      (2): Linear(in_features=64, out_features=64, bias=True)\n      (3): Tanh()\n    )\n    (value_net): Sequential(\n      (0): Linear(in_features=199, out_features=64, bias=True)\n      (1): Tanh()\n      (2): Linear(in_features=64, out_features=64, bias=True)\n      (3): Tanh()\n    )\n  )\n  (action_net): Linear(in_features=64, out_features=6, bias=True)\n  (value_net): Linear(in_features=64, out_features=1, bias=True)\n)",
+  "optimizer": "Adam (\nParameter Group 0\n    amsgrad: False\n    betas: (0.9, 0.999)\n    capturable: False\n    decoupled_weight_decay: False\n    differentiable: False\n    eps: 1e-05\n    foreach: None\n    fused: None\n    lr: 0.000215\n    maximize: False\n    weight_decay: 0\n)",
+  "source_hashes": {
+    "practice.py": "0a621ce59b1740678e74e9a0f2e5a9e55b85f19cfeb7be496beace036941d93e",
+    "live/pilots.py": "5daba4967ebe7aac1939194b6719043603bfba87171e434f5f4317a9b34815db",
+    "live/actors.py": "bfe0a4c481e33df4262b3ec628fc602d8c1a9558ef486448c39a948b8523da44",
+    "live/meet.py": "f9250e412444b4396f3e56acfcd6a943a7d3eea2e6f06d76177e722804e3e5b3",
+    "core/arena.py": "62c2e51cfd8f0d200beafa63f0e747f2527daebbb2fadecd45267cc884e5ba3d",
+    "running.py": "5407e18a6d8d072feddb1afa8930ad554b6995e3df53b29926bd3c5135858453",
+    "walk.py": "3553195d0bfe4d266d963bf7d0698e0cb4ee2147b7bd1b6a71d47fef22566c3e",
+    "live/models/walker2d.xml": "ac13373c7ac9003a5311c4704b314ed11149b3dd7600bbc02770487300f9ad2d",
+    "vendor/gymnasium/envs/mujoco/assets/half_cheetah.xml": "11797a5d69e8ac955e89ca6fdd3a0087f1c990094fda401ac51420de1b6c5494",
+    "approach_states.py": "d3b47aa9df9d9d4f0e1126c9c2db964f141a99b9c916a4969f7f921ca6ed1723",
+    "results/starts/flight/states.npz": "75b72a3ff3a9303f006154ecf5e3ea0d45b39264914e2bd2447e3f95a47b8195",
+    "results/starts/flight/manifest.json": "53616ca6903404ea19cead4150f2fa97f617cbeb484e4e864f3e73ed9921b555"
+  },
+  "parent": "f7f7f40afa99be237f2dfb38b47045e9bbc904476abfe5f21f007af7f8cce7ae",
+  "torch": "2.11.0+cu130",
+  "mujoco": "3.12.0",
+  "sb3": "2.9.2",
+  "numpy": "2.3.1",
+  "gym": "1.3.0",
+  "screen": [
+    [
+      90101,
+      "walk"
+    ],
+    [
+      90102,
+      "walk"
+    ],
+    [
+      90103,
+      "walk"
+    ],
+    [
+      90104,
+      "walk"
+    ]
+  ],
+  "steps": 2621440
+}
