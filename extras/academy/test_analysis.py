@@ -7,6 +7,7 @@ from academy.analysis import (TYPE,ARMS,SKILLS,STATUS,SAFETY,Review,duet,report,
                               sign_p,holm,crossed,retention)
 from academy.examine import menu
 from academy.tables import index,decode
+from academy.book import chart_data
 
 
 def mock(seed,arm,u,t,keys):
@@ -82,6 +83,12 @@ class Analyses(unittest.TestCase):
             self.assertEqual(set(r["change"] for r in bursts),{0.})
             self.assertTrue(all(v["change"]==0 for v in result.earlier()))
             self.assertGreater(len(result.contrasts(histories)),50)
+            data = chart_data(result)
+            self.assertEqual(data["arms"]["ramp"]["qual"],[30,30])
+            self.assertEqual(data["arms"]["ramp"]["heat"][0][-1][-1],24)
+            self.assertEqual(data["arms"]["academy"]["lessons"]["stand"]["unit"],4)
+            self.assertEqual(data["arms"]["revisit"]["lessons"]["stand"]["unit"],3)
+            self.assertFalse(data["arms"]["direct"]["lessons"])
 
 
 if __name__=="__main__":
