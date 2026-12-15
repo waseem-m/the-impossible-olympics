@@ -7,6 +7,7 @@ the HTML links and the seven interactive demonstrations.
 import argparse
 import hashlib
 import csv
+import json
 from pathlib import Path
 import re
 from shutil import copy2
@@ -148,6 +149,63 @@ is in the adjacent evidence.py. No training or competition uses this folder.
 """)
 
 
+def screening(root):
+    from double_bill import OLD, EXPECTED
+    folder = BASE/"tmp/screening"
+    data = json.loads((folder/"screening.json").read_text())
+    assert data["original"] == EXPECTED
+    assert list(data["films"]) == OLD
+    paths = []
+    def deliver(source, target):
+        copy(source, root/"finals"/target)
+        paths.append(root/"finals"/target)
+    deliver(TEMPLATES/"screening.md", "SCREENING.md")
+    deliver(folder/"Presenter.pdf", "classroom/Presenter.pdf")
+    for name, info in data["films"].items():
+        source = folder/(name+".mp4")
+        assert digest(source) == info["copy_sha256"] and source.stat().st_size == info["bytes"]
+        deliver(source, "stadium/video/"+source.name)
+    deliver(folder/"screening.json", "stadium/video/screening.json")
+    for path in sorted((folder/"generated").glob("*/*")):
+        assert path.suffix in (".svg", ".png", ".html", ".csv"), path
+        deliver(path, path.relative_to(folder))
+    return paths
+
+
+def playback(root, decode):
+    home = root/"finals"
+    files = home/"stadium/video"
+    data = json.loads((files/"screening.json").read_text())
+    assert len(data["films"]) == 14
+    clips = root/"demo/films"
+    samples = json.loads((clips/"copies.json").read_text())
+    assert len(samples) in (6,13)
+    assert not set(samples).intersection(data["films"])
+    for key, info in {**data["films"], **samples}.items():
+        film = (clips if key in samples else files)/(key+".mp4")
+        if key in samples:
+            recorded = json.loads(film.with_suffix(".json").read_text())
+            assert info["master_sha256"] == recorded["sha256"] and info["frames"] == recorded["frames"]
+        assert digest(film) == info["copy_sha256"] and film.stat().st_size == info["bytes"]
+        if decode:
+            from screening_copy import media, radio
+            v, sound = media(film)
+            assert v["width"] == data["width"] and v["height"] == data["height"]
+            assert int(v["nb_frames"]) == info["frames"] and float(v["duration"]) == info["seconds"]
+            assert radio(film) == info["audio_sha256"]
+            subprocess.run(["ffmpeg","-v","error","-xerror","-nostdin","-threads","2",
+                            "-i",film,"-f","null","-"],check=True)
+    gallery = home/"generated/figures/index.html"
+    data = Local()
+    data.feed(gallery.read_text())
+    for url in data.refs:
+        if url.startswith("#"):
+            assert url[1:] in data.ids
+        else:
+            assert resource(gallery,url,root).is_file()
+    print("Verified all 14 original chapters,", len(samples), "specialist films and", len(data.refs), "published gallery links.")
+
+
 def build(dest, final):
     assert dest.resolve() not in (BASE, BASE.parent), "Choose a separate source checkout"
     assert (dest/"finals/source.sha256").is_file(), "Extract the running study source first"
@@ -166,6 +224,8 @@ def build(dest, final):
         header += "\n\n"+(BASE/"README.md").read_text().lstrip()
     write(dest/"extras/README.md", header.rstrip()+"\n")
     demo(dest, final)
+    from edition.films import install
+    install(dest/"demo", final)
     fixtures(dest/"extras/tests/fixtures")
     if final:
         copy_tree(BASE/"live/specialists", dest/"extras/live/specialists")
@@ -176,6 +236,8 @@ def build(dest, final):
             if file.suffix in (".csv", ".json", ".md") and file.stat().st_size < 1_800_000:
                 copy(file, dest/"extras/results/analysis"/file.name)
     entries = []
+    for p in screening(dest):
+        entries.append(f"{digest(p)}  {p.relative_to(dest).as_posix()}\n")
     for file in sorted((dest/"finals/live/roster").glob("*")) + [dest/"finals/report/Impossible_Olympics.pdf"]:
         entries.append(f"{digest(file)}  {file.relative_to(dest).as_posix()}\n")
     for child in ("demo", "extras"):
@@ -195,7 +257,7 @@ def build(dest, final):
 def links(root):
     checked = 0
     pages = sorted((root/"demo").glob("*.html"))
-    assert len(pages) == len(PAGES)+1
+    assert len(pages) == len(PAGES)+2
     def check(p, url):
         nonlocal checked
         item = resource(p, url, root)
@@ -220,7 +282,7 @@ def links(root):
     print(f"Verified {checked} local references in {len(pages)} pages and their stylesheets.")
 
 
-def verify(root, node=True):
+def verify(root, node=True, media=False):
     for base, manifest in ((root/"finals", "source.sha256"), (root, "edition.sha256")):
         rows = (base/manifest).read_text().splitlines()
         for row in rows:
@@ -229,10 +291,12 @@ def verify(root, node=True):
             assert p.is_relative_to(base) and digest(p) == key, name
         print(f"Verified {len(rows)} files from {manifest}.")
     links(root)
+    playback(root, media)
     if node:
-        for name in ("quiz", "course", "late", "notice", "basin", "progress", "lab"):
+        subprocess.run(["node",root/"finals/tools/chapters.cjs"],cwd=root/"finals",check=True)
+        for name in ("quiz", "course", "late", "notice", "basin", "progress", "lab", "program"):
             flags = ["--practice"] if name in ("quiz", "course", "late", "notice") else []
-            if name == "lab":
+            if name in ("lab","program"):
                 flags = ["--tour"]
             subprocess.run(["node", root/"extras/tools"/(name+"_check.js"), *flags],
                            cwd=root/"demo", check=True)
@@ -244,6 +308,7 @@ if __name__ == "__main__":
     parser.add_argument("--build", type=Path, help="Separate destination, with main study installed")
     parser.add_argument("--final", action="store_true", help="Include locked specialist roster and results")
     parser.add_argument("--verify", action="store_true")
+    parser.add_argument("--media", action="store_true", help="Decode all screening copies with FFmpeg")
     parser.add_argument("--no-node", action="store_true")
     args = parser.parse_args()
     if not __debug__:
@@ -251,6 +316,6 @@ if __name__ == "__main__":
     if args.build:
         build(args.build.resolve(), args.final)
     if args.verify:
-        verify((args.build or BASE.parent).resolve(), not args.no_node)
+        verify((args.build or BASE.parent).resolve(), not args.no_node, args.media)
     if not (args.build or args.verify):
         parser.print_help()

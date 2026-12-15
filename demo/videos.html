@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Impossible Olympics | Specialist Events</title>
+<link rel="stylesheet" href="player/venue.css">
+<link rel="stylesheet" href="player/program.css">
+</head>
+<body>
+<main class="wrap program">
+<header class="brand">
+<div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="event">THE IMPOSSIBLE OLYMPICS <span>EXTRA EVENTS</span></div>
+<nav><a href="index.html">Field lab</a><a href="swim.html">Swim lab</a>
+<a href="practice-course.html">Full hurdles</a><a href="practice-quiz.html">Call the jump</a>
+<a href="../finals/classroom/index.html">Five-event show</a></nav>
+</header>
+<div class="subheading"><div class="cap" id="section">DEVELOPMENT EXHIBITION</div>
+<div class="keyhelp">Space &nbsp; Play &nbsp; / &nbsp; ← → &nbsp; Switch film &nbsp; / &nbsp; F &nbsp; Full screen</div></div>
+<div class="theater">
+<section class="show">
+<div class="viewport"><video id="film" controls playsinline preload="metadata" aria-label="Selected race">
+The offline films are available as MP4 files in the films folder.</video>
+<button id="begin" aria-label="Play selected film"><span></span></button></div>
+<div class="cue"><div><h1 id="title">Can a runner read the bar?</h1>
+<p class="prompt" id="question">Pick a film or try a height in the interactive experiment.</p>
+</div><button id="next" class="accent">Next film &nbsp;→</button></div>
+<div class="facts">
+<div class="insight"><span id="result-label">Ask the room</span><p id="idea"></p></div>
+<div class="insight" id="answer" hidden><span>Read the evidence</span><p id="result"></p></div>
+<div class="reveal"><button id="reveal" aria-expanded="false" aria-controls="answer">Show result</button>
+<a href="films/race-pool.mp4" id="direct">Open MP4</a><a id="data" href="films/race-pool.json">Data</a></div>
+</div></section>
+<aside aria-label="Choose a film" class="program-list">
+<div class="index-head"><div>Programme</div><span id="index"></span></div>
+<div class="options" id="list"></div>
+<a class="shortcut" href="height.html"><div>Change the height&nbsp; ↗</div><span>33 heights · Two readings</span></a>
+</aside></div>
+<footer>Development exhibition · 720p at 50 fps · Same frames and audio as the originals.
+<a href="films/copies.json">Media checksums</a> · Data links describe the original full-resolution recordings.</footer>
+<noscript>Open the MP4s in the films folder directly.</noscript>
+</main>
+<script src="player/programme.js"></script>
+<script src="player/program.js"></script>
+</body>
+</html>

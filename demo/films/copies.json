@@ -1,0 +1,50 @@
+{
+  "race-pool": {
+    "master_sha256": "c1033e5690002f2088471ffb8eca58003b81161aa8df38d2d3be208ea88f9e95",
+    "copy_sha256": "7120f0f1e007840b8534c14516d65bafe197bed76e94400a14f71053e79a5b36",
+    "audio_sha256": "7098c1324f1e0a37e77e37b7c88038d3bb943cd43a7edd6b527501ba7fa352b3",
+    "frames": 1525,
+    "seconds": 30.5,
+    "bytes": 2622401
+  },
+  "height-gauge-81001": {
+    "master_sha256": "45788df9c712a9334ad17213a537d2e2a71496daca89b56afa12f6b4737f2be1",
+    "copy_sha256": "f1b41b0567f12d238f386e283e839c5c1436f1bb52caf8590bcdb33a43d1673b",
+    "audio_sha256": "e9fa14dcd0c1c6de98d66fbf1b7d55b0f4acdf52fcf9ed1479fb8f471e73eb14",
+    "frames": 1198,
+    "seconds": 23.96,
+    "bytes": 1986882
+  },
+  "height-shuffled-81001": {
+    "master_sha256": "9af97b79c7156ca341bc2f148c151dd08c763ce64785cb9170da014a88e7078a",
+    "copy_sha256": "c2c9b4b67c514b4e032c6dd1a823352c7d5567aa5f81d7a2c2fd2c097a35a1e9",
+    "audio_sha256": "8a615ec7cecdf466e7232fcd99eee4e0f84b0760e55321811fe86de2c3cee099",
+    "frames": 1278,
+    "seconds": 25.56,
+    "bytes": 2044381
+  },
+  "seven": {
+    "master_sha256": "1dc37dd5e9afc758ef943a8cb3218c728f467818f8cfdb50f8107c1e7ead8b2d",
+    "copy_sha256": "e5dc920c1327460f2b5be01dd9300b6c8d4db8088b58643a86d5c1b2b3c2b1a8",
+    "audio_sha256": "1fa844582c145e6c9d51735a04b93d244f1724c4358a29b932735060d6f32f31",
+    "frames": 1534,
+    "seconds": 30.68,
+    "bytes": 4052652
+  },
+  "photo-review": {
+    "master_sha256": "d58d5e8d81ec3d75c7115ced3ea0c785f8c3c7750e5346d5a9af359fd06de01a",
+    "copy_sha256": "7a4d19add24f95fef122f2f5b7500bff97703306c9fa601964c979f6b054161f",
+    "audio_sha256": "1a32793d0a81be94ecec94279bc4bbdf3c9f27ef38395b5ab9993252e0d4b6e8",
+    "frames": 1610,
+    "seconds": 32.2,
+    "bytes": 2423765
+  },
+  "collision-test": {
+    "master_sha256": "785325391957091df86102119987eff1f4d743f600d44b40887a1928ae7ee56a",
+    "copy_sha256": "e870acd202098a2178bc554fee7dec370a7d927a4367f76656fe612fc8d62792",
+    "audio_sha256": "ec658eaac37ef517ddc7677fee31bfa0dc5ca92b3714a1f71cec72c3ce659ced",
+    "frames": 704,
+    "seconds": 14.08,
+    "bytes": 1144229
+  }
+}

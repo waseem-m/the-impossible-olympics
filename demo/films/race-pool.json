@@ -1,0 +1,119 @@
+{
+  "name": "race-pool",
+  "frames": 1525,
+  "fps": 50,
+  "sha256": "c1033e5690002f2088471ffb8eca58003b81161aa8df38d2d3be208ea88f9e95",
+  "beats": [
+    [
+      0,
+      "intro"
+    ],
+    [
+      150,
+      "tick"
+    ],
+    [
+      200,
+      "tick"
+    ],
+    [
+      250,
+      "tick"
+    ],
+    [
+      300,
+      "go"
+    ],
+    [
+      1300,
+      "end"
+    ]
+  ],
+  "data": {
+    "version": "extra-1",
+    "ticket": {
+      "event": "pool",
+      "key": 81001,
+      "seconds": 20,
+      "height": "high",
+      "lab": 0
+    },
+    "inputs": [],
+    "changes": [
+      [
+        0,
+        0
+      ]
+    ],
+    "results": [
+      {
+        "seconds": 20.0,
+        "finish": 1,
+        "metres": 0.8641941957401966,
+        "root": 1.9288598679139615,
+        "root_bias": 1.0646656721737648,
+        "drift": 0.18405938468833877,
+        "rms_drift": 0.16264260839169975,
+        "max_drift": 0.18570612664897201,
+        "key": 81001,
+        "event": "pool",
+        "athlete": "Point",
+        "source": "Root",
+        "sha256": "972abe9f253075eb499943ba54fac0d485d2a29f5e309cd703ea542e7c9398b9",
+        "reward": 48.17040370022054,
+        "effort": 1.021859884262085,
+        "saturation": 0.501,
+        "digest": "ccedb9e4e76cf35ce4cdc0d98f6255a76a0eb299447a2547c6e8fdd2eac6381c"
+      },
+      {
+        "seconds": 20.0,
+        "finish": 1,
+        "metres": 5.984573997778367,
+        "root": 5.860418187878245,
+        "root_bias": -0.1241558099001221,
+        "drift": 0.5083328614389117,
+        "rms_drift": 0.22715909936090567,
+        "max_drift": 0.5083328614389117,
+        "key": 81001,
+        "event": "pool",
+        "athlete": "Centre",
+        "source": "COM",
+        "sha256": "07f85229f60e0710f734c4c5f7f4e7ab719a2c7dbede95f965f0d172f98827d6",
+        "reward": 149.53112768640995,
+        "effort": 1.664445161819458,
+        "saturation": 0.731,
+        "digest": "a012512ff23e025d47c2bab3a3b9ea4067b4bc3b4ca1dde7c76e2a961401d6a7"
+      },
+      {
+        "seconds": 20.0,
+        "finish": 1,
+        "metres": 7.088071119783093,
+        "root": 7.154514498036971,
+        "root_bias": 0.06644337825387758,
+        "drift": -0.2075067665950026,
+        "rms_drift": 0.13360853371351072,
+        "max_drift": 0.22119326729441618,
+        "key": 81001,
+        "event": "pool",
+        "athlete": "Surge",
+        "source": "swim2/lane2/640",
+        "sha256": "097bc092223665f70c2d47d9b99c206bfdeeccd3700124a190ed365bb93d82e7",
+        "reward": 176.48912136773404,
+        "effort": 1.732272744178772,
+        "saturation": 0.799,
+        "digest": "9174ffc0787c24902f4fdba004f7d54f4c47d2a102272580c12480729318d222"
+      }
+    ],
+    "bars": [
+      [],
+      [],
+      []
+    ],
+    "decisions": 500,
+    "scores": [
+      [],
+      [],
+      []
+    ]
+  }
+}

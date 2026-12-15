@@ -1,0 +1,136 @@
+{
+  "name": "collision-test",
+  "frames": 704,
+  "fps": 50,
+  "sha256": "785325391957091df86102119987eff1f4d743f600d44b40887a1928ae7ee56a",
+  "beats": [
+    [
+      0,
+      "intro"
+    ],
+    [
+      160,
+      3
+    ],
+    [
+      230,
+      "tick"
+    ],
+    [
+      352,
+      "intro"
+    ],
+    [
+      512,
+      3
+    ],
+    [
+      582,
+      "tick"
+    ]
+  ],
+  "data": [
+    {
+      "body": "cat",
+      "key": 81001,
+      "athlete": "Jolt.pt",
+      "sha256": "6ecb0b4794b5b35b5680324156826282b763dfbeb03938a36ea9571f1006167e",
+      "bars": [
+        [
+          12,
+          0.38
+        ],
+        [
+          22,
+          0.34
+        ],
+        [
+          29,
+          0.4
+        ],
+        [
+          38,
+          0.32
+        ],
+        [
+          50,
+          0.35
+        ],
+        [
+          60,
+          0.35
+        ],
+        [
+          71,
+          0.33
+        ]
+      ],
+      "bar": 1,
+      "bar_x": 12,
+      "height_cm": 38,
+      "dt": 0.01,
+      "contact_tick": 311,
+      "velocity_change_tick": 311,
+      "contact_step_s": 3.1,
+      "post_s": 0.1,
+      "max_pre_dx": 0.0,
+      "dvx_step_mps": -0.5935864720216149,
+      "dx_100ms_m": -0.2453209597979562,
+      "dvx_100ms_mps": -4.238233261103241,
+      "peak_sampled_normal_N": 2345.347601336833,
+      "n_actions": 74,
+      "actions_sha256": "e54d4704cacd13f07f7678cae5cbfc9ecb2512a83cc26a9305588cd7523ef74e"
+    },
+    {
+      "body": "walk",
+      "key": 81001,
+      "athlete": "walker-2.pt",
+      "sha256": "5c33878ac5e09ecdd176842fe82ba3265a9aa53ed38832e1205cf1b8fd7f5c0f",
+      "bars": [
+        [
+          12,
+          0.38
+        ],
+        [
+          22,
+          0.34
+        ],
+        [
+          29,
+          0.4
+        ],
+        [
+          38,
+          0.32
+        ],
+        [
+          50,
+          0.35
+        ],
+        [
+          60,
+          0.35
+        ],
+        [
+          71,
+          0.33
+        ]
+      ],
+      "bar": 1,
+      "bar_x": 12,
+      "height_cm": 38,
+      "dt": 0.002,
+      "contact_tick": 2056,
+      "velocity_change_tick": 2056,
+      "contact_step_s": 4.11,
+      "post_s": 0.1,
+      "max_pre_dx": 0.0,
+      "dvx_step_mps": -0.04363521329924014,
+      "dx_100ms_m": 0.11094536166581292,
+      "dvx_100ms_mps": 1.5637471285339992,
+      "peak_sampled_normal_N": 4009.9341999164053,
+      "n_actions": 533,
+      "actions_sha256": "7a6f31a546afe5e02fa00a95eebe1c469ca872498ca9e23db56ab22971a66bc1"
+    }
+  ]
+}

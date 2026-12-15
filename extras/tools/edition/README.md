@@ -2,13 +2,27 @@
 
 **Can a runner learn to handle a surprise by practising when the physics changes?** Three mechanical cats compete in MuJoCo. Turn down gravity, take away traction or cut the rear motors mid-stride. In the specialist events, a biped and a cat meet solid hurdles, and two different rewards decide what it means to win a swim.
 
-[Running study · PDF](finals/report/Impossible_Olympics.pdf) &nbsp;·&nbsp; [Methods taught in the course](finals/COURSE.md) &nbsp;·&nbsp; [Specialist design](extras/METHODS.md) &nbsp;·&nbsp; [Offline field lab](demo/index.html)
+[Play the competition](finals/SCREENING.md) &nbsp;·&nbsp; [Running study · PDF](finals/report/Impossible_Olympics.pdf) &nbsp;·&nbsp; [Methods taught in the course](finals/COURSE.md) &nbsp;·&nbsp; [Specialist design](extras/METHODS.md) &nbsp;·&nbsp; [Offline field lab](demo/index.html)
 
 ![One learned biped at three different jump peaks. Floor gaps of 43, 64 and 86 cm on filmed start 81001.](demo/biped.jpg)
 
 *One selected demonstration. Each lane freezes at its own peak. The number measures the lowest body point above the floor. To count a jump, the whole body must pass without touching the hurdle, the flight must cover the crossing and the athlete must land on its feet.*
 
-## Try it in 60 seconds
+## Watch the original five events
+
+After extracting the checkout, open **`finals/classroom/index.html`** and select **Race only**. Pick a champion and vote on the Medley order. **Start the show** includes the course presentation and the live PPO calculation. **Chapters** includes the ghost replay and controller handoffs. The [screening guide](finals/SCREENING.md) has controls and links to the [presenter notes](finals/classroom/Presenter.pdf) and [figure gallery](finals/generated/figures/index.html). All 14 clips keep their original frame counts, 50 fps and audio, with 720p video to keep the checkout manageable.
+
+## Find the swimming and hurdle videos
+
+Open **`demo/videos.html`** after extraction for an offline player with slow-motion footage, questions and results. For a single film, download an MP4 directly from [the video folder](demo/films/).
+
+| Swimming | Jumping | Contact |
+| --- | --- | --- |
+| [Three swimmers](demo/films/race-pool.mp4) | [Cat · 12, 26, 40 cm](demo/films/height-gauge-81001.mp4) | [Foot camera](demo/films/photo-review.mp4) |
+| [Interactive race](demo/swim.html) | [Biped · 12, 26, 40 cm](demo/films/height-shuffled-81001.mp4) | [Collision physics](demo/films/collision-test.mp4) |
+| [Swim design](extras/design/DISCOUNT.md) | [Seven high hurdles](demo/films/seven.mp4) | [Jump criteria](extras/METHODS.md) |
+
+## Try the specialist events in 60 seconds
 
 1. Download and extract the repository or clone it. Open **`demo/index.html`** on your computer. Keep the folders together. GitHub's file view shows HTML as text.
 2. Choose **Call the jump**. Predict what will happen at 12, 26 and 40 cm. Then keep the physical hurdle at 40 cm and change just the height reading.
@@ -53,13 +67,13 @@ python3 extras/tools/source_edition.py --verify
 ./finals/live/play --mode Biped --seed 81001 --smoke
 ```
 
-The first command checks file hashes and local links, then exercises the seven players using Node.js. Pass `--no-node` for just the file checks. These commands leave the weights alone. The extension includes small read-only regression fixtures under `extras/tests/fixtures`. They are separate from training outputs.
+The first command checks file hashes and local links, then exercises both voting routes and the seven field lab players using Node.js. Pass `--media` to decode all films with FFmpeg. Pass `--no-node` for just the file checks. These commands leave the weights alone. The extension includes small read-only regression fixtures under `extras/tests/fixtures`. They are separate from training outputs.
 
 ## What is included?
 
 * **[finals](finals/)** contains the original source release, main report and Live roster. Its source manifest still covers the original files.
 * **[extras](extras/)** contains the specialist extension. The comparison is in progress. The height sensor, visible distance, physical collisions, rewards and limits are specified in [Methods](extras/METHODS.md).
-* **[demo](demo/)** is the compact, self-contained replay selection for this checkout. The full classroom videos, per-trial evidence and training history are separate local releases. References to generated assets in the underlying research guides refer to those releases.
+* **[demo](demo/)** is the compact, self-contained replay selection for this checkout. The full-resolution classroom videos, per-trial evidence and training history are separate local releases. References to generated assets in the underlying research guides refer to those releases.
 
 The main study compares policy-gradient methods including REINFORCE, actor–critic updates and Gaussian PPO. Specialist training uses Gaussian PPO with generalized advantage estimation. MuJoCo, the stadium renderer and scoring are engineering components.
 

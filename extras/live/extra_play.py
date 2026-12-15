@@ -9,6 +9,7 @@ import cv2 as cv
 
 from display import Screen
 from course_card import Editor
+from crowd_call import Vote, eligible, verify_votes
 from extra_meet import (CARDS,LEVELS,CLASSROOM,LIVE_LENGTHS,Ticket,Race,manifest,replay)
 from extra_screen import Field,SHORT
 from lens_extra import typefit as txt,navy,white,COLD,gold,colors,slash,MINT
@@ -22,6 +23,7 @@ HELP=(
     ("[  /  ]","20, 40, 60, 80 or 100 seconds. Only 20 s was trained."),
     ("H  /  V","Hurdle height / test a single specialist in all three lanes"),
     ("C  /  X","Design seven heights / move bar 1 in 0.5 m steps (8–12 m)"),
+    ("Y","Audience vote before each unseen bar, in 20 s hurdle races"),
     ("V again  /  B","Cycle height tests / choose which bar to change (1 to 7)"),
     ("Up / Down","Adjust the middle lane by 1 cm in the test, from 5 to 55 cm."),
     ("0  1  2  3","In biped running, choose Earth, Moon, ice or weak left drive"),
@@ -35,7 +37,7 @@ HELP=(
 
 
 class Studio:
-    def __init__(self,ticket,recording=None,logdir=ROOT/"logs"/"live"):
+    def __init__(self,ticket,recording=None,logdir=ROOT/"logs"/"live",audience=False):
         self.logdir=logdir
         self.quit=False
         self.help=False
@@ -46,6 +48,7 @@ class Studio:
         self.rate=1.
         self.buffer=None
         self.verified=False
+        self.audience=audience
         self.load(ticket,recording)
 
     def load(self,ticket,recording=None):
@@ -62,6 +65,8 @@ class Studio:
         self.verified=bool(recording)
         self.review=None
         self.editor=None
+        self.audience=bool(self.audience and eligible(ticket) and not self.replaying)
+        self.vote=Vote(ticket) if self.audience else None
 
     def finish(self):
         self.phase="results"
@@ -71,6 +76,11 @@ class Studio:
             path=self.logdir/f"{self.ticket.event}-{self.ticket.key}-{time.time_ns()}.json"
             with path.open("x") as f:
                 json.dump(record,f,indent=2,allow_nan=False)
+            if self.vote:
+                from practice import sha
+                log=dict(self.vote.record(),race_sha256=sha(path))
+                with path.with_suffix(".votes").open("x") as f:
+                    json.dump(log,f,indent=2,allow_nan=False)
             print("Recorded",path,flush=True)
 
     def advance(self,dt):
@@ -83,9 +93,16 @@ class Studio:
             dt=-self.seconds_left
             self.phase="race"
         if self.phase=="race":
-            self.clock=min(self.ticket.seconds,self.clock+dt*self.rate)
-            if not self.replaying:
-                self.match.advance(self.clock)
+            target=min(self.ticket.seconds,self.clock+dt*self.rate)
+            if self.vote:
+                self.clock=self.vote.advance(self.match,target)
+                if self.vote.waiting:
+                    self.phase="paused"
+                    return
+            else:
+                self.clock=target
+                if not self.replaying:
+                    self.match.advance(self.clock)
             if self.clock>=self.ticket.seconds:
                 self.finish()
 
@@ -157,6 +174,12 @@ class Studio:
             else:
                 self.load(self.ticket)
             return
+        if self.vote and self.vote.waiting:
+            self.match=self.vote.key(k,self.match)
+            if not self.vote.waiting:
+                self.ticket=self.match.ticket
+                self.phase="race"
+            return
         if k=="t":
             self.rate=.25 if self.rate==1 else 1.
         if k in ("j","k") and self.ticket.bars and (self.replaying or self.phase=="results"):
@@ -185,7 +208,10 @@ class Studio:
             return
         if self.phase not in ("ready","results"):
             return
-        if k=="r" and self.phase=="results":
+        if k=="y" and eligible(self.ticket):
+            self.audience=not self.audience
+            self.load(self.ticket)
+        elif k=="r" and self.phase=="results":
             self.load(self.ticket,self.match.record())
         elif k in ("left","right"):
             event=CARDS[(CARDS.index(self.ticket.event)+(1 if k=="right" else -1))%len(CARDS)]
@@ -219,6 +245,16 @@ class Studio:
 
     def frame(self):
         tip=""
+        if self.vote and self.phase in ("race","paused"):
+            tip=self.vote.note(self.clock)
+        if self.phase=="ready" and eligible(self.ticket):
+            if self.audience:
+                s=f"at bar {self.ticket.bar}" if self.ticket.lab else "before each bar"
+                tip=f"Audience vote {s}     /     Space   Start     Y   Turn off vote     ?   Help"
+            elif not self.ticket.lab:
+                tip="Space   Start     ← →   Event     H   Height     C   Design     V   Lab     Y   Vote     ?   Help"
+            else:
+                tip="Space   Start     ↑ ↓   Middle lane     B   Bar     V   Test     Y   Vote     ?   Help"
         if self.buffer is not None:
             tip="Start number     "+self.buffer+"▏       Enter to accept      Esc to cancel"
         if self.phase in ("race","paused") and self.replaying:
@@ -229,7 +265,8 @@ class Studio:
                     tip=f"Seek to bar {self.review[1]}    /    "+tip
         if isinstance(self.review,str) and not self.buffer:
             tip=self.review
-        im=self.field.paint(self.match,self.phase,self.clock,focus=self.focus,lap=self.seconds_left,
+        waiting=bool(self.vote and self.vote.waiting)
+        im=self.field.paint(self.match,self.phase,self.clock,focus=None if waiting else self.focus,lap=self.seconds_left,
                             sub=tip,speed=self.rate,replay=self.replaying)
         if self.editor is not None:
             self.editor.paint(im,self.ticket.seconds)
@@ -237,9 +274,11 @@ class Studio:
             cv.rectangle(im,(190,116),(1730,966),navy,-1)
             txt(im,"THE SPECIALISTS     /     LIVE CONTROLS",260,177,42,gold,face="BlackItalic")
             for i,(key,description) in enumerate(HELP):
-                y=236+i*49
+                y=228+i*46
                 txt(im,key,263,y,27,MINT)
                 txt(im,description,570,y,26,white,face="Heavy",width=1065)
+        elif waiting:
+            self.vote.paint(im)
         elif self.phase=="ready":
             for i,event in enumerate(CARDS):
                 x=306+i*166
@@ -249,6 +288,13 @@ class Studio:
         return im
 
     def click(self,x,y):
+        if self.help:
+            return
+        if self.vote and self.vote.waiting:
+            button=self.vote.click(x,y)
+            if button:
+                self.key(button)
+            return
         if self.editor is not None:
             self.edit(self.editor.click(x,y))
             return
@@ -272,6 +318,7 @@ def main():
                         help="Move only the first hurdle to the selected distance")
     parser.add_argument("--bars-cm",type=int,nargs=7,default=(),metavar="CM",
                         help="Seven custom hurdle heights, each 5 to 55 cm")
+    parser.add_argument("--audience",action="store_true",help="Pause before the height cue and vote on a 20 s hurdle course")
     parser.add_argument("--fullscreen",action="store_true")
     parser.add_argument("--replay",type=Path)
     parser.add_argument("--smoke",action="store_true",help="Finish and verify a heat using the SDL dummy driver")
@@ -280,8 +327,16 @@ def main():
         os.environ["SDL_VIDEODRIVER"]="dummy"
     cv.setNumThreads(2)
     data=json.loads(args.replay.read_text()) if args.replay else None
+    if data and args.replay.with_suffix(".votes").is_file():
+        from practice import sha
+        proof=json.loads(args.replay.with_suffix(".votes").read_text())
+        if proof.get("race_sha256")!=sha(args.replay):
+            raise ValueError("Vote log refers to a different race")
+        print(verify_votes(data,proof),"audience choices reproduced exactly.")
     t=Ticket(**data["ticket"]) if data else Ticket(args.event,args.seed,args.duration,args.height,args.lab,args.middle_cm,args.bar,tuple(args.bars_cm),args.first_m)
-    show=Studio(t,data,logdir=None if args.smoke else ROOT/"logs"/"live")
+    if args.audience and (data or not eligible(t)):
+        parser.error("--audience needs a live 20 s hurdle course")
+    show=Studio(t,data,logdir=None if args.smoke else ROOT/"logs"/"live",audience=args.audience)
     screen=Screen(args.fullscreen)
     try:
         if args.smoke:
@@ -290,7 +345,13 @@ def main():
                 show.key("space")
                 show.advance(3.)
             for ratio in (.05,.25,.54,.85,1.):
-                show.advance(t.seconds*ratio-show.clock)
+                target=t.seconds*ratio
+                show.advance(max(0.,target-show.clock))
+                while show.vote and show.vote.waiting:
+                    screen.show(show.frame())
+                    show.key("lmh"[show.vote.queue[0]%3])
+                    show.key("space")
+                    show.advance(max(0.,target-show.clock))
                 screen.show(show.frame())
             original=show.match.record()
             show.key("r")
@@ -305,6 +366,7 @@ def main():
             last=now
             redraw=show.phase in ("race","count") and not show.help
             show.advance(dt)
+            had_vote=bool(show.vote and show.vote.waiting)
             for ev in screen.events():
                 if ev[0]=="quit":
                     show.quit=True
@@ -317,6 +379,9 @@ def main():
                 elif ev[0]=="blur" and show.phase=="race":
                     show.phase="paused"
                     redraw=True
+            if had_vote and not (show.vote and show.vote.waiting):
+                # Discard wall time used to verify the identical approach.
+                last=time.monotonic()
             if show.fullscreen:
                 screen.toggle()
                 show.fullscreen=False

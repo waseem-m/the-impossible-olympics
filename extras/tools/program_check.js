@@ -1,7 +1,8 @@
 /* Exercise the actual film chooser, URL fragments and keyboard controls offline. */
 "use strict";
 const fs=require("node:fs"),assert=require("node:assert/strict");
-const html=fs.readFileSync("START_HERE.html","utf8");
+const tour=process.argv.includes("--tour");
+const html=fs.readFileSync(tour?"videos.html":"START_HERE.html","utf8");
 const elements={};
 function add(tag){
   const z={tagName:tag.toUpperCase(),children:[],offsetTop:0,offsetHeight:20,clientHeight:160,scrollTop:0,
@@ -15,13 +16,13 @@ global.document={getElementById:k=>elements[k],createElement:add};
 const events={};
 global.innerWidth=1920;
 global.window={addEventListener(k,f){events[k]=f;}};
-global.location={hash:"#shorter-bar"};
+global.location={hash:tour?"#race-pool":"#shorter-bar"};
 global.history={replaceState(_,__,where){location.hash=where;}};
-require("../player/programme.js");require("../player/program.js");
+for(const k of ["programme","program"])require(require("node:path").resolve("player/"+k+".js"));
 const list=elements.list.children.filter(m=>m.tagName==="BUTTON");
 assert.equal(window.PROGRAMME.length,list.length);
-assert(window.PROGRAMME.length>=8);
-assert.equal(elements.film.src,"films/shorter-bar.mp4");
+assert(window.PROGRAMME.length>=(tour?6:8));
+assert.equal(elements.film.src,tour?"films/race-pool.mp4":"films/shorter-bar.mp4");
 const key=code=>events.keydown({code,target:add("body"),preventDefault(){}});
 for(let i=0;i<list.length;i++){
   list[i].onclick();

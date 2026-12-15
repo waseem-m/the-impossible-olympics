@@ -1,0 +1,116 @@
+page,measure,source,match,input_rows,column,operation,full_value,rounded
+1,"Opening result, metres",generated/tables/paired.csv,,8,P,mean,-2.241312940356073,-2.24
+1,"Opening result, metres",generated/tables/paired.csv,,8,T,mean,0.9620388448317001,0.96
+1,"Opening result, metres",generated/tables/paired.csv,,8,C,mean,1.2585352514399708,1.26
+1,"Opening result, metres",generated/tables/paired.csv,,8,S,mean,-0.2964964066082702,-0.30
+1,"Second group, metres",generated/tables/repeat_pairs.csv,event=All | cut=finish,16,T,mean,-0.46482550580877846,-0.46
+1,Biped full gait goal (%),generated/tables/walker_test.csv,classroom=1,1,goal,percent,95.0,95
+5,Atlas decision 22,generated/tables/one_decision.csv,name=Atlas,1,dx,single,0.02636774815618992,0.02637
+5,Atlas decision 22,generated/tables/one_decision.csv,name=Atlas,1,value,single,-0.004705637693405151,-0.00471
+5,Atlas decision 22,generated/tables/one_decision.csv,name=Atlas,1,next_value,single,0.15770100057125092,0.15770
+5,Atlas decision 22,generated/tables/one_decision.csv,name=Atlas,1,delta,single,0.18877438642084599,0.18877
+5,Atlas decision 22,generated/tables/one_decision.csv,name=Atlas,1,gae_next,single,-0.2533952454666043,-0.25340
+5,Atlas decision 22,generated/tables/one_decision.csv,name=Atlas,1,gae,single,-0.051951096772428096,-0.05195
+5,Jolt decision 22,generated/tables/one_decision.csv,name=Jolt,1,gae_next,single,-0.1849143755764473,-0.18491
+5,Jolt decision 22,generated/tables/one_decision.csv,name=Jolt,1,gae,single,0.013105729623221068,0.01311
+5,Raw command and PPO ratio,generated/tables/policy_ratio.csv,,1,z2,single,1.4416148662567139,1.442
+5,Raw command and PPO ratio,generated/tables/policy_ratio.csv,,1,ratio,single,1.377114867482203,1.377
+5,Raw command and PPO ratio,generated/tables/policy_ratio.csv,,1,effective,single,1.2,1.2
+6,"Validation margin, metres",evidence/grid/summary.csv,,4,score,top two difference,7.756940071527062,7.76
+6,"Validation margin, metres",evidence/advance/summary.csv,,2,score,top two difference,1.050055242726934,1.05
+7,MC test distance,generated/tables/algorithm_seed.csv,round=512 | method=MC,5,score,mean,9.06387491064996,9.06
+7,Baseline test distance,generated/tables/algorithm_seed.csv,round=512 | method=Baseline,5,score,mean,7.884903218020462,7.88
+7,TD test distance,generated/tables/algorithm_seed.csv,round=512 | method=TD,5,score,mean,0.5463375718375365,0.55
+7,PPO test distance,generated/tables/algorithm_seed.csv,round=512 | method=PPO,5,score,mean,40.676171023508196,40.68
+7,"Faster TD, metres",generated/tables/cadence_summary.csv,metric=score,1,mean,single,-0.753035113391768,-0.75
+8,"Bounded mean policy, metres",generated/tables/noise.csv,log_std=-1.5,1,deterministic,single,30.149395674787776,30.15
+8,"Bounded mean policy, metres",generated/tables/noise.csv,log_std=-0.5,1,deterministic,single,40.676171023508196,40.68
+8,"Bounded mean policy, metres",generated/tables/noise.csv,log_std=0.0,1,deterministic,single,32.04325474883987,32.04
+8,Advantage of deterministic deployment,generated/tables/noise.csv,log_std=-0.5,1,det_minus_sample,single,5.191350122025303,5.19
+8,Gradient variance ratio,generated/tables/variance_seed.csv,round=0,5,ratio,mean,1.041624726478301,1.042
+8,Gradient variance ratio,generated/tables/variance_seed.csv,round=128,5,ratio,mean,0.32662712919324566,0.327
+8,Gradient variance ratio,generated/tables/variance_seed.csv,round=512,5,ratio,mean,0.2381789401156575,0.238
+9,"Extended comparison, metres",generated/tables/mc_extended_test.csv,method=MC,5,score,mean,3.178631965296621,3.18
+9,"Extended comparison, metres",generated/tables/mc_extended_test.csv,method=Baseline,5,score,mean,9.17341194559944,9.17
+9,"Extended comparison, metres",generated/tables/mc_extended_test.csv,method=PPO,5,score,mean,38.62059607625602,38.62
+9,Mean CPU seconds per training run,generated/tables/ledger.csv,phase=compare | method=MC,5,cpu_seconds,mean,185.34549838040002,185
+9,Mean CPU seconds per training run,generated/tables/ledger.csv,phase=compare | method=TD,5,cpu_seconds,mean,192.298861933,192
+9,Mean CPU seconds per training run,generated/tables/ledger.csv,phase=compare | method=PPO,5,cpu_seconds,mean,448.05856739219996,448
+9,"Change against PPO, metres",generated/tables/components_seed.csv,variant=one_pass,5,paired,mean,-16.671523393882374,-16.67
+9,"Change against PPO, metres",generated/tables/components_seed.csv,variant=td,5,paired,mean,-34.32200793743222,-34.32
+9,"Change against PPO, metres",generated/tables/components_seed.csv,variant=returns,5,paired,mean,-20.46093913392292,-20.46
+9,"Change against PPO, metres",generated/tables/components_seed.csv,variant=wide,5,paired,mean,-2.1193976187275467,-2.12
+10,"Jolt minus Atlas, metres",generated/tables/headline.csv,metric=P,1,mean,single,-2.2413129403560728,-2.24
+10,"Jolt minus Atlas, metres",generated/tables/headline.csv,metric=P,1,median,single,-6.287785268081471,-6.29
+10,"Jolt minus Atlas, metres",generated/tables/headline.csv,metric=P,1,loo_min,single,-5.636141875576038,-5.64
+10,"Jolt minus Atlas, metres",generated/tables/headline.csv,metric=P,1,loo_max,single,0.01034879191975792,0.01
+10,Blitz on Earth-start surprises,generated/tables/paired.csv,,8,Blitz,mean,56.43550099149552,56.44
+10,Atlas on Earth-start surprises,generated/tables/paired.csv,,8,Atlas,mean,48.80872195701361,48.81
+10,Jolt on Earth-start surprises,generated/tables/paired.csv,,8,Jolt,mean,46.567409016657535,46.57
+11,"Balanced gap, metres",generated/tables/paired.csv,,8,W,mean,-1.865485748342448,-1.87
+11,"Balanced gap, metres",generated/tables/paired.csv,,8,G,mean,-2.827524593174148,-2.83
+11,"Balanced gap, metres",generated/tables/paired.csv,,8,T,mean,0.9620388448317001,0.96
+11,Median T,generated/tables/headline.csv,metric=T,1,median,single,-0.00664779014144079,-0.007
+11,T excluding 40091,generated/tables/sensitivity.csv,omitted=40091,1,T,single,0.3466149611937352,0.35
+11,"Sleepy Leg, metres",generated/tables/seed_event.csv,cut=finish | event=Sleepy,8,TE,mean,0.4580657350128272,0.46
+11,"Sleepy Leg, metres",generated/tables/seed_event.csv,cut=finish | event=Sleepy,8,P,mean,-2.000741580617966,-2.00
+11,"Sleepy Leg, metres",generated/tables/seed_event.csv,cut=finish | event=Sleepy,8,T,mean,2.4469156964882917,2.45
+12,"Controller gap, metres",generated/tables/absolute.csv,event=All | direction=Both,1,stay_controller,single,-4.240028208234845,-4.24
+12,"Controller gap, metres",generated/tables/absolute.csv,event=All | direction=Both,1,change_controller,single,-2.9814929567948747,-2.98
+12,Interaction,generated/tables/paired.csv,,8,I,mean,-0.47153570146272117,-0.47
+13,Time course of T,generated/tables/contrasts.csv,cut=initial | event=All | metric=T,1,mean,single,0.1174850571731014,0.117
+13,Time course of T,generated/tables/contrasts.csv,cut=end_change | event=All | metric=T,1,mean,single,0.4254567074585385,0.425
+13,Time course of T,generated/tables/contrasts.csv,cut=post | event=All | metric=T,1,mean,single,0.8335672940629149,0.834
+13,Time course of T,generated/tables/contrasts.csv,cut=recovery | event=All | metric=T,1,mean,single,0.40811058660437644,0.408
+13,Time course of T,generated/tables/contrasts.csv,cut=finish | event=All | metric=T,1,mean,single,0.9620388448317001,0.962
+13,Independent rear-drive check,generated/tables/repeat_pairs.csv,cut=finish | event=Sleepy,16,TE,mean,-3.9098259857287205,-3.91
+13,Independent rear-drive check,generated/tables/repeat_pairs.csv,cut=finish | event=Sleepy,16,TX,mean,3.3333923913729038,3.33
+13,Independent rear-drive check,generated/tables/repeat_pairs.csv,cut=finish | event=Sleepy,16,P,mean,-6.750489726057565,-6.75
+13,Independent rear-drive check,generated/tables/repeat_pairs.csv,cut=finish | event=Sleepy,16,T,mean,-0.28821679717790855,-0.29
+13,"Second group, all events",generated/tables/repeat_pairs.csv,cut=finish | event=All,16,C,mean,0.05231021668719856,0.05
+13,"Second group, all events",generated/tables/repeat_pairs.csv,cut=finish | event=All,16,S,mean,-0.5171357224959771,-0.52
+13,"Second group, all events",generated/tables/repeat_pairs.csv,cut=finish | event=All,16,T,mean,-0.46482550580877846,-0.46
+13,Two groups on both panels,generated/tables/bank_check.csv,event=Sleepy | metric=T,1,old_new,single,2.3700331963445613,2.37
+13,Two groups on both panels,generated/tables/bank_check.csv,event=Sleepy | metric=T,1,new_old,single,0.050105457831976064,0.05
+13,Two groups on both panels,generated/tables/bank_check.csv,event=Sleepy | metric=T,1,cohort,single,-2.527530116089393,-2.53
+13,Two groups on both panels,generated/tables/bank_check.csv,event=Sleepy | metric=T,1,starts,single,-0.20760237757680747,-0.21
+14,Blitz gold or shared gold (%),generated/tables/medals.csv,camp=Blitz,1,gold,percent,65.625,65.6
+14,Blitz filmed intervention,stadium/measurements.csv,event=1 | athlete=Blitz | phase=during | case=earth,1,longest_air_s,single,0.35,0.35
+14,Blitz filmed intervention,stadium/measurements.csv,event=1 | athlete=Blitz | phase=during | case=current,1,longest_air_s,single,0.61,0.61
+14,Atlas filmed intervention,stadium/measurements.csv,event=1 | athlete=Atlas | phase=during | case=earth,1,longest_air_s,single,0.35,0.35
+14,Atlas filmed intervention,stadium/measurements.csv,event=1 | athlete=Atlas | phase=during | case=current,1,longest_air_s,single,0.35,0.35
+14,Atlas filmed intervention,stadium/measurements.csv,event=2 | athlete=Atlas | phase=during | case=earth,1,slip_mps,single,0.9343536139427968,0.93
+14,Atlas filmed intervention,stadium/measurements.csv,event=2 | athlete=Atlas | phase=during | case=current,1,slip_mps,single,1.6991205936071254,1.70
+14,Atlas filmed intervention,stadium/measurements.csv,event=2 | athlete=Atlas | phase=during | case=earth,1,speed,single,4.8672409162629116,4.87
+14,Atlas filmed intervention,stadium/measurements.csv,event=2 | athlete=Atlas | phase=during | case=current,1,speed,single,4.822330448480613,4.82
+14,Atlas filmed intervention,stadium/measurements.csv,event=3 | athlete=Atlas | phase=during | case=earth,1,speed,single,5.204519181418002,5.20
+14,Atlas filmed intervention,stadium/measurements.csv,event=3 | athlete=Atlas | phase=during | case=current,1,speed,single,3.461822381590202,3.46
+15,Revealing the indicators,generated/tables/gauge_means.csv,camp=Atlas,4,gain,mean,1.8700978022670163,1.87
+15,Revealing the indicators,generated/tables/gauge_means.csv,camp=Jolt,4,gain,mean,0.4741718620928203,0.47
+15,HalfCheetah return,generated/tables/transfer_seed.csv,camp=Blitz,8,score,mean,5817.818979162733,5818
+15,HalfCheetah return,generated/tables/transfer_seed.csv,camp=Atlas,8,score,mean,4160.257068588853,4160
+15,HalfCheetah return,generated/tables/transfer_seed.csv,camp=Jolt,8,score,mean,3958.2319007246815,3958
+15,Atlas return across training seeds,generated/tables/transfer_seed.csv,camp=Atlas,8,score,minimum,1352.9109161408287,1353
+15,Atlas return across training seeds,generated/tables/transfer_seed.csv,camp=Atlas,8,score,maximum,6658.428764194758,6658
+18,Selected walker (%),generated/tables/walker_test.csv,classroom=1,1,finish,percent,95.0,95
+18,Selected walker (%),generated/tables/walker_test.csv,classroom=1,1,goal,percent,95.0,95
+18,"Selected walker, metres",generated/tables/walker_test.csv,classroom=1,1,metres,single,72.58046171079617,72.6
+18,Longer support requirement,generated/tables/reliability.csv,n=500,1,finish,single,493.0,493
+18,Longer support requirement,generated/tables/reliability.csv,n=500,1,goal1,single,493.0,493
+18,Longer support requirement,generated/tables/reliability.csv,n=500,1,goal4,single,493.0,493
+18,Longer support requirement,generated/tables/reliability.csv,n=500,1,goal8,single,121.0,121
+18,Walker2d return,generated/tables/walker_transfer.csv,clock=1000,1,score,single,4325.770445846455,4326
+18,Walker2d return,generated/tables/walker_transfer.csv,clock=2500,1,score,single,4271.1509466121925,4271
+18,"Rate reduction, successes per 100",generated/tables/walker_forks.csv,,8,difference_goal,mean,-2.25,-2.25
+19,Seconds inverted on Earth-start surprises,generated/tables/posture_seed.csv,seed=40091 | team=Atlas | race=surprise,1,inverted,single,10.106250000000001,10.11
+19,Largest T,generated/tables/paired.csv,seed=40091,1,T,single,5.270006030297455,5.27
+19,"Case on ice, metres",generated/tables/credit_case.csv,objective=distance,1,metres,single,62.37495760806185,62.37
+19,Re-scoring on ice,generated/tables/credit_case.csv,objective=distance,1,score,single,0.382131616337966,0.38
+19,Upright training on ice,generated/tables/credit_case.csv,objective=upright,1,metres,single,66.45118755323563,66.45
+19,Upright reward minus distance,generated/tables/credit_seed.csv,objective=upright | group=overall,8,gap_score,mean,1.2652586886506105,1.27
+19,Upright reward minus distance,generated/tables/credit_seed.csv,objective=upright | group=overall,8,gap_inverted,mean,-0.08780381944444447,-0.09
+19,"Longer Live practice, metres",generated/tables/endurance_overall.csv,epoch=512,3,metres,mean,67.66930158474908,67.7
+19,"Longer Live practice, metres",generated/tables/endurance_overall.csv,epoch=2048,3,metres,mean,86.77361233813765,86.8
+20,Research training segments,generated/tables/compute.csv,stage=all,1,segments,single,297.0,297
+20,"Training decisions, millions",generated/tables/compute.csv,stage=all,1,decisions,millions,404.422656,404.4
+20,Summed worker hours,generated/tables/compute.csv,stage=all,1,summed_worker_hours,single,69.56124024094609,69.6

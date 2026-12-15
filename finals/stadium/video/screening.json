@@ -1,0 +1,120 @@
+{
+  "original": "bfa843b3664dd62563367056e53719cfbebb7c363cef82b9a8020db0db0506b6",
+  "width": 1280,
+  "height": 720,
+  "fps": 50,
+  "films": {
+    "qualifier": {
+      "master_sha256": "7dc2533246e9e0256186ea832003c94f3cac853510fe4b3c325d347bb1a04458",
+      "copy_sha256": "d1085d0b8321efb1971911869bc6031821b02f30ea5e25f050543cbe5ea04d0a",
+      "audio_sha256": "ec27ed0a5cb820f89da11b70acdb71e9ff81c2ca202a571e4782dea19c7c4102",
+      "frames": 1015,
+      "seconds": 20.3,
+      "bytes": 2874610
+    },
+    "moon": {
+      "master_sha256": "a158fcad81df27626fad8f0ee0b67c9cc3cf593be4541e346b1fb111b490c5e3",
+      "copy_sha256": "81b2e5265b0cda7a71b43491cd0e378e9ac2c488e3f40afe18af081d8d1bd9f6",
+      "audio_sha256": "de2492d9788dee8f7e95374916e05f6a3e3884a6a5acbec5a7f3514955da6f4e",
+      "frames": 1625,
+      "seconds": 32.5,
+      "bytes": 5013149
+    },
+    "butter": {
+      "master_sha256": "842dee74056ab95a21cf96ed293bab13325b6f675e86ea15e2a347bbf662375d",
+      "copy_sha256": "adfa5f7be09e1af5205c31d45fbdd40269bc604ed201aee85afb8694bf927cb1",
+      "audio_sha256": "3792518c2968e8c2aa53f01ab2ae3cc6d6f85b0d46007898f508131ed57c6f23",
+      "frames": 1300,
+      "seconds": 26.0,
+      "bytes": 4384391
+    },
+    "sleepy": {
+      "master_sha256": "8ee9f91e1fbb48cd8a66179c3f93915897300bc477146fe335dc6be89832ceca",
+      "copy_sha256": "924cc35b560f7c5e2f0b0d36db4ef276a6ad977b48c17fc7ffd744d431ba760d",
+      "audio_sha256": "2dc645990e036c8b35a15b53ab4dc4d2b230037bb8d63d7ec67232e1e98d5aff",
+      "frames": 1300,
+      "seconds": 26.0,
+      "bytes": 3908090
+    },
+    "medley": {
+      "master_sha256": "4d91d3736237f43dc24f0dd85ddedc599be09c9bec0e902cf2aa06db5b96e77d",
+      "copy_sha256": "ec98fe9c0caf75849183450e44fdb42b01c85e3eaf661b11b1639ff3d0b402d5",
+      "audio_sha256": "cedf303c6bc666ab15b13c29045339f476b711ffdf018cd81d94d10de91ef1e8",
+      "frames": 1150,
+      "seconds": 23.0,
+      "bytes": 3274041
+    },
+    "reverse": {
+      "master_sha256": "db23c003624ea48d6c3468633bbba5e3730cfd3f4691f33f99a0c15e6a37daa7",
+      "copy_sha256": "40a18b59232a4828352c6ff517ece6fd5419dc95187abedf8544bdabc2a54998",
+      "audio_sha256": "2d2032f90332980ed12cd913e2c1cfede9accb5708f4855fdedc57130d9da7c1",
+      "frames": 1150,
+      "seconds": 23.0,
+      "bytes": 3377821
+    },
+    "ghost": {
+      "master_sha256": "bb4664a83f03a0bb9b0eecb840c600907165ff3059b410b41ad000928efbb2e5",
+      "copy_sha256": "88770900f2510bd983454b164126d853ca9ba4965d0ea4d67619a4827087844c",
+      "audio_sha256": "eed8c218a002d0f0904907fa88161c30df1503682e1beb56af63637e8f764f91",
+      "frames": 1065,
+      "seconds": 21.3,
+      "bytes": 3420273
+    },
+    "growth": {
+      "master_sha256": "722cd5fb9b247072b8391c6f80b0fcf6b59a1c4cc3c7bd7b41ea3c1bb7497181",
+      "copy_sha256": "512a3284a03243468e98415de5f8dda43c07918234b9426a32c42f8ab9c3cd95",
+      "audio_sha256": "05f9a714a41a7f99c44ad125f232e698d2f7df3807f0423f23c5f20c0b1b5d58",
+      "frames": 1965,
+      "seconds": 39.3,
+      "bytes": 5940211
+    },
+    "swap": {
+      "master_sha256": "fd9c6bb171df79ecfcf6290a2ffd9a10ca10dff12daf6e34c0d853dc8d59c989",
+      "copy_sha256": "b791ad0196df04eac0cd98229d81fd101bb864d9e2e06ce4fc0e05825c3064a8",
+      "audio_sha256": "2de1401497ca623b5706874f1a034221f5a0da3c5dd17795ed683bd231c7e86e",
+      "frames": 2170,
+      "seconds": 43.4,
+      "bytes": 7028128
+    },
+    "physics": {
+      "master_sha256": "9e6cca85203813d0490cf94d1034ee7785735dda6ea18d307075f0956994c5e0",
+      "copy_sha256": "259b139203fc801ea66a417c0dcd98fc50f9426d7c2d2ec40e85d235893c413d",
+      "audio_sha256": "a00e223e513539c81030731b41cd7a1956d35cf88b7cead57bc779452a196587",
+      "frames": 1656,
+      "seconds": 33.12,
+      "bytes": 6284941
+    },
+    "methods": {
+      "master_sha256": "47fa0751c7f80b422af89f8e7797df42a4f17b66965f37f5168ac65c7881311e",
+      "copy_sha256": "d2a430db7d54a40916366f01e23764b487a9240f9a6b3bb894fe63055250d2f7",
+      "audio_sha256": "9a660325e23e2cbea21e037646a349ee97fbd6fc7fc224eea911535a77016afa",
+      "frames": 1055,
+      "seconds": 21.1,
+      "bytes": 2981840
+    },
+    "stride": {
+      "master_sha256": "9d85baeee108b8a337b2f3f0abf211e9ed670e26b48460527c3090095225eb0f",
+      "copy_sha256": "de5a16fb06fd06ee18ccddf3b407267be0aac095bc84246f6280afab6497933f",
+      "audio_sha256": "e4bedd5a378c67506bf6a3a42bb6dc39f3457adbde5a757a723c1211ba325e81",
+      "frames": 1550,
+      "seconds": 31.0,
+      "bytes": 4242540
+    },
+    "loophole": {
+      "master_sha256": "47aa8403aaf9577606530e12884bc1571f8fe0e921ed149e0fd714adb9491eef",
+      "copy_sha256": "d64e9770808deb0f6eaae4a29f01fd225ec45541616cef9ef9b24519c689162d",
+      "audio_sha256": "7af91053a553765a298f70b32abd4485e312011626a7526f16ea56bb745b9ac7",
+      "frames": 1390,
+      "seconds": 27.8,
+      "bytes": 4808707
+    },
+    "rewards": {
+      "master_sha256": "6711a9a3e2d6e74d6ccc44ec592053cf9365e5f2374e5a36cd7344ca57b1d1d1",
+      "copy_sha256": "7e49ac7fee0fee25af270d64e320ca370505d89d7410bc36a8d6a7a811607adb",
+      "audio_sha256": "0c9dfda6d40aa1dd25376ce87b8806cca3456c0f2d799e3247bb5600f31eea15",
+      "frames": 1550,
+      "seconds": 31.0,
+      "bytes": 5108848
+    }
+  }
+}
