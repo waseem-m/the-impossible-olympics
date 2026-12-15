@@ -118,7 +118,7 @@ def loop(d, ui, screen, timer=time.monotonic):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--fullscreen",action="store_true")
-    p.add_argument("--library",type=Path,help="extra trusted local checkpoint library")
+    p.add_argument("--library",type=Path,action="append",help="extra local library, may repeat")
     p.add_argument("--folder",type=Path,default=OUT/"receipts",help="receipt history")
     group = p.add_mutually_exclusive_group()
     group.add_argument("--ticket",type=Path,help="open this new race in the editor")

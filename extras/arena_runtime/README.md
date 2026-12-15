@@ -79,7 +79,7 @@ The paired review recomputes the course from reset with no manual commands. It c
 
 The base catalog has 105 choices with 98 distinct checkpoint file digests. This includes the trained 20 s roster, the specialist entrants, earlier checkpoints, the shared and paired leg experiments, the swimming policies and the 80 m study. Historical 12.8 s policies are labelled and run with a normalized clock. Some choices reuse the same weights. The catalog is explicit so private run archives are never searched. The Academy classroom export is optional. If `extras/academy/athletes/manifest.json` exists, it adds hash-checked deterministic actors automatically. A biped from the 12 s Academy race is being tested on a different clock here.
 
-To include an additional trusted checkpoint, create a new folder with its local file and a `manifest.json` like this, replacing the placeholder with its actual digest.
+To include an additional trusted checkpoint, create a new folder with its local file and a `manifest.json` like this, replacing the placeholder with its actual digest. You can supply `--library` several times to combine folders with distinct entries. Repeating a folder loads it once. For example, add the Academy's public selection and then a private export made with `--all-marks --omit-public`.
 
 ```json
 {"version":"arena-1","entries":[

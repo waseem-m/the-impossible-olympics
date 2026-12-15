@@ -102,7 +102,12 @@ class Desk:
         plan = tuple((t, p) for t, p in self.ticket.plan if t < seconds * 1000)
         if len(plan) < len(self.ticket.plan):
             self.note("Cues beyond the new finish were removed")
-        self.set_ticket(seconds=seconds, plan=plan)
+        event = self.ticket.event
+        if self.ticket.plan and not plan and event not in ("earth","pool","hurdles"):
+            # An empty plan on Moon, Butter, Sleepy or Medley would silently
+            # turn the preset changes back on. Keep just the opening conditions.
+            event = "earth"
+        self.set_ticket(seconds=seconds, plan=plan, event=event)
 
     def choose(self, index):
         self.screen, self.seat = "choose", index

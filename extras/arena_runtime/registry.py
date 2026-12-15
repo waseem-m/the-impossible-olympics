@@ -162,10 +162,13 @@ class Registry:
                 assert self.entries[k.title()].digest==r["sha"]
                 continue
             add(Entry(k.title(),k.title(),"80 m study","cat",folder/(k+".pt"),r["sha"],r["cfg"]))
+        # The public set can live in another worktree, with private graduates
+        # supplied in a second library. Import each explicit folder only once.
+        requested = list(library) if isinstance(library,(list,tuple)) else [library]
         if (ACADEMY/"manifest.json").is_file():
-            self.import_library(ACADEMY,add)
-        if library:
-            self.import_library(Path(library).resolve(),add)
+            requested.insert(0,ACADEMY)
+        for path in dict.fromkeys(Path(x).resolve() for x in requested if x):
+            self.import_library(path,add)
         self.names = MAIN+tuple(k for k in self.entries if k not in MAIN)
         if set(self.names)!=set(self.entries):
             raise ValueError("Incomplete roster")
@@ -185,7 +188,8 @@ class Registry:
             info = dict(title=r["name"],group=r["group"],age=r["age"],path=file,digest=r["sha256"])
             if r["like"]=="academy" and file.suffix==".npz":
                 e = Entry(**info,body="walk",mode="academy",cfg=base("walk"),section=r["section"])
-            elif r["like"] in originals and file.suffix==".pt":
+            elif (r["like"] in originals and originals[r["like"]].mode!="academy"
+                  and file.suffix==".pt"):
                 e = replace(originals[r["like"]],**info)
             else:
                 raise ValueError("Declare the compatible observation and actor format")

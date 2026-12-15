@@ -101,6 +101,20 @@ class Controls(unittest.TestCase):
         self.assertEqual(d.ms,2600)
         self.assertEqual(d.race.active,Physics(gravity=90,drive=99))
 
+    def test_shorter_race_never_invents_cues(self):
+        d = self.d
+        d.set_ticket(seconds=40,event="mix",barriers=True,physics=Physics(gravity=80),
+                     plan=((20000,Physics(grip=70)),))
+        self.click("duration",-1)
+        self.assertTrue(d.notice)
+        self.assertEqual(d.ticket.schedule(),((0,Physics(gravity=80)),))
+        self.assertTrue(d.ticket.hurdles)
+        self.click("event","moon")
+        self.click("duration",1)
+        self.click("duration",-1)
+        self.assertEqual(d.ticket.event,"moon")
+        self.assertEqual(len(d.ticket.schedule()),3)
+
     def test_time_pause_focus_intervention_and_receipt(self):
         d = self.d
         self.click("vote",0)

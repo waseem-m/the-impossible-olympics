@@ -1,5 +1,7 @@
 import copy
 import json
+from pathlib import Path
+from shutil import copyfile
 import tempfile
 import unittest
 
@@ -53,6 +55,26 @@ class Rules(unittest.TestCase):
         self.assertGreaterEqual(len(weights),98)
         for p in list(LIVE.glob("**/*.pt"))+list((ROOT/"sprint80/weights").glob("*.pt")):
             self.assertIn(sha(p),weights,p.name)
+
+    def test_multiple_libraries_and_collision(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dirs = [Path(tmp)/str(i) for i in range(2)]
+            for i,folder in enumerate(dirs):
+                folder.mkdir()
+                entry = self.book[("Jolt","Stride")[i]]
+                copyfile(entry.path,folder/"model.pt")
+                card = dict(name="Guest "+str(i),group="Guests",age="Test",
+                            file="model.pt",sha256=entry.digest,like=entry.title)
+                (folder/"manifest.json").write_text(json.dumps(dict(version="arena-1",entries=[card])))
+            plus = Registry([*dirs,dirs[0]])
+            self.assertEqual(len(plus.names),len(self.book.names)+2)
+            r = Race(Ticket(names=("Guest 0","Guest 1")),plus)
+            r.advance(400)
+            self.assertTrue(all(a.calls>0 for a in r.lanes))
+            card["name"] = "Guest 0"
+            (dirs[-1]/"manifest.json").write_text(json.dumps(dict(version="arena-1",entries=[card])))
+            with self.assertRaisesRegex(ValueError,"Duplicate"):
+                Registry(dirs)
 
     def test_intervention_boundary_and_native_motors(self):
         args = dict(names=("Atlas","Relay","Spring"),key=46021999)

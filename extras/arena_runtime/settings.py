@@ -156,7 +156,7 @@ class Ticket:
 
     def check(self,registry):
         for n in self.names:
-            if n not in registry.compatible(self.pool):
+            if (registry[n].body == "pool") != self.pool:
                 raise ValueError(f"{n} cannot enter {self.title}")
         return self
 
