@@ -14,7 +14,7 @@ from academy.environment import HOME, OUT, EXAMS
 from academy.exam import trial, centres
 from academy.examine import SEEDS, PASSKEYS
 from academy.export import KEYS, verify, PUBLIC_SEED
-from academy.replay import WEEKS, NAMES, prepare
+from academy.replay import WEEKS, NAMES, prepare, player_template
 from academy.signals import DAYS, compare, KEYS as LIGHT_KEYS
 from academy.tables import SKILLS
 from academy.timetable import ARMS, plan
@@ -169,7 +169,7 @@ def ruling(bar, tick, stop):
 
 def verify_classroom(path, students):
     """Extract only the JSON, simulate every tape again and compare even compressed poses."""
-    template = (HOME / "classroom.html.in").read_text()
+    template = player_template("classroom.html.in")
     left, right = template.split("ACADEMY_DATA")
     html = path.read_text()
     assert html.startswith(left) and html.endswith(right)

@@ -1,12 +1,45 @@
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+
 import numpy as np
 import mujoco as mj
-from academy.environment import Lesson
-from academy.projection import poses, winners, ruling
+from academy.environment import Lesson, EXAMS
+from academy.projection import poses, winners, ruling, verify_classroom
+from academy.replay import NAMES, WEEKS, render
+from academy.timetable import plan
 from meet import capsules
 
 
 class Screening(unittest.TestCase):
+    def test_readback_includes_shared_renderer(self):
+        # Structural round-trip only. The full physics check uses the released actors.
+        tags = [f"{a}/{u}/{t}" for a in NAMES for u in WEEKS for t in EXAMS]
+        sample = dict(
+            names=NAMES,
+            weeks=WEEKS,
+            seed=3301,
+            start=333001,
+            pilot=False,
+            slots=384,
+            tapes=dict.fromkeys(tags),
+            orders={a: plan(a, 3301) for a in NAMES},
+        )
+        mock = SimpleNamespace(
+            seed=3301, race_key=333001, scale=3, pilot=False, check_tape=lambda k: None
+        )
+        with TemporaryDirectory() as folder, redirect_stdout(StringIO()):
+            p = Path(folder) / "test.html"
+            render(p, sample)
+            verify_classroom(p, mock)
+            self.assertNotIn("ACADEMY_PAINTER", p.read_text())
+            p.write_text(p.read_text().replace("function athlete(", "function changed("))
+            with self.assertRaises(AssertionError):
+                verify_classroom(p, mock)
+
     def test_directed_capsules(self):
         lane = Lesson(record=True)
         lane.begin("race", 333001)

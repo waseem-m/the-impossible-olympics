@@ -1,0 +1,100 @@
+# Reproducing the Academy
+
+## Check the published study
+
+The HTML players work from a downloaded directory without Python or a network. Leave the adjacent media folders in place for the [screening room](classroom/index.html). Each of the other three interactive pages embeds its own data. Treat this work as a development study. All random starts here come from the new Academy specifications.
+
+For simulation use the repository's [Linux setup](../../README.md) with Python 3.12, [pinned packages](../requirements.txt), the supplied Gymnasium and Stable-Baselines3 packages, and a compatible CPU version of PyTorch. Run from `extras/` unless noted. Use `OLYMPICS_PYTHON` for an external interpreter. The two launchers set the import paths and thread counts. `./live/run` puts the working directory inside `extras/live/` so its examples use one additional `../`. Keep Python assertions enabled. Node tests use built-in modules. FFmpeg and ffprobe are needed for movie production and verification.
+
+```bash
+export CUDA_VISIBLE_DEVICES=""
+python3 academy/check_pilots.py
+python3 academy/workload.py --check academy/evidence/workload.json
+./live/run -m unittest -v academy.test_plan academy.test_academy academy.test_examine \
+  academy.test_analysis academy.test_signals academy.test_projection academy.test_validate \
+  academy.test_workload academy.test_cases
+./run -m academy.validate
+./run -m academy.theatre --verify
+node academy/check_theatre.js academy/classroom/index.html
+node academy/check_lab.js academy/classroom/Academy.html
+node academy/check_book.js academy/classroom/Report_Card.html
+node academy/check_jury.js academy/classroom/Jury.html
+```
+
+The validator checks the study plan and original source locks, skill assignments, counts, hashes, schedules, actor provenance, paired contrasts, interval calculations, sign randomization and secondary tables. Some tables are regenerated with the identical analysis code. The integer sign test and paired interval reconstruction are independent checks. The validator never fits a policy. Exact file digests depend on the specified versions. A passing checksum verifies internal agreement, without proving the scientific assumptions.
+
+### Physics checks from public actors
+
+Use a **new** output location each time. These commands reintegrate existing checkpoints. The last is the expensive check. Choose a lower or higher worker count to suit the machine.
+
+```bash
+mkdir -p results/academy
+./run -m academy.export academy/athletes --verify
+./run -m academy.export academy/graduates --verify
+./run -m academy.projection academy/classroom/Academy.html
+./live/run -m academy.cinema ../academy/films --verify
+./live/run -m academy.jury ../academy/classroom --verify --qa ../results/academy/anchors.json
+node academy/check_jury.js academy/classroom/Jury.html results/academy/anchors.json
+./run -m academy.umpire results/academy/one-check --published --seeds 3301 --workers 2
+./run -m academy.umpire results/academy/all-checks --published --workers 8
+```
+
+The two actor libraries contain deterministic means. Training from scratch is needed to reconstruct value networks, optimizer dynamics, full histories, training log diagnostics, alternate-rate policies, early checkpoints beyond the public selection and new transfer branches. There is no need to open any previous evaluation bank.
+
+## Repeat training in a separate working copy
+
+Use a new `results/academy/` and keep the published evidence unchanged. Run the [feasibility and rate-selection sequence](PILOT_RESULTS.md) first to repeat the design process. To reproduce only the prospective comparison, use the recorded choice as shown below. The screen used seeds 3201 and 3202. The confirmatory comparisons within this development study use 3301 through 3316. They do not change the earlier project protocol.
+
+```bash
+set -euo pipefail
+export CUDA_VISIBLE_DEVICES=""
+mkdir -p results/academy
+if [[ ! -e results/academy/choice.json ]]; then
+  cp academy/evidence/choice.json results/academy/choice.json
+fi
+sha256sum --check --quiet academy/evidence/confirm.sha256
+coaches=(direct ramp academy mix revisit no-up run-first)
+blocks=({3301..3316})
+settings=(--slots 384 --floor .00004 --hold .50 --gamma .993 --lam .965 --interval 24 --version 2)
+./run -m academy.train confirm --arms "${coaches[@]}" --seeds "${blocks[@]}" \
+  --workers 16 --lr .00022 "${settings[@]}"
+./run -m academy.checks confirm --seeds "${blocks[@]}" --slots 384
+for first in 3301 3303; do
+  ./run -m academy.train sensitivity --arms "${coaches[@]}" --seeds "$first" "$((first+1))" \
+    --workers 4 --lr .00034 "${settings[@]}"
+done
+```
+
+The recorded execution ran primary and alternate-rate workers concurrently. These commands give the same job definitions in serial batches. Different concurrency affects elapsed time. In either case every coach gets 16 simulator streams. If a process is interrupted, preserve the partial files in a separate directory. Use the same seed and settings for missing jobs. A saved mean actor cannot restore the training state. Do not overwrite a complete trial or add an interrupted copy as a second replicate.
+
+### Exams and branches
+
+```bash
+./run -m academy.examine confirm --slots 384 --workers 12
+./run -m academy.tables confirm --slots 384
+./run -m academy.analysis results/academy/confirm.npz results/academy/summary
+./run -m academy.rates --blocks 4 --workers 8
+./run -m academy.signals --workers 8
+./run -m academy.transfer confirm transfer --slots 384 --rate .00022 --workers 12
+./run -m academy.umpire results/academy/umpire --workers 8
+sha256sum --check --quiet academy/evidence/confirm.sha256
+```
+
+For concurrent grading use `--seeds` on `academy.examine` with complete, non-overlapping blocks. The released study started grading completed cohorts during training. Each grade file is exclusive to one seed and protected by its own digest. Once all grades exist, run the packing and analysis commands once. The transfer analysis starts new training branches from the specified mean weights. Critics, exploration spreads and optimizer state reset. The [protocol](PROTOCOL.md) lists their separate budgets.
+
+Compare reproduced numerical tables with `academy/evidence/summary/`, `signals/`, `rate-test/` and `transfer/`. Time columns and archive hashes can depend on the machine. Raw archives remain local. The compact evidence uses numeric and string arrays readable with `allow_pickle=False`.
+
+### Classroom exports
+
+The [deployment guide](DEPLOYMENT.md) covers the live bridge and optional private libraries. Run the following in a checkout that also has the newly trained raw checkpoints. Movie generation from the public actors reads the published summary inputs by default. To compare a fresh experiment, pass `--signals ../results/academy/signals --exam ../results/academy/confirm.npz` and `--library ../results/academy/library` to the movie command.
+
+```bash
+./run -m academy.export results/academy/library --seeds 3301
+./run -m academy.export results/academy/graduates --seeds $(seq 3302 3316) --units 64 128
+./live/run -m academy.replay confirm 3301 384 333001 classroom --workers 4
+./run -m academy.book results/academy/confirm.npz results/academy/Report_Card.html
+./live/run -m academy.cinema ../results/academy/films-new
+./live/run -m academy.jury ../results/academy/quiz-new
+```
+
+The quiz uses the complete published exam and both published libraries. It applies the fixed [outcome selection](JURY.md). Keep the full comparison beside any illustrative example. Neither choosing a coach in class nor changing an Arena race can modify a policy or an exam record.
