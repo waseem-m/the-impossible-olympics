@@ -1,10 +1,12 @@
 # Live Arena
 
-[Watch the 53-second demonstration](films/The_Crowd_Experiment.mp4) · [Open the hurdle setup](examples/photo-lab.json) · [Check a receipt](verify.py)
+[Watch the 53-second demonstration](films/The_Crowd_Experiment.mp4) · [Open the hurdle setup](examples/photo-lab.json) · [Review checks and timing](CHECKS.md)
 
 Hand the audience the controls. Pick one to three checkpoints, make a course and ask for a prediction. At the gun, the selected policies see their own bodies and control real MuJoCo instances on a shared clock. A saved movie is never an input to a new race. The [original recorded Arena](https://github.com/waseem-m/the-impossible-olympics/pull/6) remains a separate browser fallback.
 
 All races here are **development exhibitions**. A memorable finish does not estimate a training effect.
+
+![Three lanes, two mechanical cats and a biped in the live setup editor](checks/Starting_line.jpg)
 
 ## Projector check
 
