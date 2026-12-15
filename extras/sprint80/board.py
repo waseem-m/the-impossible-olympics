@@ -34,7 +34,7 @@ span{display:block;height:6px;border-radius:4px;margin-top:4px}
 <option value=field>All four at once</option></select></label>
 <label>Deadline <input type=range id=clock min=1800 max=2300 step=5 value=2000> <b id=time></b></label>
 <table><thead><tr><th>Controller</th><th>Legal</th><th>Mean*</th><th>By deadline</th><th>Wins</th></tr></thead><tbody id=body></tbody></table>
-<p>* Seconds among legal finishes. Deadline counts every start and leaves race rules unchanged. Tied leaders win. Two disqualifications yield no winner. Pool scores average one-on-one outcomes. Field requires beating or tying every legal rival.</p>
+<p>* Seconds among legal finishes, averaged equally across seeds with finishes. Deadline counts every start and leaves race rules unchanged. Tied leaders win. Two disqualifications yield no winner. Pool scores average one-on-one outcomes. Field requires beating or tying every legal rival.</p>
 <p>Eight training seeds per reward and sensor condition. Vault is the single parent. Range always reads 40 cm. Each family uses the same 100 starts. Flat means constant height, n and b span ±3 and ±6 cm. Wide spans 10–42 cm. Percentages are descriptive.</p>
 <script>
 const [names,rows]=DATASET;
@@ -46,14 +46,16 @@ const groups=['safe-true','fast-true','win-true','safe-range','fast-range','win-
 function compute(g,c,v,t){
  const ids=names.map((n,i)=>n===g||n.startsWith(g+'-')?i+1:0).filter(Boolean);
  const rivals=(v==='panel'||v==='field'?field:v==='fresh'?fresh:[v]).map(n=>names.indexOf(n)+1);
- let count=0,legal=0,sum=0,early=0,wins=0;
+ let count=0,legal=0,early=0,wins=0;
+ const times=ids.map(()=>[]);
  for(const row of rows)if(c==='all'||row[0]===c)for(const i of ids){
    count++;const x=row[i];if(x===null)continue;
-   legal++;sum+=x;early+=x<=t;
+   legal++;times[ids.indexOf(i)].push(x);early+=x<=t;
    const k=rivals.filter(j=>row[j]===null||x<=row[j]).length;
    wins+=v==='field'?Number(k===4):k/rivals.length;
  }
- return [legal/count,legal?sum/legal/100:null,early/count,wins/count];
+ const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+ return [legal/count,legal?mean(times.filter(a=>a.length).map(mean))/100:null,early/count,wins/count];
 }
 function update(){
  const t=Number(el('clock').value);el('time').textContent=(t/100).toFixed(2)+' s';

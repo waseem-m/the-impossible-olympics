@@ -1,6 +1,6 @@
 # Can a cat learn to win the 80 m hurdles?
 
-**Development result.** Direct competition gave essentially the same win rate as a strong time bonus. The most consequential decision here was how we initialized the height sensor. The original adaptive cat beat the conservative version much more often, but it also crashed more often. Removing its existing height response for a controlled comparison left all three reward arms running much like that conservative parent. This experiment gives no reason to replace the championship athletes.
+**Development result.** Direct competition gave essentially the same win rate as a strong time bonus. The largest observed contrast was between two sensor settings on the frozen parent. The original adaptive cat beat the conservative version much more often, but it also crashed more often. Removing its existing height response for a controlled comparison left all three reward arms running much like that conservative parent. This experiment gives no reason to replace the championship athletes.
 
 [Watch the three rewards race](films/Cat_80m.mp4) · [Watch the matched jump test](films/The_Cost_of_a_Jump.mp4) · [Protocol](DESIGN.md) · [Interactive scoreboard (download and open)](data/scoreboard.html) · [Reproduction](REPRODUCE.md) · [Finish matrix](data/times.csv) · [By seed and course](data/summary.csv)
 
