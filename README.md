@@ -113,4 +113,6 @@ The first command checks file hashes and local links, then exercises both voting
 
 The main study compares policy-gradient methods including REINFORCE, actor–critic updates and Gaussian PPO. Specialist training uses Gaussian PPO with generalized advantage estimation. MuJoCo, the stadium renderer and scoring are engineering components.
 
+[Methodology scope and proposed adversarial timing experiment](METHODOLOGY.md)
+
 University of Haifa · Reinforcement learning · Team-neutral edition. Developed with substantial ChatGPT and Codex assistance. See [main credits](finals/CREDITS.md) and [extension credits](extras/CREDITS.md) for dependencies, artwork, fonts and licenses.
