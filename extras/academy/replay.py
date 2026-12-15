@@ -32,12 +32,28 @@ def pack(q):
     return base64.b64encode(buf.tobytes()).decode()
 
 
+def diagnosis(result,q):
+    """Separate a missed stationary command from the loss of upright control."""
+    if result["skill"] not in STILL or result["status"]!="miss":
+        return ""
+    last = q[-201:]
+    assert len(last)==201
+    if np.max(abs(last[:,0]))>=.6:
+        return "Left zone"
+    if np.max(abs(last[20:,0]-last[:-20,0]))/.04>=.8:
+        return "Still moving"
+    if np.max(abs(last[:,2]))>=.45:
+        return "Tilting"
+    assert result["skill"]=="up" and result["rest"] and not result["jumps"]
+    return "Jump missed"
+
+
 def prepare(args):
     tag,path,task,key = args
     result,bars,e = trial(path,task,key)
     q = e.trace[:result["stop"]+1]
     details = [{k:b[k] for k in ("x","height","hit","jump","check","cross","passed")} for b in bars]
-    return tag,dict(**result,bars=details,push=e.push_t*4,force=round(e.force,3),
+    return tag,dict(**result,why=diagnosis(result,q),bars=details,push=e.push_t*4,force=round(e.force,3),
                     src=sha(path),trace=hashlib.sha256(q.tobytes()).hexdigest(),pose=pack(q))
 
 

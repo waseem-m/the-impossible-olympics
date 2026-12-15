@@ -63,6 +63,7 @@ nav{margin-bottom:10px}h1{font-size:29px}button,select{padding:7px 10px}aside{pa
 <details><summary>How to read this replay</summary>
 <p>These are actual recorded trials from one common reset. The body, motor limits and examination rules are shared. A single replay cannot establish which schedule learns best. Colours in each practice strip show where the training budget went. Each slider jumps to a saved policy. All earlier practice, including refreshers, counts.</p>
 <p>The independent judge checks motion every 2 ms. The player shows actual poses every 20 ms plus the final sample. The cartoon helmet is decorative. The torso centre sets the finish. The simulation continues after a touch to expose recovery, but a collision invalidates that race. A clean jump needs flight through the crossing, complete passage and a stable landing. The stationary tests also require a quiet finish near the starting mark. The flat sprint checks survival and distance. Its foot-switch count is separate.</p>
+<p>In the three stationary tests, the shaded zone extends 60 cm either side of the start. The torso must finish inside it for the last 0.4 seconds, steady and nearly motionless. A departure earlier in the trial is allowed. A vertical jump must also stay close to home through take-off and landing.</p>
 <p>All playback data are embedded. No connection, external scripts, policy updates or live simulation are needed.</p></details></main>
 <script>
 const DATA=ACADEMY_DATA;
@@ -203,29 +204,42 @@ function repeat(img,y,h,offset,width){
 function result(r){
  if(r.status==="contact")return "Contact";
  if(r.status==="fall")return "Fell at "+(r.stop/500).toFixed(2)+" s";
- if(!r.success)return r.status==="timeout"?"Time up":r.status==="invalid"?"Invalid jump":"Miss";
+ if(!r.success)return r.status==="timeout"?"Time up":r.status==="invalid"?"Invalid jump":r.why||"Miss";
  if(r.finish)return (r.stop/500).toFixed(3)+" s";
  if(task==="up")return Math.round(100*r.peak)+" cm · Stable";
  if(task==="run")return r.metres.toFixed(1)+" m";
  return "Steady";
+}
+function frame(xs,still){
+ const lo=still?Math.min(-.6,...xs):Math.min(...xs);
+ const hi=still?Math.max(.6,...xs):Math.max(...xs),spread=hi-lo;
+ const s=still?Math.min(105,1030/(spread+1)):Math.min(106,975/(spread+2.5));
+ if(still){
+  // Keep the command mark in shot, even when both walkers run away.
+  const origin=Math.max(410-lo*s,Math.min(879,1440-hi*s));
+  return {s,origin,camera:(879-origin)/s}
+ }
+ const camera=Math.min(lo-.15,Math.max(0,hi-1015/s));
+ return {s,origin:392-camera*s,camera}
 }
 function draw(){
  $("scrub").value=Math.round(tick);$("time").textContent=(tick/500).toFixed(2)+" s";
  if(!ready)return;
  const still=["stand","recover","up"].includes(task),moving=task==="run";
  const q=chosen.map(r=>sample(r,tick)),xs=q.map(a=>a[0]);
- const lo=Math.min(...xs),hi=Math.max(...xs),spread=hi-lo;
- const s=still?Math.min(105,1090/(spread+3)):Math.min(106,975/(spread+2.5));
- const camera=still?Math.min(lo+3.5,Math.max(hi-3.5,0)):Math.min(lo-.15,Math.max(0,hi-1015/s));
- const origin=still?W*.51-camera*s:392-camera*s;
+ const {s,origin,camera}=frame(xs,still);
  ctx.fillStyle=NAVY;ctx.fillRect(0,0,W,H);
  repeat(sky,0,310,camera*.8+40,1690);
  repeat(track,310,510,-origin,18*s);
+ if(still){
+  ctx.fillStyle="#075e817f";ctx.fillRect(origin-.6*s,311,1.2*s,508);
+  for(let a of [-.6,.6])line(origin+a*s,313,origin+a*s,817,"#89ffdc",4);
+ }
  for(let y of [310,565,820])line(0,y,W,y,WHITE,4);
  for(let x=Math.floor(-origin/s);x<(W-origin)/s;x++){
   const px=origin+x*s;
   for(let base of [529,784])line(px-5,base+14,px,base+27,"#ffc4a3",4);
-  if(x%2===0)text(x+" m",px,861,21,"#bed3ec","center");
+  if(px>36&&px<W-36&&x%(2*Math.max(1,Math.ceil(34/s)))===0)text(x+" m",px,861,21,"#bed3ec","center");
  }
  line(origin,312,origin,818,WHITE,5);
  if(!still&&!moving){
@@ -237,6 +251,10 @@ function draw(){
  slab(-15,0,685,83,GOLD);slab(-20,-3,688,81);
  text(LESSON[task][0].toUpperCase(),32,40,41,GOLD);
  slab(W-235,0,265,77);text((tick/500).toFixed(2)+" s",W-28,39,40,WHITE,"right");
+ if(still&&task!=="recover"&&tick<maxTick){
+  const cue=tick>=1300?"SETTLE INSIDE THE ZONE":"HOME ZONE   ±60 CM";
+  slab(543,121,514,61);text(cue,800,152,29,"#8effdf","center");
+ }
  if(task==="recover"&&tick<maxTick){
   const r=chosen[0],dt=tick-r.push;
   const cue=dt<0?"Push in "+(-dt/500).toFixed(2)+" s":dt<40?"PUSH":dt<400?"Push ended":"Settle near the line";

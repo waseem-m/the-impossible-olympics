@@ -24,10 +24,17 @@ const context={document,Image,atob,Option:class{},performance:{now:()=>0},cancel
 const test=String.raw`
 this.validate=()=>{
  if(!DATA.pilot&&!DATA.preview&&DATA.seed<=3202)throw Error("Check release seed");
+ for(const a of [-20,-.1,0,5,20,50])for(const b of [-4,0,.1,20,65]){
+   for(const still of [true,false]){
+    const {s,origin}=frame([a,b],still);
+    for(const x of still?[a,b,-.6,.6]:[a,b])ensure(origin+x*s>=390&&origin+x*s<=1441,"framing");
+   }
+ }
  for(const [name,r] of Object.entries(DATA.tapes)){
    const d=decode(r),last=d.samples.at(-1);
    ensure(Math.abs(last[0]-d.metres)<.00027,name);
    ensure(r.key===DATA.start&&r.skill===name.split("/")[2],name);
+   if(!DATA.pilot&&!DATA.preview&&["stand","recover","up"].includes(r.skill))ensure((r.status==="miss")===Boolean(r.why),name);
    ensure(r.bars.every(b=>!b.jump||(b.hit<0&&b.passed>0&&b.check<=d.stop)),name);
    ensure(r.stop>0&&r.stop<16000&&r.pose&&r.src.length===64&&r.trace.length===64,name);
  }
