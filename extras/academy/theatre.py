@@ -24,6 +24,7 @@ POSTERS = (
         "Can a runner still stand on command?",
     ),
     ("Graduation_Day", "Graduation day", "Class exam", "Does the filmed heat tell the whole story?"),
+    ("The_Lane_Swap", "The lane swap", "Live Arena", "Can changing the opponents change a run?"),
 )
 COACHES = {
     "direct": ("Direct", "Race from the first day"),
@@ -162,7 +163,9 @@ def page(destination, masters=False, rehearsal=False):
     parser = References(destination)
     parser.feed(html)
     parser.close()
-    assert parser.count == (3 if rehearsal else 9 + int(masters)), parser.count
+    # One button per film, two links to the current film, plus navigation.
+    expected = len(movies) + 2 + (0 if rehearsal else 4 + int(masters))
+    assert parser.count == expected, (parser.count, expected)
     return html
 
 

@@ -25,7 +25,7 @@ SUPPORT = (
     "protocol.py",
     "rules.py",
 )
-MOVIES = ("Flight_School", "Red_Light_Green_Light", "Graduation_Day")
+MOVIES = ("Flight_School", "Red_Light_Green_Light", "Graduation_Day", "The_Lane_Swap")
 START = """THE IMPOSSIBLE OLYMPICS     /     CLASS COPY
 
 Extract this folder completely. Keep the project private.
@@ -49,6 +49,10 @@ isolated environment on a second computer before travelling.
 
   python3.12 -m venv runtime/.venv
   runtime/.venv/bin/python -m pip install -r runtime/requirements.txt
+  runtime/arena_runtime/play
+
+At the starting line press Q for the challenges. Try 5, 6 and 7. Each
+choice sets up a new race. Press Space to start it. To enter from a file,
   runtime/arena_runtime/play --ticket runtime/academy/tickets/rematch.json
 
 Try ages.json for a flat sprint between three versions of one student, or

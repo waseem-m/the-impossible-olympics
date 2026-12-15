@@ -19,7 +19,7 @@ For a quick offline comparison, download [Academy.html](classroom/Academy.html) 
 
 Press Space to play and the arrow keys to step when the focus is outside a form control. The player shows actual samples every 20 ms and the exact terminal pose. It freezes a stopped student. Scoring checks every 2 ms. All 63 exported policies reproduced their seven recordings, including the packed poses. These classroom entries contain 54 distinct sets of mean weights.
 
-To set up a new contest from a combined checkout, run these from `extras/` using [Live Arena](https://github.com/waseem-m/the-impossible-olympics/pull/8). The three presets share development start 45330110 and a 20 s clock. The class can edit any setting, intervene and request the same-start comparison at the bell.
+To set up a new contest from a combined checkout, start [Live Arena](https://github.com/waseem-m/the-impossible-olympics/pull/8) and press **Q**, then **5**, **6** or **7**. The corresponding terminal commands below run from `extras/`. The three presets share development start 45330110 and a 20 s clock. The class can edit any setting, intervene and request the same-start comparison at the bell.
 
 ```bash
 ./arena_runtime/play --ticket academy/tickets/ages.json
@@ -28,6 +28,8 @@ To set up a new contest from a combined checkout, run these from `extras/` using
 ```
 
 `ages` puts three points in the same training history on a flat track. `rematch` races the graduates of Direct, Progressive and Academy. `remix` gives Academy, Mixed and Refreshers the same course. Ask the class whether their choices change when the sequence of lessons changes but the counts stay fixed. The Arena includes 105 other selectable entries. Its registry matched the original Academy sensors and actions at 630 live ticks and 630 additional sensor tests, including boundaries. That validates the transfer of the controllers into the player. A different task clock, course or observation history can still change their actions.
+
+With multiple graduates installed, the arrows on the Challenges screen change the training seed. This leaves the starting pose and course alone. A card stays disabled if its required checkpoints are missing. Press R back at the starting line if you would also like to change the race start.
 
 <details>
 <summary>Reveal the three live rehearsals without audience intervention</summary>
@@ -48,6 +50,16 @@ for name in ages rematch remix; do
 done
 ```
 </details>
+
+## The lane swap
+
+[Watch all three challenges](films/The_Lane_Swap.mp4) · [Review timing and trace hashes](films/The_Lane_Swap.json) · [Inspect the renderer](lane_swap.py)
+
+This short recorded exhibition follows all three setups, including both heats without a winner. The setups were fixed before graduation. We chose the story and the final close-up after seeing the receipts. All three races rerun the trained policies and the simulator from their original settings. The director holds the starting poses for the vote, plays the races at normal speed, freezes stopped runners and replays 4.700–6.464 s of the last two races at one fifth speed. No synthetic pose is added.
+
+**Why the last two runs agree.** The Academy graduate moves from lane three to lane one. Other runners have different policies. They cannot perturb its body, and their states never enter its observations. Its own course, start, clock and controller are identical. The two independent integrations match on all 808 actions and 3,233 body poses, including the initial pose. The result confirms lane independence on this case. It offers no evidence about how a controller would respond to an opponent it could actually sense.
+
+The recorded bar-two contact carries interval index 2,604. That interval starts at 5.208 s. The solver report is available at 5.210 s and the display waits for it. The 4 ms replay sampling shows the hit on its first frame at or after the report. The common 6.464 s stop is a control boundary. The class sees different heat end times because the rest of each field is different.
 
 ## Export and check policies
 

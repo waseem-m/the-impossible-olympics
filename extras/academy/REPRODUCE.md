@@ -12,7 +12,7 @@ python3 academy/check_pilots.py
 python3 academy/workload.py --check academy/evidence/workload.json
 ./live/run -m unittest -v academy.test_plan academy.test_academy academy.test_examine \
   academy.test_analysis academy.test_signals academy.test_projection academy.test_validate \
-  academy.test_workload academy.test_cases academy.test_early
+  academy.test_workload academy.test_cases academy.test_early academy.test_umpire
 ./run -m academy.validate
 ./run -m academy.theatre --verify
 node academy/check_theatre.js academy/classroom/index.html
@@ -108,17 +108,28 @@ The [deployment guide](DEPLOYMENT.md) covers the live bridge and optional privat
 
 The quiz uses the complete published exam and both published libraries. It applies the fixed [outcome selection](JURY.md). Keep the full comparison beside any illustrative example. Neither choosing a coach in class nor changing an Arena race can modify a policy or an exam record.
 
+### Live exhibition film
+
+[The lane swap](DEPLOYMENT.md) uses the real-time player library to rerun three recorded classroom challenges. From a checkout with both features run the following. A separate live checkout works too. In that case, use the live checkout's `./live/run` and the absolute path to this branch's `lane_swap.py` in place of `-m academy.lane_swap`. Point the output to a new folder.
+
+```bash
+./live/run -m academy.lane_swap ../results/academy/lane-frames --preview
+./live/run -m academy.lane_swap ../results/academy/lane-film
+./live/run -m academy.lane_swap ../academy/films --verify
+```
+
+The verifier compares the recorded tickets, per-lane hashes, film metadata, the complete common trajectory and the published movie digest. Re-encoding video on another FFmpeg build can change bytes.
 
 ## Portable classroom copy
 
 Use `python3 academy/package.py` with the verified live revision in this repository's Git history. It exports a specific set of tracked simulation files, six-motor checkpoints, swimmer controllers, assets and notices. The packer never copies a working tree or a training directory wholesale. It checks file hashes after compression. The live app needs the Linux environment above. The HTML components run offline without an installation.
 
 ```bash
-live=a5123f3b73232d939a1d7b714f746ac2644bfe11
+live=2b7a4c72bb99de0d8845d448b88c4ac64654946e
 python3 academy/package.py results/academy/player-only.zip --runtime-only --live-ref "$live"
 python3 academy/package.py results/academy/practice.zip --with-students --live-ref "$live"
 ```
 
 The second command adds all 63 classroom actors, the three live challenges with their receipts and the recorded lesson player. These two compact versions need only the two feature revisions in Git. Neither needs a local training archive or a full-resolution release.
 
-The full local release additionally uses the existing `arena/Arena.html` fallback and a sibling `academy/` containing the three 1080p movies, generated pages, study PDF and Jury.json. Place those two directories under a fresh release location. Use `./run -m academy.theatre --masters PATH_TO_RELEASE/academy` to regenerate the local index with matching paths. Then use `python3 academy/package.py results/academy/class.zip --release PATH_TO_RELEASE --live-ref "$live"`. In the extracted `Olympics/` folder run `sha256sum -c CHECKSUMS` and read `START_HERE.txt`. The classroom version adds 63 public student checkpoints. Larger libraries stay optional. If the live commit is unavailable on a shallow clone, fetch the [live branch](https://github.com/waseem-m/the-impossible-olympics/pull/8) or specify a separately verified revision containing it.
+The full local release additionally uses the existing `arena/Arena.html` fallback and a sibling `academy/` containing the four 1080p movies, generated pages, study PDF and Jury.json. Place those two directories under a fresh release location. Use `./run -m academy.theatre --masters PATH_TO_RELEASE/academy` to regenerate the local index with matching paths. Then use `python3 academy/package.py results/academy/class.zip --release PATH_TO_RELEASE --live-ref "$live"`. In the extracted `Olympics/` folder run `sha256sum -c CHECKSUMS` and read `START_HERE.txt`. The classroom version adds 63 public student checkpoints. Larger libraries stay optional. If the live commit is unavailable on a shallow clone, fetch the [live branch](https://github.com/waseem-m/the-impossible-olympics/pull/8) or specify a separately verified revision containing it.
