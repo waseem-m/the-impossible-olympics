@@ -9,6 +9,7 @@ from arena_runtime.settings import (Ticket, Physics, DEFAULT, BOUNDS, PRESETS,
                                     DURATIONS, GROUND, WATER, NIGHT, random_key)
 from arena_runtime.timeline import Timeline, jump_time
 from arena_runtime.comparison import remove_crowd
+from arena_runtime.challenges import arena_cards, available
 
 SUGGESTED = {
     "earth": ("Blitz", "Stride", "Spring"),
@@ -57,6 +58,13 @@ class Desk:
         self.original = None
         self.page = 0
         self.close = False
+        self.cohorts = available(self.registry)
+        self.student = next(iter(self.cohorts), None)
+        self.challenge = None
+
+    @property
+    def cards(self):
+        return arena_cards() + self.cohorts.get(self.student, ())
 
     @property
     def race(self):
@@ -276,7 +284,9 @@ class Desk:
 
     def escape(self):
         s = self.screen
-        if s in ("choose", "startkey", "grid", "sequence", "results", "history"):
+        if s == "challenges":
+            self.student = self.original_student
+        if s in ("choose", "startkey", "grid", "sequence", "results", "history", "challenges"):
             self.screen, self.notice = "home", 0.
         elif s == "help":
             self.screen = self.original
@@ -307,7 +317,10 @@ class Desk:
             self.original = {"live":"paused", "count":"paused", "replay":"review"}.get(s, s)
             self.screen = "help"
         elif s == "home":
-            if action == "event":
+            if action == "challenges":
+                self.original_student = self.student
+                self.screen = "challenges"
+            elif action == "event":
                 self.event(a)
             elif action == "duration":
                 self.duration(a)
@@ -336,6 +349,16 @@ class Desk:
                 self.screen, self.page = "history", 0
             elif action == "start":
                 self.start()
+        elif s == "challenges":
+            if action == "student" and self.cohorts:
+                self.student = cycle(tuple(self.cohorts), self.student, a)
+            elif action == "load" and 0 <= a < len(self.cards):
+                card = self.cards[a]
+                if card is not None:
+                    self.ticket = card.ticket.check(self.registry)
+                    self.vote = None
+                    self.challenge = card
+                    self.screen = "home"
         elif s == "history":
             if action == "page":
                 self.page = bound(self.page + a, 0, max(0, (len(self.files)-1)//6))
@@ -502,8 +525,15 @@ class Desk:
                 self.act("del" if k == "backspace" else "apply")
             elif len(k) == 1 and k.isdigit():
                 self.act("digit", k)
-        elif s == "home":
+        elif s == "challenges":
             if k in ("left","right"):
+                self.act("student",1 if k=="right" else -1)
+            elif k in ("1","2","3","4","5","6","7"):
+                self.act("load",int(k)-1)
+        elif s == "home":
+            if k == "q":
+                self.act("challenges")
+            elif k in ("left","right"):
                 self.act("event", cycle(PRESETS,self.ticket.event,1 if k=="right" else -1))
             elif k in ("1","2","3") and int(k) <= len(self.ticket.names):
                 self.act("vote",int(k)-1)

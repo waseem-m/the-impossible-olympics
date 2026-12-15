@@ -3,6 +3,8 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from dataclasses import replace
+from copy import copy
 from unittest.mock import Mock
 
 from arena_runtime.broadcast import Stadium
@@ -13,6 +15,7 @@ from arena_runtime.registry import Registry
 from arena_runtime.timeline import Timeline, lens, pace, close_call
 from arena_runtime.comparison import remove_crowd
 from arena_runtime.player import dispatch
+from arena_runtime.challenges import heats, arena_cards
 
 
 class Controls(unittest.TestCase):
@@ -38,6 +41,99 @@ class Controls(unittest.TestCase):
                 dispatch(self.d,ui,Mock(),("click",*pos))
                 return
         self.fail(f"{target} missing from {self.d.screen}")
+
+    def test_challenge_cards_load_exact_examples_without_starting(self):
+        d = self.d
+        original = d.ticket
+        d.key("2")
+        self.click("challenges")
+        d.key("escape")
+        self.assertEqual((d.ticket,d.vote),(original,1))
+        for index, card in enumerate(arena_cards()):
+            d.key("q")
+            self.assertEqual(d.screen,"challenges")
+            if index%2:
+                d.key(str(index+1))
+            else:
+                self.click("load",index)
+            self.assertEqual(d.screen,"home")
+            self.assertIsNone(d.vote)
+            self.assertIsNone(d.film)
+            self.assertEqual(d.ticket,card.ticket)
+            self.assertEqual(d.challenge,card)
+            d.key("2")
+            self.click("duration",1)
+            self.assertEqual(d.ticket.seconds,40)
+            self.assertEqual(card.ticket.seconds,20)
+
+    def school(self):
+        # Exercise menu availability without inventing policy outputs. Never
+        # start a race here. Real controllers have a separate receipt test.
+        reg = copy(self.reg)
+        reg.entries = {k:v for k,v in self.reg.entries.items() if v.mode!="academy"}
+        for seed in (3301,3302):
+            for card in heats(seed):
+                if seed==3302 and card.name=="ages":
+                    continue
+                for title in card.ticket.names:
+                    reg.entries[title] = replace(self.reg["Stride"],title=title,mode="academy")
+        reg.names = tuple(reg.entries)
+        self.d = Desk(reg, Ticket("pool",("Surge",),45017600), self.d.folder)
+        return self.d
+
+    def test_missing_ages_do_not_borrow_weights_from_another_student(self):
+        d = self.school()
+        d.key("q")
+        self.assertEqual(d.student,3301)
+        self.click("student",1)
+        self.assertEqual(d.student,3302)
+        self.ui.draw(d)
+        self.assertNotIn(("load",4),[target for box,target in self.ui.regions])
+        d.key("5")
+        self.assertEqual(d.screen,"challenges")
+        self.assertTrue(d.ticket.pool)
+        self.click("back")
+        self.assertEqual(d.student,3301)
+        self.assertTrue(d.ticket.pool)
+
+    def test_paired_student_draw_changes_only_athletes(self):
+        d = self.school()
+        d.key("q")
+        d.key("left")
+        d.key("6")
+        chosen = d.ticket
+        self.assertEqual((d.screen, d.student),("home",3302))
+        self.assertEqual(chosen,heats(3302)[1].ticket)
+        self.assertEqual(chosen.key,45330110)
+        self.assertEqual(len(chosen.course()),7)
+        d.key("q")
+        d.key("right")
+        self.click("load",5)
+        self.assertEqual(d.ticket, replace(chosen,names=tuple(n.replace("3302","3301") for n in chosen.names)))
+        d.key("q")
+        d.key("7")
+        self.assertEqual(d.ticket,heats(3301)[2].ticket)
+        self.assertEqual(d.ticket.course(),chosen.course())
+        d.key("q")
+        d.key("5")
+        self.assertFalse(d.ticket.hurdles)
+        self.assertEqual(d.ticket.names,("Academy 3301 u004","Academy 3301 u028","Academy 3301 u128"))
+
+    def test_selectable_academy_fields_reproduce_published_rehearsals(self):
+        from arena_runtime.registry import ACADEMY
+        path = ACADEMY.parent / "tickets"
+        if not (path/"receipts").is_dir() or 3301 not in self.d.cohorts:
+            self.skipTest("Pair with the Academy checkout or class package for the 3 live rehearsals")
+        for i,c in enumerate(heats(3301)):
+            d = Desk(self.reg,folder=self.d.folder)
+            d.key("q")
+            d.key(str(i+5))
+            self.assertEqual(d.ticket,Ticket(**json.loads((path/(c.name+".json")).read_text())))
+            self.assertEqual(d.ticket,c.ticket)
+            d.key("space")
+            d.race.finish()
+            saved = json.loads((path/"receipts"/(c.name+".json")).read_text())
+            self.assertEqual(d.race.receipt(),saved)
 
     def test_only_real_active_checkpoints_are_selectable(self):
         d = self.d

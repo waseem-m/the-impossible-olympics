@@ -104,7 +104,7 @@ def selected_view(im, lane, ms, i, view, pose, hits, layout):
 
 class Stadium(Lobby):
     def draw(self, d):
-        if d.screen in ("home","choose","startkey","sequence","grid","power","history","help","results"):
+        if d.screen in ("home","choose","startkey","sequence","grid","power","history","help","results","challenges"):
             getattr(self,d.screen)(d)
         elif d.screen in ("review","replay") and d.compare_lane is not None:
             self.duel(d)

@@ -20,9 +20,25 @@ extras/arena_runtime/play --list
 
 No web server, network connection, CUDA device, new training or ffmpeg installation is needed for the player. A fresh race defaults to a newly sampled development key. It never opens the original evaluation bank. Rehearse at the projector's resolution before class. The interface is drawn at 1920 × 1080 and letterboxed by SDL. Focus loss pauses the race. F11 toggles fullscreen except while typing a search. Escape backs out of an editor or pauses play. From the home screen it exits.
 
+### Pick a challenge
+
+On the starting screen, press **Q** or choose **Challenges**. The first four cards open a hurdle experiment, three generations of a runner, a reversing current and a race with two surprises. Each card sets up a new simulation. The student on stage can change everything before pressing Space. Escape cancels the selection.
+
+![The seven challenge cards with Academy students installed](checks/Challenges.jpg)
+
+An installed [Academy library](https://github.com/waseem-m/the-impossible-olympics/tree/olympic-academy/extras/academy) adds up to three more cards. Press a number or click a card. These are the same tickets and initial pose as the classroom examples at training seed 3301.
+
+| Keys starting at home | The experiment |
+|---|---|
+| **Q → 5** | Give the same biped a 20 s sprint after balance, after running and at graduation. |
+| **Q → 6** | Race Direct, Progressive and Academy over seven solid bars. |
+| **Q → 7** | Change the order of practice while holding each lesson's total decisions fixed. Compare Academy, Mixed and Refreshers. |
+
+With multiple students installed, the arrows in Challenges change the training seed for the three Academy cards. Each uses the same development start, 45330110. **R** at the starting line changes the race start independently. The menu disables a card when some ages are missing for that seed. Every compatible entry is also available from the normal lane picker. In the base installation the four Arena cards fill the screen.
+
 ### A one-minute challenge
 
-1. Open the [hurdle setup](examples/photo-lab.json). The class picks a lane. Try **Gauge** in lane two.
+1. Press **Q → 1** for the [hurdle setup](examples/photo-lab.json). The class picks a lane. Try **Gauge** in lane two.
 2. Press Space. At about five seconds tap **Moon** or G. At about ten seconds tap **Schedule** or 0. Let the audience choose when. The physics indicator shows what actually reached the runner.
 3. At the bell choose **Without crowd?**. The same initial states and controllers run again with the scheduled changes alone. Choose any lane or press 1–3. Step through the first miss. Ask whether a temporary lead meant the athlete would finish legally.
 4. Change the start number before generalizing. Use **Live rematch** for the same initial conditions with a fresh chance to intervene.

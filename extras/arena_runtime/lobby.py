@@ -4,6 +4,7 @@ import cv2 as cv
 from arena_runtime.race import read_receipt
 
 from arena_runtime.desk import PAGE
+from arena_runtime.challenges import heats
 from arena_runtime.settings import BOUNDS, LABELS, PRESETS, HEIGHTS, DEFAULT
 from arena_runtime.timeline import close_call
 from arena_runtime.graphics import (
@@ -43,7 +44,8 @@ class Lobby(Canvas):
         t = d.ticket
         im = self.begin(SCENES[t.event])
         logo(im,"LIVE ARENA")
-        pill(im, "DEVELOPMENT EXHIBITION", 974,37,395,58,navy,MINT,24)
+        pill(im,"DEVELOPMENT EXHIBITION",846,37,318,58,navy,MINT,20)
+        self.button("Q    Challenges",(1179,37,206,58),"challenges",bg=navy,c=gold,size=23)
         self.button("Race history",(1400,37,222,58),"history",bg=navy,size=23)
         self.button("How to play",(1637,37,224,58),"help",bg=navy,size=23)
         for j, (name, title) in enumerate(zip(PRESETS, LABELS,strict=True)):
@@ -93,9 +95,12 @@ class Lobby(Canvas):
         label(im,f"{cues} scheduled change{'s' if cues!=1 else ''}"+bars,1277,745,25,white)
         label(im,"Live changes are available throughout.",1255,830,24,COLD,face="Bold")
         fill(im,0,878,1920,202,PANEL)
-        label(im,"CUSTOM RACE" if t.plan else t.title.upper(),56,933,31,gold,face="BlackItalic")
+        name = "CUSTOM RACE" if t.plan else t.title.upper()
         prompt = ("Your schedule replaces the event preset. Changes affect every active lane."
                   if t.plan else DESCRIPTIONS[PRESETS.index(t.event)])
+        if d.challenge and t == d.challenge.ticket:
+            name, prompt = d.challenge.title.upper(), d.challenge.question
+        label(im,name,56,933,31,gold,face="BlackItalic")
         label(im,prompt,55,991,28,white,face="Bold",width=1185)
         if t.seconds > 20:
             label(im,"Extended clock  /  beyond the usual 20 s training horizon",56,1041,21,COLD)
@@ -104,6 +109,63 @@ class Lobby(Canvas):
         self.button("START LIVE    ›",(1280,919,584,117),"start",on=True,accent=gold,
                     size=43,face="BlackItalic")
         self.note(d,797)
+
+    def challenges(self, d):
+        im = self.panel(d,"PICK A CHALLENGE",
+                        "Choose a starting lineup. You can change the field, course or physics before the gun.",None)
+        expanded = d.student is None
+        cards = d.cards
+        if not expanded:
+            label(im,"THE ARENA",56,310,36,white,face="BlackItalic")
+            label(im,"THE OLYMPIC ACADEMY",979,310,36,gold,face="BlackItalic")
+        for i, card in enumerate(cards):
+            if expanded:
+                col, row, height = i%2, i//2, 329
+                y = 294+row*356
+            else:
+                col, row, height = i//4, i%4, 144
+                y = 353+row*163
+            x = 55+col*923
+            box = x,y,885,height
+            hot = card is not None and self.region(box,"load",i)
+            color = (MINT if i<4 else gold) if card else QUIET
+            fill(im,*box,(LIGHT if hot else CARD) if card else PANEL)
+            fill(im,x,y,7,height,color)
+            pill(im,str(i+1),x+24,y+16,52,47,color,navy,25)
+            if hot:
+                border(im,*box,color,3)
+            if card is None:
+                label(im,heats(d.student)[i-4].title,x+96,y+40,32,QUIET,face="BlackItalic")
+                label(im,"This training seed needs additional checkpoints.",x+96,y+95,25,QUIET)
+                continue
+            t = card.ticket
+            label(im,card.title,x+96,y+40,32,white,face="BlackItalic",width=480)
+            label(im,t.title.upper(),x+859,y+40,23,color,1.,"BlackItalic",269)
+            label(im,card.question,x+96,y+84,26,white,face="Bold",width=763)
+            if expanded:
+                for j, entrant in enumerate(t.names):
+                    xx = x+160+282*j
+                    e = d.registry[entrant]
+                    self.icon(e.body,xx,y+176,72 if e.body=="walk" else 65,colors[j])
+                    label(im,entrant,xx,y+258,25,colors[j],.5,"BlackItalic",255)
+                label(im,f"{t.seconds} s    /    Start {t.key}    /    {len(t.schedule())-1} scheduled changes",
+                      x+443,y+302,22,COLD,.5)
+            else:
+                label(im,"    /    ".join(t.names),x+96,y+120,22,COLD,width=760)
+        if not expanded:
+            y = 842
+            fill(im,978,y,885,144,PANEL)
+            label(im,f"Training seed    {d.student}",1008,y+42,30,white,face="BlackItalic")
+            label(im,"20 s    /    Same start 45330110    /    Exhibition rules",1008,y+103,23,COLD)
+            if len(d.cohorts)>1:
+                self.button("Previous",(1545,y+16,141,54),"student",-1,size=22)
+                self.button("Next",(1697,y+16,141,54),"student",1,size=22)
+            else:
+                label(im,"Classroom selection",1831,y+42,23,gold,1.)
+        tip = "Use keys 1–4 or click a card." if expanded else "Use keys 1–7 or click a card."
+        if len(d.cohorts)>1:
+            tip += " Left and right select a different training seed."
+        label(im,tip+"    Esc keeps the current setup.",960,1034,24,COLD,.5)
 
     def choose(self, d):
         im = self.panel(d,f"LANE {d.seat+1}    /    CHECKPOINTS",
@@ -303,7 +365,7 @@ class Lobby(Canvas):
                         None,"Back")
         rows = (
             ("01","Make a field","Select any compatible checkpoint, including the same athlete twice.",
-             "R randomizes the pose and seeded course. Keys 1–3 pick a favourite."),
+             "Q opens challenges. R randomizes the start. Keys 1–3 pick a favourite."),
             ("02","Start the race","Space starts or pauses. Use F11 for fullscreen. A lost window focus pauses play.",
              "Live changes wait for a common decision boundary, at most 0.20 s away."),
             ("03","Change physics","G moon • I ice • D weak leg • A/B push back or ahead • P opens custom settings.",
