@@ -68,8 +68,14 @@ def art():
     return dict(sky=jpg(np.vstack([cv.resize(sky[92:], (1980,340)),flags[:,:1980]])),track=jpg(ground))
 
 
+def player_template(name):
+    html = (HOME/name).read_text()
+    assert html.count("ACADEMY_PAINTER\n")==1
+    return html.replace("ACADEMY_PAINTER\n",(HOME/"painter.js").read_text())
+
+
 def render(target,data):
-    html = (HOME/"classroom.html.in").read_text()
+    html = player_template("classroom.html.in")
     assert html.count("ACADEMY_DATA")==1
     compact = json.dumps(data,separators=(",",":"),allow_nan=False)
     target.write_text(html.replace("ACADEMY_DATA",compact))

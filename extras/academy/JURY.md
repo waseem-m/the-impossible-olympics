@@ -14,4 +14,4 @@ For each case type take only the first occurrence in ascending training seed, re
 
 ## What the audience sees
 
-Let the class watch the finish, vote and inspect a close-up. Unveil the first recorded hit across both lanes, breaking equal ticks by display lane and bar. For a clean pair open on the winner's last hurdle crossing, with the upper lane first on a tie. Let the class inspect any of the six passages. Use the actual recorded 2 ms samples and original rulings. The hero sprite is decorative. The rigid body and solver contacts determine the result. No training, selection of weights or change to the study.
+Let the class watch the finish, vote and inspect a close-up. Unveil the first recorded hit across both lanes, breaking equal ticks by display lane and bar. For a clean pair open on the winner's last hurdle crossing, with the upper lane first on a tie. Let the class inspect any of the six passages. Use the actual recorded 2 ms samples and original rulings. The illustrated helmet is decorative. The rigid body and solver contacts determine the result. No training, selection of weights or change to the study.

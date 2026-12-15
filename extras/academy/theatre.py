@@ -162,7 +162,7 @@ def page(destination, masters=False, rehearsal=False):
     parser = References(destination)
     parser.feed(html)
     parser.close()
-    assert parser.count == (3 if rehearsal else 8 + int(masters)), parser.count
+    assert parser.count == (3 if rehearsal else 9 + int(masters)), parser.count
     return html
 
 

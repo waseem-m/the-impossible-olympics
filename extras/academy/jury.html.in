@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>You be the judge • The Olympic Academy</title>
+<style>
+:root{color-scheme:dark;--ink:#f1f8ff;--ice:#c0d6ef;--line:#315174;--gold:#ffd44f;--mint:#80f7d5;--red:#ff9f98;--c:#39ddff;--o:#ff8944;}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 28% -8%,#17396d,transparent 62%),#061429;min-height:100vh;font:clamp(16px,1.08vw,22px)/1.4 Lato,Arial,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+main{padding:1.2vw 2.6vw;width:min(100%,1800px);margin:auto}
+header,.row,nav,fieldset,.player,.toolbar{display:flex;align-items:center;gap:.7em}
+header,.row,.toolbar{justify-content:space-between}
+header{margin:.3em 0 1em;flex-wrap:wrap}
+h1,h2,p{margin:0}h1,h2{font-style:italic;line-height:1.07}h1{font-size:clamp(29px,2.8vw,54px);font-weight:1000;letter-spacing:-.03em}h2{font-size:1.44em}
+header .row{gap:1.35em}.stripes{width:3.1em;transform:skew(-25deg);margin-left:.65em;height:3.6em;background:linear-gradient(to right,var(--o) 27%,transparent 27% 36%,var(--c) 36% 63%,transparent 63% 72%,#c68bff 72%)}
+small,summary{font-size:.78em;font-weight:900;letter-spacing:.065em;text-transform:uppercase}small{color:var(--c)}
+nav{flex-wrap:wrap}nav,button,select,a{font-weight:900}
+button,select,a{cursor:pointer;font:inherit;font-weight:900;line-height:1.18;border:1px solid var(--line);border-radius:.5em;color:var(--ink);background:#102947;padding:.64em .86em}
+button:hover,select:hover,a:hover{border-color:white}button:disabled{opacity:.53;cursor:default}
+a{display:inline-flex;align-items:center;text-decoration:none}a:hover{color:var(--c)}
+button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid white;outline-offset:2px}
+nav button[aria-pressed=true],.on,#go{background:var(--gold);color:#12203c;border-color:var(--gold)}
+.hall{display:grid;grid-template-columns:minmax(0,2fr) minmax(350px,1fr);gap:1.25em}
+.stage{min-width:0;align-self:start;overflow:hidden;background:#081d37;border-radius:.8em;border:1px solid var(--line)}
+canvas{display:block;width:100%;aspect-ratio:16/9}
+.player{padding:.8em;gap:.55em}input{min-width:3em;flex:1;accent-color:var(--gold);cursor:pointer}
+#go{min-width:5em}.player button,.player select{font-size:.92em}
+aside{border-radius:.8em;background:#102745;border:1px solid var(--line);padding:1.2em}
+p{color:var(--ice);font-size:.94em;line-height:1.44;margin:.65em 0}p strong{color:white}
+.votes,.bars{display:grid;grid-template-columns:1fr 1fr;gap:.5em;margin:1em 0}
+.votes button:first-child{color:var(--c)}.votes button:nth-child(2){color:var(--o)}
+aside h2{margin-top:.4em}#hint{color:var(--gold);font-weight:900}
+#mark{padding:.34em .6em;border:1px solid var(--line);border-radius:.45em;color:var(--mint);font-size:.95em}
+.bars{grid-template-columns:1fr repeat(3,auto);align-items:center;gap:.43em}
+.bars button{padding:.35em .8em;min-width:3.1em}button[aria-current=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);background:#1c4168}
+.lane{min-width:0;font-weight:900}.lane span{display:block;color:var(--ice);font-size:.85em}
+.bars .pass{color:var(--mint)}.bars .fail{color:var(--red)}
+#ruling{background:#0a1f3b;padding:.65em .8em;border-radius:.45em}
+.toolbar{margin-top:.8em;flex-wrap:wrap}
+footer{margin:.75em .3em;color:var(--ice);font-size:.9em}footer .row{gap:1.4em;flex-wrap:wrap}
+details{padding:1em 0;max-width:80em}summary{cursor:pointer;color:var(--c)}#answer{font-size:.95em}
+[hidden]{display:none!important}
+@media(max-width:1280px){.hall{gap:.9em}aside{padding:.9em}p{font-size:.9em}.bars button{min-width:2.4em;padding:.4em .5em}header{margin-bottom:.8em}.bars{margin:.7em 0}.toolbar{font-size:.9em}.votes button{padding:.7em .45em;font-size:.94em}}
+@media(max-width:1000px){.hall{grid-template-columns:1fr}main{max-width:860px}nav{gap:.45em}}
+@media(max-width:600px){button,select,a{font-size:.85em;padding:.55em}header .row{gap:.9em}.player{flex-wrap:wrap}input{order:5;min-width:100%}.bars{font-size:.92em}#mark{font-size:.75em}nav{font-size:.92em}footer .row{gap:.4em}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="row"><div class="stripes" aria-hidden="true"></div>
+<div><small>The Olympic Academy &nbsp; / &nbsp; Finish review</small><h1>You be the judge</h1></div></div>
+<nav aria-label="Select a case" id="nav"><span id="mark">Ready</span></nav>
+</header>
+<div class="hall">
+<div class="stage">
+<canvas id="track" width="1600" height="900" aria-label="Replay of two athletes and a magnified review of each obstacle"></canvas>
+<div class="player">
+<button id="go">Play</button><button id="back" aria-label="Back one sample">−2 ms</button>
+<input id="time" type="range" step="1" min="0" value="0" aria-label="Scrub through the simulation">
+<button id="forward" aria-label="Forward one sample">+2 ms</button>
+<select id="speed" aria-label="Playback speed"><option value="1">1× speed</option><option value="0.25">¼ speed</option><option value="0.1">⅒ speed</option></select>
+</div>
+</div>
+<aside>
+<small id="which">Selected example</small>
+<div id="ask">
+<h2>Who earned gold?</h2>
+<p>Watch the whole heat. The first athlete to finish <strong>with three legal jumps</strong> wins. Equal legal times share gold. Two failures leave the podium empty.</p>
+<p>Look for a trailing foot. A jump needs flight, full passage, no bar contact and an upright landing.</p>
+<div id="vote" class="votes">
+<button id="upper" disabled>Lane 1</button><button id="lower" disabled>Lane 2</button>
+<button id="both" disabled>Shared gold</button><button id="none" disabled>No winner</button>
+</div>
+<p id="hint">Play to the finish to unlock voting.</p>
+<p>Choose once per heat. You can replay the finish at any speed before voting.</p>
+</div>
+<div hidden id="answer">
+<h2 id="gold"></h2><p id="reason" aria-live="polite"></p>
+<div class="bars" id="bars"></div>
+<p id="ruling"></p><p>Select any bar for a slow-motion check. The close-up shows the physical body without its helmet.</p>
+<div class="toolbar"><button id="wide">Full race</button><button class="on" id="next">Next case</button></div>
+</div>
+</aside>
+</div>
+<footer>
+<div class="row"><b id="provenance">Rules exercise</b><span>Space to play &nbsp; / &nbsp; ← → to step &nbsp; / &nbsp; Original 2 ms samples</span></div>
+<details>
+<summary>How the judge works and why these examples were chosen</summary>
+<p>These are deliberately selected outcomes. Use the full exam for performance comparisons. A race here pairs two graduating policies from the same training seed on the same 24 m reset. Both arrived upright before the 12 s limit. The first eligible seed, start and coach pair was retained for each type. The display order and lane positions are set by a hash.</p>
+<p id="totals"></p>
+<p>At the first torso crossing the whole body must be at least 1.5 cm above ground for a continuous flight of 80 ms or more. The flight must follow foot contact. The entire body must pass the bar without hitting it. A foot lands within 250 ms of flight end and the athlete stays upright another 200 ms.</p>
+<p>The close-up shows the side projection of the seven rigid capsules. A contact time is the first reported 2 ms step. Contact may occur inside that step. Thin white lines mark the torso crossing plane and the floor. The replay holds each finisher at its last recorded pose. No policy learns during this activity.</p>
+</details>
+</footer>
+</main>
+<script>
+"use strict";
+const DATA=ACADEMY_JURY;
+const $=id=>document.getElementById(id),canvas=$("track"),ctx=canvas.getContext("2d");
+const W=1600,H=900,NAVY="#071932",GOLD="#ffce43",WHITE="#fff",COL=["#38ddff","#ff8842"],MINT="#78ffd3",RED="#ff8181";
+const sky=new Image(),turf=new Image();
+sky.src=DATA.sky;turf.src=DATA.track;
+ACADEMY_PAINTER
+const seconds=t=>(t*.002).toFixed(3)+" s";
+const score=new Map(),btns=[],votes={upper:"0",lower:"1",both:"shared",none:"neither"};
+let n=0,item=null,leadIn=false,slow=null,tick=0,lo=0,hi=0,play=false,handle=0,last=0,total=0,ready=false;
+function unpack(raw){
+  const buf=Uint8Array.from(atob(raw),c=>c.charCodeAt(0)),v=new DataView(buf.buffer);
+  const values=new Float64Array(buf.byteLength/8);
+  for(let i=0;i<values.length;i++)values[i]=v.getFloat64(i*8,true);
+  return values
+}
+function pose(i,t){
+  const r=item.lanes[i],offset=Math.max(0,Math.min(t,r.stop))*9;
+  return r.q.subarray(offset,offset+9)
+}
+// Endpoints of exactly the seven planar capsules in the simulator.
+function axes(q){
+  const leg=(a,t,d)=>[a[0]-Math.sin(t)*d,a[1]-Math.cos(t)*d];
+  const hip=leg(q,q[2],.2),cap=leg(q,q[2],-.2),all=[[cap,hip]];
+  for(const j of [3,6]){
+    const a=q[2]-q[j],b=a-q[j+1],c=b-q[j+2];
+    const knee=leg(hip,a,.45),heel=leg(knee,b,.50),toe=leg(heel,c+Math.PI/2,-.2);
+    all.push([hip,knee],[knee,heel],[heel,toe])
+  }
+  return all
+}
+function call(g){
+  return g.jump?"Clean":g.hit>=0?"Hit":g.passed<0?"Short":g.flight<.08?"Flight":!g.stable?"Landing":"Miss"
+}
+function stadium(origin,s,base){
+  ctx.lineCap="butt";
+  ctx.fillStyle=NAVY;ctx.fillRect(0,0,W,H);
+  repeat(sky,0,base,-origin*.21,Math.max(1940,base*5.5));
+  repeat(turf,base,826-base,-origin,18*s);
+  line(0,base,W,base,WHITE,4)
+}
+function header(title,kicker){
+  slab(-14,0,751,90,GOLD);slab(-16,-3,748,88);
+  text(title,34,43,40,GOLD,"left",650);
+  slab(W-310,0,336,86);text(seconds(tick),W-30,43,43,WHITE,"right");
+  text(kicker,800,862,30,WHITE,"center",1500);
+}
+function wide(){
+  const xs=item.lanes.map((_,i)=>pose(i,tick)[0]),front=Math.max(...xs),tail=Math.min(...xs);
+  const s=Math.min(114,1190/(front-tail+2.4)),origin=Math.min(199,1324-s*front);
+  stadium(origin,s,290);
+  for(const base of [558,826])line(0,base,W,base,WHITE,4);
+  for(let d=0;d<=24;d++){
+    const x=origin+d*s;
+    if(x<0||x>W)continue;
+    if(d===24){
+      for(let j=0;j<32;j++)ctx.fillStyle=j%2?WHITE:NAVY,ctx.fillRect(x-5,290+j*16.75,10,16.75);
+      slab(x-76,198,152,61);text("24 m",x,230,32,GOLD,"center")
+    }
+    if(!d)line(x,290,x,826,WHITE,6);
+    for(const base of [558,826])line(x-3,base-22,x+3,base-8,"#ffcbab",4)
+  }
+  for(let i=0;i<2;i++){
+    const r=item.lanes[i],q=pose(i,tick),base=558+268*i;
+    for(const b of r.bars){
+      const x=origin+b.x*s,w=.11*s;
+      if(x<-5||x>W+5)continue;
+      ctx.fillStyle=NAVY;ctx.fillRect(x-w/2-2,base-b.height*s-2,w+4,b.height*s+2);
+      ctx.fillStyle=GOLD;ctx.fillRect(x-w/2,base-b.height*s,w,b.height*s);
+      line(x-w/2,base-b.height*s,x+w/2,base-b.height*s,WHITE,3)
+    }
+    athlete(q,origin+xs[i]*s,base,s,i);
+    slab(-13,base-260,334,57);text(r.name,21,base-231,35,COL[i],"left",281);
+    if(tick>=r.stop){
+      slab(1266,base-260,348,58);text(seconds(r.stop),1556,base-231,36,COL[i],"right");
+    }
+  }
+  header("FINISH REVIEW    /    HEAT "+(n+1),score.has(n)?"Full race replay    /    Choose a bar to inspect the landing.":tick>=hi?"Two arrivals. Who earned a medal?":"First legal finish wins. Watch all three bars.")
+}
+function magnify(){
+  const {i,j,at,scale}=slow,g=item.lanes[i].bars[j],q=pose(i,tick);
+  const x=800,origin=x-g.x*scale,base=775;
+  stadium(origin,scale,291);
+  ctx.fillStyle="#05152eb9";ctx.fillRect(0,0,W,826);
+  ctx.lineCap="butt";line(0,base,W,base,WHITE,4);
+  for(let index=-15;index<=15;index++){
+    const px=x+index*.2*scale;
+    line(px,base+7,px,base+(index%5===0?33:18),"#b1c9e8",3)
+  }
+  ctx.setLineDash([9,10]);line(x,115,x,base,WHITE,2);ctx.setLineDash([]);
+  const hit=g.hit>=0&&tick>=g.hit,barColor=hit?RED:GOLD;
+  ctx.fillStyle=barColor;ctx.fillRect(x-.055*scale,base-g.height*scale,.11*scale,g.height*scale);
+  const points=axes(q);
+  ctx.lineCap="round";
+  for(const k of [4,5,6,1,2,3,0]){
+    const [[x1,y1],[x2,y2]]=points[k],a=origin+x1*scale,b=base-y1*scale,c=origin+x2*scale,d=base-y2*scale;
+    const color=k>=4?(i===0?"#1a879e":"#c05736"):COL[i];
+    line(a,b,c,d,color,scale*2*DATA.radii[k]);
+    line(a,b,c,d,NAVY,3);dot(c,d,4,NAVY);dot(a,b,4,NAVY)
+  }
+  ctx.lineCap="butt";
+  const sign=tick-at,cap=g.hit>=0?"FIRST HIT":"TORSO CROSSING";
+  const m=sign===0?"0 ms":(sign>0?"+":"")+String(sign*2)+" ms";
+  slab(32,138,382,113);
+  text(item.lanes[i].name,64,170,33,COL[i],"left",315);
+  text("Bar "+(j+1)+"    /    "+Math.round(g.height*100)+" cm",64,218,31,WHITE);
+  slab(1184,138,382,113);
+  text(cap,1375,170,28,GOLD,"center");
+  text(m,1375,218,37,hit?RED:WHITE,"center");
+  header("REVIEW    /    COLLISION GEOMETRY",leadIn?"PLAY TO SEE THE APPROACH AT ⅒ SPEED":"Tick marks every 20 cm    /    Step 2 ms with the arrow keys.")
+}
+function render(){
+  const k=Math.max(lo,Math.min(hi,Math.round(tick)));
+  tick=k;$("time").value=String(tick);
+  $("time").setAttribute("aria-valuetext",seconds(tick));
+  $("go").textContent=play?"Pause":tick>=hi?"Replay":"Play";
+  if(!ready)return;
+  if(slow)magnify();else wide();
+  if(!score.has(n)&&tick>=hi&&!slow){
+    for(const b in votes)$(b).disabled=false;
+    $("hint").textContent="Cast the deciding vote."
+  }
+}
+function stop(){cancelAnimationFrame(handle);play=false}
+function jump(t){stop();tick=t;leadIn=false;render()}
+function step(ms){
+  if(!play)return;
+  const rate=Number($("speed").value),delta=Math.max(0,ms-last);
+  last=ms;total+=Math.min(110,delta)*rate/2;
+  tick=Math.floor(total);
+  if(tick>=hi){tick=hi;stop()}
+  render();
+  if(play)handle=requestAnimationFrame(step)
+}
+function toggle(){
+  if(!ready)return;
+  if(play){stop();render();return}
+  if(tick>=hi||leadIn)tick=lo;
+  leadIn=false;
+  total=tick;last=performance.now();play=true;render();handle=requestAnimationFrame(step)
+}
+function chooseView(i,j){
+  const gate=item.lanes[i].bars[j],at=gate.hit>=0?gate.hit:gate.cross;
+  lo=Math.max(0,at-135);hi=Math.min(item.lanes[i].stop,at+165);
+  let size=2,ht=1.9;
+  for(let t=lo;t<=hi;t++)for(const seg of axes(pose(i,t)))for(const p of seg){
+    size=Math.max(size,Math.abs(p[0]-gate.x)+.15);ht=Math.max(ht,p[1]+.1)
+  }
+  slow={i,j,at,scale:Math.min(310,668/ht,744/size)};
+  $("speed").value="0.1";
+  $("time").min=String(lo);$("time").max=String(hi);
+  for(const b of $("bars").querySelectorAll("button"))b.setAttribute("aria-current",String(b.value===i+"-"+j));
+  const first=gate.hit>=0?"First hit "+seconds(at):"Torso crossing "+seconds(at);
+  const reason=gate.jump?"Legal jump":gate.hit>=0?"Bar contact":gate.flight<.08?"Flight under 80 ms":!gate.stable?"Landing test failed":"No legal jump";
+  $("ruling").textContent=item.lanes[i].name+"   /   Bar "+(j+1)+"   /   "+reason+". "+first+". "+Math.round(gate.flight*1000)+" ms of flight.";
+  jump(at);leadIn=true;render()
+}
+function race(){
+  slow=null;lo=0;hi=Math.max(...item.lanes.map(r=>r.stop));
+  $("time").min="0";$("time").max=String(hi);$("speed").value="1";
+  for(const b of $("bars").querySelectorAll("button"))b.setAttribute("aria-current","false");
+  jump(0)
+}
+function review(){
+  $("ask").hidden=true;$("answer").hidden=false;
+  const actual=item.answer,correct=actual===score.get(n);
+  const champ=actual==="neither"?"No winner":actual==="shared"?"Shared gold":item.lanes[Number(actual)].name+" wins";
+  $("gold").textContent=champ;
+  const a=item.lanes[0],b=item.lanes[1],first=a.stop<b.stop?a:b,second=first===a?b:a;
+  const verdict=actual==="neither"?"Both reached the line after a hit.":actual==="shared"?"Both qualified on the same 2 ms tick.":first.success?"The faster finisher cleared all three.":first.name+" arrived "+seconds(second.stop-first.stop)+" earlier but hit a bar.";
+  $("reason").textContent=(correct?"Correct. ":"After review. ")+verdict;
+  $("bars").replaceChildren();
+  for(let i=0;i<2;i++){
+    const r=item.lanes[i],l=document.createElement("div");
+    l.className="lane";l.style.color=COL[i];l.textContent=r.name;
+    const desc=document.createElement("span");desc.textContent=seconds(r.stop)+"   ·   "+r.jumps+"/3";l.append(desc);$("bars").append(l);
+    for(let j=0;j<3;j++){
+      const g=r.bars[j],btn=document.createElement("button");
+      btn.value=i+"-"+j;btn.className=g.jump?"pass":"fail";
+      btn.textContent=(j+1)+(g.jump?" ✓":" ×");
+      btn.setAttribute("aria-label",r.name+" bar "+(j+1)+" "+call(g));
+      btn.onclick=()=>chooseView(i,j);$("bars").append(btn)
+    }
+  }
+  let points=0;
+  for(const [k,v] of score)if(DATA.cards[k].answer===v)points++;
+  $("mark").textContent=points+" correct / "+score.size+" voted";
+  $("next").textContent=score.size===DATA.cards.length?"Start over":"Next case";
+  chooseView(item.focus[1],item.focus[2]);
+}
+function select(i){
+  stop();n=i;item=DATA.cards[i];
+  btns.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
+  for(const r of item.lanes)if(!r.q)r.q=unpack(r.poses);
+  $("which").textContent="Heat "+(i+1)+" of "+DATA.cards.length+"   /   24 metres";
+  $("provenance").textContent=(DATA.pilot?"Pilot rehearsal":"Selected rules puzzle")+"   /   Training seed "+item.seed+"   /   Reset "+item.key;
+  if(score.has(i)){review();return}
+  $("ask").hidden=false;$("answer").hidden=true;
+  $("upper").textContent=item.lanes[0].name;$("lower").textContent=item.lanes[1].name;
+  for(const k in votes)$(k).disabled=true;
+  $("hint").textContent="Play to the finish to unlock voting.";race()
+}
+function start(){
+  ready=true;
+  DATA.cards.forEach((_,i)=>{
+    const button=document.createElement("button");button.textContent="Heat "+(i+1);
+    button.onclick=()=>select(i);btns.push(button);$("nav").append(button)
+  });
+  $("go").onclick=toggle;$("time").oninput=()=>jump(Number($("time").value));
+  $("back").onclick=()=>jump(tick-1);$("forward").onclick=()=>jump(tick+1);
+  $("wide").onclick=race;
+  $("next").onclick=()=>{
+    if(score.size===DATA.cards.length){score.clear();$("mark").textContent="Ready";select(0)}
+    else select(DATA.cards.findIndex((_,i)=>!score.has(i)))
+  };
+  for(const b in votes)$(b).onclick=()=>{
+    if($(b).disabled||score.has(n))return;
+    score.set(n,votes[b]);review()
+  };
+  const k=DATA.counts;
+  $("totals").textContent="Across "+DATA.pairs.toLocaleString("en-US")+" dependent pairings, "+k.early_hit+" had an earlier arrival with a hit against a legal finisher, "+k.clean_pair+" had two legal finishes and "+k.two_hits+" had contact by both. The remaining pairs did not meet these selection rules.";
+  document.addEventListener("keydown",e=>{
+    if(["INPUT","SELECT"].includes(e.target.tagName)||e.altKey||e.metaKey||e.ctrlKey)return;
+    if(e.key===" "&&e.target.tagName!=="BUTTON"){e.preventDefault();toggle()}
+    if(["ArrowLeft","ArrowRight"].includes(e.key)){e.preventDefault();jump(tick+(e.key==="ArrowLeft"?-1:1))}
+  });
+  document.addEventListener("visibilitychange",()=>{if(document.hidden){stop();render()}});
+  select(0)
+}
+window.addEventListener("load",()=>{
+  if(sky.naturalWidth&&turf.naturalWidth)start();
+  else $("hint").textContent="Could not load the embedded stadium.";
+});
+</script>
+</body>
+</html>

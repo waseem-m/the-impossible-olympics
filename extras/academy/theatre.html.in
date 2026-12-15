@@ -72,7 +72,7 @@ footer div{display:flex;align-items:center;gap:1.5em}footer a{color:var(--blue)}
 <header>
 <div class="ident"><div class="badge" aria-hidden="true"><i></i><i></i><i></i></div>
 <div><div class="eyebrow">The Impossible Olympics</div><h1>The Olympic Academy</h1></div></div>
-<nav aria-label="Investigate the study"><a href="Academy.html">Replay lab</a><a href="Report_Card.html">Report card</a><a href="@PAPER@">Study PDF</a></nav>
+<nav aria-label="Investigate the study"><a href="Jury.html">Be the judge</a><a href="Academy.html">Replay lab</a><a href="Report_Card.html">Report card</a><a href="@PAPER@">Study PDF</a></nav>
 </header>
 <div class="hall">
 <section aria-label="Films">
