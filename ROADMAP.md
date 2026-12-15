@@ -109,6 +109,8 @@ The following order is a proposal. It moves basic balance earlier and adds a run
 
 **Timing.** Save this for after the 31 December presentation. Consider a small pilot beforehand only if all presentation priorities are secure and time remains. Keep the existing Academy protocol and training runs unchanged.
 
+**[Read the full research discussion](SELF_DISTILLATION.md)** for seven integration ideas, the combined coach experiment, examples, comparisons and limitations.
+
 **Ideas to explore independently**
 
 - **Memory Coach.** Add a self-distillation loss to PPO using an athlete’s earlier checkpoints. Compare it with ordinary PPO and refresher practice. Does the athlete retain old skills, and does preserving them help or hinder learning hurdles?
