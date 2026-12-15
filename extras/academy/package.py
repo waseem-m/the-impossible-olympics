@@ -30,11 +30,18 @@ START = """THE IMPOSSIBLE OLYMPICS     /     CLASS COPY
 
 Extract this folder completely. Keep the project private.
 
-Open academy/index.html in a browser. Start with an audience prediction.
+"""
+FILMS = """Open academy/index.html in a browser. Start with an audience prediction.
 The films, report card, lesson replays, rules quiz and PDF work offline.
 The earlier recorded Arena is at arena/Arena.html.
 
-For the genuine live races on Linux open runtime/arena_runtime/README.md.
+"""
+PRACTICE = """Open academy/Academy.html in a browser for 441 recorded trials.
+Use keys 1 to 4 for quick comparisons or try the training sliders.
+This small copy leaves the study PDF, quiz and Academy films out.
+
+"""
+LIVE = """For the genuine live races on Linux open runtime/arena_runtime/README.md.
 Here the folder named runtime corresponds to extras in the repository.
 You need Python 3.12, the packages in runtime/requirements.txt and SDL2.
 Use the project's existing interpreter via OLYMPICS_PYTHON or set up an
@@ -43,6 +50,11 @@ isolated environment on a second computer before travelling.
   python3.12 -m venv runtime/.venv
   runtime/.venv/bin/python -m pip install -r runtime/requirements.txt
   runtime/arena_runtime/play --ticket runtime/academy/tickets/rematch.json
+
+Try ages.json for a flat sprint between three versions of one student, or
+remix.json for equal amounts of practice in different orders. Recheck any
+unchanged rehearsal with the saved settings and hashes. For example,
+  runtime/arena_runtime/play --verify runtime/academy/tickets/receipts/ages.json
 
 If permissions were lost in transfer, restore the three launcher permissions.
   chmod +x runtime/run runtime/live/run runtime/arena_runtime/play
@@ -54,7 +66,8 @@ select Without crowd? at the end of a race with an applied change.
 
 The original studies and archives remain separate. The actors here include
 the nine classroom ages at seed 3301 for the seven Academy coaches.
-The recorded fallback and live races are development exhibitions.
+Recorded trials and live races serve different purposes. Keep exhibitions
+separate from scored exams.
 
 From this directory verify the extracted files with sha256sum -c CHECKSUMS.
 """
@@ -82,7 +95,6 @@ def exhibition(root):
     academy = root / "academy"
     for name in (
         "index.html",
-        "Academy.html",
         "Report_Card.html",
         "Jury.html",
         "Jury.json",
@@ -96,7 +108,11 @@ def exhibition(root):
         yield f"academy/{name}.mp4", content, False
         yield f"academy/{name}.json", proof, False
     yield "arena/Arena.html", (root / "arena/Arena.html").read_bytes(), False
-    yield "START_HERE.txt", START.encode(), False
+
+
+def practice(full):
+    yield "START_HERE.txt", (START + (FILMS if full else PRACTICE) + LIVE).encode(), False
+    yield "academy/Academy.html", (HERE / "classroom/Academy.html").read_bytes(), False
     stamp = (HERE / "athletes/manifest.json").read_bytes()
     entries = json.loads(stamp)["entries"]
     assert len(entries) == 63 and {r["seed"] for r in entries} == {3301}
@@ -105,14 +121,16 @@ def exhibition(root):
     yield "runtime/academy/athletes/manifest.json", stamp, False
     yield "runtime/academy/athletes/means-3301.npz", actors, False
     for name in ("ages", "rematch", "remix"):
-        yield (
-            f"runtime/academy/tickets/{name}.json",
-            (HERE / "tickets" / (name + ".json")).read_bytes(),
-            False,
-        )
+        ticket = HERE / "tickets" / (name + ".json")
+        record = ticket.parent / "receipts" / ticket.name
+        doc = json.loads(record.read_bytes())
+        assert not doc["events"]
+        assert all(doc["ticket"][k] == v for k, v in json.loads(ticket.read_bytes()).items())
+        for item in (ticket, record):
+            yield "runtime/academy/" + item.relative_to(HERE).as_posix(), item.read_bytes(), False
 
 
-def build(path, release, revision):
+def build(path, release, revision, with_students=False):
     receipts = {}
 
     def output(key, content, executable):
@@ -128,7 +146,13 @@ def build(path, release, revision):
     with ZipFile(path, "x") as z:
         for record in runtime(revision):
             output(*record)
+        if release or with_students:
+            for record in practice(bool(release)):
+                output(*record)
         if release:
+            assert (release / "academy/Academy.html").read_bytes() == (
+                HERE / "classroom/Academy.html"
+            ).read_bytes()
             for record in exhibition(release):
                 output(*record)
         text = "".join(f"{h}  {k}\n" for k, h in sorted(receipts.items()))
@@ -151,5 +175,8 @@ if __name__ == "__main__":
         "--release", type=Path, help="Local release with academy/ and arena/ subdirectories"
     )
     mode.add_argument("--runtime-only", action="store_true")
+    mode.add_argument(
+        "--with-students", action="store_true", help="Add 63 students, tickets and their replay page"
+    )
     options = parser.parse_args()
-    build(options.file, options.release, options.live_ref)
+    build(options.file, options.release, options.live_ref, options.with_students)

@@ -4,6 +4,53 @@ The Academy runs paired training and exams on a specific 24 m course. The [live 
 
 The classroom choice is student **3301** in all seven timetables, selected before the study outcomes were available. The nine ages match the interactive lesson replay. U000 is the random initial actor. U128 is graduation. The names include the arm and seed. Several early entries really do have identical weights because their practice is identical up to that point.
 
+## One student, two ways to watch
+
+![The recorded replay with training sliders, a shared track and four classroom shortcuts](classroom/Replay.jpg)
+
+For a quick offline comparison, download [Academy.html](classroom/Academy.html) and open the local file in a browser. Each of the 441 trials is recorded on the same exam start, **333001**. Pick one of the seven tasks and set the two coloured sliders independently. The horizontal strips show lesson order. Graduation at the same budget can hide a completely different training history.
+
+| Key | Comparison | What to watch |
+|---|---|---|
+| 1 | Academy, first practice vs graduation | Can an eight-second sprint stay upright? |
+| 2 | Academy, after balance vs graduation | A student can fail by walking away while staying upright. |
+| 3 | Academy vs No vertical at unit 52 | Watch the back foot as the torso crosses each stripe. |
+| 4 | Academy vs Refreshers at graduation | Both must settle after the same push. |
+
+Press Space to play and the arrow keys to step when the focus is outside a form control. The player shows actual samples every 20 ms and the exact terminal pose. It freezes a stopped student. Scoring checks every 2 ms. All 63 exported policies reproduced their seven recordings, including the packed poses. These classroom entries contain 54 distinct sets of mean weights.
+
+To set up a new contest from a combined checkout, run these from `extras/` using [Live Arena](https://github.com/waseem-m/the-impossible-olympics/pull/8). The three presets share development start 45330110 and a 20 s clock. The class can edit any setting, intervene and request the same-start comparison at the bell.
+
+```bash
+./arena_runtime/play --ticket academy/tickets/ages.json
+./arena_runtime/play --ticket academy/tickets/rematch.json
+./arena_runtime/play --ticket academy/tickets/remix.json
+```
+
+`ages` puts three points in the same training history on a flat track. `rematch` races the graduates of Direct, Progressive and Academy. `remix` gives Academy, Mixed and Refreshers the same course. Ask the class whether their choices change when the sequence of lessons changes but the counts stay fixed. The Arena includes 105 other selectable entries. Its registry matched the original Academy sensors and actions at 630 live ticks and 630 additional sensor tests, including boundaries. That validates the transfer of the controllers into the player. A different task clock, course or observation history can still change their actions.
+
+<details>
+<summary>Reveal the three live rehearsals without audience intervention</summary>
+
+All three used the ticket settings fixed before graduation. These are individual examples outside the 24 m exam.
+
+| Ticket | What the audience will see on a clean launch |
+|---|---|
+| [Ages](tickets/receipts/ages.json) | After balance the athlete stays up and moves 0.024 m. After running it travels 12.29 m before falling. The graduate stays up for 20 s and covers 53.87 m. Ask which student would pass a station test. |
+| [Rematch](tickets/receipts/rematch.json) | Each earns one legal jump. Progressive earns it at the second bar after missing the first. All three fall by 7 s. No winner. |
+| [Remix](tickets/receipts/remix.json) | The last fall at 6.464 s stops the display clock at 6.48 s. No winner. The Academy graduate has exactly the same state, action and geometry hashes in lane one as it had in lane three of Rematch. |
+
+The files record inputs, hashes and decisions from the judge. Use `--verify` to recompute a race and check it against its saved receipt. Use `--receipt` to open the review on screen.
+
+```bash
+for name in ages rematch remix; do
+  ./arena_runtime/play --verify "academy/tickets/receipts/$name.json"
+done
+```
+</details>
+
+## Export and check policies
+
 Run these commands from `extras/` with the project environment enabled. Creating an export needs the completed local training folders. Verifying it does not.
 
 ```bash

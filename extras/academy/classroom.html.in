@@ -33,14 +33,21 @@ aside{padding:18px}h2{font-size:20px;font-weight:1000;margin-bottom:6px}p{font-s
 .bar{display:flex;gap:0;height:13px;border-radius:4px;overflow:hidden;position:relative;margin-top:11px}
 .bar i{flex:1}.bar u{position:absolute;top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 0 1px #0015;transform:translateX(-50%)}
 #meta{font-size:13px;color:var(--ice)}.hint{border-top:1px solid var(--line);margin-top:14px;padding-top:13px}
-.presets{display:flex;gap:7px;margin:13px 0;flex-wrap:wrap}.presets button{font-size:14px}
-#legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ice)}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:13px}
+.presets button{font-size:14px;padding:9px 4px}.presets strong{color:var(--gold);margin-right:.28em}
+#legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ice);margin-top:12px}
 #legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
 details{font-size:14px;color:var(--ice);margin:16px 0;line-height:1.55}summary{cursor:pointer;font-weight:800}details p{padding:6px 0}
 @media(max-height:850px) and (min-width:1000px){main{max-width:calc(200vh - 168px);padding:12px 2.5vw}header{margin-bottom:10px}
 nav{margin-bottom:10px}h1{font-size:29px}button,select{padding:7px 10px}aside{padding:14px}.controls{padding:9px 12px}#question{min-height:60px;padding:9px 12px}.card{margin-top:11px;padding-top:11px}}
 @media(max-width:990px){section{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr;gap:14px}aside>div:not(.card){grid-column:1/-1}.card{margin:0}header .tag{display:none}.controls{gap:6px}.controls button{min-width:0}button,select{font-size:13px;padding:8px}.logo{gap:3px}.logo i{width:7px}.controls{flex-wrap:wrap}.controls input{min-width:65px}}
 @media(max-width:540px){aside{display:block}.card{margin-top:10px}#question{align-items:start;flex-direction:column;gap:5px}.controls{padding:7px}.controls output{font-size:13px}#tasktext{font-size:14px}.controls select{max-width:80px}}
+@media(min-width:991px) and (max-height:850px){
+  main{max-width:calc(222vh - 367px);padding-top:9px}
+  .presets{margin-top:9px;gap:6px}.presets button{font-size:13px;padding:7px 2px}
+  aside{padding:12px}.hint{margin-top:10px;padding-top:9px}aside p{line-height:1.32}
+  .card .line{margin-bottom:7px}.card input{margin-bottom:7px}
+}
 </style>
 <main><header><div class="line"><div class="logo" aria-hidden="true"><i></i><i></i><i></i></div>
 <div><span class="brand">The Impossible Olympics</span><h1>THE OLYMPIC ACADEMY</h1></div></div>
@@ -53,12 +60,16 @@ nav{margin-bottom:10px}h1{font-size:29px}button,select{padding:7px 10px}aside{pa
 <select id="pace" aria-label="Replay speed"><option value=".25">¼ speed</option><option value=".5">½ speed</option><option value="1" selected>1× speed</option><option value="2">2× speed</option></select>
 <button id="full">Full screen</button></div>
 <div id="question"><b>POP QUIZ</b><div id="tasktext"></div></div></div>
-<div class="presets"><button id="before">First day vs graduation</button><button id="memory">Did balance survive?</button>
-<button id="skip">Skip vertical jumps?</button><button id="review">Do refreshers help?</button></div>
 <div id="legend"></div></div>
 <aside><div><h2>Choose your coaches</h2><p>Race two schedules, or the same athlete at different points in training.</p></div>
 <div class="card" id="left"></div><div class="card" id="right"></div>
-<div class="hint"><p id="meta"></p><p>Space plays or pauses. Use ← and → to step through motion. A stopped lane freezes at its last pose.</p></div></aside>
+<div class="hint"><p id="meta"></p><p>Space plays or pauses. Use ← and → to step through motion. A stopped lane freezes at its last pose.</p></div>
+<div class="presets" role="group" aria-label="Compare checkpoints">
+<button id="before" aria-keyshortcuts="1" title="First day vs graduation on the flat sprint"><strong>1</strong> First vs last</button>
+<button id="memory" aria-keyshortcuts="2" title="Did balance survive?"><strong>2</strong> Still steady?</button>
+<button id="skip" aria-keyshortcuts="3" title="Skip vertical jumps?"><strong>3</strong> Skip vertical?</button>
+<button id="review" aria-keyshortcuts="4" title="Do refreshers help?"><strong>4</strong> Refreshers?</button>
+</div></aside>
 </section>
 <details><summary>How to read this replay</summary>
 <p>These are actual recorded trials from one common reset. The body, motor limits and examination rules are shared. A single replay cannot establish which schedule learns best. Colours in each practice strip show where the training budget went. Each slider jumps to a saved policy. All earlier practice, including refreshers, counts.</p>
@@ -113,6 +124,7 @@ function setup(){
  $("full").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
  document.addEventListener("keydown",e=>{
   if(/SELECT|INPUT/.test(e.target.tagName)||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(/^[1-4]$/.test(e.key)){e.preventDefault();$(["before","memory","skip","review"][+e.key-1]).click()}
   if(e.key===" "&&e.target.tagName!=="BUTTON"){e.preventDefault();toggle()}
   if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();seek(tick+(e.key==="ArrowLeft"?-10:10))}
  });
@@ -152,6 +164,7 @@ function load(){
 }
 function pause(){cancelAnimationFrame(handle);playing=false;$("go").textContent=tick>=maxTick?"Replay":"Play"}
 function toggle(){
+ if(!ready)return;
  if(playing){pause();return}
  if(tick>=maxTick)tick=0;
  playing=true;$("go").textContent="Pause";last=performance.now();handle=requestAnimationFrame(loop);
@@ -262,6 +275,15 @@ function draw(){
   slab(513,207,574,78,GOLD);slab(516,204,568,75);text(title.toUpperCase(),800,244,37,GOLD,"center");
  }
 }
+$("go").disabled=true;
+text("Preparing the stadium…",800,450,36,WHITE,"center");
 setup();
-Promise.all([sky.decode(),track.decode()]).then(()=>{ready=true;draw();document.documentElement.dataset.ready="true"});
+window.addEventListener("load",()=>{
+ if(!sky.naturalWidth||!track.naturalWidth){
+  ctx.fillStyle=NAVY;ctx.fillRect(0,0,W,H);
+  text("Missing artwork. Open a fresh copy of Academy.html.",800,450,34,GOLD,"center");
+  document.documentElement.dataset.ready="error";return;
+ }
+ ready=true;draw();$("go").disabled=false;document.documentElement.dataset.ready="true";
+});
 </script></html>

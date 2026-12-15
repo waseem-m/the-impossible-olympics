@@ -116,6 +116,9 @@ Use `python3 academy/package.py` with the verified live revision in this reposit
 ```bash
 live=a5123f3b73232d939a1d7b714f746ac2644bfe11
 python3 academy/package.py results/academy/player-only.zip --runtime-only --live-ref "$live"
+python3 academy/package.py results/academy/practice.zip --with-students --live-ref "$live"
 ```
+
+The second command adds all 63 classroom actors, the three live challenges with their receipts and the recorded lesson player. These two compact versions need only the two feature revisions in Git. Neither needs a local training archive or a full-resolution release.
 
 The full local release additionally uses the existing `arena/Arena.html` fallback and a sibling `academy/` containing the three 1080p movies, generated pages, study PDF and Jury.json. Place those two directories under a fresh release location. Use `./run -m academy.theatre --masters PATH_TO_RELEASE/academy` to regenerate the local index with matching paths. Then use `python3 academy/package.py results/academy/class.zip --release PATH_TO_RELEASE --live-ref "$live"`. In the extracted `Olympics/` folder run `sha256sum -c CHECKSUMS` and read `START_HERE.txt`. The classroom version adds 63 public student checkpoints. Larger libraries stay optional. If the live commit is unavailable on a shallow clone, fetch the [live branch](https://github.com/waseem-m/the-impossible-olympics/pull/8) or specify a separately verified revision containing it.

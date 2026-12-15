@@ -14,13 +14,15 @@ const pen=new Proxy({},{
 });
 function create(){
  return {children:[],append(x){this.children.push(x)},add(x){this.children.push(x)},
- setAttribute(k,v){this[k]=v},getContext(){return pen}};
+ click(){this.onclick()},setAttribute(k,v){this[k]=v},getContext(){return pen}};
 }
+const events={};
 const document={documentElement:{dataset:{}},getElementById(id){return elements[id]??=create()},
- createElement:create,addEventListener(){}};
-let nextImage=0;
-class Image{constructor(){this.code=nextImage++}decode(){return Promise.resolve()}}
-const context={document,Image,atob,Option:class{},performance:{now:()=>0},cancelAnimationFrame:()=>{wake.length=0},requestAnimationFrame:f=>wake.push(f)};
+ createElement:create,addEventListener(k,f){events[k]=f}};
+let nextImage=0,loaded;
+const window={addEventListener(k,f){assert.equal(k,"load");loaded=f}};
+class Image{constructor(){this.code=nextImage++;this.naturalWidth=1640}decode(){return Promise.resolve()}}
+const context={document,window,Image,atob,Option:class{},performance:{now:()=>0},cancelAnimationFrame:()=>{wake.length=0},requestAnimationFrame:f=>wake.push(f)};
 const test=String.raw`
 this.validate=()=>{
  if(!DATA.pilot&&!DATA.preview&&DATA.seed<=3202)throw Error("Check release seed");
@@ -59,6 +61,16 @@ this.shot=(a,w,b,v,exam,t)=>{preset(a,w,b,v,exam);capture();seek(t<0?maxTick:t);
 `;
 Object.assign(context,{ensure:assert,step:t=>wake.shift()(t),capture:()=>{commands=[];capture=true},finish:()=>{capture=false}});
 vm.runInNewContext(js+test,context);
+if(loaded){
+ assert.equal(elements.go.disabled,true);
+ elements.go.onclick();assert.equal(wake.length,0);
+ loaded();
+ assert.equal(elements.go.disabled,false);
+ for(const [key,expected] of [["1","run"],["2","stand"],["3","stride"],["4","recover"]]){
+   events.keydown({key,target:{tagName:"BODY"},preventDefault(){}});
+   assert.equal(elements.tabs.children.find(x=>x.id==="tab-"+expected)["aria-pressed"],true);
+ }
+}
 setImmediate(()=>{
  assert.equal(document.documentElement.dataset.ready,"true");
  console.log(context.validate(),"tapes and all coach/checkpoint/task combinations verified");
