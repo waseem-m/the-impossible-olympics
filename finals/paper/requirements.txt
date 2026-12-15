@@ -1,0 +1,7 @@
+# Used only to build and check the reports. Keep separate from the simulator.
+python-docx==1.2.0
+pypdf==6.21.4
+openpyxl==3.1.5
+lxml==6.1.1
+reportlab==4.4.10
+pillow==13.0.0

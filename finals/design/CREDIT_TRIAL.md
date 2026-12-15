@@ -1,0 +1,16 @@
+# Does refusing forward credit for inverted motion help?
+
+**A separate reward-design experiment.** We discovered the case in POSTURE.md after scoring the original study. The primary objective and results never change. Do not apply a new rule to decide an old race, promote a new checkpoint to an original camp or use these tests to tune any policy. This follow-up demonstrates how to diagnose a mismatch between travel and a desire for upright running. It can fail.
+
+Use the same body, observation, deterministic deployment, fixed-world Atlas practice and 1,024 rounds of Gaussian PPO, learning rate 0.0003 and clip width 0.2. Train all arms from scratch. For each decision with signed forward displacement dx and motor commands u bounded before rear scaling, compare:
+
+1. **Distance** earns dx as before.
+2. **Effort** earns dx − 0.005 times the sum of the six squared requests. This was suggested in the original design as a conventional alternative. It has no knowledge of posture.
+3. **Upright credit** earns dx except when cos(torso pitch) < 0 at the end of the action. In that case it earns min(dx, 0). Backward travel always counts. Thus it is impossible to profit from travelling backwards inverted and forwards upright with zero net progress. This explicitly changes the objective. No overspeed cap, contact bonus, termination, early stop or style score is added.
+
+Compare the two new rewards to the archived 40091 Atlas on the new all-ice film start 88401, with all three fully identified as a post hoc example. Independently use eight new matched triplets with training seeds 75217 + 41i for i = 0…7. Use 12 new starts 944000–944011 with onsets and restorations in four equally represented timing cells, NumPy default_rng([2143704,944000]). Train and evaluate all 24 without inspecting preliminary results to choose settings. For each seed check identical initialization, exogenous practice schedules and poses. Check identical raw actions, observations and position histories in round one. Independently verify both the base distance and each reward. Use the last round only. Do not reuse study or demonstration starts for the new triplets.
+
+**Primary comparison.** Difference in upright-credit score in metres, upright-trained minus distance-trained, giving fixed and changing script means equal weight, then equal weight per training seed. Report mean, median, range, leave-one-out and signs. Call it a practically promising fix only if the average gain reaches 1 m, is positive in at least six pairs, and the average time inverted drops by at least 0.25 s. Report scores even if the rule fails. Show original metres, time inverted at 20 Hz, time with head or torso contact at decision samples and bounded effort. Report the conventional effort condition on these same metrics and show the fixed-ice slice as secondary. Do not infer natural gait from passing the angle check. A runner may still drag another body part, exploit the threshold, or travel on its side.
+
+The new arm that changes forward credit uses a course reward definition on observed post-action state and displacement. The formula requires no new learning algorithm. No scoring change transfers to the classroom Cup, its two vote outcomes, the Live application or the main research questions.
+

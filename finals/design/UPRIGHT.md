@@ -1,0 +1,7 @@
+# Can a larger upright reward protect a gait once it exists?
+
+Development follow-up before the final validation and test. On the 30 start screen, several small-step continuations from the same promising scaled policy finished 29/30 and also met the strict goal 29/30. Each lost at least one race, on different keys. The older walker trained from scratch with a larger upright bonus often finished by hopping. A bonus applied to an existing alternating gait may have a different effect.
+
+Repeat the three scaled continuations in the stability family, changing only the per-decision upright bonus from 1 to 3. Load the same 1,024-round parent weights including the critic and learned standard deviations. As in the original continuations, use training seed 63511 and a fresh Adam optimizer. Run the same 512 rounds of 2,048 actions at each step size (0.00001, 0.00003 and 0.00006). Keep γ at 0.99 and GAE λ at 0.95. Verify identical initial tensors and match each setting to its unmodified control. Examine all three endpoints on the five screening starts. Keep the same selection procedure at 30 and 100 validation starts. This is an additional family for the Live demonstration only. It has one ancestor, so these arms cannot count as independent replications.
+
+Leave the original 12.8-second study, the locked motor replication, all previous rewards and the 20-second test untouched. No comparison or deployment choice may use 83001–83100 until the final decision file exists. No decision is based on film key 82011.

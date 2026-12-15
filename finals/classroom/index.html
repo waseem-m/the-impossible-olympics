@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: blob:; connect-src 'none'; style-src 'self' file: 'unsafe-inline'; object-src 'none'; base-uri 'none';">
+<title>The Impossible Olympics</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="stadium.css">
+<link rel="icon" href="artwork/blitz.png">
+<script defer src="facts.js"></script>
+<script defer src="notes.js"></script>
+<script defer src="events.js"></script>
+<script defer src="booth.js"></script>
+</head>
+<body>
+<main id="studio">
+    <div id="viewport" aria-live="polite"></div>
+    <video id="movie" preload="metadata" playsinline hidden></video>
+    <div id="alert" role="status" hidden></div>
+    <div id="hud" aria-label="Playback" hidden>
+       <div id="progress"><input type="range" id="position" min="0" max="1" step=".02" value="0" aria-label="Movie position"></div>
+       <button data-action="home" title="Opening screen (Home)">Home</button>
+       <button data-action="menu" title="Chapters (C)">Chapters</button>
+       <button data-action="notes" title="Speaker notes (N)">Notes</button>
+       <div id="chapter"></div>
+       <button data-action="mute" id="sound" title="Sound (M)">Sound on</button>
+       <button data-action="previous" title="Previous (Left)">Back</button>
+       <button data-action="pause" id="toggle" title="Play or pause (Space)">Play</button>
+       <button data-action="next" title="Next (Right)">Next</button>
+       <button data-action="full" title="Fullscreen (F)">Fullscreen</button>
+    </div>
+    <dialog id="drawer" aria-labelledby="dialog-title"></dialog>
+    <noscript>Use a browser with JavaScript enabled or play either full competition in the video folder.</noscript>
+</main>
+</body>
+</html>

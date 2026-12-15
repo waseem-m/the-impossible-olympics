@@ -1,0 +1,11 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+unset PYTHONOPTIMIZE
+export PYTHONPATH="$PWD:$PWD/core:$PWD/live:$PWD/vendor"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export MPLCONFIGDIR="$PWD/.mpl" PYTHONDONTWRITEBYTECODE=1
+python="${OLYMPICS_PYTHON:-$PWD/.venv/bin/python}"
+if [[ ! -x "$python" ]]; then python="$PWD/../.venv/bin/python"; fi
+if [[ ! -x "$python" ]]; then python=python3; fi
+exec "$python" "$@"

@@ -1,0 +1,25 @@
+{
+  "source": "stability/scaled_3",
+  "round": 480,
+  "cfg": {
+    "seed": 63511,
+    "scaled": true,
+    "lr": 3e-05,
+    "rounds": 512,
+    "interval": 32,
+    "init": "evidence/walk/scale/63022_1_1/1024.pt",
+    "parent": "scale/63022_1_1",
+    "prior": 1024
+  },
+  "steps": [
+    0,
+    2097152,
+    3080192
+  ],
+  "hashes": {
+    "walker-0.pt": "2d09ee10d21cf316179de5630bb7f061fb2ff50fca4de2255f550bf6acb7c8c5",
+    "walker-1.pt": "2036ace56ccf3a8781a6fd3d80beaeaf896e6f05a4f806f95258b72bacde6c23",
+    "walker-2.pt": "5c33878ac5e09ecdd176842fe82ba3265a9aa53ed38832e1205cf1b8fd7f5c0f"
+  },
+  "selection": "c9a07627ea1aecbadce0936a5316c4b10387ed17021fb3190c6a24b4da10da3a"
+}

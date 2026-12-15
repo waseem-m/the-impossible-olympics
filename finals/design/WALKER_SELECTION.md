@@ -1,0 +1,11 @@
+# Selecting a classroom biped
+
+A student should be able to separate finding a good policy from showing that the training recipe usually works. Screen every checkpoint on five starts, then the best two per training run on the 30 development keys (see [the ranking](STEPS.md)). Before examining those 30-key results, set a final validation stage to guard against choosing among many lucky checkpoints.
+
+For each family take one best checkpoint per run from the 30-key screen, then advance the two best runs in that family. Include all four independent repeats, one checkpoint per seed. Keep both source runs of the optimizer extension for reference. Re-evaluate on the same 100 new development keys 82501–82600. Rank only eligible candidates by joint goals, finishes, mean metres including falls, median sustained changes, median smaller lead fraction, earlier checkpoint and then name. The two source runs have no separate eligibility unless selected by the same screen. Repeated or extended policies with the same parent are related candidates. The four repeats test the same training recipe with separate initial conditions.
+
+Before the first test on 83001–83100, freeze a single demonstration policy, the two old Live controls, a representative of each family picked on validation and the four repeat checkpoints. Report all tested policies including any that fall. Twenty seconds is always the primary Live deadline. A successful single policy establishes feasibility. Describe independent repeats whether successful or not. Extrapolating to a longer race, passing the gait counts and exhibiting a visually natural gait are three distinct questions.
+
+The measured phases have separate keys. Default camera demonstrations use key 81001 or a marked separate key and never contribute to the test averages. For the close-up support film use key 82011, even if a runner falls. Do not choose by the outcome.
+
+Include the original shared-leg controller (256) and both fixed-right-leg variants with their previously selected left controllers (64 and 32 additional rounds) as three extra historical controls on the final 100 keys. They never enter selection. Evaluate each under its original observation convention and compare physical outcomes. Their training and selection histories differ. Report the common 256-round cost in addition to the partner budgets.

@@ -1,0 +1,29 @@
+{
+  "rounds": [
+    0,
+    256,
+    512
+  ],
+  "chosen": {
+    "round": 512,
+    "completed": 99,
+    "median_m": 40.223581045903956
+  },
+  "screen": [
+    {
+      "round": 512,
+      "completed": 99,
+      "median_m": 40.223581045903956
+    },
+    {
+      "round": 640,
+      "completed": 84,
+      "median_m": 41.84393930395774
+    },
+    {
+      "round": 1280,
+      "completed": 90,
+      "median_m": 47.83835361210472
+    }
+  ]
+}

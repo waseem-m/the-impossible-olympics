@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file: 'unsafe-inline'; font-src 'self' file: data:; script-src 'self' file:; media-src 'self' file:; img-src 'self' file:; base-uri 'none'">
+<title>The Impossible Olympics · Playback check</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="icon" href="artwork/blitz.png">
+<script src="facts.js" defer></script>
+<script src="check.js" defer></script>
+<style>
+*{box-sizing:border-box}
+body{background:#061933;color:white;font:400 clamp(16px,1.45vw,21px)/1.48 Lane,Arial,sans-serif;margin:0}
+main{width:min(92vw,68em);margin:2em auto 4em}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:1.2em;flex-wrap:wrap}
+header{border-bottom:1px solid #2b526f;margin-bottom:2em;padding-bottom:1.2em}
+a{color:#61e6ff;font-weight:700;text-underline-offset:.22em}
+a:hover{color:white}
+a:focus-visible,button:focus-visible{outline:3px solid #ffbf3b;outline-offset:4px}
+header b{font-size:.84em;letter-spacing:.12em;text-transform:uppercase}
+article{display:grid;grid-template-columns:45% 51%;gap:4%;align-items:center}
+h1{font-size:clamp(40px,4.6vw,76px);font-weight:900;font-style:italic;line-height:1;text-transform:uppercase;letter-spacing:-.035em;margin:.13em 0 .37em}
+h1 em{color:#ffbf3b;display:block}
+h2{font-size:1.42em;line-height:1.25;margin:.65em 0}
+p{color:#c0d4e8;max-width:54em}
+button,header a:last-child{background:#4bdaf8;color:#04152c;font:900 1em Lane,Arial,sans-serif;cursor:pointer;border:0;padding:.8em 1.1em;text-decoration:none}
+button:hover,header a:last-child:hover{background:#fff}
+button:disabled{background:#c0d4e8;cursor:wait}
+video{background:#020a16;width:100%;display:block;aspect-ratio:16/9}
+figure{margin:0}
+figcaption,summary{font-size:.88em}
+figcaption{color:#a7c1da;margin-top:.7em}
+summary{cursor:pointer;font-weight:700;color:#61e6ff}
+[data-state=error]{color:#ffc361}
+[data-state=ok]{color:#8efcc8}
+section{margin:2em 0;border-top:1px solid #2b526f;padding-top:.6em}
+section p{margin:.6em 0}
+progress{accent-color:#4bdaf8;width:min(100%,40em);height:1.15em}
+li{margin:.4em 0}
+ul{padding-left:1.25em;columns:2;column-gap:3em}
+li span{margin-left:.6em;color:#b0c9df}
+aside{font-size:.9em;margin-top:2em;color:#b0c9df}
+@media(max-width:840px){article{display:block}figure{margin-top:1.4em}ul{columns:1}main{max-width:40em}}
+</style>
+</head>
+<body>
+<main>
+<header><b>The Impossible Olympics</b>
+<nav><a href="../START_HERE.html">Screening room</a><a href="index.html">Open the show →</a></nav></header>
+<article>
+<div><h1>Before the <em>first race</em></h1>
+<p>Turn on the room speakers. Check the runner’s first six seconds of training, then confirm that you can hear the stadium. The test reads the 18 local films without showing the finishes.</p>
+<button id="begin" type="button" disabled>Test picture and sound</button>
+<noscript><p>Enable JavaScript for the test or use a video player to open <a href="../stadium/video/growth.mp4">the training film</a>.</p></noscript>
+</div>
+<figure><video id="sample" preload="none" poster="artwork/track.jpg" playsinline muted aria-label="Six-second sample of training"></video>
+<figcaption id="audio" role="status">The sound level matches the classroom player. Nothing is recorded.</figcaption></figure>
+</article>
+<section>
+<h2 id="health" role="status">Ready to check this computer</h2>
+<progress id="meter" max="18" value="0" aria-label="Films checked"></progress>
+<p id="detail">Each test checks the running time and 1080p dimensions, then tries to read a frame near the end. The files stay on this computer.</p>
+<details id="details"><summary>Individual files</summary><ul id="list"></ul></details>
+</section>
+<aside>If a file is missing, extract the entire Classroom archive with its folder structure intact. If the browser cannot play H.264 and AAC, open the <a href="../stadium/video/cup-moon.mp4">Moon-first</a> or <a href="../stadium/video/cup-ice.mp4">ice-first</a> competition in a video player. Use the <a href="Presenter.pdf">printed guide</a> for the talk.</aside>
+</main>
+</body>
+</html>

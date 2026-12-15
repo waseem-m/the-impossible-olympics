@@ -1,0 +1,7 @@
+# Scale, progress and transfer checks
+
+These are descriptions of frozen policies. No deployment choice, stopping point or training setting depends on these checks.
+
+1. Reuse the eight *grid validation* starts to compare each of the 24 study learners at 0, 64, 128, 256, 384, 512, 768 and 1,024 rounds. Score four fixed and six changing scripts as in tuning. Plot the eight replicate traces, including collapses. These curves are descriptive because those keys contributed to tuning. Use only round 1,024 for the main test. Add a zero-command and a bounded random-command reference, including the ten comparison starts.
+2. Transfer each frozen 1,024-round study policy to unmodified Gymnasium HalfCheetah-v5. Run for the standard 1,000 decisions with the original control penalty on seeds 89201–89210. Preserve the environment's default warm starts. Convert its observation into the existing network units, set all gauges to Earth and rescale the remaining-time signal over those 1,000 steps. Verify the score by a second calculation. This is a transfer check against the scale of published returns. Training budgets, horizons, rewards, evaluation and checkpoint rules differ. It cannot rank the algorithms on the benchmark.
+3. Separately give a Walker2d eight-second score proxy from each 20-second run's first 1,000 steps including falls, with a unit upright bonus. Those actors continue to observe the 20-second clock. This proxy is distinct from the actual HalfCheetah-v5 transfer test.

@@ -1,0 +1,9 @@
+# The walker’s decision horizon
+
+Even the scaled 0.0001 policy that reached five strict finishes at round 1,024 finished none of the five short validation starts at 1,536. The full 0.0003 runs ended with 50–59% of sampled likelihood ratios outside the PPO interval averaged over the last 32 rounds. The smaller rate gave 21–30%. We will retain those results. The instability motivates a separate test.
+
+An action spans 0.008 s. A discount of 0.99 gives a future-reward half-life of 0.552 s. A discount of 0.999 gives 5.542 s. The actor still receives decaying TD errors through GAE with λ of 0.95. The half-life describes relative weights in the return. It is not a mechanical prediction of how far the actor plans ahead. A longer stream gives fewer bootstrap boundaries, but it also changes the number of parallel episodes.
+
+Run a paired 2 × 2 experiment at two new seeds 63701 and 63702. Cross γ of 0.99 and 0.999 with 8 streams of 256 decisions and 4 streams of 512. Always use 2,048 decisions per update and 2,048 updates. The 4 × 512 layout is also used by a [public PPO walker configuration](https://github.com/codecraftedbydan/rl-robot-locomotion-ppo/blob/main/configs/walker2d_v5.yaml). This study imports no external learning code or policies.
+
+In all four conditions use the 18 scaled inputs, upright bonus 1, no step bonus, same Gaussian PPO with a shared initial 0.00018 optimizer rate through 512, decreasing linearly to 0.000018. Scale all rewards by 0.1 in all arms to accommodate larger value targets. Evaluate actual finish, gait and metres every 64 updates. Report every endpoint and retain the best two per run on the same screening procedure as the other walker families. Include the top two runs from this family in the pre-test confirmation. No condition gets more simulator samples. Environments reset after falls, so matching reset sequences by simulation tick is not possible here.

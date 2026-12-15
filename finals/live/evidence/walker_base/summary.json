@@ -1,0 +1,46 @@
+{
+  "passive": {
+    "n": 10,
+    "median_m": -0.09238506217369659,
+    "range_m": [
+      -0.21250285086204224,
+      -0.05139883316635341
+    ],
+    "median_seconds": 0.864,
+    "completed": 0,
+    "positive": 0
+  },
+  "initial": {
+    "n": 10,
+    "median_m": -0.03153513928369901,
+    "range_m": [
+      -0.06260183170014069,
+      0.0077818710720044025
+    ],
+    "median_seconds": 0.78,
+    "completed": 0,
+    "positive": 1
+  },
+  "half": {
+    "n": 10,
+    "median_m": 19.944978921788035,
+    "range_m": [
+      5.528659527004474,
+      21.640560671972793
+    ],
+    "median_seconds": 12.8,
+    "completed": 8,
+    "positive": 10
+  },
+  "final": {
+    "n": 10,
+    "median_m": 6.203714567979594,
+    "range_m": [
+      5.296911670596491,
+      21.30595183412904
+    ],
+    "median_seconds": 2.496,
+    "completed": 0,
+    "positive": 10
+  }
+}

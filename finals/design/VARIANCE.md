@@ -1,0 +1,7 @@
+# Does the learned baseline reduce noise on the same trajectories?
+
+ACML lecture 10, pp. 17 and 29–31, motivates a direct check distinct from comparing distances or final seeds. Use each of the five REINFORCE-with-baseline comparison learners at rounds 0, 128 and 512. Freeze the actor, log standard deviations and critic. For each, draw 32 fresh batches from the Jolt practice distribution. A batch is six whole races. Race seeds for simulation and Gaussian sampling are disjoint from training and evaluation. Reuse their random numbers over checkpoints within each training seed.
+
+Form two actor-loss gradients on exactly the same raw sampled commands and rewards. Use the complete vector of actor and log-scale parameters. In one gradient multiply negative log densities by reward-to-go. In the second subtract the stored critic estimate from reward-to-go. Average over 1,536 decisions. Take no optimizer step. Compute the sum of sample variances over all components, before gradient clipping. Also record the value prediction squared error and the squared magnitude of reward-to-go. Report the ratio of the two gradient variances within each seed, then show its distribution over seeds. Ratios below one indicate lower measured variability. Verify that the variance vanishes on repeated identical vectors and an all-zero value yields the same gradient. Never infer a distance gain from this check or treat individual gradient components as independent training runs.
+
+This supplement uses additional simulations only. No selection or tuning uses its results.

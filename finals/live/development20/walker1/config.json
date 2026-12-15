@@ -1,0 +1,38 @@
+{
+  "label": "walker1",
+  "seconds": 20,
+  "limit": 2500,
+  "sb3": "2.9.2",
+  "torch": "2.11.0+cu130",
+  "mujoco": "3.12.0",
+  "method": "Gaussian PPO",
+  "settings": {
+    "n_steps": 256,
+    "batch_size": 128,
+    "n_epochs": 10,
+    "gamma": 0.99,
+    "learning_rate": 0.0003,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.0,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "normalize_advantage": false,
+    "use_sde": false,
+    "target_kl": null,
+    "clip_range_vf": null,
+    "device": "cpu",
+    "seed": 63022
+  },
+  "max_rounds": 1536,
+  "envs": 8,
+  "body": [
+    "walker2d",
+    false,
+    1.0
+  ],
+  "policy": "ActorCriticPolicy(\n  (features_extractor): FlattenExtractor(\n    (flatten): Flatten(start_dim=1, end_dim=-1)\n  )\n  (pi_features_extractor): FlattenExtractor(\n    (flatten): Flatten(start_dim=1, end_dim=-1)\n  )\n  (vf_features_extractor): FlattenExtractor(\n    (flatten): Flatten(start_dim=1, end_dim=-1)\n  )\n  (mlp_extractor): MlpExtractor(\n    (policy_net): Sequential(\n      (0): Linear(in_features=18, out_features=64, bias=True)\n      (1): Tanh()\n      (2): Linear(in_features=64, out_features=64, bias=True)\n      (3): Tanh()\n    )\n    (value_net): Sequential(\n      (0): Linear(in_features=18, out_features=64, bias=True)\n      (1): Tanh()\n      (2): Linear(in_features=64, out_features=64, bias=True)\n      (3): Tanh()\n    )\n  )\n  (action_net): Linear(in_features=64, out_features=6, bias=True)\n  (value_net): Linear(in_features=64, out_features=1, bias=True)\n)",
+  "optimizer": "Adam (\nParameter Group 0\n    amsgrad: False\n    betas: (0.9, 0.999)\n    capturable: False\n    decoupled_weight_decay: False\n    differentiable: False\n    eps: 1e-05\n    foreach: None\n    fused: None\n    lr: 0.0003\n    maximize: False\n    weight_decay: 0\n)",
+  "init": "44c876d2d9a052702f28e4027b8ae29c5f57d78bfe928d47a4e7b298ba20bb20",
+  "early_stop": "after round >=512, two consecutive checks >=9/10 and median >=30m"
+}

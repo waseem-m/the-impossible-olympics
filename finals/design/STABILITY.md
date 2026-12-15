@@ -1,0 +1,7 @@
+# Can we preserve a useful stride?
+
+The scaled 0.0001 policy at round 1,024 with seed 63022 recorded 5/5 completions and an average 68.75 m with 62.8 supported changes on the short development screen. The old unscaled alternating checkpoint at 832 managed three strict goals in that block of five. At this point the 1,536-round scaling runs and all step-bonus runs were still in progress. Five starts are too few to judge either candidate.
+
+Test six short extensions. Start with each of these policies and its own critic and noise scales. Use a fresh optimizer, new training randomness 63511, 512 rounds and the existing bonus-1 upright reward. Compare learning rates 0.00001, 0.00003 and 0.00006. No tuning on test keys. Screen every 32 rounds and send the best two checkpoints per run to the same 30-key validation as the other families. Compare the original source checkpoints on these same keys. Include the parent budget in the price of each extension. These are **two branches of one original seed**, so do not count them as independent replications.
+
+Check performance again from new, independent random initial conditions. Replicate the promising scaled 0.0001 setting without a step bonus from scratch with seeds 63601, 63602, 63603 and 63604. Use constant learning rate to round 1,536 and a linear taper through 0.00001 at 3,072. Keep checkpoints every 64 rounds. Report both fixed-budget endpoints and the two-checkpoint screen. This tests the reliability of the complete recipe. The difference in endpoints combines extra practice and a learning rate change.
