@@ -146,7 +146,25 @@ def verify_policy(job):
     ), disagreements
 
 
+def finalists(rows, seed, *, per_seed):
+    """Normalize the two source formats after the enclosing file is authenticated."""
+    for row in rows:
+        if per_seed:
+            # A confirm shard encodes the student once in the filename and
+            # checkpoint receipts. Reject a conflicting explicit ID.
+            if int(row.get("seed", seed)) != seed:
+                raise ValueError("Row and exam seed disagree")
+            if int(row["unit"]) != 128:
+                continue
+        elif int(row["seed"]) != seed or int(row.get("unit", 128)) != 128:
+            continue
+        if row["skill"] == "race":
+            yield dict(row, seed=seed)
+
+
 def jobs(group, seeds):
+    if group not in ("confirm", "rate22"):
+        raise ValueError("Choose the primary or the selected pilot group")
     for s in seeds:
         if group == "rate22":
             path = OUT / "eval22.csv"
@@ -159,18 +177,16 @@ def jobs(group, seeds):
             hashes = json.loads(path.with_suffix(".json").read_text())
             assert sha(path) == hashes[path.name]
         with path.open() as f:
-            data = [
-                r
-                for r in csv.DictReader(f)
-                if r["skill"] == "race" and int(r["seed"]) == s and int(r.get("unit", 128)) == 128
-            ]
+            data = list(finalists(csv.DictReader(f), s, per_seed=group == "confirm"))
         assert len(data) == len(keys) * len(ARMS)
         for a in ARMS:
             policy = OUT / group / f"{a}-{s}" / f"{slot}.pt"
             stamp = sha(policy)
             if group == "confirm":
                 assert hashes[str(policy.relative_to(OUT))] == stamp
-            yield s, a, policy, keys, [r for r in data if r["arm"] == a], stamp
+            students = [r for r in data if r["arm"] == a]
+            assert [int(row["key"]) for row in students] == list(keys)
+            yield s, a, policy, keys, students, stamp
 
 
 def export(dest, tasks, workers):
