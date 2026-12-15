@@ -1,0 +1,286 @@
+<!doctype html><html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Olympic Academy • The Impossible Olympics</title>
+<style>
+:root{color-scheme:dark;--night:#06132a;--dark:#0c2040;--line:#284264;--ice:#b2c9e6;--gold:#ffce43;--a:#38ddff;--b:#ff8842}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 30% 0,#143369 0,transparent 64%),var(--night);color:#f4f9ff;min-height:100vh;font:16px Lato,Arial,sans-serif}
+main{max-width:1630px;margin:0 auto;padding:18px 3vw 25px}
+header,nav,.controls,.line{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;margin-bottom:16px}
+h1,h2,h3,p{margin:0}h1{font:italic 1000 clamp(25px,3vw,46px)/.96 Lato,Arial,sans-serif;letter-spacing:-1.4px}
+small,.brand,.tag,label{font-weight:900;text-transform:uppercase;font-size:12px;letter-spacing:1.3px;color:var(--ice)}
+.brand{color:var(--gold);display:block;margin-bottom:6px}
+.logo{display:flex;gap:5px;transform:skew(-26deg);margin:0 14px}
+.logo i{width:13px;height:clamp(30px,4.3vw,51px);background:var(--b)}.logo i:nth-child(2){background:var(--a)}.logo i:last-child{background:#c885ff}
+.tag{border:1px solid #52729f;padding:8px 12px;border-radius:30px;letter-spacing:.8px}nav{gap:6px;margin-bottom:14px;flex-wrap:wrap}
+button,select{font:800 15px Lato,Arial,sans-serif;color:inherit;border:1px solid #3b587e;border-radius:7px;background:#112949;padding:10px 13px;cursor:pointer;transition:.12s}
+select{padding-right:23px;max-width:100%}button:hover,select:hover{border-color:white;background:#1e4371}
+button.hot,button[aria-pressed=true]{color:#071935;background:var(--gold);border-color:var(--gold)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+nav button{flex:auto}section{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,25%);gap:16px;align-items:start}
+.panel,aside{background:#0a1d39;border-radius:13px;border:1px solid var(--line);overflow:hidden}
+.panel{box-shadow:0 15px 32px #0003}canvas{display:block;width:100%;aspect-ratio:16/9;cursor:pointer}
+.controls{padding:12px 14px}.controls input{min-width:50px;flex:1;accent-color:var(--gold)}
+.controls button{min-width:78px}.controls output{font-weight:800;font-variant-numeric:tabular-nums;min-width:49px}
+#question{padding:13px 17px;border-top:1px solid var(--line);background:#112847;display:flex;gap:17px;align-items:center;min-height:77px}
+#question b{font-size:14px;color:var(--gold);letter-spacing:1px;white-space:nowrap}
+#tasktext{line-height:1.42;color:#e2f0ff;font-size:16px}
+aside{padding:18px}h2{font-size:20px;font-weight:1000;margin-bottom:6px}p{font-size:14px;color:var(--ice);line-height:1.48}
+.card{border-top:1px solid var(--line);margin-top:16px;padding-top:14px;--accent:var(--a)}.card+ .card{--accent:var(--b)}
+.card .line{justify-content:space-between;margin-bottom:9px}label{color:var(--accent)}
+.card select{width:100%;font-size:16px}.card input{accent-color:var(--accent);width:100%;margin:6px 0 10px;cursor:ew-resize}
+.card output{font-size:14px;color:white;font-weight:800}
+.bar{display:flex;gap:0;height:13px;border-radius:4px;overflow:hidden;position:relative;margin-top:11px}
+.bar i{flex:1}.bar u{position:absolute;top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 0 1px #0015;transform:translateX(-50%)}
+#meta{font-size:13px;color:var(--ice)}.hint{border-top:1px solid var(--line);margin-top:14px;padding-top:13px}
+.presets{display:flex;gap:7px;margin:13px 0;flex-wrap:wrap}.presets button{font-size:14px}
+#legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ice)}
+#legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+details{font-size:14px;color:var(--ice);margin:16px 0;line-height:1.55}summary{cursor:pointer;font-weight:800}details p{padding:6px 0}
+@media(max-height:850px) and (min-width:1000px){main{max-width:calc(200vh - 168px);padding:12px 2.5vw}header{margin-bottom:10px}
+nav{margin-bottom:10px}h1{font-size:29px}button,select{padding:7px 10px}aside{padding:14px}.controls{padding:9px 12px}#question{min-height:60px;padding:9px 12px}.card{margin-top:11px;padding-top:11px}}
+@media(max-width:990px){section{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr;gap:14px}aside>div:not(.card){grid-column:1/-1}.card{margin:0}header .tag{display:none}.controls{gap:6px}.controls button{min-width:0}button,select{font-size:13px;padding:8px}.logo{gap:3px}.logo i{width:7px}.controls{flex-wrap:wrap}.controls input{min-width:65px}}
+@media(max-width:540px){aside{display:block}.card{margin-top:10px}#question{align-items:start;flex-direction:column;gap:5px}.controls{padding:7px}.controls output{font-size:13px}#tasktext{font-size:14px}.controls select{max-width:80px}}
+</style>
+<main><header><div class="line"><div class="logo" aria-hidden="true"><i></i><i></i><i></i></div>
+<div><span class="brand">The Impossible Olympics</span><h1>THE OLYMPIC ACADEMY</h1></div></div>
+<span class="tag" id="mode">Development • replay lab</span></header>
+<nav id="tabs" aria-label="Choose an exam"></nav>
+<section><div><div class="panel"><canvas id="track" width="1600" height="900" aria-label="Synchronized MuJoCo replay. Use the play button below."></canvas>
+<div class="controls"><button class="hot" id="go">Play</button><button id="reset">Reset</button>
+<input aria-label="Race clock" type="range" id="scrub" min="0" max="100" value="0">
+<output id="time">0.00 s</output>
+<select id="pace" aria-label="Replay speed"><option value=".25">¼ speed</option><option value=".5">½ speed</option><option value="1" selected>1× speed</option><option value="2">2× speed</option></select>
+<button id="full">Full screen</button></div>
+<div id="question"><b>POP QUIZ</b><div id="tasktext"></div></div></div>
+<div class="presets"><button id="before">First day vs graduation</button><button id="memory">Did balance survive?</button>
+<button id="skip">Skip vertical jumps?</button><button id="review">Do refreshers help?</button></div>
+<div id="legend"></div></div>
+<aside><div><h2>Choose your coaches</h2><p>Race two schedules, or the same athlete at different points in training.</p></div>
+<div class="card" id="left"></div><div class="card" id="right"></div>
+<div class="hint"><p id="meta"></p><p>Space plays or pauses. Use ← and → to step through motion. A stopped lane freezes at its last pose.</p></div></aside>
+</section>
+<details><summary>How to read this replay</summary>
+<p>These are actual recorded trials from one common reset. The body, motor limits and examination rules are shared. A single replay cannot establish which schedule learns best. Colours in each practice strip show where the training budget went. Each slider jumps to a saved policy. All earlier practice, including refreshers, counts.</p>
+<p>The independent judge checks motion every 2 ms. The player shows actual poses every 20 ms plus the final sample. The cartoon helmet is decorative. The torso centre sets the finish. The simulation continues after a touch to expose recovery, but a collision invalidates that race. A clean jump needs flight through the crossing, complete passage and a stable landing. The stationary tests also require a quiet finish near the starting mark. The flat sprint checks survival and distance. Its foot-switch count is separate.</p>
+<p>All playback data are embedded. No connection, external scripts, policy updates or live simulation are needed.</p></details></main>
+<script>
+const DATA=ACADEMY_DATA;
+"use strict";
+const $=id=>document.getElementById(id),canvas=$("track"),ctx=canvas.getContext("2d");
+const W=1600,H=900,NAVY="#071932",GOLD="#ffce43",WHITE="#fff",COL=["#38ddff","#ff8842"];
+const LESSON={
+stand:["Balance","#56c5fc","Can both stay upright for three seconds and settle near the start?"],
+recover:["Push recovery","#45e5b2","Both receive the same brief push if still standing. Who can regain balance and settle near the mark?"],
+run:["Flat sprint","#ff8842","Who stays up for eight seconds and covers at least 16 m? Look for a running gait as well as distance."],
+up:["Vertical jump","#e09dff","Can they clear 15 cm with the whole body, raise the torso, land and finish steady?"],
+stride:["Moving jumps","#ff749e","The stripes are harmless. Can the runner fly across all three and finish 24 m within 12 seconds?"],
+low:["Low hurdles","#96d925","The bars are solid. Will the low obstacles tempt the athlete to step over instead of jumping?"],
+medium:["Medium","#80aaf6",""],
+race:["Final race","#ffcd45","Three solid bars. Fastest legal finish at 24 m wins. Watch for the trailing foot after take-off."]};
+let task="race",tick=0,maxTick=1,playing=false,handle=0,last=0,chosen=[],ready=false;
+const sky=new Image(),track=new Image();sky.src=DATA.sky;track.src=DATA.track;
+const lanes=["left","right"];
+const week=i=>DATA.weeks[Number($("step"+i).value)];
+const coach=i=>$("select"+i).value;
+const fmt=v=>Number(v).toLocaleString("en-US");
+const names=Object.keys(DATA.names);
+function setup(){
+ if(DATA.pilot)$("mode").textContent="Exploratory rate screen";
+ for(const [id,[title,color]] of Object.entries(LESSON)){
+  const item=document.createElement("span");item.innerHTML='<i style="background:'+color+'"></i>'+title;$("legend").append(item);
+  if(id==="medium")continue;
+  const btn=document.createElement("button");btn.textContent=title;btn.id="tab-"+id;
+  btn.onclick=()=>{task=id;load()};$("tabs").append(btn);
+ }
+ lanes.forEach((id,i)=>{
+  $(id).innerHTML='<div class="line"><label for="select'+i+'">Lane '+(i+1)+'</label><output id="count'+i+'"></output></div>'+
+   '<select id="select'+i+'"></select><div id="bar'+i+'" class="bar"></div>'+
+   '<input id="step'+i+'" aria-label="Lane '+(i+1)+' checkpoint" type=range min="0" max="'+(DATA.weeks.length-1)+'" value="'+(DATA.weeks.length-1)+'">'+
+   '<p id="when'+i+'"></p>';
+  for(let n of names)$("select"+i).add(new Option(DATA.names[n],n));
+  $("select"+i).onchange=load;$("step"+i).oninput=load;
+ });
+ $("meta").textContent="Training seed "+DATA.seed+"  ·  Exam "+DATA.start+"  ·  One example";
+ $("before").onclick=()=>preset("academy",0,"academy",128,"run");
+ $("memory").onclick=()=>preset("academy",4,"academy",128,"stand");
+ $("skip").onclick=()=>preset("academy",52,"no-up",52,"stride");
+ $("review").onclick=()=>preset("academy",128,"revisit",128,"recover");
+ $("go").onclick=canvas.onclick=toggle;
+ $("reset").onclick=()=>seek(0);
+ $("scrub").oninput=()=>seek(+$("scrub").value);
+ $("full").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+ document.addEventListener("keydown",e=>{
+  if(/SELECT|INPUT/.test(e.target.tagName)||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.key===" "&&e.target.tagName!=="BUTTON"){e.preventDefault();toggle()}
+  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();seek(tick+(e.key==="ArrowLeft"?-10:10))}
+ });
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
+ preset("direct",128,"academy",128,"race");
+}
+function preset(a,u,b,v,t){
+ $("select0").value=a;$("select1").value=b;
+ $("step0").value=DATA.weeks.indexOf(u);$("step1").value=DATA.weeks.indexOf(v);
+ task=t;load();
+}
+function decode(r){
+ const source=atob(r.pose);
+ const raw=Uint8Array.from(source,c=>c.charCodeAt(0));
+ const view=new DataView(raw.buffer),samples=[];
+ let x=0;
+ for(let i=0;i<raw.byteLength;i+=18){
+  x+=view.getInt16(i,true);
+  const p=[x/2000];for(let j=1;j<9;j++)p.push(view.getInt16(i+2*j,true)/8000);
+  samples.push(p);
+ }
+ if(samples.length!==Math.ceil(r.stop/10)+1)throw Error("Incomplete replay");
+ return {...r,samples};
+}
+function load(){
+ for(let tab of $("tabs").children)tab.setAttribute("aria-pressed",tab.id==="tab-"+task);
+ $("tasktext").textContent=LESSON[task][2];
+ chosen=lanes.map((id,i)=>{
+  const n=coach(i),w=week(i),order=DATA.orders[n],frac=w/128;
+  $("count"+i).textContent=(frac*100).toFixed(1).replace(".0","")+"% trained";
+  $("bar"+i).innerHTML=order.map((l,j)=>'<i title="'+LESSON[l][0]+'" style="background:'+LESSON[l][1]+';opacity:'+(j<w?1:.25)+'"></i>').join("")+'<u style="left:'+Math.min(99.6,Math.max(.4,100*frac))+'%"></u>';
+  $("when"+i).textContent=w?fmt(DATA.slots*32768*frac)+" decisions · Last drill: "+LESSON[order[w-1]][0]:"Before the first update";
+  return decode(DATA.tapes[n+"/"+w+"/"+task]);
+ });
+ maxTick=Math.max(...chosen.map(r=>r.stop));$("scrub").max=maxTick;
+ seek(0);
+}
+function pause(){cancelAnimationFrame(handle);playing=false;$("go").textContent=tick>=maxTick?"Replay":"Play"}
+function toggle(){
+ if(playing){pause();return}
+ if(tick>=maxTick)tick=0;
+ playing=true;$("go").textContent="Pause";last=performance.now();handle=requestAnimationFrame(loop);
+}
+function loop(now){
+ if(!playing)return;
+ tick=Math.min(maxTick,tick+Math.max(0,now-last)*.5*Number($("pace").value));last=now;draw();
+ if(tick>=maxTick)pause();else handle=requestAnimationFrame(loop)
+}
+function seek(t){tick=Math.max(0,Math.min(t,maxTick));pause();draw()}
+const sample=(r,t)=>r.samples[t>=r.stop?r.samples.length-1:Math.floor(t/10)];
+function text(s,x,y,font,color=WHITE,align="left",limit=W){
+ ctx.font="italic 900 "+font+"px Lato,Arial,sans-serif";ctx.textBaseline="middle";ctx.textAlign=align;
+ ctx.fillStyle=color;ctx.fillText(s,x,y,limit);
+}
+function slab(x,y,w,h,c=NAVY){
+ ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x+13,y);ctx.lineTo(x+w,y);ctx.lineTo(x+w-13,y+h);ctx.lineTo(x,y+h);ctx.closePath();ctx.fill();
+}
+function line(x,y,X,Y,c,width){
+ ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.strokeStyle=c;ctx.lineWidth=width;ctx.stroke()
+}
+function dot(x,y,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
+function athlete(q,x,y,s,i){
+ const down=(t,d)=>[-Math.sin(t)*d*s,Math.cos(t)*d*s], plus=([a,b],[c,d])=>[a+c,b+d];
+ const root=[x,y-q[1]*s],hip=plus(root,down(q[2],.2)),top=plus(root,down(q[2],-.2));
+ const front=COL[i],back=i?"#af5436":"#237997",edge="#061624";
+ ctx.fillStyle="#450f2477";ctx.beginPath();ctx.ellipse(x,y+1,.54*s,.034*s,0,0,Math.PI*2);ctx.fill();
+ ctx.lineCap="round";
+ function plate(a,b,w,color){
+  line(...a,...b,edge,w*s+5);line(...a,...b,color,w*s);
+  dot(...a,w*s*.34,edge);dot(...b,w*s*.32,edge)
+ }
+ for(let j of [6,3]){
+  const thigh=q[2]-q[j],shin=thigh-q[j+1],foot=shin-q[j+2],c=j===3?front:back;
+  const knee=plus(hip,down(thigh,.45)),heel=plus(knee,down(shin,.5)),toe=plus(heel,down(foot-Math.PI/2,.2));
+  plate(hip,knee,.116,c);plate(knee,heel,.11,c);plate(heel,toe,.115,c)
+ }
+ plate(hip,top,.22,front);
+ const face=plus(top,down(q[2],-.083));
+ dot(...face,.143*s+3,edge);dot(...face,.143*s,front);
+ const v=down(q[2]-Math.PI/2,.1);
+ line(...plus(face,v.map(a=>a*(-.5))),...plus(face,v),edge,.099*s);
+ dot(...plus(face,v.map(a=>a*.65)),.023*s,GOLD);
+ ctx.lineCap="butt";
+}
+function repeat(img,y,h,offset,width){
+ const x=-(offset%width+width)%width;
+ for(let a=x;a<W;a+=width)ctx.drawImage(img,a,y,width+.5,h)
+}
+function result(r){
+ if(r.status==="contact")return "Contact";
+ if(r.status==="fall")return "Fell at "+(r.stop/500).toFixed(2)+" s";
+ if(!r.success)return r.status==="timeout"?"Time up":r.status==="invalid"?"Invalid jump":"Miss";
+ if(r.finish)return (r.stop/500).toFixed(3)+" s";
+ if(task==="up")return Math.round(100*r.peak)+" cm · Stable";
+ if(task==="run")return r.metres.toFixed(1)+" m";
+ return "Steady";
+}
+function draw(){
+ $("scrub").value=Math.round(tick);$("time").textContent=(tick/500).toFixed(2)+" s";
+ if(!ready)return;
+ const still=["stand","recover","up"].includes(task),moving=task==="run";
+ const q=chosen.map(r=>sample(r,tick)),xs=q.map(a=>a[0]);
+ const lo=Math.min(...xs),hi=Math.max(...xs),spread=hi-lo;
+ const s=still?Math.min(105,1090/(spread+3)):Math.min(106,975/(spread+2.5));
+ const camera=still?Math.min(lo+3.5,Math.max(hi-3.5,0)):Math.min(lo-.15,Math.max(0,hi-1015/s));
+ const origin=still?W*.51-camera*s:392-camera*s;
+ ctx.fillStyle=NAVY;ctx.fillRect(0,0,W,H);
+ repeat(sky,0,310,camera*.8+40,1690);
+ repeat(track,310,510,-origin,18*s);
+ for(let y of [310,565,820])line(0,y,W,y,WHITE,4);
+ for(let x=Math.floor(-origin/s);x<(W-origin)/s;x++){
+  const px=origin+x*s;
+  for(let base of [529,784])line(px-5,base+14,px,base+27,"#ffc4a3",4);
+  if(x%2===0)text(x+" m",px,861,21,"#bed3ec","center");
+ }
+ line(origin,312,origin,818,WHITE,5);
+ if(!still&&!moving){
+  let x=origin+24*s;
+  if(x<W+15&&x>0)for(let i=0;i<32;i++){
+    ctx.fillStyle=i%2?WHITE:NAVY;ctx.fillRect(x-6,311+i*15.85,12,16);
+  }
+ }
+ slab(-15,0,685,83,GOLD);slab(-20,-3,688,81);
+ text(LESSON[task][0].toUpperCase(),32,40,41,GOLD);
+ slab(W-235,0,265,77);text((tick/500).toFixed(2)+" s",W-28,39,40,WHITE,"right");
+ if(task==="recover"&&tick<maxTick){
+  const r=chosen[0],dt=tick-r.push;
+  const cue=dt<0?"Push in "+(-dt/500).toFixed(2)+" s":dt<40?"PUSH":dt<400?"Push ended":"Settle near the line";
+  slab(545,121,510,61);text(cue,800,152,30,GOLD,"center")
+ }
+ for(let i=0;i<2;i++){
+  const r=chosen[i],base=529+i*255,done=tick>=r.stop,x=origin+xs[i]*s;
+  let clears=0;
+  for(const b of r.bars){
+   const bx=origin+b.x*s,h=b.height*s,hit=b.hit>=0&&tick>=b.hit,clear=b.jump&&tick>=Math.max(b.check,b.passed);
+   if(clear)clears++;
+   if(bx<0||bx>W)continue;
+   if(task==="stride"){
+    line(bx,base-8,bx,base+18,clear?"#71ffd4":GOLD,10);
+    ctx.setLineDash([5,7]);line(bx,base-84,bx,base-8,WHITE,3);ctx.setLineDash([])
+   }else{
+    const w=Math.max(5,.11*s);
+    ctx.fillStyle=NAVY;ctx.fillRect(bx-w/2-2,base-h-2,w+4,h+3);
+    ctx.fillStyle=hit?"#ff4059":clear?"#47ffc2":GOLD;ctx.fillRect(bx-w/2,base-h,w,h);
+    line(bx-w/2,base-h,bx+w/2,base-h,WHITE,3);
+    if(bx>310&&bx<W-44){slab(bx-48,base+3,96,29);text(Math.round(100*b.height)+" cm",bx,base+18,19,GOLD,"center")}
+   }
+  }
+  athlete(q[i],x,base,s,i);
+  if(task==="recover"&&tick>=r.push&&tick<r.push+40&&!done){
+   const dir=Math.sign(r.force),y=base-q[i][1]*s;
+   line(x-dir*160,y,x-dir*35,y,GOLD,9);line(x-dir*64,y-24,x-dir*35,y,GOLD,9);line(x-dir*64,y+24,x-dir*35,y,GOLD,9);
+  }
+  slab(-28,base-184,319,138);line(2,base-184,2,base-46,COL[i],12);
+  text(DATA.names[coach(i)],21,base-151,32,COL[i],"left",235);
+  text((week(i)/1.28).toFixed(1).replace(".0","")+"% trained",21,base-114,22,"#bed3ec");
+  const hint=r.hit>=0&&tick>=r.hit?"Contact":still?(task==="up"?"Torso "+q[i][1].toFixed(2)+" m":"Drift "+xs[i].toFixed(2)+" m"):xs[i].toFixed(1)+" m"+(moving?"":"   "+clears+"/3");
+  text(done?result(r):hint,21,base-76,26,done?(r.success?"#6afbd5":"#ff848e"):WHITE,"left",235);
+ }
+ if(tick>=maxTick){
+  const good=chosen.map(r=>r.success);
+  let title=good[0]&&good[1]?"Both pass":good[0]?"Lane 1 passes":good[1]?"Lane 2 passes":"Neither passes";
+  if(!still&&good.some(Boolean)){
+   const score=r=>!r.success?-Infinity:moving?r.metres:-r.finish;
+   const diff=score(chosen[0])-score(chosen[1]);title=diff===0?"Tie":"Lane "+(diff>0?1:2)+" wins";
+  }
+  slab(513,207,574,78,GOLD);slab(516,204,568,75);text(title.toUpperCase(),800,244,37,GOLD,"center");
+ }
+}
+setup();
+Promise.all([sky.decode(),track.decode()]).then(()=>{ready=true;draw();document.documentElement.dataset.ready="true"});
+</script></html>
