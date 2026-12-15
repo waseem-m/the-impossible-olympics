@@ -35,17 +35,22 @@ def poses(q):
 class Students:
     """Temporarily restore just the six mean tensors in the examiner's input format."""
 
-    def __init__(self, pilot=False, library=None):
+    def __init__(self, pilot=False, library=None, *, seed=PUBLIC_SEED):
         self.pilot = pilot
-        self.seed = 3201 if pilot else PUBLIC_SEED
+        if seed not in SEEDS or (pilot and seed != PUBLIC_SEED):
+            raise ValueError("Unknown demonstration student")
+        self.seed = 3201 if pilot else seed
         self.race_key = 321000 if pilot else 333001
         self.light_key = 321402 if pilot else LIGHT_KEYS.start
-        self.folder = library or (OUT / "pilot-library" if pilot else HOME / "athletes")
+        classroom = seed == PUBLIC_SEED
+        location = HOME / ("athletes" if classroom else "graduates")
+        self.folder = library or (OUT / "pilot-library" if pilot else location)
         verify(self.folder)
         meta = json.loads((self.folder / "manifest.json").read_text())
         assert meta["group"] == ("rate22" if pilot else "confirm")
         self.rows = {(r["arm"], r["unit"]): r for r in meta["entries"] if r["seed"] == self.seed}
-        assert set(self.rows) == {(a, u) for a in ARMS for u in WEEKS}
+        marks = WEEKS if classroom else (64, 128)
+        assert set(self.rows) == {(a, u) for a in ARMS for u in marks}
         self.scale = 1 if pilot else 3
         for (a, u), r in self.rows.items():
             assert r["section"] == f"{a}-{self.seed}-u{u:03}"

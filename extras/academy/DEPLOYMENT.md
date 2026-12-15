@@ -13,6 +13,8 @@ Run these commands from `extras/` with the project environment enabled. Creating
 
 The publication contains only the three linear layers of each Gaussian mean policy. Sampling variance, critic weights, optimizer state and training traces never enter a live decision. Files contain ordinary float32 arrays. Each manifest links the source checkpoint digest, mean parameter digest, number of simulator decisions and archive digest. A fresh export checks architecture, training source hashes, full exposure, timetables and exact action equality on a fixed set of numerical probes before publication.
 
+The optional **graduates** folder adds units 64 and 128 of the other 15 seeds, across all seven coaches. Together with the 63 classroom actors it provides every primary halfway and graduation policy. This lets a reviewer reproduce the whole 96-start final comparison from the repository. To export that selection from the training archive, run `./run -m academy.export results/academy/graduates --seeds $(seq 3302 3316) --units 64 128`. In a combined checkout load it with `./arena_runtime/play --library academy/graduates`. A larger local export with every saved checkpoint includes this group already. Avoid combining the two optional exports with each other.
+
 When the two features are in one checkout, a library under `extras/academy/athletes/` is detected automatically. For a private selection export other seeds, times or arms to an additional directory. The example below includes every recorded time available for the selected schedules. It excludes the classroom entries to avoid name collisions.
 
 ```bash
