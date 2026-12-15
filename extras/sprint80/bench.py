@@ -3,23 +3,26 @@ import argparse
 import csv
 from multiprocessing import get_context
 from time import monotonic
+from functools import partial
+from sprint80.margin import clearance
 from sprint80.race import ROOT, race, BANK, FAMILIES, layout
 
 
-def run(args):
+def run(args,check=False):
     name,key,family,read,old = args
     r,e = race(name,key,family,read,old)
+    extra = (clearance(e) if r["time"] else ["",""]) if check else []
     return [name,key,family,read,int(old),r["time"],r["jumps"],r["reason"],e.stop,
-            round(e.trace[e.stop,0]-e.x0,5),e.detail[-1]["check"]]
+            round(e.trace[e.stop,0]-e.x0,5),e.detail[-1]["check"]]+extra
 
 
-def write(path,jobs,workers):
+def write(path,jobs,workers,check=False):
     start = monotonic()
     path.parent.mkdir(exist_ok=True,parents=True)
     with path.open('x',newline='') as f,get_context("fork").Pool(workers) as p:
         w = csv.writer(f,lineterminator="\n")
-        w.writerow("name,key,family,read,old,time,jumps,reason,stop,x,check".split(","))
-        for i,row in enumerate(p.imap(run,jobs,chunksize=3),1):
+        w.writerow("name,key,family,read,old,time,jumps,reason,stop,x,check".split(",")+(["audit","nearest_mm"] if check else []))
+        for i,row in enumerate(p.imap(partial(run,check=check),jobs,chunksize=3),1):
             w.writerow(row)
             if i%200==0 or i==len(jobs):
                 f.flush()

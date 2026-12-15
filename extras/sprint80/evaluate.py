@@ -24,4 +24,4 @@ if __name__=="__main__":
     p.add_argument("step",type=int)
     p.add_argument("--workers",type=int,default=14)
     a=p.parse_args()
-    write(ROOT/f"{a.batch}-{a.step}.csv",jobs(a.batch,a.start,a.n,a.step),a.workers)
+    write(ROOT/f"{a.batch}-{a.step}.csv",jobs(a.batch,a.start,a.n,a.step),a.workers,check=a.batch=='confirm')
