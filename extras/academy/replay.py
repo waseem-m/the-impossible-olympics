@@ -49,7 +49,7 @@ def art():
         ok,encoded = cv.imencode(".jpg",arr,[cv.IMWRITE_JPEG_QUALITY,93])
         assert ok
         return "data:image/jpeg;base64,"+base64.b64encode(encoded).decode()
-    return dict(sky=jpg(np.vstack([sky,flags[:,:1980]])),track=jpg(ground))
+    return dict(sky=jpg(np.vstack([cv.resize(sky[92:], (1980,340)),flags[:,:1980]])),track=jpg(ground))
 
 
 def render(target,data):
