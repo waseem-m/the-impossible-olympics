@@ -7,13 +7,13 @@ How do the rewards, practice conditions and information we give an athlete chang
 | Order | Milestone | Status | Main question |
 |---|---|---|---|
 | 1 | Competitive hurdles | In progress | Who wins when speed and clearance both matter? |
-| 2 | The Olympic Academy | Planned | Does teaching component skills first help? |
-| 3 | Adversarial opponents | Proposed | Can a rival learn when a runner is vulnerable? |
-| 4 | Additional Olympic sports | Planned, events open | Which new decisions should athletes learn? |
-| 5 | Interactive Arena | Planned | Which compatible athletes can we race side by side? |
-| 6 | Scientific review and presentation | Existing material to consolidate | Which claims can we defend and demonstrate in 15 minutes? |
+| 2 | Interactive Arena | Required for 31 December | Which compatible athletes can we race side by side? |
+| 3 | Scientific review and presentation | Required for 31 December | Which claims can we defend and demonstrate in 15 minutes? |
+| 4 | The Olympic Academy | Post-course | Does teaching component skills first help? |
+| 5 | Adversarial opponents | Post-course proposal | Can a rival learn when a runner is vulnerable? |
+| 6 | Additional Olympic sports | Post-course, events open | Which new decisions should athletes learn? |
 
-The order records priorities. The presentation is on 31 December 2026. Keep a working presentation throughout. Future milestones can continue beyond the talk. An entry here does not authorize training or implementation.
+**31 December 2026 presentation.** Prepare the Arena and the talk in parallel while the hurdles study wraps up. If time runs short, use the strongest verified results already available. Protect live audience participation and rehearsal time. Resume milestones 4–6 after the course. This roadmap records priorities and does not start implementation.
 
 ## 1. Competitive hurdles
 
@@ -25,7 +25,31 @@ The order records priorities. The presentation is on 31 December 2026. Keep a wo
 
 [Race design and retrospective analysis](https://github.com/waseem-m/the-impossible-olympics/pull/3) · [Existing jump rules](extras/METHODS.md)
 
-## 2. The Olympic Academy
+## 2. Interactive Arena
+
+**User goal.** Choose an environment, then race any compatible trained agents side by side. Try a sprint specialist against a hurdle specialist on a flat track, or a cat against a biped. Preserve historical checkpoints so an athlete can race its earlier self.
+
+**Classroom version for 31 December.** Let the audience pick the runners and predict a winner. Support both matchups above on a common running track. Let the presenter select a physics preset, start the race and replay the finish with a visible result. Ask what changed when the same runners race again under different conditions.
+
+**Proposed rehearsal targets.** By 25 December, run both matchups end to end. By 28 December, test on the presentation laptop without internet and save a video fallback. On 29–30 December, rehearse the audience choice, race and result within the 15-minute talk. If time is tight, reduce the roster and presets first.
+
+**Post-course expansion.** Offer a desktop app or website. Choose event, athletes, distance or duration, gravity, friction, motor strength, obstacles, disturbances, seed and scoring. Include synchronized playback, pause, slow motion, replay, camera controls, audience choices and optional tournaments. Show only metrics meaningful for the selected bodies and event.
+
+**Fairness.** Give each athlete its own body and controller in independent lanes with the same course, world settings, start signal and simulated clock. Match physical conditions even when control frequencies differ. Explain incompatible selections and record sensor defaults. Save the configuration and policy versions for replay. Label cross-body contests as exhibitions unless the comparison supports a specific scientific claim.
+
+**First acceptance check.** Reproduce both requested matchups from saved configurations with synchronized timing and visible finish rulings. Platform choice remains open.
+
+## 3. Scientific review and presentation
+
+**Aim.** Give the audience a prediction to make, a race to watch and a result they can interpret. Candidate stories include swimming reward exploitation, hurdle speed versus safety and the switching-practice result that failed to replicate.
+
+**Review.** Link each claim to its data, filters, scoring code and limitations. Separate demonstrations from evaluation, starts from training seeds, and exploratory findings from independent confirmation. Check course coverage against both Haifa semesters and ACML. Attribute linked readings. Justify external methods separately and compare them with course baselines. The brief encourages research-informed choices without blanket authorization.
+
+**Delivery.** Select the strongest evidence for the 8–20 page report excluding references. Keep technical supplements separate. Verify contribution credits, reproducibility instructions and the 15-minute presentation. Rehearse an offline fallback for live demonstrations.
+
+[Course mapping](finals/COURSE.md) · [Classroom materials](finals/SCREENING.md) · [Project brief](https://teddylazebnik.com/files/haifa_rl_course/final_project.pdf)
+
+## 4. The Olympic Academy
 
 **Original idea.** Teach an athlete to run, recover balance after a drop, jump vertically, then run hurdles. Does breaking a difficult event into skills help the athlete learn faster or perform better with the same amount of practice?
 
@@ -62,7 +86,7 @@ The following order is a proposal. It moves basic balance earlier and adds a run
 
 **Fairness and records.** Match body, PPO architecture, final scoring, tuning opportunities and total simulator decisions, counting every pretraining stage and rehearsal. Record initial weights, optimizer resets, stage budgets and advancement rules. Compare independent paired seeds on fresh common starts. At equal decision counts, evaluate every skill without updating weights. Plot checkpoints against skills to show acquisition, retention and forgetting. Report learning speed, final qualification, finish times, transfer and compute cost. Keep failures and distinguish a promising checkpoint from a repeatable training procedure.
 
-## 3. Adversarial opponents
+## 5. Adversarial opponents
 
 **Idea.** Freeze a biped and train a PPO rival to choose when to announce one weak-leg interval. The proposed 20-second event gives two seconds of warning, then seven seconds at 35% left drive. Only timing changes. The rival sees the clock, torso motion and foot contacts.
 
@@ -72,33 +96,13 @@ The following order is a proposal. It moves basic balance earlier and adds a run
 
 [Scope and rival proposal](https://github.com/waseem-m/the-impossible-olympics/pull/2)
 
-## 4. Additional Olympic sports
+## 6. Additional Olympic sports
 
 **Purpose.** Expand the competition with events that teach a distinct decision. Existing examples include swimming, where a front-point reward encouraged motion without much whole-body travel, and changing-physics races, where the timing of practice mattered less reliably than expected.
 
 **Ideas awaiting selection.** A precision landing could test control of take-off speed. A relay could test handoff timing. These are examples only. The next sport is open.
 
 **Record for each candidate.** Describe the athlete, observations, actions, physics, reward, legal result, simplest baseline, likely loophole, training cost and what the audience can see. Select an event once we can explain what it adds and how to test it fairly.
-
-## 5. Interactive Arena
-
-**User goal.** Choose an environment, then race any compatible trained agents side by side. Try a sprint specialist against a hurdle specialist on a flat track, or a cat against a biped. Preserve historical checkpoints so an athlete can race its earlier self.
-
-**Design ideas.** Offer a desktop app or website. Choose event, athletes, distance or duration, gravity, friction, motor strength, obstacles, disturbances, seed and scoring. Include synchronized playback, pause, slow motion, replay, camera controls, audience choices and optional tournaments. Show only metrics meaningful for the selected bodies and event.
-
-**Fairness.** Give each athlete its own body and controller in independent lanes with the same course, world settings, start signal and simulated clock. Match physical conditions even when control frequencies differ. Explain incompatible selections and record sensor defaults. Save the configuration and policy versions for replay. Label cross-body contests as exhibitions unless the comparison supports a specific scientific claim.
-
-**First acceptance check.** Reproduce both requested matchups from saved configurations with synchronized timing and visible finish rulings. Platform choice remains open.
-
-## 6. Scientific review and presentation
-
-**Aim.** Give the audience a prediction to make, a race to watch and a result they can interpret. Candidate stories include swimming reward exploitation, hurdle speed versus safety and the switching-practice result that failed to replicate.
-
-**Review.** Link each claim to its data, filters, scoring code and limitations. Separate demonstrations from evaluation, starts from training seeds, and exploratory findings from independent confirmation. Check course coverage against both Haifa semesters and ACML. Attribute linked readings. Justify external methods separately and compare them with course baselines. The brief encourages research-informed choices without blanket authorization.
-
-**Delivery.** Select the strongest evidence for the 8–20 page report excluding references. Keep technical supplements separate. Verify contribution credits, reproducibility instructions and the 15-minute presentation. Rehearse an offline fallback for live demonstrations.
-
-[Course mapping](finals/COURSE.md) · [Classroom materials](finals/SCREENING.md) · [Project brief](https://teddylazebnik.com/files/haifa_rl_course/final_project.pdf)
 
 ## Decision history
 
@@ -112,3 +116,4 @@ Keep milestone descriptions current. Append a dated entry when a priority, hypot
 | 2026-12-15 | Sports | Retain expansion as a goal. No new sport selected. |
 | 2026-12-15 | Arena | Record environment-first matchmaking across disciplines and bodies. Defer implementation. |
 | 2026-12-15 | Presentation | Preserve a working course submission while research continues. No requirement to finish the entire roadmap before the talk. |
+| 2026-12-15 | Presentation priorities | Promote the Interactive Arena to a required live milestone so the class can choose competitors and see the outcome. Defer the Academy, rival study, new sports and broader Arena features until after the course. |
