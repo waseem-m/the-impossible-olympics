@@ -15,7 +15,7 @@ from arena_runtime.graphics import logo, label, gold, MINT, navy
 from arena_runtime.registry import OUT, Registry
 from arena_runtime.settings import Ticket
 from arena_runtime.race import rerun, read_receipt
-from display import Screen
+from arena_runtime.projection import Screen
 from track import layers, pool_background
 
 

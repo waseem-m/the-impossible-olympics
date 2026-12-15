@@ -95,7 +95,7 @@ Launch with `extras/arena_runtime/play --library PATH_TO_FOLDER`. Choose a **lik
 From `extras/` with the project environment selected, these checks use only development starts. Choose new output paths for each timing or movie run. The demonstration and media verifier need ffmpeg and ffprobe.
 
 ```bash
-./live/run -m unittest -v arena_runtime.test_race arena_runtime.test_desk
+SDL_VIDEODRIVER=dummy SDL_RENDER_DRIVER=software ./live/run -m unittest -v arena_runtime.test_race arena_runtime.test_desk arena_runtime.test_projection
 ./run -m arena_runtime.verify
 ./live/run -m arena_runtime.classroom ../results/arena_runtime/preview --preview
 ./live/run -m arena_runtime.classroom ../results/arena_runtime/film
@@ -105,5 +105,7 @@ SDL_VIDEODRIVER=dummy SDL_RENDER_DRIVER=software ./live/run -m arena_runtime.pac
 ```
 
 The first command plays actual test races through the controller, renderer and controls. The second verifies the small film digest and reintegrates both runs. The timing test measures unpaced throughput. The clock test calls the same loop as the live player. It counts unique presented ticks, measures time to the bell and verifies the resulting receipt against independent replay. For the earlier recorded Arena's manifest, run `./run -m arena_runtime.parity PATH_TO_RACES_JSON --workers 3`. All 176 lanes matched in the cross-check. Neither the recorded manifest nor diagnostic films are needed for live racing.
+
+The display draws into one full-resolution [SDL2 streaming texture](https://wiki.libsdl.org/SDL2/SDL_LockTexture) per frame. The test [reads the displayed pixels](https://wiki.libsdl.org/SDL2/SDL_RenderReadPixels) on the in-memory driver and checks that the faster upload and the original presentation path agree in both windowed and full-screen modes.
 
 The live loop advances every simulation decision even when a display tick is missed. A large operating-system stall is limited to 250 ms of catch-up per UI iteration. A focus loss pauses play. Final hurdle scoring, rechecking a receipt and computing the twin may pause briefly after a race. Receipt matching is strict about numerical results, software versions and controller hashes. Reuse the same CPU stack to check a saved race. The graphical system is presentation infrastructure. This milestone changes no learning algorithm, reward, frozen policy or experiment.

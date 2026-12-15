@@ -33,6 +33,18 @@ def border(im, x, y, w, h, color, thick=2):
     cv.rectangle(im, (int(x), int(y)), (int(x+w-1), int(y+h-1)), color, thick, AA)
 
 
+@lru_cache(64)
+def button_image(title, box, bg, c, size, face):
+    """The complete opaque button is independent of the scene underneath."""
+    x,y,w,h=box
+    # Preserve rounding to even when the label starts at a half-pixel.
+    dx,dy=x%2,y%2
+    a = np.empty((h+dy,w+dx,3),np.uint8)
+    fill(a,0,0,w+dx,h+dy,bg)
+    label(a,title,dx+w/2,dy+h/2,size,c,.5,face,w-17)
+    return a[dy:,dx:]
+
+
 def pill(im, caption, x, y, w, h, color=navy, fg=white, size=23, face="BlackItalic"):
     slash(im, x, y, w, h, color, min(14, h//3))
     label(im, caption, x+w/2, y+h/2, size, fg, .5, face, w-28)
@@ -145,12 +157,11 @@ class Canvas:
             bg,c = accent or gold,INK
         elif hot:
             bg = mix(bg,white,.20)
-        fill(self.im, *box, bg)
+        self.im[y:y+h,x:x+w] = button_image(title,box,bg,c,size,face)
         if not on and not disabled and accent:
             fill(self.im, x, y+h-4, w, 4, accent)
         if hot:
             border(self.im,*box,white,2)
-        label(self.im,title,x+w/2,y+h/2,size,c,.5,face,w-17)
 
     def note(self, d, y=898):
         if d.notice > 0:

@@ -13,7 +13,7 @@ from arena_runtime.registry import Registry
 from arena_runtime.desk import Desk, SUGGESTED
 from arena_runtime.settings import Ticket
 from arena_runtime.broadcast import Stadium
-from display import Screen
+from arena_runtime.projection import Screen
 
 clock = time.perf_counter_ns
 
