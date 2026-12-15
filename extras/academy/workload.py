@@ -112,12 +112,22 @@ def totals(runs):
     steps = sum(r["decisions"] for r in runs)
     assert abs(sum(occupied.values()) - seconds) < 0.001
     assert abs(sum(k * v for k, v in occupied.items()) - fits) < 0.001
+    # At handoff, a millisecond of mtime skew can make a worker appear to train
+    # its successor before it finishes its previous job. For each start, count
+    # intervals covering the *entire* next second. The maximum must occur at
+    # some start. Preserve instantaneous overlap separately for clock audits.
+    sustained = max(
+        sum(r["begin"] <= start and r["end"] - start >= 1.0 - 1e-9 for r in runs)
+        for start in (item["begin"] for item in runs)
+    )
     return dict(
         decisions=steps,
         wall_s=round(seconds, 3),
         fit_hours=round(fits / 3600, 3),
         fits_mean=round(fits / seconds, 3),
-        peak=peak,
+        peak_1s=sustained,
+        instantaneous_overlap=peak,
+        above_peak_1s_duration_s=round(sum(t for k, t in occupied.items() if k > sustained), 3),
         decisions_s=round(steps / seconds, 1),
         at_least_20_s=round(sum(t for k, t in occupied.items() if k >= 20), 3),
     )

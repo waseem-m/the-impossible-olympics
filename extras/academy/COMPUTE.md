@@ -20,6 +20,8 @@ python3 academy/workload.py --archive results/academy/confirm-1728-partial --out
 python3 academy/workload.py --check academy/evidence/workload.json
 ```
 
+When a worker hands off to its next fit, independent clocks and rounding can place two fits on it for an apparent millisecond. This happened in the first wave. We report `peak_1s`, the largest set of fits whose reconstructed intervals cover the same entire second. The raw instantaneous overlap and the total time above that sustained peak stay in the timing record. Neither measure establishes how many CPU instructions ran at once.
+
 Absolute timestamps, hostnames, process IDs and other local workloads are omitted. The original completion timestamps cannot be reconstructed from copied folders or from Git. The checker verifies counts, durations and overlap arithmetic against both ledgers. Operating system scheduling, background load, processor speed, suspension and disk timestamps can all affect timing.
 
 ## One interrupted launch

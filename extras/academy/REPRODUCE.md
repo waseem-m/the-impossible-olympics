@@ -85,7 +85,7 @@ For concurrent grading use `--seeds` on `academy.examine` with complete, non-ove
 To overlap transfer practice with other primary fits, optionally run the command below when all seven schedules for both specified seeds are complete. Choose disjoint seed numbers for each invocation. `academy.early` checks the original ledgers and calls the same `transfer.fit` function on exactly the seven planned restarts per seed. It refuses to touch an existing restart directory. It neither scores branches nor writes aggregate tables.
 
 ```bash
-sha256sum --check --quiet results/academy/confirm.sha256
+sha256sum --check --quiet academy/evidence/confirm.sha256
 nice -n 10 ./run -m academy.early --seeds 3301 3302 --workers 1
 ```
 

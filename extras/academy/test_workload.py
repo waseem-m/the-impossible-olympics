@@ -14,14 +14,26 @@ def run(start, stop):
 class Times(unittest.TestCase):
     def test_zero_and_boundary(self):
         r = totals([run(0.0, 3.0), run(1.0, 5.0), run(3.0, 4.0)])
-        self.assertEqual((r["peak"], r["wall_s"], r["fits_mean"], r["decisions_s"]), (2, 5, 1.6, 360))
+        self.assertEqual(
+            (r["peak_1s"], r["wall_s"], r["fits_mean"], r["decisions_s"]), (2, 5, 1.6, 360)
+        )
         at_twenty = totals([run(3.0, 8.0)] * 19 + [run(7.0, 10.0), run(10.0, 12.0)])
         self.assertEqual(at_twenty["at_least_20_s"], 1.0)
-        self.assertEqual(at_twenty["peak"], 20)
+        self.assertEqual(at_twenty["peak_1s"], 20)
 
     def test_gaps(self):
         r = totals([run(2.0, 4.0), run(10.0, 12.0)])
-        self.assertEqual((r["peak"], r["fits_mean"], r["decisions_s"]), (1, 0.4, 120))
+        self.assertEqual((r["peak_1s"], r["fits_mean"], r["decisions_s"]), (1, 0.4, 120))
+
+    def test_handoff_timestamp_skew(self):
+        r = totals([run(0.0, 3.0), run(2.999, 6.0), run(0.0, 6.0)])
+        self.assertEqual(r["instantaneous_overlap"], 3)
+        self.assertEqual(r["peak_1s"], 2)
+        self.assertEqual(r["above_peak_1s_duration_s"], 0.001)
+        # The same jobs have to be in flight for the whole second.
+        r = totals([run(0.0, 2.0), run(0.0, 0.6), run(0.6, 1.2)])
+        self.assertEqual(r["instantaneous_overlap"], 2)
+        self.assertEqual(r["peak_1s"], 1)
 
     def test_overlap_complete(self):
         doc = {"jobs": []}
