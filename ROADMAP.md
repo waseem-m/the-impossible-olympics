@@ -12,6 +12,7 @@ How do the rewards, practice conditions and information we give an athlete chang
 | 4 | The Olympic Academy | Post-course | Does teaching component skills first help? |
 | 5 | Adversarial opponents | Post-course proposal | Can a rival learn when a runner is vulnerable? |
 | 6 | Additional Olympic sports | Post-course, events open | Which new decisions should athletes learn? |
+| 7 | Self-distillation for PPO | Optional, last priority · after the presentation unless time permits | Can athletes learn from their own earlier policies or failed attempts? |
 
 **31 December 2026 presentation.** Prepare the Arena and the talk in parallel while the hurdles study wraps up. If time runs short, use the strongest verified results already available. Protect live audience participation and rehearsal time. Resume milestones 4–6 after the course. This roadmap records priorities and does not start implementation.
 
@@ -104,6 +105,19 @@ The following order is a proposal. It moves basic balance earlier and adds a run
 
 **Record for each candidate.** Describe the athlete, observations, actions, physics, reward, legal result, simplest baseline, likely loophole, training cost and what the audience can see. Select an event once we can explain what it adds and how to test it fairly.
 
+## 7. Optional research — Can an athlete become its own coach?
+
+**Timing.** Save this for after the 31 December presentation. Consider a small pilot beforehand only if all presentation priorities are secure and time remains. Keep the existing Academy protocol and training runs unchanged.
+
+**Ideas to explore independently**
+
+- **Memory Coach.** Add a self-distillation loss to PPO using an athlete’s earlier checkpoints. Compare it with ordinary PPO and refresher practice. Does the athlete retain old skills, and does preserving them help or hinder learning hurdles?
+- **Feedback Coach.** Inspired by [Reinforcement Learning via Self-Distillation](https://arxiv.org/abs/2601.20802), test whether a training-only teacher can use collision, take-off and landing diagnostics to suggest better actions. The competing athlete sees only ordinary observations. Check that the teacher actually improves decisions before distilling them.
+- **Counterfactual retries.** Restore a pre-failure state and sample alternative actions. Can learning from successful retries beat spending the same simulation budget on fresh attempts?
+- **Targeted practice.** Test whether a failure points to an earlier action or a skill worth revisiting. Compare targeted lessons with random refreshers. A collision alone cannot identify which lesson caused it.
+
+**Evaluation.** Compare methods separately before combining them. Match simulator decisions including retries, report extra training costs and use paired seeds. Measure skill retention, learning speed and legal finishes on unfamiliar courses. No method has been selected.
+
 ## Decision history
 
 Keep milestone descriptions current. Append a dated entry when a priority, hypothesis, design or conclusion changes. Preserve the earlier idea and explain why it changed. Link the relevant PR or evidence when available. For new milestones record the goal, rationale, proposed comparison, success criteria and unresolved choices.
@@ -114,6 +128,7 @@ Keep milestone descriptions current. Append a dated entry when a priority, hypot
 | 2026-12-15 | Academy | Add staged training after hurdles and before the rival study. Preserve the running-first idea and test whether it helps or interferes with later skills. |
 | 2026-12-15 | Rival | Keep the timing rival as a proposal so strategic timing can be isolated before considering two learning agents. |
 | 2026-12-15 | Sports | Retain expansion as a goal. No new sport selected. |
+| 2026-12-15 | Self-distillation | Keep PPO distillation and related coaching ideas open as the final optional research item. No presentation dependency. |
 | 2026-12-15 | Arena | Record environment-first matchmaking across disciplines and bodies. Defer implementation. |
 | 2026-12-15 | Presentation | Preserve a working course submission while research continues. No requirement to finish the entire roadmap before the talk. |
 | 2026-12-15 | Presentation priorities | Promote the Interactive Arena to a required live milestone so the class can choose competitors and see the outcome. Defer the Academy, rival study, new sports and broader Arena features until after the course. |
