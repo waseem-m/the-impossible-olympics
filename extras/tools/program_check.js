@@ -48,4 +48,18 @@ for(let i=0;i<list.length;i++){
 }
 elements.next.onclick();
 assert.equal(elements.film.src,window.PROGRAMME[0].mp4);
+const buttons=elements.sports.children;
+assert(buttons.length>=4);
+for(const b of buttons){
+  b.onclick();
+  const full=window.PROGRAMME.some(c=>c.name==="race-cat");
+  const which={"Swimming":"race-pool","Swim close-up":"pool-lens",
+    "Cat hurdles":full?"race-cat":"height-gauge-81001",
+    "Biped hurdles":full?"race-walk":"height-shuffled-81001","Biped physics":"race-moon"}[b.textContent];
+  assert.equal(location.hash,"#"+which);
+  assert.equal(elements.film.src,"films/"+which+".mp4");
+  assert.equal(buttons.filter(e=>e.attrs["aria-pressed"]==="true").length,1);
+  assert.equal(b.attrs["aria-pressed"],"true");
+  assert(elements.answer.hidden);
+}
 console.log("Offline controls and files verified for",list.length,"films.");

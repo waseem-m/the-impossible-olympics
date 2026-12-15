@@ -40,3 +40,10 @@ kbd,code{font-family:monospace;font-size:90%;padding:2px 5px;border:1px solid #2
 @media(max-width:1180px){.theater{gap:18px}.facts{align-items:flex-start;flex-direction:column}.options button{padding:6px}.program .brand nav{gap:15px}}
 @media(max-width:920px){.program{width:97vw;min-width:0}.program .brand{flex-wrap:wrap;gap:7px}.program .brand nav{width:100%;margin:5px 0 0 1px}.keyhelp{display:none}.theater,.under{display:block}.program-list{margin-top:18px}.options{min-height:320px;max-height:420px;flex:auto}.under section+section{margin-top:20px}.under{padding:18px 0}.cue{margin:17px 0}.program .brand .event span{margin-left:6px}}
 @media(max-width:580px){.cue{align-items:flex-start;flex-direction:column}.cap{font-size:12px}.program .event{font-size:13px}.program .stripes i{width:7px;height:21px}.program .brand nav a{font-size:14px}.program .reveal{gap:13px;flex-wrap:wrap}.subheading{padding:13px 0}.insight{font-size:16px}}
+.subheading{flex-wrap:wrap;padding-block:13px;gap:8px 18px}
+#sports{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#sports button{font-size:14px;line-height:1.3;padding:6px 11px;background:#152f50;border-color:#284c76;color:#ddecfa}
+#sports button:hover{background:#254e77;color:#fff}
+#sports button[aria-pressed=true]{background:var(--gold);color:#071d3d;border-color:var(--gold)}
+@media(max-width:1400px){.keyhelp{display:none}.program .brand nav{flex-wrap:wrap;row-gap:9px}}
+@media(max-width:950px){.subheading{gap:10px}.program .brand nav{gap:7px 15px}#sports button{font-size:13px;padding:5px 9px}}

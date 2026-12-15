@@ -27,7 +27,7 @@ Try the first and third settings. First ask whether the three jumps look differe
 
 ## Let the room set the heights
 
-Press **C** before a hurdle race. Click within a column to set its physical height or use the arrow keys. Keys 1 to 7 choose a bar. L, M and H set 12, 26 and 40 cm. R gives a staircase pattern with a low fourth hurdle after the first 40 cm obstacle. Apply the course with Enter and start the race with Space. Changes cannot affect an ongoing simulation. The editor returns to competition mode when you apply it.
+Press **C** before a hurdle race. Click within a column to set its physical height or use the arrow keys. Keys 1 to 7 choose a bar. L, M and H set 12, 26 and 40 cm. R gives a staircase pattern with a low fourth hurdle after the first 40 cm obstacle. Apply the course with Enter and start the race with Space. The editor is available only at the start or after a result. The editor returns to competition mode when you apply it.
 
 ```bash
 ./play --event cat --bars-cm 12 26 40 12 40 26 40 --seed 81001
@@ -35,6 +35,22 @@ Press **C** before a hurdle race. Click within a column to set its physical heig
 ```
 
 A custom course retains the positions for that start. All three lanes get the same seven heights. Moving directly between the cat and biped races preserves the pattern. H restores the generated heights. Longer exhibitions repeat the seven values. In the height lab the chosen test bar overrides just that entry. Replays retain the original layout. These audience races do not enter the reported comparisons.
+
+### Vote during the run
+
+In a 20-second hurdle race, press **Y** before starting or use one of the following commands.
+
+```bash
+./play --event walk --audience --seed 81001
+./play --event cat --lab 3 --audience --bar 1 --seed 81001
+```
+
+When a runner gets within 5.2 m of a bar the clock stops. The runners may already see the distance, but none may see its height until closer than 3.6 m. Ask the room to pick **L**, **M** or **H** for 12, 26 or 40 cm. The arrow keys adjust the choice by 1 cm. Click **Lock in** or press Enter to resume. At the next bar you can choose again. If everyone falls, no further bar is offered.
+
+* A regular race applies the same physical bar to all three lanes. The height lab asks once, at the selected bar. In modes 1 and 2 it sets the physical height and matching reading in the middle lane. In mode 3 all three barriers stay 40 cm tall. Only the middle reading changes.
+* A pause for verification can take a moment. The engine builds the new course and runs the exact same approach from reset. It accepts the change only after reproducing every earlier motor command and pose, the current observation and the integration state. A rejected vote keeps the existing height.
+* Upon finishing, the usual JSON recording describes the entire final course. There is an adjacent `.votes` file for the separate decision log. Keep the two together. Replaying with `./play --replay logs/live/FILENAME.json` checks the selections again, including the approach and all three digests. Without the sidecar the JSON still verifies the static course and result. Press R in the results view to watch the completed race without more votes.
+* Audience routes are for teaching. The scored runs have fixed courses and no voter inputs.
 
 ### Move the first hurdle
 
@@ -62,6 +78,7 @@ The event `pool` scores actual whole-body travel, even for the policy rewarded f
 | N or S | Advance one start or type a start number, then Enter |
 | H | Restore the generated course or cycle the presets |
 | C | Design a course with seven solid bars |
+| Y | In a 20 s hurdle event, turn voting on or off before the start |
 | V, then B | Cycle the tests and select a hurdle from 1–7 |
 | X or Backspace | Move bar 1 through 8–12 m in half-metre steps, or restore its original placement |
 | Up or Down | Adjust the middle height by 1 cm, from 5 to 55 cm |
@@ -77,4 +94,17 @@ The event `pool` scores actual whole-body travel, even for the policy rewarded f
 Only the 20-second event is a research comparison here. Longer shows extrapolate the countdown, schedule and obstacle count. A manually triggered change has no advance warning. The blue and orange copies in the offline two-lane viewer have separate roles from the three lanes here.
 
 Finished live recordings are stored under `logs/live`. To replay, use `./play --replay logs/live/FILE.json`. The replay uses the original policy digests and intervention timeline. It verifies per-decision states and scores. It never modifies a training checkpoint.
+
+
+## Go from the film to the simulator
+
+In the full extension folder, run the first command to open the three recorded swimmers in the live camera. Use the second for hurdle review. The optional third command exercises the GitHub copy from inside its `extras` directory using SDL's dummy display.
+
+```bash
+./play --replay films/race-pool.mp4
+./play --replay films/race-walk.mp4
+./play --replay ../demo/films/race-cat.mp4 --smoke
+```
+
+Only single full races (`race-*.mp4`) have a replay contract. Keep each matching JSON next to the film and `copies.json` beside the smaller GitHub versions. The player checks the video digest, reads the event, roster identifiers and start from the record, runs the frozen policies from reset and checks every trajectory digest and result before displaying anything. You can also pass the race JSON alone to verify the simulation without checking a video. For hurdle races, press **J** or **K** to inspect a crossing, **Z** to change lens, and **T** to slow down. The interactive replay starts at the first physical frame. The filmed countdown and edit remain in the movie.
 

@@ -179,7 +179,8 @@ def playback(root, decode):
     assert len(data["films"]) == 14
     clips = root/"demo/films"
     samples = json.loads((clips/"copies.json").read_text())
-    assert len(samples) in (6,13)
+    from edition.films import FIRST, GAMES
+    assert set(samples) in (set(FIRST),set(FIRST + GAMES))
     assert not set(samples).intersection(data["films"])
     for key, info in {**data["films"], **samples}.items():
         film = (clips if key in samples else files)/(key+".mp4")

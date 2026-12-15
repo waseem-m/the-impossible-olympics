@@ -216,6 +216,15 @@ def build(preview):
         "Repeat identical commands with a solid 38 cm hurdle and with that hurdle disabled.",
         "Will both bodies lose horizontal distance directly after contact?",
         "After 100 ms, the cat was 24.5 cm behind the no-box replay. The biped’s torso tipped 11.1 cm farther forward. The first velocity difference was at impact for both.",167,"Physics check")
+    if not preview or (FILMS/"pool-lens.json").is_file():
+        water=json.loads((FILMS/"pool-lens.json").read_text())["data"]
+        one=water["first_s"]
+        margin=100*(one[1][1]-one[0][1])
+        put("pool-lens","The pool","Which point wins?","The moving target",
+            "Two swimmers start with identical weights and learn to advance different points. Watch the one-second split.",
+            "Can the leader change without either swimmer moving?",
+            f"The white ring puts Orange ahead. Re-score exactly the same frame by centre of mass and Blue leads by {margin:.1f} cm. "
+            f"After 20 s Blue travelled {water['history'][1][-1]['body']:.2f} m and Orange {water['history'][0][-1]['body']:.2f} m. This is one matched pair, separate from the three-lane race.",403,"Matched training pair")
     for event,(short,title,question,prompt) in GAMES.items():
         put("race-"+event,"Full events",short,title,question,prompt,None,579 if event in ("moon","ice","leg") else 907)
     put("pilot-jump","Earlier checkpoints","A first clean jump","A cat finds its feet","An early checkpoint over a solid barrier.",

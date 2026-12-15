@@ -5,6 +5,8 @@ args=("$@")
 for ((i=0;i<${#args[@]};++i)); do
     if [[ "${args[i]}" = "--replay" ]] && ((i+1<${#args[@]})); then
         args[i+1]="$(realpath "${args[i+1]}")"
+    elif [[ "${args[i]}" = --replay=* ]]; then
+        args[i]="--replay=$(realpath "${args[i]#--replay=}")"
     fi
 done
 exec bash "$root/live/run" extra_play.py "${args[@]}"

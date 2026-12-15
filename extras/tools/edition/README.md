@@ -19,8 +19,10 @@ Open **`demo/videos.html`** after extraction for an offline player with slow-mot
 | Swimming | Jumping | Contact |
 | --- | --- | --- |
 | [Three swimmers](demo/films/race-pool.mp4) | [Cat · 12, 26, 40 cm](demo/films/height-gauge-81001.mp4) | [Foot camera](demo/films/photo-review.mp4) |
-| [Interactive race](demo/swim.html) | [Biped · 12, 26, 40 cm](demo/films/height-shuffled-81001.mp4) | [Collision physics](demo/films/collision-test.mp4) |
-| [Swim design](extras/design/DISCOUNT.md) | [Seven high hurdles](demo/films/seven.mp4) | [Jump criteria](extras/METHODS.md) |
+| [Which point wins?](demo/films/pool-lens.mp4) | [Biped · 12, 26, 40 cm](demo/films/height-shuffled-81001.mp4) | [Collision physics](demo/films/collision-test.mp4) |
+| [Interactive race](demo/swim.html) | [Seven high hurdles](demo/films/seven.mp4) | [Jump criteria](extras/METHODS.md) |
+
+In **Which point wins?**, Orange and Blue have the same initial weights and number of updates. At one second, Orange leads by the simulator’s root point. Changing only the scoring point to centre of mass gives Blue a 1.2 cm lead on the very same frame. The film ends with nine saved checkpoints per swimmer. This separate matched pair shares the exhibition start with the three-swimmer race. [How we measured it](extras/design/DISCOUNT.md)
 
 ## Try the specialist events in 60 seconds
 

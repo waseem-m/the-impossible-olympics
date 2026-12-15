@@ -7,6 +7,14 @@
     "seconds": 30.5,
     "bytes": 2622401
   },
+  "pool-lens": {
+    "master_sha256": "b25b2bc314c6a4efbdf69613ae0d35ef138bda1e1040dd86e844468ab77109eb",
+    "copy_sha256": "c6e50203ba1584ec2b78ca5700932216e4bcbdbdb91dca90cbde87136d4a219e",
+    "audio_sha256": "f9a6799c43748a0401037d1c02160ff06e5d287cf822a41988be85bf24f3c238",
+    "frames": 2205,
+    "seconds": 44.1,
+    "bytes": 3506188
+  },
   "height-gauge-81001": {
     "master_sha256": "45788df9c712a9334ad17213a537d2e2a71496daca89b56afa12f6b4737f2be1",
     "copy_sha256": "f1b41b0567f12d238f386e283e839c5c1436f1bb52caf8590bcdb33a43d1673b",

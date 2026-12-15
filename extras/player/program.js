@@ -3,7 +3,7 @@
   const clips=window.PROGRAMME;
   const el=id=>document.getElementById(id);
   const video=el("film"),begin=el("begin"),next=el("next"),reveal=el("reveal");
-  const cards=[];
+  const cards=[],shortcuts=new Map();
   let index=-1,answer=false;
   const add=(tag,node,text)=>{
     const item=document.createElement(tag);
@@ -36,6 +36,7 @@
     el("data").href=c.details;
     el("direct").href=c.mp4;
     cards.forEach((button,k)=>button.setAttribute("aria-pressed",String(k===index)));
+    shortcuts.forEach((button,k)=>button.setAttribute("aria-pressed",String(k===index)));
     const list=el("list"),chosen=cards[index];
     const top=chosen.offsetTop-list.offsetTop;
     const bottom=top+chosen.offsetHeight;
@@ -69,6 +70,20 @@
     btn.onclick=()=>{choose(i);if(innerWidth<921)video.scrollIntoView({block:"center"});};
     cards.push(btn);
   });
+  const quick=[
+    ["Swimming","race-pool"],
+    ["Swim close-up","pool-lens"],
+    ["Cat hurdles","race-cat","height-gauge-81001"],
+    ["Biped hurdles","race-walk","height-shuffled-81001"],
+    ["Biped physics","race-moon"],
+  ];
+  for(const [label,...ids] of quick){
+    const target=ids.map(k=>clips.findIndex(c=>c.name===k)).find(i=>i>=0);
+    if(target===undefined)continue;
+    const button=add("button",el("sports"),label);
+    button.onclick=()=>choose(target);
+    shortcuts.set(target,button);
+  }
   begin.onclick=toggle;
   video.onplay=()=>{begin.hidden=true;};
   video.onended=()=>{begin.hidden=false;};

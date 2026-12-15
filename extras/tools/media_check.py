@@ -99,6 +99,10 @@ def validate(item):
             count+=1
         race.close()
         second.close()
+    elif name=="pool-lens":
+        from pool_lens import verify as recheck
+        count=recheck(raw)
+        assert d["frames"]==len(raw["frames"])
     elif name=="reversal":
         from reversal import verify_movie
         evidence.extend(verify_movie(raw))

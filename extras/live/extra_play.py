@@ -305,6 +305,39 @@ class Studio:
         self.match.close()
 
 
+def load_replay(path):
+    """Unpack a live race or a filmed race. The simulator verifies its entire record."""
+    import hashlib
+    movie=path.suffix.lower()==".mp4"
+    record=path.with_suffix(".json") if movie else path
+    if not record.is_file():
+        raise ValueError(f"Keep the matching race record beside the film: {record}")
+    obj=json.loads(record.read_text())
+    if not isinstance(obj,dict):
+        raise ValueError("Expected a live recording or a complete race film")
+    if not movie and "ticket" in obj:
+        return obj
+    data=obj.get("data")
+    if (not isinstance(data,dict) or not isinstance(data.get("ticket"),dict) or
+            data["ticket"].get("event") not in CARDS or
+            obj.get("name")!="race-"+data["ticket"]["event"]):
+        raise ValueError("Choose a single full event such as race-pool.mp4 or a recorded live race")
+    if movie:
+        if path.stem!=obj["name"]:
+            raise ValueError("The film and race identifiers differ")
+        with path.open("rb") as stream:
+            actual=hashlib.file_digest(stream,"sha256").hexdigest()
+        if actual!=obj.get("sha256"):
+            manifest_file=path.with_name("copies.json")
+            copies=json.loads(manifest_file.read_text()) if manifest_file.is_file() else {}
+            compact=copies.get(path.stem,{})
+            if (compact.get("copy_sha256")!=actual or not obj.get("sha256") or
+                    compact.get("master_sha256")!=obj["sha256"] or
+                    compact.get("frames")!=obj.get("frames")):
+                raise ValueError("Film checksum mismatch. For a compact copy, keep copies.json beside it.")
+    return data
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--event",choices=CARDS,default="cat")
@@ -320,13 +353,16 @@ def main():
                         help="Seven custom hurdle heights, each 5 to 55 cm")
     parser.add_argument("--audience",action="store_true",help="Pause before the height cue and vote on a 20 s hurdle course")
     parser.add_argument("--fullscreen",action="store_true")
-    parser.add_argument("--replay",type=Path)
+    parser.add_argument("--replay",type=Path,help="Re-simulate a live recording or race-*.mp4 with its matching JSON")
     parser.add_argument("--smoke",action="store_true",help="Finish and verify a heat using the SDL dummy driver")
     args=parser.parse_args()
     if args.smoke:
         os.environ["SDL_VIDEODRIVER"]="dummy"
     cv.setNumThreads(2)
-    data=json.loads(args.replay.read_text()) if args.replay else None
+    try:
+        data=load_replay(args.replay) if args.replay else None
+    except (OSError,ValueError) as error:
+        parser.error(str(error))
     if data and args.replay.with_suffix(".votes").is_file():
         from practice import sha
         proof=json.loads(args.replay.with_suffix(".votes").read_text())

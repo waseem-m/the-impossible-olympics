@@ -15,6 +15,21 @@ window.PROGRAMME=[
     "details": "films/race-pool.json"
   },
   {
+    "name": "pool-lens",
+    "kind": "Matched training pair",
+    "group": "Swimming",
+    "short": "Which point wins?",
+    "title": "The moving target",
+    "question": "Two swimmers start with identical weights and learn to advance different points. Watch the one-second split.",
+    "prompt": "Can the leader change without either swimmer moving?",
+    "evidence": "The white ring puts Orange ahead. Re-score exactly the same frame by centre of mass and Blue leads by 1.2 cm. After 20 s Blue travelled 7.09 m and Orange 0.76 m. This is one matched pair, separate from the three-lane race.",
+    "mp4": "films/pool-lens.mp4",
+    "art": "films/stills/pool-lens-0403.jpg",
+    "thumb": "player/posters/pool-lens.jpg",
+    "seconds": 44.1,
+    "details": "films/pool-lens.json"
+  },
+  {
     "name": "height-gauge-81001",
     "kind": "Filmed start",
     "group": "Jumping",

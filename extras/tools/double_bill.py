@@ -29,6 +29,7 @@ GAMES=[
     ("leg","Biped with a weak leg","The three left motors deliver 35% of the command from 5 to 12 seconds. Watch the two seconds after restoration."),
     ("mix","Biped medley","Four equal legs. Earth, Moon, ice, Earth. Can the specialist keep its footing through the transitions?")]
 OPTIONS=[
+    ("pool-lens","Which point wins?","Freeze at one second and rescore the swimmers by the ring and the cross."),
     ("photo-review","You be the judge","Two bipeds read 12 cm on a 40 cm obstacle. Predict what happens to the trailing foot."),
     ("reversal","Truth or twelve?","Vote at the second race. The same policy can win on one course and lose on the next."),
     ("collision-test","Does the hurdle push back?","Hold commands fixed and compare the physical and non-colliding versions."),
