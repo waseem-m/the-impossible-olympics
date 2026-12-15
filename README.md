@@ -1,5 +1,7 @@
 # The Impossible Olympics
 
+**[Open the team task tracker in Google Sheets](https://docs.google.com/spreadsheets/d/1ZEzoqhpPXJ-ROaPxwZI-f-eOp973a7EnRkMDRm6BYFM/edit?gid=0#gid=0)** · Tasks, owners, deadlines and status · [Project roadmap](ROADMAP.md)
+
 **Can a runner learn to handle a surprise by practising when the physics changes?** Three mechanical cats compete in MuJoCo. Turn down gravity, take away traction or cut the rear motors mid-stride. In the specialist events, a biped and a cat meet solid hurdles, and two different rewards decide what it means to win a swim.
 
 [Find the videos](WATCH.html) &nbsp;·&nbsp; [Play the competition](finals/SCREENING.md) &nbsp;·&nbsp; [Running study · PDF](finals/report/Impossible_Olympics.pdf) &nbsp;·&nbsp; [Methods taught in the course](finals/COURSE.md) &nbsp;·&nbsp; [Specialist report · PDF](extras/output/pdf/Specialist_Events.pdf) &nbsp;·&nbsp; [Offline field lab](demo/index.html)
