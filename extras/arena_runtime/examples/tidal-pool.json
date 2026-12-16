@@ -1,0 +1,29 @@
+{
+  "event": "pool",
+  "names": [
+    "Point",
+    "Centre",
+    "Surge"
+  ],
+  "key": 44790908,
+  "seconds": 20,
+  "plan": [
+    [
+      6000,
+      {
+        "current": -45
+      }
+    ],
+    [
+      10000,
+      {
+        "density": 75,
+        "current": 55
+      }
+    ],
+    [
+      14600,
+      {}
+    ]
+  ]
+}

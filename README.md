@@ -14,6 +14,10 @@
 
 After extracting the checkout, open **`finals/classroom/index.html`** and select **Race only**. Pick a champion and vote on the Medley order. **Start the show** includes the course presentation and the live PPO calculation. **Chapters** includes the ghost replay and controller handoffs. The [screening guide](finals/SCREENING.md) has controls and links to the [presenter notes](finals/classroom/Presenter.pdf) and [figure gallery](finals/generated/figures/index.html). All 14 clips keep their original frame counts, 50 fps and audio, with 720p video to keep the checkout manageable.
 
+## Let the audience change a race
+
+Launch `extras/arena_runtime/play` for the [Live Arena](extras/arena_runtime/README.md). Pick checkpoints, change the track and intervene while the trained policies control MuJoCo. Replay the same start with the crowd's decisions removed. [See the 53-second demonstration](extras/arena_runtime/films/The_Crowd_Experiment.mp4) or [inspect the replay checks](extras/arena_runtime/CHECKS.md).
+
 ## Find the swimming and hurdle videos
 
 Open **`WATCH.html`** in the extracted folder. Click any picture to watch the race. For questions and slow motion open **`demo/videos.html`**. To watch one film directly from this repository, click its name below and use GitHub’s download button. The [video folder](demo/films/) contains 17 specialist films.

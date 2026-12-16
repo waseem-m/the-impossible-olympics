@@ -1,0 +1,3 @@
+{"driver": "dummy", "event": "earth", "key": 45017600, "verified": true, "frames": 747, "possible_ticks": 1000, "sim_seconds": 20.0, "wall_seconds": 20.0894, "max_spacing_ms": 120, "decisions": 5400, "substeps": 22000, "last_ms": 20000, "hits": [0, 0, 0]}
+{"driver": "dummy", "event": "hurdles", "key": 45017600, "verified": true, "frames": 715, "possible_ticks": 1000, "sim_seconds": 20.0, "wall_seconds": 20.0321, "max_spacing_ms": 160, "decisions": 2271, "substeps": 9884, "last_ms": 20000, "hits": [1, 0, 1]}
+{"driver": "dummy", "event": "pool", "key": 45017600, "verified": true, "frames": 825, "possible_ticks": 1000, "sim_seconds": 20.0, "wall_seconds": 20.012, "max_spacing_ms": 100, "decisions": 1500, "substeps": 6000, "last_ms": 20000, "hits": [0, 0, 0]}

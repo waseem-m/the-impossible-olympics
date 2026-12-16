@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Resolve paths relative to the launch directory before live/run changes directory.
+set -eu
+here="$(cd "$(dirname "$0")" && pwd)"
+if [ -z "${OLYMPICS_PYTHON:-}" ] && [ -x "$here/../../../.venv/bin/python" ] && [ ! -x "$here/../.venv/bin/python" ] && [ ! -x "$here/../../.venv/bin/python" ]; then
+  export OLYMPICS_PYTHON="$here/../../../.venv/bin/python"
+fi
+args=()
+path=0
+for arg in "$@"; do
+  if [ "$path" = 1 ]; then
+    args+=("$(realpath -m -- "$arg")")
+    path=0
+  else
+    case "$arg" in
+      --ticket|--receipt|--verify|--library|--folder) path=1 ;;
+      --ticket=*|--receipt=*|--verify=*|--library=*|--folder=*) arg="${arg%%=*}=$(realpath -m -- "${arg#*=}")" ;;
+    esac
+    args+=("$arg")
+  fi
+done
+export CUDA_VISIBLE_DEVICES=""
+export SDL_RENDER_DRIVER="${SDL_RENDER_DRIVER:-software}"
+exec "$here/../live/run" -m arena_runtime.player "${args[@]}"
