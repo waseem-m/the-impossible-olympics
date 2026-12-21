@@ -12,8 +12,10 @@ const choices = Array.from(html.matchAll(/name="coach" value="([^"]+)"/g),
  ([,value])=>({value,click(){this.onchange()}}));
 const totals = Array.from(html.matchAll(/class="score">([\d,]+) \/ ([\d,]+)[^%]+?([\d.]+)%/g));
 const counts = Array.from(html.matchAll(/<svg class="hint"[\s\S]+?aria-label="(\d+)[^"]+">([\s\S]+?)<\/svg>/g));
-assert.equal(cards.length,rehearsal ? 1 : 5);
-if (!rehearsal) assert.match(cards[4].film,/The_Second_Clock\.mp4$/);
+const lineup = ["Flight_School","Red_Light_Green_Light","Graduation_Day","The_Lane_Swap","The_Second_Clock"];
+const expected = rehearsal ? lineup.slice(0,1) : lineup;
+assert.deepEqual(cards.map(c=>c.dataset.film.split("/").pop()),expected.map(name=>name+".mp4"));
+assert.equal(html.match(/<video [^>]*src="([^"]+)"/)[1],cards[0].dataset.film);
 assert.equal(choices.length,5);
 assert.equal(totals.length,5);
 assert.equal(counts.length,5);
@@ -52,6 +54,7 @@ for (let i=0;i<choices.length;i++){
    c.onclick();
    assert.equal(elements.prompt.textContent,c.dataset.question);
    assert.equal(elements.screen.src,c.dataset.film);
+   assert.equal(elements.screen["aria-label"],c.lastChild.textContent.trim());
    assert.equal(elements.open.href,c.dataset.film);
    assert.equal(c["aria-pressed"],"true");
    assert.equal(cards.filter(z=>z["aria-pressed"]==="true").length,1);

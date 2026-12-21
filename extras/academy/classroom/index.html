@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; media-src 'self' file:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>The Olympic Academy • The Impossible Olympics</title>
+<style>
+:root{--ink:#f6f9ff;--blue:#38deff;--orange:#ff8547;--sun:#ffda58;--purple:#c289ff;--muted:#b4cbe7;--line:#2a4869;--sky:#0e2847;color-scheme:dark}
+*{box-sizing:border-box}h1,h2,p,form{margin:0}button,input{font:inherit;color:inherit}
+body{margin:0;font:clamp(16px,1.05vw,23px)/1.35 Lato,Arial,sans-serif;background:radial-gradient(ellipse at 18% -15%,#173e73,transparent 61%),#061429;color:var(--ink);min-height:100vh}
+main{margin:0 auto;padding:clamp(14px,2vw,36px) 3vw 14px;width:min(100%,1920px)}
+header,nav,footer,.ident,.mediaheader,.prompts{display:flex;align-items:center;justify-content:space-between;gap:1em}
+header{padding:0 .3em 1.05em}.badge{display:flex;gap:.19em;transform:skew(-25deg);margin:0 .8em 0 .65em}
+.badge i{width:.78em;height:3.7em;background:var(--orange)}.badge i+i{background:var(--blue)}.badge i:last-child{background:var(--purple)}
+small,.eyebrow,.stat,nav a,time{font-weight:900;text-transform:uppercase;letter-spacing:.09em;font-size:.74em}
+.eyebrow{color:var(--blue);margin:.1em 0 .35em}.stat{color:var(--muted)}
+h1,h2,button,.ask{font-weight:1000;font-style:italic;line-height:1.04}
+h1{font-size:clamp(26px,2.7vw,56px);letter-spacing:-.027em}h2{font-size:1.56em;letter-spacing:-.017em}
+a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible,video:focus-visible,input:focus-visible+.runner{outline:3px solid white;outline-offset:3px}
+nav a{padding:.82em 1.1em;border-radius:.45em;border:1px solid #43658a;letter-spacing:.05em;background:#112d50;font-size:.82em}
+nav a:first-child{background:var(--sun);color:#122440;border-color:var(--sun)}nav a:hover{background:white;color:#0d2340}
+.hall{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(360px,1fr);gap:1.4em}
+section{min-width:0}.play{background:#030912;position:relative;overflow:hidden;border-radius:.9em;border:1px solid #334d70}
+video{display:block;width:100%;aspect-ratio:16/9}video::cue{color:white}
+.mediaheader{padding:1em 1em 1.2em}.ask{font-size:1.18em;line-height:1.15}
+.mediaheader a{color:var(--blue);font-size:.87em;white-space:nowrap}
+.prompts{align-items:stretch;gap:.55em}
+.prompts button{min-width:0}
+.prompts button small{letter-spacing:.025em}
+@media(min-width:581px){.prompts button{padding:.86em .68em;font-size:.92em}}
+button{border:1px solid var(--line);border-radius:.58em;background:#102848;flex:1;padding:.83em .85em 1em;text-align:left;cursor:pointer;font-size:1em}
+button small{display:block;font-style:normal;font-size:.69em;color:var(--muted);margin-bottom:.8em;white-space:nowrap;letter-spacing:.055em}
+time{float:right;color:var(--ink);font-size:1em;letter-spacing:.015em;text-transform:none}button:hover{background:#1c3d62}
+button[aria-pressed=true]{background:#173e59;border-color:var(--blue);box-shadow:inset 0 3px 0 var(--blue)}
+button[aria-pressed=true] small{color:var(--blue)}
+.vote{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);background:linear-gradient(150deg,#16355b,#0e2342);padding:1.3em 1.35em 1em;border-radius:.95em}
+.vote p{color:var(--muted);margin:.54em 0 .78em;line-height:1.36;font-size:.94em}
+.vote p b{color:white}
+form{display:grid;grid-template-rows:repeat(5,1fr);gap:.45em;flex:1}
+label{position:relative;cursor:pointer;display:grid;align-items:stretch}
+input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.runner{display:grid;grid-template-columns:2em max-content 1fr;align-items:center;gap:.08em .45em;border:1px solid #315379;border-radius:.51em;background:#0a1f39;padding:.61em .67em .58em}
+.runner b{font-weight:900}.runner span:last-of-type{text-align:right;color:var(--muted);font-size:.865em}
+.runner svg{grid-column:2/4;display:block;width:100%;height:.23em;fill:var(--sun);background:#3c5a82;margin-top:.48em;shape-rendering:crispEdges}
+.key{grid-row:1/3;background:#1b395c;color:#bddaff;border-radius:50%;width:1.85em;height:1.85em;display:grid;place-items:center;font-weight:900;font-size:.9em}
+label:hover .runner{border-color:var(--muted)}
+input:checked+.runner{border-color:var(--sun);background:#26394d}
+input:checked+.runner .key{color:#0d1d35;background:var(--sun)}
+.cap{display:flex;align-items:center;gap:.52em;margin:1.14em 0 .45em;color:var(--muted);font-size:.75em}
+.cap i{width:1.25em;background:var(--sun);height:.35em}.cap i+i{background:#4f729d}
+output{font-weight:900;color:var(--sun);font-size:.95em;line-height:1.3;margin-top:.45em}
+footer{padding:1.45em 0 .6em;font-size:.82em;color:var(--muted);flex-wrap:wrap}
+footer div{display:flex;align-items:center;gap:1.5em}footer a{color:var(--blue)}footer a:hover,.mediaheader a:hover{text-decoration:underline}
+@media(min-width:1060px) and (max-aspect-ratio:3/2){main{padding-top:5vh}}
+@media(min-width:1050px) and (min-aspect-ratio:19/10){main{max-width:min(174vh,100%);min-width:1024px;padding-top:1.2vw;font-size:max(15px,1.8vh)}}
+@media(max-width:1250px){.hall{gap:1em}nav{gap:.5em}.vote{padding:1em}.runner{padding:.46em .5em}.runner span:last-of-type{font-size:.78em}button{padding:.8em .6em}button small{font-size:.64em}.vote p{font-size:.88em}.cap{margin:.8em 0 .2em}.mediaheader{padding:.95em 0}footer{padding:1em 0 .3em}}
+@media(max-width:1040px){.hall{grid-template-columns:1fr}main{max-width:900px}header{flex-wrap:wrap;padding-left:0}.vote{padding:1.3em}nav{flex-wrap:wrap}.runner span:last-of-type{font-size:.94em}.runner{padding:.6em}.cap{font-size:.87em}}
+@media(max-width:580px){.ident{gap:.45em}.badge i{height:2.8em;width:.5em}nav a{font-size:.72em;padding:.6em}.prompts{flex-direction:column}.prompts button{width:100%}.mediaheader{display:block;font-size:.94em}.mediaheader a{display:inline-block;margin-top:.5em}.vote{padding:1em}.runner{grid-template-columns:2em 1fr}.runner svg{grid-column:2}.runner span:last-of-type{grid-column:2;text-align:left;font-size:.86em}.cap{flex-wrap:wrap;font-size:.77em}footer div{flex-wrap:wrap}}
+.runner span.hint{text-align:right;color:var(--muted);font-size:.865em}
+.runner span.score{color:var(--blue);font-weight:900;font-variant-numeric:tabular-nums;font-size:.92em}
+.runner svg.score{fill:var(--blue);height:.38em}
+.vote:not(.grading) .score,.grading .hint{display:none}
+.reveal{display:flex;align-items:center;gap:.5em;justify-content:space-between}
+#reveal{flex:none;letter-spacing:.02em;font-size:.8em;font-style:normal;padding:.7em .82em;background:#183f60;color:var(--blue);border-color:#3d688d}
+#reveal:hover,#reveal:focus-visible{background:#0d2748;color:white}
+#reveal[aria-pressed=true]{box-shadow:none;border-color:var(--blue)}
+.reveal output{margin:0;font-size:.9em}
+@media(max-width:1250px){.runner span.hint{font-size:.78em}}
+@media(max-width:580px){.runner span.hint{font-size:.9em;text-align:left;grid-column:2}.reveal output{font-size:.83em}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="ident"><div class="badge" aria-hidden="true"><i></i><i></i><i></i></div>
+<div><div class="eyebrow">The Impossible Olympics</div><h1>The Olympic Academy</h1></div></div>
+<nav aria-label="Investigate the study"><a href="Jury.html">Be the judge</a><a href="Academy.html">Replay lab</a><a href="Report_Card.html">Report card</a><a href="../../output/pdf/Academy_Study.pdf">Study PDF</a></nav>
+</header>
+<div class="hall">
+<section aria-label="Films">
+<div class="play"><video id="screen" controls playsinline preload="auto" src="../films/Flight_School.mp4" aria-label="Flight school">Use the film link below.</video></div>
+<div class="mediaheader"><p class="ask" id="prompt" aria-live="polite">Which version can stick the landing?</p><a id="open" href="../films/Flight_School.mp4">Open film ↗</a></div>
+<div class="prompts" aria-label="Select a film">
+<button aria-pressed="true" data-film="../films/Flight_School.mp4" data-question="Which version can stick the landing?">
+<small>01 &nbsp; Pilot <time>24.3 s</time></small>
+Flight school</button>
+<button aria-pressed="false" data-film="../films/Red_Light_Green_Light.mp4" data-question="Can a runner still stand on command?">
+<small>02 &nbsp; Same body <time>33.7 s</time></small>
+Red light, green light</button>
+<button aria-pressed="false" data-film="../films/Graduation_Day.mp4" data-question="Does the filmed heat tell the whole story?">
+<small>03 &nbsp; Class exam <time>27.7 s</time></small>
+Graduation day</button>
+<button aria-pressed="false" data-film="../films/The_Lane_Swap.mp4" data-question="Can changing the opponents change a run?">
+<small>04 &nbsp; Live Arena <time>63.9 s</time></small>
+The lane swap</button>
+<button aria-pressed="false" data-film="../films/The_Second_Clock.mp4" data-question="Can a clock change a jump?">
+<small>05 &nbsp; Extra <time>29.4 s</time></small>
+Two clocks</button>
+</div>
+</section>
+<aside class="vote" id="ballot">
+<div class="eyebrow">Audience prediction &nbsp; / &nbsp; 01–05</div>
+<h2>Back a coach</h2>
+<p>Same body. Same practice time. Who gets the most <b>legal finishes</b> over three hurdles in 24 metres?</p>
+<form aria-label="Class prediction">
+<label><input type="radio" name="coach" value="Direct">
+<span class="runner"><span class="key">1</span><b>Direct</b>
+<span class="hint">Race from the first day</span>
+<span class="score">100 / 1,536 &nbsp; · &nbsp; 6.5%</span>
+<svg class="hint" viewBox="0 0 128 1" preserveAspectRatio="none" role="img"
+ aria-label="128 of 128 units on the full race"><rect x="0" y="0" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="9" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="11" y="0" width="1" height="1"/><rect x="12" y="0" width="1" height="1"/><rect x="13" y="0" width="1" height="1"/><rect x="14" y="0" width="1" height="1"/><rect x="15" y="0" width="1" height="1"/><rect x="16" y="0" width="1" height="1"/><rect x="17" y="0" width="1" height="1"/><rect x="18" y="0" width="1" height="1"/><rect x="19" y="0" width="1" height="1"/><rect x="20" y="0" width="1" height="1"/><rect x="21" y="0" width="1" height="1"/><rect x="22" y="0" width="1" height="1"/><rect x="23" y="0" width="1" height="1"/><rect x="24" y="0" width="1" height="1"/><rect x="25" y="0" width="1" height="1"/><rect x="26" y="0" width="1" height="1"/><rect x="27" y="0" width="1" height="1"/><rect x="28" y="0" width="1" height="1"/><rect x="29" y="0" width="1" height="1"/><rect x="30" y="0" width="1" height="1"/><rect x="31" y="0" width="1" height="1"/><rect x="32" y="0" width="1" height="1"/><rect x="33" y="0" width="1" height="1"/><rect x="34" y="0" width="1" height="1"/><rect x="35" y="0" width="1" height="1"/><rect x="36" y="0" width="1" height="1"/><rect x="37" y="0" width="1" height="1"/><rect x="38" y="0" width="1" height="1"/><rect x="39" y="0" width="1" height="1"/><rect x="40" y="0" width="1" height="1"/><rect x="41" y="0" width="1" height="1"/><rect x="42" y="0" width="1" height="1"/><rect x="43" y="0" width="1" height="1"/><rect x="44" y="0" width="1" height="1"/><rect x="45" y="0" width="1" height="1"/><rect x="46" y="0" width="1" height="1"/><rect x="47" y="0" width="1" height="1"/><rect x="48" y="0" width="1" height="1"/><rect x="49" y="0" width="1" height="1"/><rect x="50" y="0" width="1" height="1"/><rect x="51" y="0" width="1" height="1"/><rect x="52" y="0" width="1" height="1"/><rect x="53" y="0" width="1" height="1"/><rect x="54" y="0" width="1" height="1"/><rect x="55" y="0" width="1" height="1"/><rect x="56" y="0" width="1" height="1"/><rect x="57" y="0" width="1" height="1"/><rect x="58" y="0" width="1" height="1"/><rect x="59" y="0" width="1" height="1"/><rect x="60" y="0" width="1" height="1"/><rect x="61" y="0" width="1" height="1"/><rect x="62" y="0" width="1" height="1"/><rect x="63" y="0" width="1" height="1"/><rect x="64" y="0" width="1" height="1"/><rect x="65" y="0" width="1" height="1"/><rect x="66" y="0" width="1" height="1"/><rect x="67" y="0" width="1" height="1"/><rect x="68" y="0" width="1" height="1"/><rect x="69" y="0" width="1" height="1"/><rect x="70" y="0" width="1" height="1"/><rect x="71" y="0" width="1" height="1"/><rect x="72" y="0" width="1" height="1"/><rect x="73" y="0" width="1" height="1"/><rect x="74" y="0" width="1" height="1"/><rect x="75" y="0" width="1" height="1"/><rect x="76" y="0" width="1" height="1"/><rect x="77" y="0" width="1" height="1"/><rect x="78" y="0" width="1" height="1"/><rect x="79" y="0" width="1" height="1"/><rect x="80" y="0" width="1" height="1"/><rect x="81" y="0" width="1" height="1"/><rect x="82" y="0" width="1" height="1"/><rect x="83" y="0" width="1" height="1"/><rect x="84" y="0" width="1" height="1"/><rect x="85" y="0" width="1" height="1"/><rect x="86" y="0" width="1" height="1"/><rect x="87" y="0" width="1" height="1"/><rect x="88" y="0" width="1" height="1"/><rect x="89" y="0" width="1" height="1"/><rect x="90" y="0" width="1" height="1"/><rect x="91" y="0" width="1" height="1"/><rect x="92" y="0" width="1" height="1"/><rect x="93" y="0" width="1" height="1"/><rect x="94" y="0" width="1" height="1"/><rect x="95" y="0" width="1" height="1"/><rect x="96" y="0" width="1" height="1"/><rect x="97" y="0" width="1" height="1"/><rect x="98" y="0" width="1" height="1"/><rect x="99" y="0" width="1" height="1"/><rect x="100" y="0" width="1" height="1"/><rect x="101" y="0" width="1" height="1"/><rect x="102" y="0" width="1" height="1"/><rect x="103" y="0" width="1" height="1"/><rect x="104" y="0" width="1" height="1"/><rect x="105" y="0" width="1" height="1"/><rect x="106" y="0" width="1" height="1"/><rect x="107" y="0" width="1" height="1"/><rect x="108" y="0" width="1" height="1"/><rect x="109" y="0" width="1" height="1"/><rect x="110" y="0" width="1" height="1"/><rect x="111" y="0" width="1" height="1"/><rect x="112" y="0" width="1" height="1"/><rect x="113" y="0" width="1" height="1"/><rect x="114" y="0" width="1" height="1"/><rect x="115" y="0" width="1" height="1"/><rect x="116" y="0" width="1" height="1"/><rect x="117" y="0" width="1" height="1"/><rect x="118" y="0" width="1" height="1"/><rect x="119" y="0" width="1" height="1"/><rect x="120" y="0" width="1" height="1"/><rect x="121" y="0" width="1" height="1"/><rect x="122" y="0" width="1" height="1"/><rect x="123" y="0" width="1" height="1"/><rect x="124" y="0" width="1" height="1"/><rect x="125" y="0" width="1" height="1"/><rect x="126" y="0" width="1" height="1"/><rect x="127" y="0" width="1" height="1"/></svg>
+<svg class="score" viewBox="0 0 1536 1" preserveAspectRatio="none" aria-hidden="true">
+<rect width="100" height="1"/></svg></span></label>
+<label><input type="radio" name="coach" value="Progressive">
+<span class="runner"><span class="key">2</span><b>Progressive</b>
+<span class="hint">Raise the bars in stages</span>
+<span class="score">79 / 1,536 &nbsp; · &nbsp; 5.1%</span>
+<svg class="hint" viewBox="0 0 128 1" preserveAspectRatio="none" role="img"
+ aria-label="64 of 128 units on the full race"><rect x="64" y="0" width="1" height="1"/><rect x="65" y="0" width="1" height="1"/><rect x="66" y="0" width="1" height="1"/><rect x="67" y="0" width="1" height="1"/><rect x="68" y="0" width="1" height="1"/><rect x="69" y="0" width="1" height="1"/><rect x="70" y="0" width="1" height="1"/><rect x="71" y="0" width="1" height="1"/><rect x="72" y="0" width="1" height="1"/><rect x="73" y="0" width="1" height="1"/><rect x="74" y="0" width="1" height="1"/><rect x="75" y="0" width="1" height="1"/><rect x="76" y="0" width="1" height="1"/><rect x="77" y="0" width="1" height="1"/><rect x="78" y="0" width="1" height="1"/><rect x="79" y="0" width="1" height="1"/><rect x="80" y="0" width="1" height="1"/><rect x="81" y="0" width="1" height="1"/><rect x="82" y="0" width="1" height="1"/><rect x="83" y="0" width="1" height="1"/><rect x="84" y="0" width="1" height="1"/><rect x="85" y="0" width="1" height="1"/><rect x="86" y="0" width="1" height="1"/><rect x="87" y="0" width="1" height="1"/><rect x="88" y="0" width="1" height="1"/><rect x="89" y="0" width="1" height="1"/><rect x="90" y="0" width="1" height="1"/><rect x="91" y="0" width="1" height="1"/><rect x="92" y="0" width="1" height="1"/><rect x="93" y="0" width="1" height="1"/><rect x="94" y="0" width="1" height="1"/><rect x="95" y="0" width="1" height="1"/><rect x="96" y="0" width="1" height="1"/><rect x="97" y="0" width="1" height="1"/><rect x="98" y="0" width="1" height="1"/><rect x="99" y="0" width="1" height="1"/><rect x="100" y="0" width="1" height="1"/><rect x="101" y="0" width="1" height="1"/><rect x="102" y="0" width="1" height="1"/><rect x="103" y="0" width="1" height="1"/><rect x="104" y="0" width="1" height="1"/><rect x="105" y="0" width="1" height="1"/><rect x="106" y="0" width="1" height="1"/><rect x="107" y="0" width="1" height="1"/><rect x="108" y="0" width="1" height="1"/><rect x="109" y="0" width="1" height="1"/><rect x="110" y="0" width="1" height="1"/><rect x="111" y="0" width="1" height="1"/><rect x="112" y="0" width="1" height="1"/><rect x="113" y="0" width="1" height="1"/><rect x="114" y="0" width="1" height="1"/><rect x="115" y="0" width="1" height="1"/><rect x="116" y="0" width="1" height="1"/><rect x="117" y="0" width="1" height="1"/><rect x="118" y="0" width="1" height="1"/><rect x="119" y="0" width="1" height="1"/><rect x="120" y="0" width="1" height="1"/><rect x="121" y="0" width="1" height="1"/><rect x="122" y="0" width="1" height="1"/><rect x="123" y="0" width="1" height="1"/><rect x="124" y="0" width="1" height="1"/><rect x="125" y="0" width="1" height="1"/><rect x="126" y="0" width="1" height="1"/><rect x="127" y="0" width="1" height="1"/></svg>
+<svg class="score" viewBox="0 0 1536 1" preserveAspectRatio="none" aria-hidden="true">
+<rect width="79" height="1"/></svg></span></label>
+<label><input type="radio" name="coach" value="Academy">
+<span class="runner"><span class="key">3</span><b>Academy</b>
+<span class="hint">Learn one skill at a time</span>
+<span class="score">8 / 1,536 &nbsp; · &nbsp; 0.5%</span>
+<svg class="hint" viewBox="0 0 128 1" preserveAspectRatio="none" role="img"
+ aria-label="64 of 128 units on the full race"><rect x="64" y="0" width="1" height="1"/><rect x="65" y="0" width="1" height="1"/><rect x="66" y="0" width="1" height="1"/><rect x="67" y="0" width="1" height="1"/><rect x="68" y="0" width="1" height="1"/><rect x="69" y="0" width="1" height="1"/><rect x="70" y="0" width="1" height="1"/><rect x="71" y="0" width="1" height="1"/><rect x="72" y="0" width="1" height="1"/><rect x="73" y="0" width="1" height="1"/><rect x="74" y="0" width="1" height="1"/><rect x="75" y="0" width="1" height="1"/><rect x="76" y="0" width="1" height="1"/><rect x="77" y="0" width="1" height="1"/><rect x="78" y="0" width="1" height="1"/><rect x="79" y="0" width="1" height="1"/><rect x="80" y="0" width="1" height="1"/><rect x="81" y="0" width="1" height="1"/><rect x="82" y="0" width="1" height="1"/><rect x="83" y="0" width="1" height="1"/><rect x="84" y="0" width="1" height="1"/><rect x="85" y="0" width="1" height="1"/><rect x="86" y="0" width="1" height="1"/><rect x="87" y="0" width="1" height="1"/><rect x="88" y="0" width="1" height="1"/><rect x="89" y="0" width="1" height="1"/><rect x="90" y="0" width="1" height="1"/><rect x="91" y="0" width="1" height="1"/><rect x="92" y="0" width="1" height="1"/><rect x="93" y="0" width="1" height="1"/><rect x="94" y="0" width="1" height="1"/><rect x="95" y="0" width="1" height="1"/><rect x="96" y="0" width="1" height="1"/><rect x="97" y="0" width="1" height="1"/><rect x="98" y="0" width="1" height="1"/><rect x="99" y="0" width="1" height="1"/><rect x="100" y="0" width="1" height="1"/><rect x="101" y="0" width="1" height="1"/><rect x="102" y="0" width="1" height="1"/><rect x="103" y="0" width="1" height="1"/><rect x="104" y="0" width="1" height="1"/><rect x="105" y="0" width="1" height="1"/><rect x="106" y="0" width="1" height="1"/><rect x="107" y="0" width="1" height="1"/><rect x="108" y="0" width="1" height="1"/><rect x="109" y="0" width="1" height="1"/><rect x="110" y="0" width="1" height="1"/><rect x="111" y="0" width="1" height="1"/><rect x="112" y="0" width="1" height="1"/><rect x="113" y="0" width="1" height="1"/><rect x="114" y="0" width="1" height="1"/><rect x="115" y="0" width="1" height="1"/><rect x="116" y="0" width="1" height="1"/><rect x="117" y="0" width="1" height="1"/><rect x="118" y="0" width="1" height="1"/><rect x="119" y="0" width="1" height="1"/><rect x="120" y="0" width="1" height="1"/><rect x="121" y="0" width="1" height="1"/><rect x="122" y="0" width="1" height="1"/><rect x="123" y="0" width="1" height="1"/><rect x="124" y="0" width="1" height="1"/><rect x="125" y="0" width="1" height="1"/><rect x="126" y="0" width="1" height="1"/><rect x="127" y="0" width="1" height="1"/></svg>
+<svg class="score" viewBox="0 0 1536 1" preserveAspectRatio="none" aria-hidden="true">
+<rect width="8" height="1"/></svg></span></label>
+<label><input type="radio" name="coach" value="Mixed">
+<span class="runner"><span class="key">4</span><b>Mixed</b>
+<span class="hint">Shuffle skills and races</span>
+<span class="score">35 / 1,536 &nbsp; · &nbsp; 2.3%</span>
+<svg class="hint" viewBox="0 0 128 1" preserveAspectRatio="none" role="img"
+ aria-label="64 of 128 units on the full race"><rect x="0" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="11" y="0" width="1" height="1"/><rect x="13" y="0" width="1" height="1"/><rect x="15" y="0" width="1" height="1"/><rect x="17" y="0" width="1" height="1"/><rect x="19" y="0" width="1" height="1"/><rect x="20" y="0" width="1" height="1"/><rect x="23" y="0" width="1" height="1"/><rect x="25" y="0" width="1" height="1"/><rect x="26" y="0" width="1" height="1"/><rect x="27" y="0" width="1" height="1"/><rect x="29" y="0" width="1" height="1"/><rect x="32" y="0" width="1" height="1"/><rect x="39" y="0" width="1" height="1"/><rect x="40" y="0" width="1" height="1"/><rect x="48" y="0" width="1" height="1"/><rect x="50" y="0" width="1" height="1"/><rect x="51" y="0" width="1" height="1"/><rect x="54" y="0" width="1" height="1"/><rect x="56" y="0" width="1" height="1"/><rect x="58" y="0" width="1" height="1"/><rect x="61" y="0" width="1" height="1"/><rect x="62" y="0" width="1" height="1"/><rect x="64" y="0" width="1" height="1"/><rect x="67" y="0" width="1" height="1"/><rect x="68" y="0" width="1" height="1"/><rect x="69" y="0" width="1" height="1"/><rect x="72" y="0" width="1" height="1"/><rect x="73" y="0" width="1" height="1"/><rect x="74" y="0" width="1" height="1"/><rect x="75" y="0" width="1" height="1"/><rect x="83" y="0" width="1" height="1"/><rect x="84" y="0" width="1" height="1"/><rect x="86" y="0" width="1" height="1"/><rect x="88" y="0" width="1" height="1"/><rect x="89" y="0" width="1" height="1"/><rect x="91" y="0" width="1" height="1"/><rect x="95" y="0" width="1" height="1"/><rect x="97" y="0" width="1" height="1"/><rect x="98" y="0" width="1" height="1"/><rect x="99" y="0" width="1" height="1"/><rect x="100" y="0" width="1" height="1"/><rect x="102" y="0" width="1" height="1"/><rect x="103" y="0" width="1" height="1"/><rect x="104" y="0" width="1" height="1"/><rect x="105" y="0" width="1" height="1"/><rect x="106" y="0" width="1" height="1"/><rect x="107" y="0" width="1" height="1"/><rect x="108" y="0" width="1" height="1"/><rect x="109" y="0" width="1" height="1"/><rect x="110" y="0" width="1" height="1"/><rect x="111" y="0" width="1" height="1"/><rect x="115" y="0" width="1" height="1"/><rect x="116" y="0" width="1" height="1"/><rect x="117" y="0" width="1" height="1"/><rect x="120" y="0" width="1" height="1"/><rect x="123" y="0" width="1" height="1"/><rect x="124" y="0" width="1" height="1"/><rect x="125" y="0" width="1" height="1"/><rect x="126" y="0" width="1" height="1"/><rect x="127" y="0" width="1" height="1"/></svg>
+<svg class="score" viewBox="0 0 1536 1" preserveAspectRatio="none" aria-hidden="true">
+<rect width="35" height="1"/></svg></span></label>
+<label><input type="radio" name="coach" value="Refreshers">
+<span class="runner"><span class="key">5</span><b>Refreshers</b>
+<span class="hint">Return to earlier lessons</span>
+<span class="score">30 / 1,536 &nbsp; · &nbsp; 2.0%</span>
+<svg class="hint" viewBox="0 0 128 1" preserveAspectRatio="none" role="img"
+ aria-label="64 of 128 units on the full race"><rect x="48" y="0" width="1" height="1"/><rect x="49" y="0" width="1" height="1"/><rect x="50" y="0" width="1" height="1"/><rect x="51" y="0" width="1" height="1"/><rect x="54" y="0" width="1" height="1"/><rect x="55" y="0" width="1" height="1"/><rect x="56" y="0" width="1" height="1"/><rect x="57" y="0" width="1" height="1"/><rect x="58" y="0" width="1" height="1"/><rect x="59" y="0" width="1" height="1"/><rect x="60" y="0" width="1" height="1"/><rect x="61" y="0" width="1" height="1"/><rect x="64" y="0" width="1" height="1"/><rect x="65" y="0" width="1" height="1"/><rect x="66" y="0" width="1" height="1"/><rect x="67" y="0" width="1" height="1"/><rect x="68" y="0" width="1" height="1"/><rect x="69" y="0" width="1" height="1"/><rect x="70" y="0" width="1" height="1"/><rect x="71" y="0" width="1" height="1"/><rect x="74" y="0" width="1" height="1"/><rect x="75" y="0" width="1" height="1"/><rect x="76" y="0" width="1" height="1"/><rect x="77" y="0" width="1" height="1"/><rect x="78" y="0" width="1" height="1"/><rect x="79" y="0" width="1" height="1"/><rect x="80" y="0" width="1" height="1"/><rect x="81" y="0" width="1" height="1"/><rect x="84" y="0" width="1" height="1"/><rect x="85" y="0" width="1" height="1"/><rect x="86" y="0" width="1" height="1"/><rect x="87" y="0" width="1" height="1"/><rect x="88" y="0" width="1" height="1"/><rect x="89" y="0" width="1" height="1"/><rect x="90" y="0" width="1" height="1"/><rect x="91" y="0" width="1" height="1"/><rect x="94" y="0" width="1" height="1"/><rect x="95" y="0" width="1" height="1"/><rect x="96" y="0" width="1" height="1"/><rect x="97" y="0" width="1" height="1"/><rect x="98" y="0" width="1" height="1"/><rect x="99" y="0" width="1" height="1"/><rect x="100" y="0" width="1" height="1"/><rect x="101" y="0" width="1" height="1"/><rect x="104" y="0" width="1" height="1"/><rect x="105" y="0" width="1" height="1"/><rect x="106" y="0" width="1" height="1"/><rect x="107" y="0" width="1" height="1"/><rect x="108" y="0" width="1" height="1"/><rect x="109" y="0" width="1" height="1"/><rect x="110" y="0" width="1" height="1"/><rect x="111" y="0" width="1" height="1"/><rect x="114" y="0" width="1" height="1"/><rect x="115" y="0" width="1" height="1"/><rect x="116" y="0" width="1" height="1"/><rect x="117" y="0" width="1" height="1"/><rect x="118" y="0" width="1" height="1"/><rect x="119" y="0" width="1" height="1"/><rect x="120" y="0" width="1" height="1"/><rect x="121" y="0" width="1" height="1"/><rect x="124" y="0" width="1" height="1"/><rect x="125" y="0" width="1" height="1"/><rect x="126" y="0" width="1" height="1"/><rect x="127" y="0" width="1" height="1"/></svg>
+<svg class="score" viewBox="0 0 1536 1" preserveAspectRatio="none" aria-hidden="true">
+<rect width="30" height="1"/></svg></span></label>
+</form>
+<div class="cap hint"><i></i>Full race<i></i>Preparation &nbsp;·&nbsp; Student 3301, start to finish</div>
+<div class="cap score">Legal finishes &nbsp;·&nbsp; 0–100% &nbsp;·&nbsp; Check uncertainty in the study.</div>
+<div class="reveal"><output id="pick" aria-live="polite">Pick a coach or press 1–5.</output>
+<button type="button" id="reveal" aria-pressed="false" aria-controls="ballot">Reveal scores</button></div>
+</aside>
+</div>
+<footer><span><b>Development study</b> &nbsp; / &nbsp; 16 training seeds &nbsp; · &nbsp; 96 shared starts each &nbsp; · &nbsp; 2 extra coaching tests in the lab</span>
+<div><span>Replays &nbsp; / &nbsp; MuJoCo + PPO</span></div></footer>
+</main>
+<script>
+"use strict";
+const id = name => document.getElementById(name);
+const cards = Array.from(document.querySelectorAll("button[data-film]"));
+const choices = Array.from(document.querySelectorAll("input[name=coach]"));
+function show(card) {
+  for (const b of cards) b.setAttribute("aria-pressed", String(b === card));
+  const video = id("screen");
+  video.pause();
+  video.src = card.dataset.film;
+  video.setAttribute("aria-label", card.lastChild.textContent.trim());
+  id("open").setAttribute("href", card.dataset.film);
+  id("prompt").textContent = card.dataset.question;
+  video.load();
+  const playing = video.play();
+  if (playing) playing.catch(err => {
+    if (err.name !== "AbortError" && !video.error) id("prompt").textContent = "Press play to start the film.";
+  });
+}
+for (const card of cards) card.onclick = () => show(card);
+function mark(o) {
+  id("pick").textContent = "Class pick   /   " + o.value;
+}
+id("reveal").onclick = () => {
+  const visible = id("ballot").classList.toggle("grading");
+  id("reveal").setAttribute("aria-pressed", String(visible));
+  id("reveal").textContent = visible ? "Show practice" : "Reveal scores";
+};
+for (const radio of choices) radio.onchange = () => mark(radio);
+const picked = choices.find(o => o.checked);
+if (picked) mark(picked);
+document.addEventListener("keydown", e => {
+  if(e.altKey || e.ctrlKey || e.metaKey || e.repeat || e.target === id("screen")) return;
+  const n = Number(e.key);
+  if(n >= 1 && n <= choices.length && Number.isInteger(n)) {
+    e.preventDefault();
+    choices[n-1].click();
+  }
+});
+</script>
+</body>
+</html>
