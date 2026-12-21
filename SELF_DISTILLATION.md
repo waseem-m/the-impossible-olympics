@@ -1,8 +1,8 @@
 # Self-distillation in The Impossible Olympics
 
-**Optional research notes · 15 December 2026 · [Roadmap](ROADMAP.md)**
+**Research notes · 15 December 2026 · [Updated priorities](ROADMAP.md)**
 
-Save these ideas for after the presentation unless time permits once all presentation priorities are secure. These are independent proposals. None changes the current Academy, timing rival or Arena experiments.
+**22 December update.** Memory Coach and Learning from Alternative Decisions are now active milestones, with the existing timing rival study between them. The original proposals and feasibility judgments below explain the choices. The individual protocols govern the experiments. The original Academy and Arena stay intact.
 
 **Where in The Impossible Olympics do we already possess valuable information that our agents are currently throwing away?**
 

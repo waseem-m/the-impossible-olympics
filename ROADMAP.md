@@ -9,12 +9,13 @@ How do the rewards, practice conditions and information we give an athlete chang
 | 1 | Competitive hurdles | Development study complete | Can a faster but less reliable jumper win more races? |
 | 2 | The Olympic Academy | [Development study complete](extras/output/pdf/Academy_Study.pdf) · 16 paired seeds | Can athletes learn a difficult event without forgetting earlier skills? |
 | 3 | Live Interactive Arena | [Live on main](https://github.com/waseem-m/the-impossible-olympics/pull/8) · classroom rehearsal | How do trained policies respond when the audience builds a new race and changes it in progress? |
-| 4 | Adversarial opponents | Before 31 December, next work session | Can a rival learn when a runner is vulnerable? |
-| 5 | Scientific review and presentation | Rehearse by 30 December | Which claims can we defend and demonstrate in 15 minutes? |
-| 6 | Additional Olympic sports | Post-course, events open | Which new decisions should athletes learn? |
-| 7 | Self-distillation for PPO | Optional, last priority · after the presentation unless time permits | Can athletes learn from their own earlier policies or failed attempts? |
+| 4 | [Memory Coach](extras/memory/) | Active · first experiment | Can a saved balance policy protect an old skill without sacrificing the race? |
+| 5 | Adversarial opponents | Second · extend the timing pilot | Can a rival learn when a runner is vulnerable? |
+| 6 | Learning from Alternative Decisions | Third · after locking the rival comparison | Can feedback about all the other timings improve a rival at first sight? |
+| 7 | Scientific review and presentation | Rehearse by 30 December | Which claims can we defend and demonstrate in 15 minutes? |
+| 8 | Additional Olympic sports | Post-course, events open | Which new decisions should athletes learn? |
 
-**31 December 2026 presentation.** Keep the [Academy](extras/academy/README.md) and the [live Arena](https://github.com/waseem-m/the-impossible-olympics/pull/8) available offline. The frozen-runner rival is the next separate milestone. Freeze presentation candidates by 25 December. Check the projector and a second copy of the materials by 28 December. Reserve 29–30 December for rehearsal and fixes.
+**31 December 2026 presentation.** Keep the [Academy](extras/academy/README.md) and the [live Arena](https://github.com/waseem-m/the-impossible-olympics/pull/8) available offline. Work through the next three studies in order. Freeze presentation candidates by 25 December. Check the projector and a second copy of the materials by 28 December. Reserve 29–30 December for rehearsal and fixes.
 
 **Fifteen-minute cut.** Ask the room to choose a coach. Show one uninterrupted race and compare that prediction with all paired starts. Then let the audience try one intervention and replay the same starting state without it. Keep one negative result, a short explanation of Gaussian PPO and enough time to discuss uncertainty. Other events and unselected comparisons remain in the supplement.
 
@@ -84,7 +85,15 @@ One Gaussian PPO controller learns six continuous joint commands. The body and n
 
 **Checks.** [Policy and physics tests](https://github.com/waseem-m/the-impossible-olympics/blob/main/extras/arena_runtime/CHECKS.md) cover streamed decisions, intervention boundaries, incompatible entrants and replay from receipts. A virtual desktop test exercised an actual gravity override and restoration as well as both clock lanes in the Academy. The [paired clock study](extras/academy/CLOCK_RESULTS.md) uses three bars and one physical deadline. It cannot explain every failure in a longer, seven-bar exhibition.
 
-## 4. Adversarial opponents
+## 4. Memory Coach
+
+**Why now?** Thirteen of sixteen Academy graduates met the predeclared severe balance loss threshold. A graduate can fail by running away from the mark, even if it stays upright. Can an early policy teach its later self when to stop?
+
+**Comparison.** Start with a small pilot. Then compare ordinary Academy PPO, real refresher practice and previous-policy self-distillation under equal decision and update budgets. Test whether slowing policy change on the very same memories explains retention. Use fresh paired seed blocks, equal computational work per update, an explicit transfer test and all final races. Include failures. Describe any extra cost versus the unmodified algorithm.
+
+**Decision.** Test retention and hurdle outcomes separately. A retained skill can coexist with worse new learning. Show a common start before and after training, the number of independently trained students and uncertainty across them. See the [study directory](extras/memory/) and [research background](SELF_DISTILLATION.md).
+
+## 5. Adversarial opponents
 
 **Idea.** Freeze a biped and train a PPO rival to choose when to announce one weak-leg interval. The proposed 20-second event gives two seconds of warning, then seven seconds at 35% left drive. Only timing changes. The rival sees the clock, torso motion and foot contacts.
 
@@ -96,7 +105,15 @@ One Gaussian PPO controller learns six continuous joint commands. The body and n
 
 [Scope and rival proposal](https://github.com/waseem-m/the-impossible-olympics/pull/2)
 
-## 5. Scientific review and presentation
+## 6. Learning from Alternative Decisions
+
+**Idea.** A timing rival experiences one consequence. The simulator can also report what each of the other legal times would have done on that same start. Convert those **training-only** outcomes into advice about waiting or acting now. An independent student then competes without access to the table. This is [SDPO-inspired hindsight supervision](SELF_DISTILLATION.md#idea-2--learning-from-the-opponents-alternative-decisions), an external extension.
+
+**Test.** Freeze ordinary PPO and the simple controls first. Compare hard and soft advice, a time-only student, and joint learning. Keep the same ordinary sensors. Account for every alternative simulation and training update. Test the proposed teacher, the student's first-attempt performance, state matching, transfer and remaining gap to hindsight. Use fresh development comparisons after the previous study. A privileged teacher may exploit details a student cannot observe.
+
+**Decision.** Show both distance and preference for particular timings. Require a gain over a clock and reassigned timings before crediting physical cues. Preserve failed variants and keep the simulator table separate from the original championship.
+
+## 7. Scientific review and presentation
 
 **Aim.** Give the audience a prediction to make, a race to watch and a result they can interpret. Candidate stories include swimming reward exploitation, hurdle speed versus safety and the switching-practice result that failed to replicate.
 
@@ -106,7 +123,7 @@ One Gaussian PPO controller learns six continuous joint commands. The body and n
 
 [Course mapping](finals/COURSE.md) · [Classroom materials](finals/SCREENING.md) · [Project brief](https://teddylazebnik.com/files/haifa_rl_course/final_project.pdf)
 
-## 6. Additional Olympic sports
+## 8. Additional Olympic sports
 
 **Purpose.** Expand the competition with events that teach a distinct decision. Existing examples include swimming, where a front-point reward encouraged motion without much whole-body travel, and changing-physics races, where the timing of practice mattered less reliably than expected.
 
@@ -114,20 +131,9 @@ One Gaussian PPO controller learns six continuous joint commands. The body and n
 
 **Record for each candidate.** Describe the athlete, observations, actions, physics, reward, legal result, simplest baseline, likely loophole, training cost and what the audience can see. Select an event once we can explain what it adds and how to test it fairly.
 
-## 7. Optional research — Can an athlete become its own coach?
+## Other research options
 
-**Timing.** Save this for after the 31 December presentation. Consider a small pilot beforehand only if all presentation priorities are secure and time remains. Keep the existing Academy protocol and training runs unchanged.
-
-**[Read the full research discussion](SELF_DISTILLATION.md)** for seven integration ideas, the combined coach experiment, examples, comparisons and limitations.
-
-**Ideas to explore independently**
-
-- **Memory Coach.** Add a self-distillation loss to PPO using an athlete’s earlier checkpoints. Compare it with ordinary PPO and refresher practice. Does the athlete retain old skills, and does preserving them help or hinder learning hurdles?
-- **Feedback Coach.** Inspired by [Reinforcement Learning via Self-Distillation](https://arxiv.org/abs/2601.20802), test whether a training-only teacher can use collision, take-off and landing diagnostics to suggest better actions. The competing athlete sees only ordinary observations. Check that the teacher actually improves decisions before distilling them.
-- **Counterfactual retries.** Restore a pre-failure state and sample alternative actions. Can learning from successful retries beat spending the same simulation budget on fresh attempts?
-- **Targeted practice.** Test whether a failure points to an earlier action or a skill worth revisiting. Compare targeted lessons with random refreshers. A collision alone cannot identify which lesson caused it.
-
-**Evaluation.** Compare methods separately before combining them. Match simulator decisions including retries, report extra training costs and use paired seeds. Measure skill retention, learning speed and legal finishes on unfamiliar courses. No method has been selected.
+The [original discussion](SELF_DISTILLATION.md) also considers a feedback coach, repeated attempts, delayed or missing sensors, a multi-sport policy and targeted practice. These remain possible future investigations. The three current experiments stand on their own.
 
 ## Decision history
 
@@ -148,3 +154,4 @@ Keep milestone descriptions current. Append a dated entry when a priority, hypot
 | 2026-12-15 | Live Arena clarification | Keep the Academy study running. Prioritize real-time inference and configurable audience interventions before 31 December. Preserve the offline recording as a fallback. Defer further rival work to the following session. |
 | 2026-12-21 | Live rehearsal | Verify audience controls and replay from reset. Add a live version of the original Academy exam and isolate the time cue in a separate development study. Leave the longer Arena and prerecorded fallback intact. |
 | 2026-12-22 | Academy results | Retain the negative curriculum result, the balance loss and the controlled restarts. Prepare both offline screenings and live classroom modes. Keep the rival investigation separate for the next work session. |
+| 2026-12-22 | New research order | Promote Memory Coach after 13 severe balance losses in 16 Academy students. Follow with the frozen-runner timing rival, then Learning from Alternative Decisions. Separate the course PPO study from both research extensions. Keep the earlier Academy, all championship evidence and both Arena players intact. |
