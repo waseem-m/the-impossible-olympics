@@ -237,7 +237,7 @@ class Field(Canvas):
             fill(im, 29, y, 6, 122, colors[i])
             label(im, name(a, i), 55, y + 28, 27, colors[i], 0, "BlackItalic", 228)
             q = lane.poses[tick]
-            digits(im, f"{q[0]:.2f} m", 56, y + 65, 27)
+            digits(im, f"{q[0]:z.2f} m", 56, y + 65, 27)
             if ended:
                 label(
                     im, outcome(lane.result), 55, y + 99, 20, MINT if lane.result["success"] else gold
@@ -300,7 +300,7 @@ class Field(Canvas):
             for j, bar in enumerate(lane.bars):
                 title, c = tag(bar)
                 label(im, title, xs[j + 1], y, 25, c, 0.5)
-            label(im, f"{r['metres']:.2f} m", xs[4], y, 26, white, 0.5)
+            label(im, f"{r['metres']:z.2f} m", xs[4], y, 26, white, 0.5)
             label(im, f"{r['stop'] * 0.002:.3f} s", xs[5], y, 26, white, 0.5)
             label(im, outcome(r), xs[6], y, 25, MINT if r["success"] else gold, 0.5, "Black", 210)
         if a.twin:

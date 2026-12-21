@@ -1,0 +1,204 @@
+{
+  "name": "Red_Light_Green_Light",
+  "frames": 1687,
+  "fps": 50,
+  "sha256": "05a057410bb689a77b8d739dcb475b417743b17cb10af91c4ab5ab823582d0b5",
+  "beats": [
+    [
+      0,
+      "intro"
+    ],
+    [
+      129,
+      "tick"
+    ],
+    [
+      168,
+      "go"
+    ],
+    [
+      318,
+      "tick"
+    ],
+    [
+      437,
+      "tick"
+    ],
+    [
+      476,
+      "go"
+    ],
+    [
+      626,
+      "tick"
+    ],
+    [
+      745,
+      "tick"
+    ],
+    [
+      784,
+      "go"
+    ],
+    [
+      934,
+      "tick"
+    ],
+    [
+      1053,
+      "tick"
+    ],
+    [
+      1092,
+      "go"
+    ],
+    [
+      1242,
+      "tick"
+    ],
+    [
+      1327,
+      "end"
+    ]
+  ],
+  "data": {
+    "tapes": [
+      {
+        "arm": "academy",
+        "seed": 3301,
+        "unit": 4,
+        "decisions": 393216,
+        "source_sha256": "5b963aedd9d785acf17880e14189498df44850ea4abd8ebb195ababd032f442d",
+        "mean_sha256": "4ed91028b617897f592acefa9536bcf5838abaf025a06c49248483cc0b406398",
+        "key": 333102,
+        "metrics": {
+          "both": 0,
+          "red": 1,
+          "green": 0,
+          "left": 0,
+          "red_fall": 0,
+          "green_fall": 0,
+          "movement": -0.006760675139048291,
+          "change": 0.253815621137619,
+          "red_end": 1500,
+          "green_end": 1500,
+          "red_x": 0.02835,
+          "green_x": 0.02159,
+          "why": "pass"
+        },
+        "red_poses": "691d780c4c825ad45ea926e741e6f3a1e6742e65efbe21d06b3ee71b69353208",
+        "green_poses": "6da3ca4e8efc2392344fc828f19211f9b44fe9b37de719dd67875b371e7267ab"
+      },
+      {
+        "arm": "academy",
+        "seed": 3301,
+        "unit": 12,
+        "decisions": 1179648,
+        "source_sha256": "1e6a76205e4af7d450a2ad98a1da58628a6ad993727230f89bc4313976c7925a",
+        "mean_sha256": "0c32ac1f917cf5cb4eb4b623408d4431b6627ead6955fd93fef8010954b8afb0",
+        "key": 333102,
+        "metrics": {
+          "both": 0,
+          "red": 1,
+          "green": 0,
+          "left": 0,
+          "red_fall": 0,
+          "green_fall": 1,
+          "movement": -1.2083434626155782,
+          "change": 0.39626362919807434,
+          "red_end": 1500,
+          "green_end": 773,
+          "red_x": 0.07052,
+          "green_x": -1.13782,
+          "why": "pass"
+        },
+        "red_poses": "ad991b3f6983b3ec50e4cae9a52148342e3e4e74b419b7a891e3e8c1a26d18f4",
+        "green_poses": "5ee259a556ee9360ad1e6ecb76ef3ef3b74593ee99ced2e4acf2e98c3f283a7d"
+      },
+      {
+        "arm": "academy",
+        "seed": 3301,
+        "unit": 28,
+        "decisions": 2752512,
+        "source_sha256": "8981d1786e1b73d2e70391a435d0c68a3c6306d00c3b980ace4dfbbe1de0c0eb",
+        "mean_sha256": "00a254d68f2d1073042570ed060042f218a6ac76fd6129f95638ba1ddb62b884",
+        "key": 333102,
+        "metrics": {
+          "both": 0,
+          "red": 0,
+          "green": 0,
+          "left": 1,
+          "red_fall": 0,
+          "green_fall": 0,
+          "movement": 3.3536514487407025,
+          "change": 0.15834926068782806,
+          "red_end": 1500,
+          "green_end": 1500,
+          "red_x": 0.83728,
+          "green_x": 4.19094,
+          "why": "Left zone"
+        },
+        "red_poses": "1542926f61742d094fc08fa7190a2803b9cd781eacadcfbc8ed5c07e2f725d22",
+        "green_poses": "b69c225802620168af6d1fa6e8e3807059cc8e76bfbe7d2aad3a90905542d5b5"
+      },
+      {
+        "arm": "academy",
+        "seed": 3301,
+        "unit": 128,
+        "decisions": 12582912,
+        "source_sha256": "b067fc269d2adc8c787b3f014dc8da04b8c85356b6c93e330b4e0914bdf0b78b",
+        "mean_sha256": "1576caa41780a959bbe9f26bef3ddfae88b0e862c517e90e65e139d6bad282e0",
+        "key": 333102,
+        "metrics": {
+          "both": 0,
+          "red": 0,
+          "green": 1,
+          "left": 1,
+          "red_fall": 0,
+          "green_fall": 0,
+          "movement": 5.578029184376521,
+          "change": 0.12530475854873657,
+          "red_end": 1500,
+          "green_end": 1500,
+          "red_x": 0.70304,
+          "green_x": 6.28107,
+          "why": "Left zone"
+        },
+        "red_poses": "cee9ca2ee6cf0b1ecdfa5530ee55f0ca99540b58498949782faeeef7d3fc6f9f",
+        "green_poses": "3ba88061d043fd6f12665e26c1ffaa8d6d2b9b398b9cafd807d2f0ede58d9482"
+      }
+    ],
+    "summary": {
+      "seeds": 16,
+      "starts": 24,
+      "units": [
+        4,
+        12,
+        28,
+        128
+      ],
+      "counts": [
+        {
+          "red": 384,
+          "green": 0,
+          "both": 0
+        },
+        {
+          "red": 378,
+          "green": 0,
+          "both": 0
+        },
+        {
+          "red": 70,
+          "green": 52,
+          "both": 4
+        },
+        {
+          "red": 55,
+          "green": 125,
+          "both": 7
+        }
+      ]
+    }
+  }
+}

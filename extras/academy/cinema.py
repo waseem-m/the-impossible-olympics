@@ -118,8 +118,11 @@ class Lights:
         # Lock the two-lane scale across all ages. Keep even backward falls on screen.
         left = min(-0.75, *[float(p[..., 0].min()) - 0.3 for t in self.tapes for _, p in t])
         right = max(6.55, *[float(p[..., 0].max()) + 0.3 for t in self.tapes for _, p in t])
-        self.s = min(142.0, 1532 / (right - left))
-        self.x = round(329 - left * self.s)
+        # Leave space for the illustrated helmet above the highest recorded
+        # capsule. Keep the same camera even when the go trial turns backwards.
+        height = max(float(p[..., 1].max()) + 0.24 for t in self.tapes for _, p in t)
+        self.s = min(142.0, 1532 / (right - left), 242 / height)
+        self.x = round(329 - left * self.s + 0.25 * (1532 - (right - left) * self.s))
         self.stills = [
             0,
             self.lead + self.wait + 80,
@@ -217,7 +220,7 @@ class Lights:
             message = ("STAY", "GO")[j]
             flag(im, 35, y, message, color)
             x = render_body(im, lane, k, base, self.x, self.s, BLUE)
-            chip(im, f"{x:.2f} m", 35, y + 52, 261, white, navy, 30)
+            chip(im, f"{x:z.2f} m", 35, y + 52, 261, white, navy, 30)
             done = k >= m[t + "_end"]
             if done:
                 status = (
@@ -239,7 +242,7 @@ class Lights:
                 else "Same student, next checkpoint. Will the earlier skill survive?"
             )
         else:
-            note = "Stay steady in the gold zone at the end. Or travel 6 m in 3 seconds and stay upright."
+            note = "Finish steady in the gold zone or run 6 m in 3 seconds and stay upright."
         audience(im, note)
         return im
 
@@ -474,7 +477,7 @@ class Diploma:
                 status = f"{m['finish'] / 500:.3f} s" if m["success"] else verdict
                 chip(im, status, 39, base - 67, 261, navy, MINT if m["success"] else gold, 27)
             else:
-                chip(im, f"{x:.2f} m", 39, base - 67, 261, white, navy, 26)
+                chip(im, f"{x:z.2f} m", 39, base - 67, 261, white, navy, 26)
         if i < self.wait:
             msg = f"Same starting pose. Same {self.proof[0]['decisions'] / 1e6:.2f} million practice decisions."
         elif i < self.end:
