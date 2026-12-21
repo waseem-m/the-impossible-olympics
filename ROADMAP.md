@@ -93,6 +93,10 @@ One Gaussian PPO controller learns six continuous joint commands. The body and n
 
 **Decision.** Test retention and hurdle outcomes separately. A retained skill can coexist with worse new learning. Show a common start before and after training, the number of independently trained students and uncertainty across them. See the [study directory](extras/memory/) and [research background](SELF_DISTILLATION.md).
 
+### In parallel with retention · Hurdle acquisition
+
+Of the Academy's 690 first clearances, 71 extended to a second. [Replay the failures](extras/memory/BOTTLENECK.md) from identical starts with a physical obstacle, a visible collision-free obstacle and empty ground. Cross actual and indicated heights. Use the failures to motivate small training pilots. Expand promising interventions against unchanged, budget-matched controls and measure legal 24 m finishes on fresh development starts. Keep the original physics and referee. An athlete can remember how to stand without having learned to jump repeatedly.
+
 ## 5. Adversarial opponents
 
 **Idea.** Freeze a biped and train a PPO rival to choose when to announce one weak-leg interval. The proposed 20-second event gives two seconds of warning, then seven seconds at 35% left drive. Only timing changes. The rival sees the clock, torso motion and foot contacts.
@@ -155,3 +159,4 @@ Keep milestone descriptions current. Append a dated entry when a priority, hypot
 | 2026-12-21 | Live rehearsal | Verify audience controls and replay from reset. Add a live version of the original Academy exam and isolate the time cue in a separate development study. Leave the longer Arena and prerecorded fallback intact. |
 | 2026-12-22 | Academy results | Retain the negative curriculum result, the balance loss and the controlled restarts. Prepare both offline screenings and live classroom modes. Keep the rival investigation separate for the next work session. |
 | 2026-12-22 | New research order | Promote Memory Coach after 13 severe balance losses in 16 Academy students. Follow with the frozen-runner timing rival, then Learning from Alternative Decisions. Separate the course PPO study from both research extensions. Keep the earlier Academy, all championship evidence and both Arena players intact. |
+| 2026-12-22 | Hurdle acquisition | Extend the failure audit to actual improvement trials. Preserve the original Academy as a baseline. Study acquisition separately from retention and keep both timing milestones. |

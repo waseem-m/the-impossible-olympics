@@ -112,7 +112,7 @@ class Learner(sb.PPO):
         self.actor = actor_mean(self.policy)
         self.cache = Memory(seed, weight, arm == "recent")
         self.boundary = order.index("recover") * UPDATES
-        # Review saves its own last standing states earlier. All auxiliary
+        # Review and Late save their last early standing states sooner. All auxiliary
         # computation starts after the identical total decision count.
         self.begin = 12 * UPDATES
         self.marks = {0: sha(out / "0.pt")}
@@ -183,13 +183,26 @@ class Learner(sb.PPO):
                       round(monotonic() - self.started, 1), flush=True)
 
 
+def curriculum(arm, seed):
+    kind = "revisit" if arm == "review" else "academy"
+    order = timetable.schedule(kind, SLOTS, seed)
+    marks = {3 * u for u in timetable.snapshots(kind)}
+    if arm == "late":
+        # Postpone unit 4 to the start of the final five-unit block. Preserve every
+        # other lesson in its original relative order, including 64 race units.
+        assert order[9:12] == ["stand"] * 3
+        order = order[:9] + order[12:372] + order[9:12] + order[372:]
+        marks.update([33, 81, 105, 153, 189, 369, 372])
+    return order, marks
+
+
 def train(job):
     root, arm, weight, seed, slots = job
     start, cpu = monotonic(), process_time()
     dest = root / f"{arm}-{seed}"
     dest.mkdir(parents=True, exist_ok=False)
-    kind = "revisit" if arm == "review" else "academy"
-    order = timetable.schedule(kind, SLOTS, seed)[:slots]
+    order, marks = curriculum(arm, seed)
+    order = order[:slots]
     assert len(order) == slots and 12 < slots <= SLOTS
     settings, net = model_kwargs(seed)
     vec = DummyVecEnv([lambda i=i: Practice(order, seed, i, 2) for i in range(STREAMS)])
@@ -212,7 +225,7 @@ def train(job):
         writer.writerow("update skill seconds lr reward saturation std episodes falls hits "
                         "policy value anchor kl clip norm".split())
         model.file = fp
-        model.save_at = {3 * u for u in timetable.snapshots(kind)} | {slots, 60}
+        model.save_at = marks | {slots, 60}
         model.configure(seed, order, arm, weight, dest, writer, start)
         model.learn(slots * SLOT)
     cache = model.cache

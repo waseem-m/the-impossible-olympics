@@ -71,3 +71,23 @@ class MemoryTest(unittest.TestCase):
     def test_full_rate(self):
         self.assertEqual(rate(1 - 192 * UPDATES / (SLOTS * UPDATES)), .00022)
         self.assertEqual(rate(0), .00004)
+
+
+class Schedules(unittest.TestCase):
+    def test_late_changes_only_placement(self):
+        from collections import Counter
+        from memory.train import curriculum
+        for seed in range(4101, 4117):
+            orig, _ = curriculum("plain", seed)
+            late, marks = curriculum("late", seed)
+            rev, _ = curriculum("review", seed)
+            self.assertEqual(Counter(orig), Counter(late))
+            self.assertEqual(Counter(orig), Counter(rev))
+            self.assertEqual(late[:9], ["stand"] * 9)
+            self.assertEqual(late[9:-15], orig[12:-12])
+            self.assertEqual(late[-15:], ["stand"] * 3 + ["race"] * 12)
+            self.assertTrue({9, 33, 81, 105, 153, 189, 369, 372, 384} <= marks)
+            proof = orig.copy()
+            for _ in range(3):
+                proof.insert(-12, proof.pop(9))
+            self.assertEqual(proof, late)

@@ -28,13 +28,21 @@ def receipt(root, arm, seed, weight, slots):
     assert sha(path / "setup.json") == data["setup"]
     assert sha(path / "progress.csv") == data["log"]
     assert sha(WALK_XML) == setup["xml"]
-    assert sha(Path(train.__file__)) == setup["code"]
+    allowed = {sha(Path(train.__file__))}
+    if slots == 60:
+        # Historical pilot (827653d), before the targeted refresher was added.
+        allowed.add("b7cd945bd119c84d58dd1cc224d58387f7457ce5f838de9407a42ca8d20b0613")
+    assert setup["code"] in allowed
     for f, digest in setup["academy"].items():
         assert sha(HOME / f) == digest
     assert (setup["arm"], setup["seed"], setup["weight"]) == (arm, seed, weight)
     assert model_kwargs(seed)[0] == setup["settings"]
     kind = "revisit" if arm == "review" else "academy"
-    order = schedule(kind, SLOTS, seed)[:slots]
+    order = schedule(kind, SLOTS, seed)
+    if arm == "late":
+        for _ in range(3):
+            order.insert(-12, order.pop(9))
+    order = order[:slots]
     assert order == setup["order"]
     counts = {k: order.count(k) * SLOT for k in LESSONS}
     assert counts == data["decision_counts"]
@@ -61,7 +69,7 @@ def check(root, arms, seed, slots):
             assert row[term] == rows["plain"][term]
         for mark in ["0", "9"]:
             assert row["marks"][mark] == rows["plain"]["marks"][mark]
-        if a != "review":
+        if a not in ("review", "late"):
             for term in ["teacher", "bank"]:
                 assert row[term] == rows["plain"][term]
             assert row["marks"]["12"] == rows["plain"]["marks"]["12"]
@@ -100,7 +108,7 @@ def grade(root, arms, seeds, slots, menu, dest, workers):
             for arm in arms:
                 path = root / f"{arm}-{seed}"
                 bank = torch.load(path / "states.pt", map_location="cpu", weights_only=True)
-                teacher = 9 if arm == "review" else 12
+                teacher = 9 if arm in ("review", "late") else 12
                 for slot in sorted(map(int, stamps[arm]["marks"])):
                     if slot >= teacher:
                         changes.append(dict(arm=arm, seed=seed, slot=slot,
