@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Use the live SDL player with the unchanged 24 m curriculum environment.
+set -eu
+here="$(cd "$(dirname "$0")" && pwd)"
+root="${OLYMPICS_ARENA:-$here/..}"
+if [[ ! -f "$root/arena_runtime/player.py" ]]; then
+    echo "The 24 m final needs the Live Arena runtime in extras. See academy/REPRODUCE.md." >&2
+    exit 1
+fi
+args=()
+path=0
+for arg in "$@"; do
+    if [[ $path == 1 ]]; then
+        args+=("$(realpath -m -- "$arg")")
+        path=0
+    else
+        case "$arg" in
+            --folder|--verify) path=1 ;;
+            --folder=*|--verify=*) arg="${arg%%=*}=$(realpath -m -- "${arg#*=}")" ;;
+        esac
+        args+=("$arg")
+    fi
+done
+export CUDA_VISIBLE_DEVICES=""
+export SDL_RENDER_DRIVER="${SDL_RENDER_DRIVER:-software}"
+exec "$root/live/run" "$here/live_match.py" "${args[@]}"

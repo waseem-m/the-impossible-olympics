@@ -35,6 +35,18 @@ FILMS = """Open academy/index.html in a browser. Start with an audience predicti
 The films, report card, lesson replays, rules quiz and PDF work offline.
 The earlier recorded Arena is at arena/Arena.html.
 
+To race three students live on their original 24 m course use the same
+Python and SDL setup below, then run
+  runtime/academy/play
+  runtime/academy/play --clock
+Press R to draw a new start or D for the filmed one. Use C to switch
+between three coaches and a paired test of the time signal. Both lanes
+have 12 real race seconds. Press Space to start or pause. After the race
+S replays at quarter speed. The left and right keys step through that
+replay in 2 ms increments. Fresh receipts go in runtime/results/academy.
+If needed, chmod +x runtime/academy/play. The full version includes
+halfway and graduation checkpoints for all 16 Academy training seeds.
+
 """
 PRACTICE = """Open academy/Academy.html in a browser for 441 recorded trials.
 Use keys 1 to 4 for quick comparisons or try the training sliders.
@@ -124,6 +136,30 @@ def practice(full):
     assert {r["sha256"] for r in entries} == {sha256(actors).hexdigest()}
     yield "runtime/academy/athletes/manifest.json", stamp, False
     yield "runtime/academy/athletes/means-3301.npz", actors, False
+    if full:
+        for name in (
+            "__init__.py",
+            "environment.py",
+            "exam.py",
+            "bell.py",
+            "live_match.py",
+            "match_art.py",
+            "play",
+        ):
+            yield "runtime/academy/" + name, (HERE / name).read_bytes(), name == "play"
+        folder = HERE / "graduates"
+        stamp = (folder / "manifest.json").read_bytes()
+        entries = json.loads(stamp)["entries"]
+        assert len(entries) == 210 and {r["unit"] for r in entries} == {64, 128}
+        yield "runtime/academy/graduates/manifest.json", stamp, False
+        for seed in range(3302, 3317):
+            name = f"means-{seed}.npz"
+            actors = (folder / name).read_bytes()
+            subset = [r for r in entries if r["seed"] == seed]
+            assert len(subset) == 14 and {(r["file"], r["sha256"]) for r in subset} == {
+                (name, sha256(actors).hexdigest())
+            }
+            yield "runtime/academy/graduates/" + name, actors, False
     for name in ("ages", "rematch", "remix"):
         ticket = HERE / "tickets" / (name + ".json")
         record = ticket.parent / "receipts" / ticket.name

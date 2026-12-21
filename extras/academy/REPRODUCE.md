@@ -13,7 +13,7 @@ python3 academy/workload.py --check academy/evidence/workload.json
 ./live/run -m unittest -v academy.test_plan academy.test_academy academy.test_examine \
   academy.test_analysis academy.test_signals academy.test_projection academy.test_validate \
   academy.test_workload academy.test_cases academy.test_early academy.test_umpire academy.test_exploration \
-  academy.test_parallel
+  academy.test_parallel academy.test_bell
 ./run -m academy.validate
 ./run -m academy.book academy/evidence/confirm.npz academy/classroom/Report_Card.html --verify
 ./run -m academy.theatre --verify
@@ -133,6 +133,28 @@ The quiz uses the complete published exam and both published libraries. It appli
 
 The verifier compares the recorded tickets, per-lane hashes, film metadata, the complete common trajectory and the published movie digest. Re-encoding video on another FFmpeg build can change bytes.
 
+## Live 24 m classroom final
+
+Use a checkout containing both the Academy and [Live Arena](https://github.com/waseem-m/the-impossible-olympics/pull/8). The field here uses the three-bar Academy task and its original reset, time limit and judge. The main Arena has a separate reset convention and lets the audience vary physics during longer exhibitions. No live result is added to the study tables.
+
+```bash
+./academy/play
+./academy/play --clock
+./academy/play --seed 3316 --unit 64 --key 35000317
+./academy/play --verify results/academy/live-finals/NAME.json
+./live/run -m unittest -v academy.test_match
+SDL_VIDEODRIVER=dummy ./live/run -m academy.match_timing ../results/academy/local-pace.jsonl
+```
+
+With separate checkouts, set `OLYMPICS_ARENA` to the absolute path of the live checkout's `extras` directory for the launcher. The unit tests and timing command above expect both features in the same checkout. Use the same interpreter for both features.
+
+* Pick one training seed with the arrow keys. U selects halfway or graduation. Press Q to swap the preset lineup, or use keys 1–3 to change individual coaches. All lanes use one common starting state. R draws a new key in 35000000–35999999. D restores 333001. This is the original filmed exam start.
+* C switches between the final and [two clock signals](CLOCK.md). In the paired view 1 changes the coach in both lanes. A percentage is the normalized time remaining at the last motor command. The actual deadline is always 12 s.
+* Press Space to start or pause, S to toggle quarter speed, F to toggle full screen, Esc to return or quit. The hit flag shows registered contact. The final ruling also checks the complete geometry. A clean bar may still fail the flight or landing test. Earlier failed bars remain disqualifying.
+* After a finish, Space or S replays the actual history. During replay, the left and right arrows pause and move by a **single 2 ms physics sample**. R simulates the race again. Each fresh completed race creates an exclusive JSON receipt in `results/academy/live-finals/`. Use the actual file name in place of NAME above. Verification repeats every command from reset and compares policy fingerprints, all motor and pose digests, bar rulings and the winner list. Give `--folder` a writable directory to move new receipts elsewhere.
+
+The [loaded laptop check](evidence/final-load.jsonl) measured 755 of 759 possible display updates across both finals under concurrent grading. All 3,746 decisions matched on replay. SDL used a headless software display. Check the physical projector separately.
+
 ## Portable classroom copy
 
 Use `python3 academy/package.py` with the verified live revision in this repository's Git history. It exports a specific set of tracked simulation files, six-motor checkpoints, swimmer controllers, assets and notices. The packer never copies a working tree or a training directory wholesale. It checks file hashes after compression. The live app needs the Linux environment above. The HTML components run offline without an installation.
@@ -145,4 +167,4 @@ python3 academy/package.py results/academy/practice.zip --with-students --live-r
 
 The second command adds all 63 classroom actors, the three live challenges with their receipts and the recorded lesson player. These two compact versions need only the two feature revisions in Git. Neither needs a local training archive or a full-resolution release.
 
-The full local release additionally uses the existing `arena/Arena.html` fallback and a sibling `academy/` containing the four 1080p movies, generated pages, study PDF and Jury.json. Place those two directories under a fresh release location. Use `./run -m academy.theatre --masters PATH_TO_RELEASE/academy` to regenerate the local index with matching paths. Then use `python3 academy/package.py results/academy/class.zip --release PATH_TO_RELEASE --live-ref "$live"`. In the extracted `Olympics/` folder run `sha256sum -c CHECKSUMS` and read `START_HERE.txt`. The classroom version adds 63 public student checkpoints. Larger libraries stay optional. If the live commit is unavailable on a shallow clone, fetch the [live branch](https://github.com/waseem-m/the-impossible-olympics/pull/8) or specify a separately verified revision containing it.
+The full local release additionally uses the existing `arena/Arena.html` fallback and a sibling `academy/` containing the four 1080p movies, generated pages, study PDF and Jury.json. Place those two directories under a fresh release location. Use `./run -m academy.theatre --masters PATH_TO_RELEASE/academy` to regenerate the local index with matching paths. Then use `python3 academy/package.py results/academy/class.zip --release PATH_TO_RELEASE --live-ref "$live"`. In the extracted `Olympics/` folder run `sha256sum -c CHECKSUMS` and read `START_HERE.txt`. The full version adds the 24 m game and 210 further halfway and final checkpoints. These can also enter the main Arena via `runtime/arena_runtime/play --library runtime/academy/graduates`. If the live commit is unavailable on a shallow clone, fetch the [live branch](https://github.com/waseem-m/the-impossible-olympics/pull/8) or specify a separately verified revision containing it.
