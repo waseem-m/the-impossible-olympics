@@ -12,7 +12,8 @@ python3 academy/check_pilots.py
 python3 academy/workload.py --check academy/evidence/workload.json
 ./live/run -m unittest -v academy.test_plan academy.test_academy academy.test_examine \
   academy.test_analysis academy.test_signals academy.test_projection academy.test_validate \
-  academy.test_workload academy.test_cases academy.test_early academy.test_umpire academy.test_exploration
+  academy.test_workload academy.test_cases academy.test_early academy.test_umpire academy.test_exploration \
+  academy.test_parallel
 ./run -m academy.validate
 ./run -m academy.book academy/evidence/confirm.npz academy/classroom/Report_Card.html --verify
 ./run -m academy.theatre --verify
@@ -40,7 +41,7 @@ node academy/check_jury.js academy/classroom/Jury.html results/academy/anchors.j
 ./run -m academy.umpire results/academy/all-checks --published --workers 8
 ```
 
-The two actor libraries contain deterministic means. Training from scratch is needed to reconstruct value networks, optimizer dynamics, full histories, training log diagnostics, alternate-rate policies, early checkpoints beyond the public selection and new transfer branches. There is no need to open any previous evaluation bank.
+The two actor libraries contain deterministic means. Training from scratch is needed to reconstruct value networks, optimizer dynamics, full histories, training log diagnostics, alternate-rate policies, early checkpoints beyond the public selection and new transfer branches. There is no need to open any previous evaluation bank. For optional CUDA and CPU numerical checks and measures of actual concurrency see [local compute](COMPUTE.md).
 
 ## Repeat training in a separate working copy
 

@@ -1,0 +1,102 @@
+{
+  "manifest": [
+    "5825937232336dc36f89b92f9e2ce07e20385a8f833a7f9a77075f3afd503d4d",
+    "f15a3beec4b3ba65cd882a0452befd2456b5eacb57658d4d5d28b56a86957d65"
+  ],
+  "torch": "2.11.0+cu130",
+  "key": 333001,
+  "examples": [
+    {
+      "lesson": "stand",
+      "unit": 4,
+      "decisions": 375
+    },
+    {
+      "lesson": "recover",
+      "unit": 12,
+      "decisions": 375
+    },
+    {
+      "lesson": "run",
+      "unit": 28,
+      "decisions": 632
+    },
+    {
+      "lesson": "up",
+      "unit": 36,
+      "decisions": 375
+    },
+    {
+      "lesson": "stride",
+      "unit": 52,
+      "decisions": 920
+    },
+    {
+      "lesson": "low",
+      "unit": 64,
+      "decisions": 766
+    },
+    {
+      "lesson": "race",
+      "unit": 128,
+      "decisions": 622
+    }
+  ],
+  "inputs": "5b989c7a05f1954bd70861d32cefddc616451c05d7ea879807ba8fb5cf87c1bf",
+  "observations": 2048,
+  "original": {
+    "max_abs": 4.76837158203125e-07,
+    "above_tolerance": 0
+  },
+  "cpu_group": {
+    "max_abs": 0.0,
+    "above_tolerance": 0,
+    "median_ms": 483.1096,
+    "times_ms": [
+      419.9605,
+      546.2587,
+      546.9761,
+      414.1525,
+      411.6459,
+      596.6292
+    ]
+  },
+  "actors": 273,
+  "unique_means": 264,
+  "scalars": 3354624,
+  "tolerance": 5e-05,
+  "cuda_requested": true,
+  "cuda": {
+    "model": "NVIDIA GeForce RTX 5090 Laptop GPU",
+    "rows": {
+      "1": {
+        "max_abs": 8.940696716308594e-07,
+        "above_tolerance": 0,
+        "median_ms": 5.3979,
+        "times_ms": [
+          5.516,
+          4.9589,
+          5.0936,
+          5.6743,
+          5.6341,
+          5.2797
+        ]
+      },
+      "2": {
+        "max_abs": 8.940696716308594e-07,
+        "above_tolerance": 0,
+        "median_ms": 5.3673,
+        "times_ms": [
+          5.7949,
+          5.0739,
+          5.4324,
+          5.3021,
+          5.0929,
+          5.7173
+        ]
+      }
+    },
+    "peak_bytes": 35857408,
+    "chunk": 8
+  }
+}
