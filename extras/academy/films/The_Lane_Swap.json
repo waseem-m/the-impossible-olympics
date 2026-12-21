@@ -1,0 +1,337 @@
+{
+  "name": "The_Lane_Swap",
+  "frames": 3194,
+  "fps": 50,
+  "sha256": "22ea143ba1f17a580369d480904e0b644b9f3adb14ef5030e6048793149c3b9f",
+  "beats": [
+    [
+      0,
+      "intro"
+    ],
+    [
+      165,
+      "go"
+    ],
+    [
+      1165,
+      "end"
+    ],
+    [
+      1285,
+      "intro"
+    ],
+    [
+      1450,
+      "go"
+    ],
+    [
+      1800,
+      3
+    ],
+    [
+      1920,
+      "intro"
+    ],
+    [
+      2085,
+      "go"
+    ],
+    [
+      2409,
+      3
+    ],
+    [
+      2529,
+      "tick"
+    ],
+    [
+      2970,
+      "end"
+    ]
+  ],
+  "data": {
+    "scope": "Live Arena development illustration. Three predeclared fields on start 45330110.",
+    "selection": "All three Academy challenge tickets. Story and close-up chosen after viewing the receipts.",
+    "seed": 3301,
+    "tickets": [
+      {
+        "name": "ages",
+        "ticket": "1df1e8bde4b95c7093b50f84dc1b8ea976ec442959c4a9234ac3d6fbae0753c3",
+        "receipt": "e34286b8f6833b7a27ba5ff126d89399fa952edd182bf92f825d3922e114106e",
+        "finish_ms": 20000,
+        "trace": [
+          "ec502d17c465602c6493e9dcb20e6a6d0db2dc62e8c73faa08422933221d2890",
+          "3bfe01ca90f765afc586dd254471ae4a07ae945e65b3d10306b033d70ae2d1a4",
+          "891fda2b9e535aa1209d1a40a45eb07e93b2396c95fecf4824737f15f4ff45f9"
+        ]
+      },
+      {
+        "name": "rematch",
+        "ticket": "d2bdb88e89a5c76c425e17ed60b7e9b2567a6b707bbfce58bb9dde58a4734251",
+        "receipt": "c3cc01a6b5a901046571da514100dbcb2b7e671e427e11f2b4eaf3ee480e87cb",
+        "finish_ms": 7000,
+        "trace": [
+          "bd791c0878a6da5dc9ffef5f258f9a43ce3cbd4dfa78df18915b09fccedba0f8",
+          "9ecec357d92677c972ad94a97625d140fff2d13a2d2014f14bbafed8ad4e493f",
+          "509f020805fc9daf0ef272b9a8d908c5f1fdd0e804b2c6d390ad7be0567b6260"
+        ]
+      },
+      {
+        "name": "remix",
+        "ticket": "2d600eacb05823a8be731af10d7259905cb4abdb3d26b7e8ed170c0254242b45",
+        "receipt": "b0a11dbc29d6490c6cf65dafad8717698715925dbb9949ccf6ca74f9dbf98faf",
+        "finish_ms": 6480,
+        "trace": [
+          "509f020805fc9daf0ef272b9a8d908c5f1fdd0e804b2c6d390ad7be0567b6260",
+          "fb816c3de2f7d02104162746e12950581b1ff41f69faf11d7c3c44c1d11329fd",
+          "b7e74d41a4a3c7000f5a4c1ca5e05968912cafda68db4b85745ded8ca168dd6b"
+        ]
+      }
+    ],
+    "substep_ms": 2,
+    "race_step_ms": 20,
+    "matched_lane_numbers": [
+      3,
+      1
+    ],
+    "equal_record": {
+      "name": "Academy 3301 u128",
+      "weights": "61420100df4df71dbc3e4d5d6ffe435100c2e617af4b974dce956a0eb439785e",
+      "controller": "409882b25ec4248ccd8bf1dcfcbc1240ee98f4b515956508d359467d11170320",
+      "body": "walk",
+      "initial": "a27fb7b5d43eca8c2504beba888af3fa9702a4126df276686f13164895cd64da",
+      "calls": 808,
+      "substeps": 3232,
+      "commands": "e98ddcc76495bb1a933734f6dd2c7140d821f96e13b02c97f4c4471c9708cddc",
+      "states": "7bf5e2dce592c07727c46e1f00823ae6352fa37f0a9f21d140dcdb30f836b1a4",
+      "trace": "509f020805fc9daf0ef272b9a8d908c5f1fdd0e804b2c6d390ad7be0567b6260",
+      "stop_ms": 6464,
+      "fall": true,
+      "metres": 16.06061495415087,
+      "mm": 16061,
+      "legal": false,
+      "changes": [
+        [
+          0,
+          {
+            "gravity": 100,
+            "grip": 100,
+            "drive": 100,
+            "density": 100,
+            "viscosity": 100,
+            "current": 0
+          },
+          0
+        ]
+      ],
+      "bars": [
+        {
+          "bar": 1,
+          "x": 6.0,
+          "height": 0.12,
+          "cross": 1416,
+          "hit": -1,
+          "passed": 1512,
+          "clean": 1,
+          "jump": 1,
+          "off": 1290,
+          "land": 1547,
+          "check": 1647,
+          "stable": 1,
+          "flight": 0.506,
+          "gap": 0.3473046858059358,
+          "apex": 1.597997204433231,
+          "force": 0.0
+        },
+        {
+          "bar": 2,
+          "x": 13.0,
+          "height": 0.22,
+          "cross": 2649,
+          "hit": 2604,
+          "passed": 2808,
+          "clean": 0,
+          "jump": 0,
+          "off": 2357,
+          "land": 2788,
+          "check": 2888,
+          "stable": 1,
+          "flight": 0.854,
+          "gap": 0.491141695880791,
+          "apex": 1.707831575337379,
+          "force": 2865.970718339479
+        },
+        {
+          "bar": 3,
+          "x": 20.0,
+          "height": 0.32,
+          "cross": -1,
+          "hit": -1,
+          "passed": -1,
+          "clean": 0,
+          "jump": 0,
+          "off": -1,
+          "land": -1,
+          "check": -1,
+          "stable": 0,
+          "flight": 0.0,
+          "gap": 0.0,
+          "apex": 0.0,
+          "force": 0.0
+        },
+        {
+          "bar": 4,
+          "x": 27.0,
+          "height": 0.32,
+          "cross": -1,
+          "hit": -1,
+          "passed": -1,
+          "clean": 0,
+          "jump": 0,
+          "off": -1,
+          "land": -1,
+          "check": -1,
+          "stable": 0,
+          "flight": 0.0,
+          "gap": 0.0,
+          "apex": 0.0,
+          "force": 0.0
+        },
+        {
+          "bar": 5,
+          "x": 34.0,
+          "height": 0.22,
+          "cross": -1,
+          "hit": -1,
+          "passed": -1,
+          "clean": 0,
+          "jump": 0,
+          "off": -1,
+          "land": -1,
+          "check": -1,
+          "stable": 0,
+          "flight": 0.0,
+          "gap": 0.0,
+          "apex": 0.0,
+          "force": 0.0
+        },
+        {
+          "bar": 6,
+          "x": 41.0,
+          "height": 0.12,
+          "cross": -1,
+          "hit": -1,
+          "passed": -1,
+          "clean": 0,
+          "jump": 0,
+          "off": -1,
+          "land": -1,
+          "check": -1,
+          "stable": 0,
+          "flight": 0.0,
+          "gap": 0.0,
+          "apex": 0.0,
+          "force": 0.0
+        },
+        {
+          "bar": 7,
+          "x": 48.0,
+          "height": 0.26,
+          "cross": -1,
+          "hit": -1,
+          "passed": -1,
+          "clean": 0,
+          "jump": 0,
+          "off": -1,
+          "land": -1,
+          "check": -1,
+          "stable": 0,
+          "flight": 0.0,
+          "gap": 0.0,
+          "apex": 0.0,
+          "force": 0.0
+        }
+      ]
+    },
+    "detail_pixels_per_metre": [
+      88,
+      109
+    ],
+    "equal_poses": 3233,
+    "bar_two_judge_label_ms": 5208,
+    "bar_two_solver_report_ms": 5210,
+    "closeup": [
+      4700,
+      6464,
+      4
+    ],
+    "sequence": [
+      [
+        0,
+        165,
+        "question",
+        0
+      ],
+      [
+        165,
+        1165,
+        "race",
+        0
+      ],
+      [
+        1165,
+        1285,
+        "stop",
+        0
+      ],
+      [
+        1285,
+        1450,
+        "question",
+        1
+      ],
+      [
+        1450,
+        1800,
+        "race",
+        1
+      ],
+      [
+        1800,
+        1920,
+        "stop",
+        1
+      ],
+      [
+        1920,
+        2085,
+        "question",
+        2
+      ],
+      [
+        2085,
+        2409,
+        "race",
+        2
+      ],
+      [
+        2409,
+        2529,
+        "stop",
+        2
+      ],
+      [
+        2529,
+        2970,
+        "double",
+        null
+      ],
+      [
+        2970,
+        3194,
+        "audit",
+        null
+      ]
+    ]
+  }
+}

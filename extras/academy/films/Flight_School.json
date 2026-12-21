@@ -1,0 +1,132 @@
+{
+  "name": "Flight_School",
+  "frames": 1215,
+  "fps": 50,
+  "sha256": "006c2b2018a9435dae9778982f349a710ebbbdfb2c8bd12fcdaf9fe618b614e7",
+  "beats": [
+    [
+      0,
+      "intro"
+    ],
+    [
+      145,
+      "go"
+    ],
+    [
+      755,
+      "end"
+    ],
+    [
+      890,
+      "intro"
+    ]
+  ],
+  "data": {
+    "tapes": [
+      {
+        "seed": 3102,
+        "slot": 16,
+        "sha": "e0f1b246e59481376beb0a3a1c7bc495d0804063022124282466ccb021a09e57",
+        "result": {
+          "key": 320103,
+          "skill": "up",
+          "success": 0,
+          "status": "miss",
+          "stop": 1500,
+          "finish": null,
+          "metres": 0.03825,
+          "fall": -1,
+          "hit": -1,
+          "rest": 1,
+          "jumps": 0,
+          "prefix": 0,
+          "peak": 0,
+          "apex": 0.0,
+          "off": -1,
+          "land": -1,
+          "supports": 0,
+          "leads": 0,
+          "late": 0,
+          "exposed": 0
+        },
+        "qpos": "7f9a3b210a6df88720283e74abe289f4917254e43e58271d84ef989c1ef4b2f8"
+      },
+      {
+        "seed": 3102,
+        "slot": 32,
+        "sha": "5dc01e63264841ca74858976040179b41912be28f6cb9a56e27c8c0a2a9aaffd",
+        "result": {
+          "key": 320103,
+          "skill": "up",
+          "success": 0,
+          "status": "fall",
+          "stop": 700,
+          "finish": null,
+          "metres": -0.89894,
+          "fall": 700,
+          "hit": -1,
+          "rest": 0,
+          "jumps": 1,
+          "prefix": 0,
+          "peak": 0.40342,
+          "apex": 1.61333,
+          "off": 161,
+          "land": 418,
+          "supports": 0,
+          "leads": 0,
+          "late": 0,
+          "exposed": 0
+        },
+        "qpos": "8a07109f74851c0b755e0259ab00d8460145e79dc5bd909676d9ba9bc3e35fd2"
+      },
+      {
+        "seed": 3102,
+        "slot": 48,
+        "sha": "a60cb91f7e80b5c2429bb93f0e91a7aef6d6a46bf076149103a7c52f576561d3",
+        "result": {
+          "key": 320103,
+          "skill": "up",
+          "success": 1,
+          "status": "pass",
+          "stop": 1500,
+          "finish": null,
+          "metres": 0.045,
+          "fall": -1,
+          "hit": -1,
+          "rest": 1,
+          "jumps": 1,
+          "prefix": 0,
+          "peak": 0.54713,
+          "apex": 1.77214,
+          "off": 145,
+          "land": 432,
+          "supports": 0,
+          "leads": 0,
+          "late": 0,
+          "exposed": 0
+        },
+        "qpos": "2f198faaf3577389a8725ac103af25bd8755774417df2cf7ab2af9757483c7cc"
+      }
+    ],
+    "rates": {
+      "3101": [
+        0,
+        12,
+        9,
+        18,
+        24,
+        24,
+        21
+      ],
+      "3102": [
+        0,
+        0,
+        0,
+        4,
+        5,
+        24,
+        24
+      ]
+    }
+  }
+}

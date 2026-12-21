@@ -1,0 +1,102 @@
+{
+  "manifest": [
+    "5825937232336dc36f89b92f9e2ce07e20385a8f833a7f9a77075f3afd503d4d",
+    "e5ee2770c3d2498ff4adbb33b701a52d787fde3a4fc6372d6b4f1f82ce8930e3"
+  ],
+  "torch": "2.11.0+cu130",
+  "key": 333001,
+  "examples": [
+    {
+      "lesson": "stand",
+      "unit": 4,
+      "decisions": 375
+    },
+    {
+      "lesson": "recover",
+      "unit": 12,
+      "decisions": 375
+    },
+    {
+      "lesson": "run",
+      "unit": 28,
+      "decisions": 632
+    },
+    {
+      "lesson": "up",
+      "unit": 36,
+      "decisions": 375
+    },
+    {
+      "lesson": "stride",
+      "unit": 52,
+      "decisions": 920
+    },
+    {
+      "lesson": "low",
+      "unit": 64,
+      "decisions": 766
+    },
+    {
+      "lesson": "race",
+      "unit": 128,
+      "decisions": 622
+    }
+  ],
+  "inputs": "5b989c7a05f1954bd70861d32cefddc616451c05d7ea879807ba8fb5cf87c1bf",
+  "observations": 2048,
+  "original": {
+    "max_abs": 4.76837158203125e-07,
+    "above_tolerance": 0
+  },
+  "cpu_group": {
+    "max_abs": 0.0,
+    "above_tolerance": 0,
+    "median_ms": 9395.1273,
+    "times_ms": [
+      7077.4252,
+      9370.6099,
+      9419.6448,
+      9782.3437,
+      9493.0218,
+      9159.587
+    ]
+  },
+  "actors": 3312,
+  "unique_means": 3020,
+  "scalars": 40697856,
+  "tolerance": 5e-05,
+  "cuda_requested": true,
+  "cuda": {
+    "model": "NVIDIA GeForce RTX 5090 Laptop GPU",
+    "rows": {
+      "1": {
+        "max_abs": 1.0728836059570312e-06,
+        "above_tolerance": 0,
+        "median_ms": 105.6243,
+        "times_ms": [
+          64.6015,
+          54.0151,
+          106.2001,
+          105.0485,
+          108.4456,
+          108.5179
+        ]
+      },
+      "2": {
+        "max_abs": 1.0728836059570312e-06,
+        "above_tolerance": 0,
+        "median_ms": 108.2707,
+        "times_ms": [
+          56.0912,
+          56.1244,
+          118.0573,
+          108.3426,
+          110.154,
+          108.1988
+        ]
+      }
+    },
+    "peak_bytes": 142260224,
+    "chunk": 8
+  }
+}

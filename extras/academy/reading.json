@@ -1,0 +1,32 @@
+{
+  "evidence": "2e63677052b1dbdd96e228df43c49ee59b4497151bd8fb9a6fe1f3e656a38655",
+  "cover": [
+    [
+      "6.5%",
+      "Direct practice had the highest observed pass rate",
+      "Direct earned 100 legal finishes in 1,536 starts. The staged Academy earned eight. No other schedule showed a clear advantage over Direct."
+    ],
+    [
+      "13 of 16",
+      "Balance was learned, then often lost",
+      "Every Academy student mastered the first balance test. Thirteen showed severe loss by graduation. Some fell. Others ran away from the mark."
+    ],
+    [
+      "+1.69 pp",
+      "Easier hurdles helped when learning the full race",
+      "In a separate restart test, Progressive exceeded a fresh actor’s average pass rate by 1.69 percentage points. Preparation cost 6.29 million decisions."
+    ]
+  ],
+  "primary": "No coach met the rule for improvement. Only Academy’s entire interval lies below zero. Its deficit was 5.99 percentage points and persisted in both sensitivity checks.",
+  "travel": "No graduate finished the seven-bar course legally in 5,376 attempts across all seven schedules.",
+  "dose": "At the same full-event dose, Academy still trailed Direct by 3.0 points. Progressive’s 1.6-point lead was uncertain.",
+  "swap": "At unit 36, practising vertical jumps raised vertical passes by 21.6 points and reduced flat running passes by 25.8 points relative to practising moving jumps. At graduation the two groups earned eight and seven legal finishes. The early trade-off did not establish a race advantage.",
+  "sustained": "Requiring two consecutive regular tests at 75% gives 12 Academy students with sustained balance mastery. Nine later lost it. For Refreshers the counts were nine and five.",
+  "retention": "Refreshers gained 1.9 points on the six-skill mean over Academy (95% interval −5.5 to +9.3). These scores measure behaviour. They cannot show whether the network erased a skill.",
+  "signal": "Red passes fell from 378 to 70 of 384. In 216 trials the runner stayed up but left the zone. At graduation only seven pairs passed both commands, all from one student.",
+  "newrace": "Progressive gained 1.69 percentage points of area over Fresh. Academy’s gain was 0.02 points. Both started ahead of Fresh on consecutive jumps, but only Progressive had a clear average lead on that measure.",
+  "relearn": "Academy beat Direct by 35.1 points of area [14.2, 56.0]. Yet Fresh reached 100% after 131,072 decisions and had the highest area. Academy showed an advantage over a race specialist. Several lessons differed, so the cause is uncertain.",
+  "rates": "Progressive led Direct by 6.5 points at the main rate in these four blocks. At the higher rate it trailed by 2.9 points. Four seeds cannot identify a best rate.",
+  "audit": "Two geometry checks agreed on 29,278,403 poses at 2 ms intervals. Of 296 legal races, one Run first clearance showed 0.191 mm overlap under joint interpolation. Original scores stand. No primary comparison changes.",
+  "clock": "All 16 blocks lost consecutive jumps on average, though 49 starts passed only with the slower cue. The experiment isolates the time input on the original course. It cannot explain every failure on a longer track."
+}

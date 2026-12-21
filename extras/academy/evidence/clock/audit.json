@@ -1,0 +1,17 @@
+{
+  "pairs": 2688,
+  "sources": {
+    "bell.py": "28499580fee862e34c19343c8286f827cd156c9f138af1ac4a836029d7a49ec0",
+    "clock_check.py": "db7716560c51175d0db0dea84ac83bfa55837c506996ac449883448fdc82fe22",
+    "environment.py": "f5aca84975c2a17cd387f94ee5c972fd67f945c6fc829324e2265a8b558fca15",
+    "exam.py": "800e404a5a54ed6301a36ff8478343ebd7b1da3b9f2b402e2bc3e4c96c7e6d11",
+    "CLOCK.md": "5ebb9cb109f87ba3c44751a7dd71dc6608d9fc65025df31398190d0f7f431de8",
+    "athletes/manifest.json": "5825937232336dc36f89b92f9e2ce07e20385a8f833a7f9a77075f3afd503d4d",
+    "graduates/manifest.json": "f15a3beec4b3ba65cd882a0452befd2456b5eacb57658d4d5d28b56a86957d65"
+  },
+  "hashes": {
+    "blocks.csv": "0f394db5a1103aef33be514a31a0c4b66879ea5d3f815103b531e7c4700a8a58",
+    "effects.csv": "d978f89b7a2d01726aebecb1fda2b569691ee781daa21d83abbdf6559e79ddf9",
+    "starts.csv": "458ca2bed2a3efbbc12e526f7c4314c25c393a98372c4f6795bc837f270f5262"
+  }
+}

@@ -1,0 +1,7 @@
+# Horizon diagnostic • before selecting the common rate
+
+The small exploratory retest of seed 3201 on keys 321100–321111 after 128 slots found only 1/84 legal finishes at 0.00022 and 4/84 at 0.00034 across all seven timetables. Several controllers reached the first hurdle on every start. At the lower rate the running-first student made twelve legal first jumps but only four legal second jumps and no third jumps. Six of the seven lower-rate finalists scored zero on standing. We only call this forgetting when earlier acquisition is documented. We need a check on target-practice duration before committing to a large study.
+
+Run Direct for 256 slots on seed 3201 at both rates with twice the previous plateau and taper lengths. Its first 64 slots must reproduce the corresponding screen exactly. Evaluate at the end on 24 further pilot starts (321204–321227). Use these two runs for feasibility only. The initial seven-schedule screen still chooses the one common rate. There is no schedule, seed, reward or rate selection on new comparison starts.
+
+The question is whether PPO can learn repeated clearance on this course. Any legal finish shows physical feasibility, but high variance between rates or rare finishes calls for longer final practice. Report contact, fall and prefix scores even if the full race remains difficult. A decision-count increase retains the task, all scoring rules, optimizer and equal budgets across the final schedules.
