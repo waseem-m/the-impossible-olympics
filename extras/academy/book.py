@@ -27,17 +27,25 @@ def chart_data(review):
         assert np.array_equal(qual[:,:len(PROBE)].sum(axis=1),heat[:,-1,-1])
         stops = review.tests(a,128,"race","stop")
         counts = qual.sum(axis=1).astype(int)
-        ends = review.tests(a,128,"race","prefix").sum(axis=1).astype(int)
-        assert np.all(ends>=counts*3)
-        duration = [round(float(row[mask==1].mean()*.002),3) if mask.any() else None
-                    for row,mask in zip(stops,qual)]
+        prefix = review.tests(a,128,"race","prefix")
+        # Store the time only for a legal finish. A zero sentinel marks ineligible
+        # runs, including falls and late arrivals. Keep every paired key in place.
+        assert np.all((stops > 0) & (stops <= 6000))
+        assert np.all((0 <= prefix) & (prefix <= 3))
+        assert np.all(prefix[qual == 1] == 3)
+        finish = np.where(qual == 1,stops,0).astype(int)
+        cleared = np.stack([(prefix >= j).sum(axis=1) for j in (1,2,3)],axis=1)
+        ends = prefix.sum(axis=1).astype(int)
+        assert np.array_equal(cleared.sum(axis=1),ends)
+        assert np.array_equal(np.count_nonzero(finish,axis=1),counts)
         lessons = {}
         for t,u in EARLY.get(a,{}).items():
             lesson = review.tests(a,u,t)
             assert lesson.shape==(n,len(PROBE))
             lessons[t] = dict(unit=u,then=lesson.sum(axis=1).astype(int).tolist())
         output[a] = dict(heat=heat.tolist(),qual=counts.tolist(),prefix=ends.tolist(),
-            seconds=duration,lessons=lessons,order=[plan(a,s) for s in review.seeds])
+            finish=finish.tolist(),cleared=cleared.tolist(),lessons=lessons,
+            order=[plan(a,s) for s in review.seeds])
     effects = review.primary()
     return dict(seeds=review.seeds,arms=output,names=NAMES,curve=CURVE,skills=EXAMS,
                 opportunities=len(PASSKEYS),panel=len(PROBE),slots=review.slots,effects=effects)

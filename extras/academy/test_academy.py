@@ -1,10 +1,10 @@
 import unittest
-from pathlib import Path
 import numpy as np
 import mujoco as mj
 
 from academy.environment import Lesson, layout, LESSONS, X, OUT, DT
-from academy.exam import centres, geometry, vertical, final_rest, adjudicate, trial, RADII
+from academy.exam import geometry, vertical, final_rest, trial, RADII
+from academy.projection import Students
 from academy.train import Practice, SPAN
 from measure import sample_bars, judge
 
@@ -22,7 +22,7 @@ class Body(unittest.TestCase):
         np.testing.assert_allclose(gap,real,atol=2e-14)
         np.testing.assert_array_equal(floor,feet.any(axis=1))
         d = e.view
-        for x,a,last in zip(q,axes,edge):
+        for x,a,last in zip(q,axes,edge,strict=True):
             d.qpos[:] = x
             mj.mj_fwdPosition(e.model,d)
             for k,i in enumerate(e.ids):
@@ -126,17 +126,34 @@ class Body(unittest.TestCase):
         self.assertTrue(end)
         self.assertFalse(cut)
 
-    @unittest.skipUnless((OUT/"solo/race-3101/8.pt").exists(),"local pilot")
     def test_policy_handoff(self):
-        for key in range(320000,320006):
-            path = OUT/"solo/race-3101/8.pt"
-            r,b,e = trial(path,"race",key)
-            q = e.trace[:r["stop"]+1]
-            other = judge(e,q,*sample_bars(e,q))
-            self.assertEqual([x["jump"] for x in b],[x["jump"] for x in other])
-            a = Lesson()
-            from actors import actor
-            obs = a.begin("race",key)
-            while not a.stop:
-                obs = a.step(actor(path)(obs))[0]
-                np.testing.assert_array_equal(a.data.qpos,e.trace[a.stop or a.t*4])
+        from actors import actor
+
+        # Exercise the same handoff in a clean checkout without a training archive.
+        students = self.enterContext(Students())
+        graduate, _ = students.source("academy", 128)
+        cases = [(graduate, range(330000, 330006))]
+        pilot = OUT / "solo/race-3101/8.pt"
+        if pilot.exists():
+            cases.append((pilot, range(320000, 320006)))
+        for path, keys in cases:
+            policy = actor(path)
+            for key in keys:
+                with self.subTest(checkpoint=path.name, key=key):
+                    r, bars, e = trial(path, "race", key)
+                    # The trainer checks falls at an 8 ms action boundary. The exam
+                    # cuts that same integration at the first invalid 2 ms pose.
+                    raw = e.trace[:e.stop + 1]
+                    invalid = np.flatnonzero(
+                        (raw[:, 1] <= 0.8) | (raw[:, 1] >= 2) | (np.abs(raw[:, 2]) >= 1)
+                    )
+                    self.assertEqual(r["stop"], invalid[0] if invalid.size else e.stop)
+                    poses = raw[:r["stop"] + 1]
+                    other = judge(e, poses, *sample_bars(e, poses))
+                    self.assertEqual([x["jump"] for x in bars], [x["jump"] for x in other])
+                    lane = Lesson()
+                    obs = lane.begin("race", key)
+                    while not lane.stop:
+                        obs = lane.step(policy(obs))[0]
+                        np.testing.assert_array_equal(lane.data.qpos, raw[lane.stop or lane.t * 4])
+                    self.assertEqual(lane.stop, e.stop)

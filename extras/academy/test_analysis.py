@@ -85,6 +85,8 @@ class Analyses(unittest.TestCase):
             self.assertGreater(len(result.contrasts(histories)),50)
             data = chart_data(result)
             self.assertEqual(data["arms"]["ramp"]["qual"],[30,30])
+            self.assertEqual(data["arms"]["ramp"]["cleared"],[[30,30,30]]*2)
+            self.assertEqual(data["arms"]["direct"]["finish"][1],[3333]*6+[0]*90)
             self.assertEqual(data["arms"]["ramp"]["heat"][0][-1][-1],24)
             self.assertEqual(data["arms"]["academy"]["lessons"]["stand"]["unit"],4)
             self.assertEqual(data["arms"]["revisit"]["lessons"]["stand"]["unit"],3)

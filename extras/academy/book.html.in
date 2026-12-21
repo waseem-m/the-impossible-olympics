@@ -53,6 +53,15 @@ details{margin-top:12px;border-top:1px solid var(--line);padding-top:14px}summar
 .trace input{display:block;margin:5px 0 2px}
 .traincontrols{display:flex;flex-wrap:wrap;gap:10px;margin-top:17px}
 .traincontrols select{font-size:15px;padding:6px}
+#finish{scroll-margin-top:12px}
+.jump{color:var(--sun);font-weight:850}
+#cursor{margin-left:calc(7.5% - 8px);width:calc(90% + 16px)}
+#ruling{border-left:3px solid var(--sun);padding:9px 14px;background:#081b33;margin-top:15px}
+#steps{margin-top:15px}
+#steps th:not(:first-child){min-width:91px}
+#steps tr:first-child{color:var(--a)}#steps tr:last-child{color:var(--b)}
+#steps td{font-weight:800}
+#gap{font-size:15px;margin-top:8px}
 .trace small{font-size:11px}#diagnosis{color:var(--light);font-size:15px;margin-top:12px}
 @media(max-width:900px){.trace{grid-template-columns:minmax(0,1fr)}.trace aside{padding:12px}}
 footer{font-size:13px;padding:0 2px 18px;overflow-wrap:anywhere}
@@ -67,9 +76,9 @@ footer{font-size:13px;padding:0 2px 18px;overflow-wrap:anywhere}
 <div class="bar"><h2>Who can finish the race?</h2><span class="label">24 m &nbsp; · &nbsp; 3 solid bars &nbsp; · &nbsp; 12 seconds</span></div>
 <p id="blurb"></p>
 <div class="tablewrap"><table><thead><tr><th>Practice</th><th>Legal</th><th class="percent">Pass rate &nbsp; / &nbsp; 0 → 100%</th><th></th><th>Valid prefix</th><th>Seeds with a finish</th></tr></thead><tbody id="standings"></tbody></table></div>
-<p class="caption">The prefix counts valid hurdles before the first missed jump, out of three. A single collision rules out a legal finish. Every start counts, even when the athlete falls on the first step.</p>
+<p class="caption">The prefix counts valid hurdles before the first missed jump, out of three. A single collision rules out a legal finish. Every start counts, even when the athlete falls on the first step. <a href="#finish" class="jump">Race two coaches ↓</a></p>
 <details><summary>Does a different schedule beat Direct?</summary>
-<p class="summary">Four planned comparisons across all training seeds. The first two intervals adjust for four comparisons. Positive values favour the named schedule. Each pairing uses the same initialization and the same 96 starts. The last column adjusts paired sign tests for multiple comparisons.</p>
+<p class="summary">Four planned comparisons across all training seeds. The first two intervals adjust for four comparisons. Positive values favour the named schedule. Each pairing uses the same initialization and the same 96 starts. The last column shows Holm-adjusted probabilities from paired sign-flip tests.</p>
 <div class="tablewrap"><table id="table2"><thead><tr><th>Against Direct</th><th>Change, pp</th><th>98.75% paired interval</th><th>Crossed bootstrap</th><th>Seeds ahead / behind</th><th>Holm p</th></tr></thead><tbody id="intervals"></tbody></table></div>
 <p class="caption">pp = percentage points. A large range can include practically important gains and losses. The intervals reflect variability across training seeds, with matched reset variation added in the bootstrap. They condition on the pilot selection. See the study protocol for the exact tests.</p></details>
 </section>
@@ -110,6 +119,26 @@ footer{font-size:13px;padding:0 2px 18px;overflow-wrap:anywhere}
 <label style="color:var(--b)">Dashed<select id="train-right"></select></label>
 <label>Show<select id="train-cohort"></select></label></div>
 <p class="caption">Move the slider to inspect a training period. Coach and student selections apply throughout this page. These are training diagnostics. Random actions can produce similar movements, and a large spread alone cannot tell us whether the athlete discovers useful states. Exams always use the clipped mean.</p>
+</section>
+<section id="finish">
+<div class="over">05 &nbsp; / &nbsp; Matched races</div>
+<div class="bar"><h2>Who would win head to head?</h2><button id="eight">Jump to 8 s</button></div>
+<p>Pair the recorded graduation runs by training seed and starting pose. The earlier legal arrival wins. A collision disqualifies the runner, even if it reaches the line first.</p>
+<div class="traincontrols">
+<label style="color:var(--a)">Solid<select id="race-left"></select></label>
+<label style="color:var(--b)">Dashed<select id="race-right"></select></label>
+<label>Show<select id="race-cohort"></select></label></div>
+<div class="trace">
+<div class="scroll"><div style="min-width:490px"><svg id="arrivals" viewBox="0 0 800 224" role="img" aria-label="Share of all starts with a legal finish by time"></svg>
+<input id="cursor" type="range" min="0" max="6000" step="1" value="4000" aria-label="Inspect legal finishes by time"></div></div>
+<aside aria-live="polite"><small id="denom"></small><h3 id="asof"></h3>
+<div class="bar" style="color:var(--a)"><b id="tag-first"></b><output class="big" id="by-first"></output></div>
+<div class="bar" style="color:var(--b)"><b id="tag-second"></b><output class="big" id="by-second"></output></div>
+<p class="caption">Drag to count legal finishes by that instant. Every race keeps its original 12 s limit.</p></aside></div>
+<div class="tablewrap"><table id="steps"><thead><tr><th>At the bell</th><th>Bar 1</th><th>Bars 1–2</th><th>Bars 1–3</th><th>Legal finish</th><th>Wins</th></tr></thead>
+<tbody id="finishing"></tbody></table></div>
+<div id="ruling"><strong id="medals"></strong><p id="gap"></p></div>
+<p class="caption">Each bar column counts starts with all jumps valid up to that point. An equal legal time shares first place and counts as a tie. The time gap uses only pairs where both passed. Matchups are descriptive and reuse the same starts.</p>
 </section>
 <footer><strong>The Impossible Olympics</strong> &nbsp; · &nbsp; Independent development starts only &nbsp; · &nbsp; Zero policy updates during testing<br><span id="hash"></span><br><span id="training-hash"></span></footer></main>
 <script>
@@ -240,23 +269,83 @@ function practice(){
  el("overline").textContent=idx.length===1?"Student "+DATA.seeds[idx[0]]:"Mean of "+idx.length+" students";
  el("window").textContent=first?"Units "+(unit-7)+" to "+unit:unit?"End of unit "+unit:"Before training";
 }
+function raceStats(a,b){
+ const wins=[0,0];let ties=0,out=0,both=0,gap=0;
+ for(let k=0;k<a.length;k++){
+  const x=a[k],y=b[k];
+  if(x&&y){both++;gap+=x-y}
+  if(!x&&!y)out++;
+  else if(x===y)ties++;
+  else if(!y||(x&&x<y))wins[0]++;
+  else wins[1]++;
+ }
+ return {wins,ties,out,both,mean:both?gap/(500*both):null}
+}
+function finishView(){
+ const idx=picked(),total=idx.length*DATA.opportunities;
+ const names=ids.map(id=>DATA.names[el(id).value]);
+ const times=ids.map(id=>idx.flatMap(i=>one(id).finish[i]));
+ const result=raceStats(...times);
+ const clean=times.map(t=>t.filter(Boolean).sort((a,b)=>a-b));
+ el("finishing").innerHTML=ids.map((id,j)=>{
+  const arm=one(id),count=[0,1,2].map(k=>sum(idx.map(i=>arm.cleared[i][k])));
+  const cells=[...count,clean[j].length,result.wins[j]];
+  return '<tr><td>'+names[j]+'</td>'+cells.map(c=>'<td>'+num(c)+'</td>').join("")+'</tr>'
+ }).join("");
+ el("medals").textContent=num(result.ties)+" tied   ·   "+num(result.out)+" without a winner   ·   "+num(result.both)+" with two legal finishes";
+ const dt=result.mean;
+ el("gap").textContent=dt===null?"No pair qualified together. A time comparison would be misleading.":
+   dt===0?"Mean times were equal in the mutually legal races.":
+   names[dt<0?0:1]+" was "+(Math.abs(dt)<.001?"less than 1 ms":Math.abs(dt).toFixed(3)+" s")+" faster on average when both finished legally.";
+ el("denom").textContent="Legal finishes   /   "+num(total)+" starts";
+ // Draw a right-continuous step at every recorded 2 ms finish, including simultaneous arrivals.
+ const top=Math.max(.04,Math.ceil(Math.max(...clean.map(t=>t.length))/total*25)/25);
+ const x=t=>60+t*720/6000,y=n=>189-170*n/(total*top);
+ let plot="";
+ for(let j=0;j<=4;j++){
+  const h=189-170*j/4;
+  plot+='<path d="M60 '+h+' H780" stroke="#335075"/><text text-anchor="end" x="53" y="'+(h+5)+'">'+pc(top*j/4,0)+'</text>';
+  plot+='<text text-anchor="middle" x="'+x(j*1500)+'" y="213">'+(3*j)+' s</text>';
+ }
+ const colour=["#41ddf7","#ff935b"];
+ for(const [i,series] of clean.entries()){
+  let line="M60 189";
+  for(let j=0;j<series.length;j++)line+=" H"+x(series[j])+" V"+y(j+1);
+  plot+='<path d="'+line+' H780" fill="none" stroke="'+colour[i]+'" stroke-width="3.5"'+(i?' stroke-dasharray="7 5"':"")+'/>';
+  el(i?"tag-second":"tag-first").textContent=(i?"┄  ":"━  ")+names[i]
+ }
+ const cursor=el("cursor");
+ cursor.oninput=()=>{
+  const t=+cursor.value,X=x(t),stamp=(t/500).toFixed(3)+" s";
+  el("asof").textContent="By "+stamp;
+  let markers='<path d="M'+X+' 14 V189" stroke="#ffd34e" stroke-width="2"/>';
+  for(const [i,series] of clean.entries()){
+   const n=series.filter(end=>end<=t).length;
+   el(i?"by-second":"by-first").textContent=num(n);
+   markers+='<circle cx="'+X+'" cy="'+y(n)+'" r="'+(i?5:8)+'" fill="'+colour[i]+'" stroke="#081b33" stroke-width="1.5"/>';
+  }
+  el("arrivals").innerHTML=plot+markers
+ };
+ cursor.oninput();
+}
 function refresh(){
  stop();
- for(const id of [...ids,"cohort"])el("train-"+id).value=el(id).value;
- graduation();lessonView();memory();practice()
+ for(const prefix of ["train-","race-"])for(const id of [...ids,"cohort"])el(prefix+id).value=el(id).value;
+ graduation();lessonView();memory();practice();finishView()
 }
 function compare(a,b,t){
  el("left").value=a;el("right").value=b;el("task").value=t;el("step").value=16;refresh()
 }
-function reset(){el("cohort").value="all";el("measure").value="spread";el("period").value=16;compare("academy","revisit","stand")}
-for(const prefix of ["","train-"]){
+function reset(){el("cohort").value="all";el("measure").value="spread";el("period").value=16;el("cursor").value=4000;compare("academy","revisit","stand")}
+for(const prefix of ["","train-","race-"]){
  fill(prefix+"cohort",{all:"All training seeds"});
  for(let s of DATA.seeds)el(prefix+"cohort").add(new Option("Student "+s,String(s)));
  for(const id of ids)fill(prefix+id,DATA.names);
+ if(prefix)for(const id of [...ids,"cohort"])el(prefix+id).onchange=()=>{
+  el(id).value=el(prefix+id).value;refresh()
+ };
 }
-for(const id of [...ids,"cohort"])el("train-"+id).onchange=()=>{
- el(id).value=el("train-"+id).value;refresh()
-};
+el("eight").onclick=()=>{el("cursor").value=4000;el("cursor").oninput()};
 fill("task",Object.fromEntries(DATA.skills.map(t=>[t,lesson[t][0]])));
 el("restore").onclick=reset;
 el("measure").onchange=practice;

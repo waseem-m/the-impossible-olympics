@@ -114,6 +114,45 @@ def effects(final, rows):
         confirm_numbers(row, {"holm": floor})
 
 
+def match_record(left, right):
+    """Count finishes a start at a time, independently of the vectorized analysis."""
+    wins = losses = ties = no_winner = 0
+    gaps = []
+    for a, b in zip(left, right, strict=True):
+        assert a["key"] == b["key"]
+        if a["success"] and b["success"]:
+            gap = int(a["stop"]) - int(b["stop"])
+            gaps.append(gap)
+            wins += int(gap < 0)
+            losses += int(gap > 0)
+            ties += int(gap == 0)
+        elif a["success"]:
+            wins += 1
+        elif b["success"]:
+            losses += 1
+        else:
+            no_winner += 1
+    return dict(
+        win=wins,
+        loss=losses,
+        tie=ties,
+        both_out=no_winner,
+        both_valid=len(gaps),
+        net=(wins - losses) / len(left),
+        time_delta_s=mean(gaps) / 500 if gaps else "",
+    )
+
+
+def pairings(root, rows):
+    remaining = {(s, a, b) for s, a, b in product(SEEDS, ARMS, ARMS) if a != b}
+    for r in rows:
+        s, a, b = int(r["seed"]), r["arm"], r["opponent"]
+        remaining.remove((s, a, b))
+        expected = match_record(root.blocks[s, a, 128, "race"], root.blocks[s, b, 128, "race"])
+        confirm_numbers(r, expected)
+    assert not remaining
+
+
 def check_ledger(path, seeds):
     rows = read_csv(path)
     lookup = {(r["arm"], int(r["seed"])): r for r in rows}
@@ -167,11 +206,13 @@ def commands(folder, proofs):
     for filename, d in meta["hashes"].items():
         assert d == sha(folder / filename)
     checks = read_csv(folder / "receipts.csv")
-    assert len(checks) == len(set(product(ARMS, SEEDS, signals.DAYS)))
+    remaining = set(product(ARMS, SEEDS, signals.DAYS))
     for r in checks:
         slot = r["arm"], int(r["seed"]), int(r["unit"])
+        remaining.remove(slot)
         if slot in proofs:
             assert r["checkpoint"] == proofs[slot]
+    assert not remaining
     starts = read_csv(folder / "starts.csv")
     assert len(starts) == meta["comparisons"] == len(SEEDS) * len(ARMS) * 4 * 24
     for r in starts:
@@ -181,6 +222,9 @@ def commands(folder, proofs):
             r[k] = float(r[k])
         assert int(r["red"]) == int(r["why"] == "pass")
         assert int(r["green"]) <= 1 - int(r["green_fall"])
+        assert r["left"] == int(r["why"] == "Left zone")
+        if abs(float(r["green_x"]) - 6) > 0.00001:
+            assert r["green"] == int(not r["green_fall"] and float(r["green_x"]) >= 6)
         assert abs(r["movement"] - (float(r["green_x"]) - float(r["red_x"]))) < 0.000011
         assert 0 <= r["change"] <= 2.0
     table, summary = signals.summary(starts, SEEDS, signals.DAYS, ARMS, signals.KEYS)
@@ -238,10 +282,20 @@ def sensitivity(folder, root, main):
     return len(other) * PER_FIT
 
 
+def agreement(record):
+    """Even a compensating pair of errors must fail the independent geometry check."""
+    for label in ("jumps", "passes"):
+        assert int(record["native_" + label]) == int(record[label])
+    for category in ("terminal", "pass", "jump", "hit", "timing"):
+        assert int(record[category + "_differences"]) == 0
+    assert len(record["trace"]) == 64 and len(bytes.fromhex(record["trace"])) == 32
+
+
 def native(folder, root, main):
     audits = read_csv(folder / "graduation.csv")
     assert len(audits) == len(main) == len(set((r["arm"], r["seed"]) for r in audits))
     for record in audits:
+        agreement(record)
         a, s = record["arm"], int(record["seed"])
         assert record["checkpoint"] == main[a, s]["final"]
         b = root.blocks[s, a, 128, "race"]
@@ -266,6 +320,7 @@ def check(data):
     assert root.slots == 384 and root.seeds == list(SEEDS)
     results = primary(root.data, root)
     effects(results, read_csv(data / "summary/primary.csv"))
+    pairings(root, read_csv(data / "summary/head_to_head.csv"))
     with TemporaryDirectory() as tmp:
         dest = Path(tmp)
         root.write(dest)
