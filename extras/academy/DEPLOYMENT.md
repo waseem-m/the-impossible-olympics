@@ -85,3 +85,23 @@ When the two features are in one checkout, a library under `extras/academy/athle
 For separate checkouts run the cross-check from the live branch's `extras/` using absolute paths to the other branch's `academy/bridge.py` and library. Run `./run /path/to/academy/bridge.py /path/to/library --deployed-only`. Omit the last flag to compare against the full source checkpoints. The script checks the 64-dimensional forward observation at actual simulator states, at either side of the range cutoff and near bin edges. It also checks motor commands against the original actor where available and repeats a mixed-physics hurdle exhibition from reset. Its synthetic sensor cases never contribute to a race.
 
 The Arena always issues the forward command to an Academy entrant. Locomotion, contact and the short-horizon command tests in the Academy report are scored by the original [examiner](exam.py). The Arena's own competition rules apply to live races. The class can ask a new question, for example whether the same graduate copes with an unexpected ice patch, without changing the primary result.
+
+## Classroom checks across cohorts
+
+[Shared library](evidence/rehearse-public.json) · [Complete local library](evidence/rehearse-full.json) · [Live policy checks](evidence/all-bridge.json) · [Clock measurements](evidence/arena-light.jsonl)
+
+The [rehearsal](rehearse.py) uses the real Q menu and keyboard controls. It checks that missing ages stay disabled, runs MuJoCo, repeats the entire race from its receipt, and checks the graduate lane across the two hurdle fields for each training seed. All 33 available races with the compact graduates matched the same movements and outcomes in the larger library. The complete library adds 15 early-age races. Archive identifiers differ when files are repacked. We checked motion digests directly.
+
+| Installation | Selectable entries including other sports | Academy challenges |
+|---|---:|---:|
+| Classroom | 168 | 3 |
+| Classroom and graduates | 378 | 33 |
+| Classroom and all other local ages | 3,417 | 48 |
+
+The last version offers 3,312 Academy entries. Several students legitimately share early weights. The additional 3,249 entries matched the original controllers on a live observation each and on 32,490 sensor boundary checks. The attached diagnostic loaded those entries with the base 105 in isolation. The full player also loads the 63 classroom entries.
+
+Both hurdle fields gave no legal winner on the single shared start for all 16 training seeds. Every lane fell. The same Academy graduate has the same pose history in both fields for each seed. Do not count those duplicates as extra evidence. Use **Q → 5** to illustrate training on a flat track. Use **Q → 6** to ask where the transfer breaks down. The [clock check](CLOCK.md) addresses one possible difference between the short exam and this longer exhibition.
+
+The in-memory SDL test without competing training jobs displayed 3,600 of 3,600 ticks across Earth, hurdles, pool and a mixed heat. Each of the first three ran for 20 simulated seconds. The mixed heat stopped at 12 seconds after all lanes fell. The largest difference between simulation and wall time was 0.019 s or less. These figures exclude menu loading. A physical projector, desktop compositor and input handling can introduce additional delays. See [live checks under training load](https://github.com/waseem-m/the-impossible-olympics/blob/2b7a4c72bb99de0d8845d448b88c4ac64654946e/extras/arena_runtime/CHECKS.md).
+
+From a combined checkout, run `./live/run -m academy.rehearse ../academy/evidence/rehearse-public.json --verify` from `extras/`. For all saved ages export the optional library first, then supply `--extra` with its absolute path and verify the corresponding full receipt table. For separate checkouts, run the live branch's `./live/run` with this branch's absolute path to `rehearse.py`.
