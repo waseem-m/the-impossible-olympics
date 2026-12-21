@@ -33,12 +33,12 @@ def phase(i):
 
 
 class JumpExam:
-    def __init__(self):
+    def __init__(self, root=OUT):
         self.cases = []
         self.proof = []
-        rows = read(OUT/"popquiz.csv")
+        rows = read(root/"popquiz.csv")
         for slot in AGES:
-            f = OUT/"solo"/f"up-{SEED}"/f"{slot}.pt"
+            f = root/"solo"/f"up-{SEED}"/f"{slot}.pt"
             r,_,e = trial(f,"up",KEY)
             q = e.trace[:r["stop"]+1].copy()
             pose = np.stack([snapshot(e.model,e.view,e.ids,z,e.x0) for z in q])
