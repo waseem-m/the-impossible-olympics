@@ -1,0 +1,794 @@
+[
+  {
+    "parent": 3301,
+    "source": "academy",
+    "proof": {
+      "arm": "academy",
+      "seed": 3301,
+      "unit": 128,
+      "decisions": 12582912,
+      "source_sha256": "b067fc269d2adc8c787b3f014dc8da04b8c85356b6c93e330b4e0914bdf0b78b",
+      "mean_sha256": "1576caa41780a959bbe9f26bef3ddfae88b0e862c517e90e65e139d6bad282e0"
+    },
+    "recipe": {
+      "clear": false,
+      "settle": false,
+      "noise": 0.1,
+      "gamma": 0.993,
+      "lam": 0.965,
+      "rate": 6e-05
+    },
+    "marks": [
+      0,
+      16,
+      32
+    ],
+    "settings": {
+      "n_steps": 128,
+      "batch_size": 256,
+      "n_epochs": 7,
+      "learning_rate": 6e-05,
+      "gamma": 0.993,
+      "gae_lambda": 0.965,
+      "clip_range": 0.2,
+      "ent_coef": 0.0,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "normalize_advantage": false,
+      "seed": 623301,
+      "device": "cpu",
+      "use_sde": false
+    },
+    "arm": "practice",
+    "critic": "70b1d7673034cac37ca4098cebfc7d89f12ae0cdc7acce12b778fa24b4d6d89d",
+    "stream": "ffda473b3374e0e656757e197e8fa4d39e3d71c54785357580aadb1ab6672c4b",
+    "torch": "2.11.0+cu130",
+    "sb3": "2.9.2",
+    "mujoco": "3.12.0",
+    "numpy": "2.3.1",
+    "code": "166f492a47fc65ec987678a44abbab68a75020093a8a23eb65cc360eee02bef5",
+    "xml": "ac13373c7ac9003a5311c4704b314ed11149b3dd7600bbc02770487300f9ad2d",
+    "originals": {
+      "train.py": "c98129ed5ab29240e7abee23bb492d8c6fb86c87c34e1b909739cfe9d8c99201",
+      "environment.py": "f5aca84975c2a17cd387f94ee5c972fd67f945c6fc829324e2265a8b558fca15",
+      "exam.py": "800e404a5a54ed6301a36ff8478343ebd7b1da3b9f2b402e2bc3e4c96c7e6d11"
+    },
+    "decisions": 1048576,
+    "updates": 512,
+    "cpu": 533.007,
+    "seconds": 540.414,
+    "setup": "f8d70cbbf51194496dbb33086aba857e3dd7137188b4c999a37d2f2875935b82",
+    "progress": "9e311e0d4405f3281c7c644b699f44b6be15f5b04060c13a0c33174e6daf94aa",
+    "weights": {
+      "0": "fd4fb47bb79d287eefe40120e425e49477a814204fa10c5581ebe8641d65796e",
+      "16": "41b81aebb27647cbbf659f305b9aa8edef31b9e750e123b4a8a9162f958c6526",
+      "32": "7abb187c79ce7d7605f51b9d1eed9f6aae058f7db4cca01189f28e64fad2a767"
+    }
+  },
+  {
+    "parent": 3301,
+    "source": "academy",
+    "proof": {
+      "arm": "academy",
+      "seed": 3301,
+      "unit": 128,
+      "decisions": 12582912,
+      "source_sha256": "b067fc269d2adc8c787b3f014dc8da04b8c85356b6c93e330b4e0914bdf0b78b",
+      "mean_sha256": "1576caa41780a959bbe9f26bef3ddfae88b0e862c517e90e65e139d6bad282e0"
+    },
+    "recipe": {
+      "clear": true,
+      "settle": false,
+      "noise": 0.1,
+      "gamma": 0.993,
+      "lam": 0.965,
+      "rate": 6e-05
+    },
+    "marks": [
+      0,
+      16,
+      32
+    ],
+    "settings": {
+      "n_steps": 128,
+      "batch_size": 256,
+      "n_epochs": 7,
+      "learning_rate": 6e-05,
+      "gamma": 0.993,
+      "gae_lambda": 0.965,
+      "clip_range": 0.2,
+      "ent_coef": 0.0,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "normalize_advantage": false,
+      "seed": 623301,
+      "device": "cpu",
+      "use_sde": false
+    },
+    "arm": "clear",
+    "critic": "70b1d7673034cac37ca4098cebfc7d89f12ae0cdc7acce12b778fa24b4d6d89d",
+    "stream": "ffda473b3374e0e656757e197e8fa4d39e3d71c54785357580aadb1ab6672c4b",
+    "torch": "2.11.0+cu130",
+    "sb3": "2.9.2",
+    "mujoco": "3.12.0",
+    "numpy": "2.3.1",
+    "code": "166f492a47fc65ec987678a44abbab68a75020093a8a23eb65cc360eee02bef5",
+    "xml": "ac13373c7ac9003a5311c4704b314ed11149b3dd7600bbc02770487300f9ad2d",
+    "originals": {
+      "train.py": "c98129ed5ab29240e7abee23bb492d8c6fb86c87c34e1b909739cfe9d8c99201",
+      "environment.py": "f5aca84975c2a17cd387f94ee5c972fd67f945c6fc829324e2265a8b558fca15",
+      "exam.py": "800e404a5a54ed6301a36ff8478343ebd7b1da3b9f2b402e2bc3e4c96c7e6d11"
+    },
+    "decisions": 1048576,
+    "updates": 512,
+    "cpu": 551.935,
+    "seconds": 560.751,
+    "setup": "c506f783947d0b5ee7f5867587ba95f98b411e04aa0f4adafb03536f6f0e7e19",
+    "progress": "a8e384ae870bedb36d7f86f659f045ad9d3f04b52d3db3373a82e0ff7d72abc2",
+    "weights": {
+      "0": "fd4fb47bb79d287eefe40120e425e49477a814204fa10c5581ebe8641d65796e",
+      "16": "b80319caf5f62561e29d4975018530b1eb779221c8fe8391dc3bb30b51119f03",
+      "32": "08219220ef8e361b2e16a77be68a26eb6ea21ecd374adf07030a84178794006f"
+    }
+  },
+  {
+    "parent": 3301,
+    "source": "academy",
+    "proof": {
+      "arm": "academy",
+      "seed": 3301,
+      "unit": 128,
+      "decisions": 12582912,
+      "source_sha256": "b067fc269d2adc8c787b3f014dc8da04b8c85356b6c93e330b4e0914bdf0b78b",
+      "mean_sha256": "1576caa41780a959bbe9f26bef3ddfae88b0e862c517e90e65e139d6bad282e0"
+    },
+    "recipe": {
+      "clear": false,
+      "settle": true,
+      "noise": 0.1,
+      "gamma": 0.993,
+      "lam": 0.965,
+      "rate": 6e-05
+    },
+    "marks": [
+      0,
+      16,
+      32
+    ],
+    "settings": {
+      "n_steps": 128,
+      "batch_size": 256,
+      "n_epochs": 7,
+      "learning_rate": 6e-05,
+      "gamma": 0.993,
+      "gae_lambda": 0.965,
+      "clip_range": 0.2,
+      "ent_coef": 0.0,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "normalize_advantage": false,
+      "seed": 623301,
+      "device": "cpu",
+      "use_sde": false
+    },
+    "arm": "settle",
+    "critic": "70b1d7673034cac37ca4098cebfc7d89f12ae0cdc7acce12b778fa24b4d6d89d",
+    "stream": "ffda473b3374e0e656757e197e8fa4d39e3d71c54785357580aadb1ab6672c4b",
+    "torch": "2.11.0+cu130",
+    "sb3": "2.9.2",
+    "mujoco": "3.12.0",
+    "numpy": "2.3.1",
+    "code": "166f492a47fc65ec987678a44abbab68a75020093a8a23eb65cc360eee02bef5",
+    "xml": "ac13373c7ac9003a5311c4704b314ed11149b3dd7600bbc02770487300f9ad2d",
+    "originals": {
+      "train.py": "c98129ed5ab29240e7abee23bb492d8c6fb86c87c34e1b909739cfe9d8c99201",
+      "environment.py": "f5aca84975c2a17cd387f94ee5c972fd67f945c6fc829324e2265a8b558fca15",
+      "exam.py": "800e404a5a54ed6301a36ff8478343ebd7b1da3b9f2b402e2bc3e4c96c7e6d11"
+    },
+    "decisions": 1048576,
+    "updates": 512,
+    "cpu": 498.4,
+    "seconds": 505.967,
+    "setup": "876a1458114dba4f74a69bc941a14c15611fd2a91c9c327aa394c178005f5f58",
+    "progress": "a8d78d9608d55c90c4678e19877c863415458cef5f9c4153b7fd344afa943bf4",
+    "weights": {
+      "0": "fd4fb47bb79d287eefe40120e425e49477a814204fa10c5581ebe8641d65796e",
+      "16": "67737d08b6cfca7865648afbed667b1d15197975c36d258e28a6cfdbc1a1549f",
+      "32": "cd549f4c6d8e555fcf7f2e864df0aa500fbfe4d226ba3db5501689e9f2e69b43"
+    }
+  },
+  {
+    "parent": 3301,
+    "source": "academy",
+    "proof": {
+      "arm": "academy",
+      "seed": 3301,
+      "unit": 128,
+      "decisions": 12582912,
+      "source_sha256": "b067fc269d2adc8c787b3f014dc8da04b8c85356b6c93e330b4e0914bdf0b78b",
+      "mean_sha256": "1576caa41780a959bbe9f26bef3ddfae88b0e862c517e90e65e139d6bad282e0"
+    },
+    "recipe": {
+      "clear": true,
+      "settle": true,
+      "noise": 0.1,
+      "gamma": 0.993,
+      "lam": 0.965,
+      "rate": 6e-05
+    },
+    "marks": [
+      0,
+      16,
+      32
+    ],
+    "settings": {
+      "n_steps": 128,
+      "batch_size": 256,
+      "n_epochs": 7,
+      "learning_rate": 6e-05,
+      "gamma": 0.993,
+      "gae_lambda": 0.965,
+      "clip_range": 0.2,
+      "ent_coef": 0.0,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "normalize_advantage": false,
+      "seed": 623301,
+      "device": "cpu",
+      "use_sde": false
+    },
+    "arm": "both",
+    "critic": "70b1d7673034cac37ca4098cebfc7d89f12ae0cdc7acce12b778fa24b4d6d89d",
+    "stream": "ffda473b3374e0e656757e197e8fa4d39e3d71c54785357580aadb1ab6672c4b",
+    "torch": "2.11.0+cu130",
+    "sb3": "2.9.2",
+    "mujoco": "3.12.0",
+    "numpy": "2.3.1",
+    "code": "166f492a47fc65ec987678a44abbab68a75020093a8a23eb65cc360eee02bef5",
+    "xml": "ac13373c7ac9003a5311c4704b314ed11149b3dd7600bbc02770487300f9ad2d",
+    "originals": {
+      "train.py": "c98129ed5ab29240e7abee23bb492d8c6fb86c87c34e1b909739cfe9d8c99201",
+      "environment.py": "f5aca84975c2a17cd387f94ee5c972fd67f945c6fc829324e2265a8b558fca15",
+      "exam.py": "800e404a5a54ed6301a36ff8478343ebd7b1da3b9f2b402e2bc3e4c96c7e6d11"
+    },
+    "decisions": 1048576,
+    "updates": 512,
+    "cpu": 530.85,
+    "seconds": 539.239,
+    "setup": "9f8b222b1d68b6e6cc7cc0148fc5f93d1ad30076b8888058c0a97a249486adf2",
+    "progress": "ab46203ee3e13dfea3d9c8c9d4f11ef81556ad312821c14c6789ef8bd1ceee91",
+    "weights": {
+      "0": "fd4fb47bb79d287eefe40120e425e49477a814204fa10c5581ebe8641d65796e",
+      "16": "90e569397934abffe1cff4e5fa085bac0ef082a9676f15ac77b0df15fb5d5c55",
+      "32": "32cf452b7f85bfb0984f55e0958f2cd2de8595e1bcbd209fcaff60500d78b6be"
+    }
+  },
+  {
+    "parent": 3301,
+    "source": "academy",
+    "proof": {
+      "arm": "academy",
+      "seed": 3301,
+      "unit": 128,
+      "decisions": 12582912,
+      "source_sha256": "b067fc269d2adc8c787b3f014dc8da04b8c85356b6c93e330b4e0914bdf0b78b",
+      "mean_sha256": "1576caa41780a959bbe9f26bef3ddfae88b0e862c517e90e65e139d6bad282e0"
+    },
+    "recipe": {
+      "clear": true,
+      "settle": true,
+      "noise": 0.25,
+      "gamma": 0.993,
+      "lam": 0.965,
+      "rate": 6e-05
+    },
+    "marks": [
+      0,
+      16,
+      32
+    ],
+    "settings": {
+      "n_steps": 128,
+      "batch_size": 256,
+      "n_epochs": 7,
+      "learning_rate": 6e-05,
+      "gamma": 0.993,
+      "gae_lambda": 0.965,
+      "clip_range": 0.2,
+      "ent_coef": 0.0,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "normalize_advantage": false,
+      "seed": 623301,
+      "device": "cpu",
+      "use_sde": false
+    },
+    "arm": "wide",
+    "critic": "70b1d7673034cac37ca4098cebfc7d89f12ae0cdc7acce12b778fa24b4d6d89d",
+    "stream": "ffda473b3374e0e656757e197e8fa4d39e3d71c54785357580aadb1ab6672c4b",
+    "torch": "2.11.0+cu130",
+    "sb3": "2.9.2",
+    "mujoco": "3.12.0",
+    "numpy": "2.3.1",
+    "code": "166f492a47fc65ec987678a44abbab68a75020093a8a23eb65cc360eee02bef5",
+    "xml": "ac13373c7ac9003a5311c4704b314ed11149b3dd7600bbc02770487300f9ad2d",
+    "originals": {
+      "train.py": "c98129ed5ab29240e7abee23bb492d8c6fb86c87c34e1b909739cfe9d8c99201",
+      "environment.py": "f5aca84975c2a17cd387f94ee5c972fd67f945c6fc829324e2265a8b558fca15",
+      "exam.py": "800e404a5a54ed6301a36ff8478343ebd7b1da3b9f2b402e2bc3e4c96c7e6d11"
+    },
+    "decisions": 1048576,
+    "updates": 512,
+    "cpu": 521.461,
+    "seconds": 530.206,
+    "setup": "e34be29ba6751435994894efd9e44fe0dc447d4207d75ab4d8a1a4f9c006c50f",
+    "progress": "763d7b15b7e9d74c49800b6ded4602cfcf1475e8f5590ef2a171244cd103df75",
+    "weights": {
+      "0": "35fb9b99b47df73991ddf4578e86820eb7ed11bf0b7f8f1f91b6469142c92793",
+      "16": "7b76039b7e0530a182f57e38f1a0658a513e5c733776861362de34571c807c00",
+      "32": "831534a75e94b0eca51788071dfc6f262cb679dbcd528259069168f1081058cb"
+    }
+  },
+  {
+    "parent": 3301,
+    "source": "academy",
+    "proof": {
+      "arm": "academy",
+      "seed": 3301,
+      "unit": 128,
+      "decisions": 12582912,
+      "source_sha256": "b067fc269d2adc8c787b3f014dc8da04b8c85356b6c93e330b4e0914bdf0b78b",
+      "mean_sha256": "1576caa41780a959bbe9f26bef3ddfae88b0e862c517e90e65e139d6bad282e0"
+    },
+    "recipe": {
+      "clear": true,
+      "settle": true,
+      "noise": 0.1,
+      "gamma": 0.997,
+      "lam": 0.985,
+      "rate": 6e-05
+    },
+    "marks": [
+      0,
+      16,
+      32
+    ],
+    "settings": {
+      "n_steps": 128,
+      "batch_size": 256,
+      "n_epochs": 7,
+      "learning_rate": 6e-05,
+      "gamma": 0.997,
+      "gae_lambda": 0.985,
+      "clip_range": 0.2,
+      "ent_coef": 0.0,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "normalize_advantage": false,
+      "seed": 623301,
+      "device": "cpu",
+      "use_sde": false
+    },
+    "arm": "credit",
+    "critic": "70b1d7673034cac37ca4098cebfc7d89f12ae0cdc7acce12b778fa24b4d6d89d",
+    "stream": "ffda473b3374e0e656757e197e8fa4d39e3d71c54785357580aadb1ab6672c4b",
+    "torch": "2.11.0+cu130",
+    "sb3": "2.9.2",
+    "mujoco": "3.12.0",
+    "numpy": "2.3.1",
+    "code": "166f492a47fc65ec987678a44abbab68a75020093a8a23eb65cc360eee02bef5",
+    "xml": "ac13373c7ac9003a5311c4704b314ed11149b3dd7600bbc02770487300f9ad2d",
+    "originals": {
+      "train.py": "c98129ed5ab29240e7abee23bb492d8c6fb86c87c34e1b909739cfe9d8c99201",
+      "environment.py": "f5aca84975c2a17cd387f94ee5c972fd67f945c6fc829324e2265a8b558fca15",
+      "exam.py": "800e404a5a54ed6301a36ff8478343ebd7b1da3b9f2b402e2bc3e4c96c7e6d11"
+    },
+    "decisions": 1048576,
+    "updates": 512,
+    "cpu": 541.347,
+    "seconds": 548.876,
+    "setup": "dfb81ae032d4a065b5125ff434463829eaad54fa7cd42b05b98486f8c0e47618",
+    "progress": "24f3730cc58a56f1e0fe9d17346217eea7b343b0d85c702807ecbb57c9fdbd0c",
+    "weights": {
+      "0": "fd4fb47bb79d287eefe40120e425e49477a814204fa10c5581ebe8641d65796e",
+      "16": "7dbae2e1746760242fabe5394de8d0d34a3194edb834bdd3ec2662dddd0af083",
+      "32": "efd599b97a59c8525ac89e01c4972e03544cac1fe2c0e88a192d0e9de71a35dd"
+    }
+  },
+  {
+    "parent": 3302,
+    "source": "academy",
+    "proof": {
+      "arm": "academy",
+      "seed": 3302,
+      "unit": 128,
+      "decisions": 12582912,
+      "source_sha256": "3be4cf674daeb295021097715cdb9e08a730d6078acded3ce1e0859da0204d6e",
+      "mean_sha256": "2af9812957db1c58a7b384a6d46ab71516117e2c085415153123ffb7ac2efa6e"
+    },
+    "recipe": {
+      "clear": false,
+      "settle": false,
+      "noise": 0.1,
+      "gamma": 0.993,
+      "lam": 0.965,
+      "rate": 6e-05
+    },
+    "marks": [
+      0,
+      16,
+      32
+    ],
+    "settings": {
+      "n_steps": 128,
+      "batch_size": 256,
+      "n_epochs": 7,
+      "learning_rate": 6e-05,
+      "gamma": 0.993,
+      "gae_lambda": 0.965,
+      "clip_range": 0.2,
+      "ent_coef": 0.0,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "normalize_advantage": false,
+      "seed": 623302,
+      "device": "cpu",
+      "use_sde": false
+    },
+    "arm": "practice",
+    "critic": "db4c097feec8a8fd3ddc33edb68411638259c06ffa3ec63a3f6608c173ef9f50",
+    "stream": "f76571c23066e7fcea4338326e55718af1f45ca363e89e7fad7b20c76c60d7b7",
+    "torch": "2.11.0+cu130",
+    "sb3": "2.9.2",
+    "mujoco": "3.12.0",
+    "numpy": "2.3.1",
+    "code": "166f492a47fc65ec987678a44abbab68a75020093a8a23eb65cc360eee02bef5",
+    "xml": "ac13373c7ac9003a5311c4704b314ed11149b3dd7600bbc02770487300f9ad2d",
+    "originals": {
+      "train.py": "c98129ed5ab29240e7abee23bb492d8c6fb86c87c34e1b909739cfe9d8c99201",
+      "environment.py": "f5aca84975c2a17cd387f94ee5c972fd67f945c6fc829324e2265a8b558fca15",
+      "exam.py": "800e404a5a54ed6301a36ff8478343ebd7b1da3b9f2b402e2bc3e4c96c7e6d11"
+    },
+    "decisions": 1048576,
+    "updates": 512,
+    "cpu": 498.998,
+    "seconds": 507.257,
+    "setup": "f9bbb548e0e099e629b4e0211ee2e402a888a70092b3017bb1e9d7f7fd71995b",
+    "progress": "584595699dc0d67528027a55a503d881b4fe75be687c29de72b2ec8e523f0e36",
+    "weights": {
+      "0": "0a89e964ec27f8ff2a2c2cea65a0d17cd38d799e80eb70710d2d7016c4095044",
+      "16": "a7a0b0c282e3a3c006bdba5a8ed1f1aa0f914136426c41c7b95724179ca10c1a",
+      "32": "c95bfcdd66960723a26acbb43e3b760e758d4a96ea45d1ff43a98915ee61a6a3"
+    }
+  },
+  {
+    "parent": 3302,
+    "source": "academy",
+    "proof": {
+      "arm": "academy",
+      "seed": 3302,
+      "unit": 128,
+      "decisions": 12582912,
+      "source_sha256": "3be4cf674daeb295021097715cdb9e08a730d6078acded3ce1e0859da0204d6e",
+      "mean_sha256": "2af9812957db1c58a7b384a6d46ab71516117e2c085415153123ffb7ac2efa6e"
+    },
+    "recipe": {
+      "clear": true,
+      "settle": false,
+      "noise": 0.1,
+      "gamma": 0.993,
+      "lam": 0.965,
+      "rate": 6e-05
+    },
+    "marks": [
+      0,
+      16,
+      32
+    ],
+    "settings": {
+      "n_steps": 128,
+      "batch_size": 256,
+      "n_epochs": 7,
+      "learning_rate": 6e-05,
+      "gamma": 0.993,
+      "gae_lambda": 0.965,
+      "clip_range": 0.2,
+      "ent_coef": 0.0,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "normalize_advantage": false,
+      "seed": 623302,
+      "device": "cpu",
+      "use_sde": false
+    },
+    "arm": "clear",
+    "critic": "db4c097feec8a8fd3ddc33edb68411638259c06ffa3ec63a3f6608c173ef9f50",
+    "stream": "f76571c23066e7fcea4338326e55718af1f45ca363e89e7fad7b20c76c60d7b7",
+    "torch": "2.11.0+cu130",
+    "sb3": "2.9.2",
+    "mujoco": "3.12.0",
+    "numpy": "2.3.1",
+    "code": "166f492a47fc65ec987678a44abbab68a75020093a8a23eb65cc360eee02bef5",
+    "xml": "ac13373c7ac9003a5311c4704b314ed11149b3dd7600bbc02770487300f9ad2d",
+    "originals": {
+      "train.py": "c98129ed5ab29240e7abee23bb492d8c6fb86c87c34e1b909739cfe9d8c99201",
+      "environment.py": "f5aca84975c2a17cd387f94ee5c972fd67f945c6fc829324e2265a8b558fca15",
+      "exam.py": "800e404a5a54ed6301a36ff8478343ebd7b1da3b9f2b402e2bc3e4c96c7e6d11"
+    },
+    "decisions": 1048576,
+    "updates": 512,
+    "cpu": 511.383,
+    "seconds": 520.579,
+    "setup": "38c0213763c25cf5257caffe3b3b775430bae0b019275591c72c28ef0eae0696",
+    "progress": "3687138419117a933d5a9ef7801708e2998427c12e4dcb2e1d367d6ebe875d85",
+    "weights": {
+      "0": "0a89e964ec27f8ff2a2c2cea65a0d17cd38d799e80eb70710d2d7016c4095044",
+      "16": "e367803371945c943fbf44e4b295aef85848030caa09ec6609a3324aced1e5e3",
+      "32": "f80148e40ae63f4782789f0f45626db61b045dbdc5e4f0d259b7b9a84f223bf7"
+    }
+  },
+  {
+    "parent": 3302,
+    "source": "academy",
+    "proof": {
+      "arm": "academy",
+      "seed": 3302,
+      "unit": 128,
+      "decisions": 12582912,
+      "source_sha256": "3be4cf674daeb295021097715cdb9e08a730d6078acded3ce1e0859da0204d6e",
+      "mean_sha256": "2af9812957db1c58a7b384a6d46ab71516117e2c085415153123ffb7ac2efa6e"
+    },
+    "recipe": {
+      "clear": false,
+      "settle": true,
+      "noise": 0.1,
+      "gamma": 0.993,
+      "lam": 0.965,
+      "rate": 6e-05
+    },
+    "marks": [
+      0,
+      16,
+      32
+    ],
+    "settings": {
+      "n_steps": 128,
+      "batch_size": 256,
+      "n_epochs": 7,
+      "learning_rate": 6e-05,
+      "gamma": 0.993,
+      "gae_lambda": 0.965,
+      "clip_range": 0.2,
+      "ent_coef": 0.0,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "normalize_advantage": false,
+      "seed": 623302,
+      "device": "cpu",
+      "use_sde": false
+    },
+    "arm": "settle",
+    "critic": "db4c097feec8a8fd3ddc33edb68411638259c06ffa3ec63a3f6608c173ef9f50",
+    "stream": "f76571c23066e7fcea4338326e55718af1f45ca363e89e7fad7b20c76c60d7b7",
+    "torch": "2.11.0+cu130",
+    "sb3": "2.9.2",
+    "mujoco": "3.12.0",
+    "numpy": "2.3.1",
+    "code": "166f492a47fc65ec987678a44abbab68a75020093a8a23eb65cc360eee02bef5",
+    "xml": "ac13373c7ac9003a5311c4704b314ed11149b3dd7600bbc02770487300f9ad2d",
+    "originals": {
+      "train.py": "c98129ed5ab29240e7abee23bb492d8c6fb86c87c34e1b909739cfe9d8c99201",
+      "environment.py": "f5aca84975c2a17cd387f94ee5c972fd67f945c6fc829324e2265a8b558fca15",
+      "exam.py": "800e404a5a54ed6301a36ff8478343ebd7b1da3b9f2b402e2bc3e4c96c7e6d11"
+    },
+    "decisions": 1048576,
+    "updates": 512,
+    "cpu": 522.462,
+    "seconds": 530.234,
+    "setup": "36a79ee595ca7f2ad14e8b234812f546c976879e13c8f92d7a576b93da2f8bd4",
+    "progress": "bb124a41252c0ffd232276eaefb93986828c724d8d3bd97faf866a13852a9739",
+    "weights": {
+      "0": "0a89e964ec27f8ff2a2c2cea65a0d17cd38d799e80eb70710d2d7016c4095044",
+      "16": "7a3e7c390771b2159b290f485bf8ee12b72bcf9f6c224e22c0af926c1686806f",
+      "32": "6ff5c567ac8bf5b75b36f37c7cfcc499645077457fd3f3471e2d0c0bf618c7c0"
+    }
+  },
+  {
+    "parent": 3302,
+    "source": "academy",
+    "proof": {
+      "arm": "academy",
+      "seed": 3302,
+      "unit": 128,
+      "decisions": 12582912,
+      "source_sha256": "3be4cf674daeb295021097715cdb9e08a730d6078acded3ce1e0859da0204d6e",
+      "mean_sha256": "2af9812957db1c58a7b384a6d46ab71516117e2c085415153123ffb7ac2efa6e"
+    },
+    "recipe": {
+      "clear": true,
+      "settle": true,
+      "noise": 0.1,
+      "gamma": 0.993,
+      "lam": 0.965,
+      "rate": 6e-05
+    },
+    "marks": [
+      0,
+      16,
+      32
+    ],
+    "settings": {
+      "n_steps": 128,
+      "batch_size": 256,
+      "n_epochs": 7,
+      "learning_rate": 6e-05,
+      "gamma": 0.993,
+      "gae_lambda": 0.965,
+      "clip_range": 0.2,
+      "ent_coef": 0.0,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "normalize_advantage": false,
+      "seed": 623302,
+      "device": "cpu",
+      "use_sde": false
+    },
+    "arm": "both",
+    "critic": "db4c097feec8a8fd3ddc33edb68411638259c06ffa3ec63a3f6608c173ef9f50",
+    "stream": "f76571c23066e7fcea4338326e55718af1f45ca363e89e7fad7b20c76c60d7b7",
+    "torch": "2.11.0+cu130",
+    "sb3": "2.9.2",
+    "mujoco": "3.12.0",
+    "numpy": "2.3.1",
+    "code": "166f492a47fc65ec987678a44abbab68a75020093a8a23eb65cc360eee02bef5",
+    "xml": "ac13373c7ac9003a5311c4704b314ed11149b3dd7600bbc02770487300f9ad2d",
+    "originals": {
+      "train.py": "c98129ed5ab29240e7abee23bb492d8c6fb86c87c34e1b909739cfe9d8c99201",
+      "environment.py": "f5aca84975c2a17cd387f94ee5c972fd67f945c6fc829324e2265a8b558fca15",
+      "exam.py": "800e404a5a54ed6301a36ff8478343ebd7b1da3b9f2b402e2bc3e4c96c7e6d11"
+    },
+    "decisions": 1048576,
+    "updates": 512,
+    "cpu": 481.519,
+    "seconds": 488.943,
+    "setup": "e7a919abebb8838c37aa66a1ddf9d228bbd6e4541ae3755a4c12a258251efbbb",
+    "progress": "aa7601f1e705cda299cd117b40db5fc3ca13352d96ea4fa5aa21131d2927cd97",
+    "weights": {
+      "0": "0a89e964ec27f8ff2a2c2cea65a0d17cd38d799e80eb70710d2d7016c4095044",
+      "16": "f73bf0f94499a8b86d1a20bba5b795b1cfba2c7847dd395161d67f3b1e25ba32",
+      "32": "f97132605da1caff876a23435a31ececbc32e1b33a821fb8bffd3d5565ec490d"
+    }
+  },
+  {
+    "parent": 3302,
+    "source": "academy",
+    "proof": {
+      "arm": "academy",
+      "seed": 3302,
+      "unit": 128,
+      "decisions": 12582912,
+      "source_sha256": "3be4cf674daeb295021097715cdb9e08a730d6078acded3ce1e0859da0204d6e",
+      "mean_sha256": "2af9812957db1c58a7b384a6d46ab71516117e2c085415153123ffb7ac2efa6e"
+    },
+    "recipe": {
+      "clear": true,
+      "settle": true,
+      "noise": 0.25,
+      "gamma": 0.993,
+      "lam": 0.965,
+      "rate": 6e-05
+    },
+    "marks": [
+      0,
+      16,
+      32
+    ],
+    "settings": {
+      "n_steps": 128,
+      "batch_size": 256,
+      "n_epochs": 7,
+      "learning_rate": 6e-05,
+      "gamma": 0.993,
+      "gae_lambda": 0.965,
+      "clip_range": 0.2,
+      "ent_coef": 0.0,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "normalize_advantage": false,
+      "seed": 623302,
+      "device": "cpu",
+      "use_sde": false
+    },
+    "arm": "wide",
+    "critic": "db4c097feec8a8fd3ddc33edb68411638259c06ffa3ec63a3f6608c173ef9f50",
+    "stream": "f76571c23066e7fcea4338326e55718af1f45ca363e89e7fad7b20c76c60d7b7",
+    "torch": "2.11.0+cu130",
+    "sb3": "2.9.2",
+    "mujoco": "3.12.0",
+    "numpy": "2.3.1",
+    "code": "166f492a47fc65ec987678a44abbab68a75020093a8a23eb65cc360eee02bef5",
+    "xml": "ac13373c7ac9003a5311c4704b314ed11149b3dd7600bbc02770487300f9ad2d",
+    "originals": {
+      "train.py": "c98129ed5ab29240e7abee23bb492d8c6fb86c87c34e1b909739cfe9d8c99201",
+      "environment.py": "f5aca84975c2a17cd387f94ee5c972fd67f945c6fc829324e2265a8b558fca15",
+      "exam.py": "800e404a5a54ed6301a36ff8478343ebd7b1da3b9f2b402e2bc3e4c96c7e6d11"
+    },
+    "decisions": 1048576,
+    "updates": 512,
+    "cpu": 546.07,
+    "seconds": 554.83,
+    "setup": "352d8c21b339a01f44cc558e7478929e1df1b03033c2401955871fcc0bb35977",
+    "progress": "b94e5a80db91d9eed0dafcade9c9b40586eb3c78b7f57abb684087ddbb93f2e3",
+    "weights": {
+      "0": "c0ed8e5ba974828e8d1dd74b21a63db5eae043ddf8c926723134f8ccdc9cebdc",
+      "16": "fe582d38adad6857adef6a9964c82874344ff2f49654234a243c9f0a7d5840e5",
+      "32": "cd325a711313d851e893979a876323a73a990954bd37530a5c39bb830519675f"
+    }
+  },
+  {
+    "parent": 3302,
+    "source": "academy",
+    "proof": {
+      "arm": "academy",
+      "seed": 3302,
+      "unit": 128,
+      "decisions": 12582912,
+      "source_sha256": "3be4cf674daeb295021097715cdb9e08a730d6078acded3ce1e0859da0204d6e",
+      "mean_sha256": "2af9812957db1c58a7b384a6d46ab71516117e2c085415153123ffb7ac2efa6e"
+    },
+    "recipe": {
+      "clear": true,
+      "settle": true,
+      "noise": 0.1,
+      "gamma": 0.997,
+      "lam": 0.985,
+      "rate": 6e-05
+    },
+    "marks": [
+      0,
+      16,
+      32
+    ],
+    "settings": {
+      "n_steps": 128,
+      "batch_size": 256,
+      "n_epochs": 7,
+      "learning_rate": 6e-05,
+      "gamma": 0.997,
+      "gae_lambda": 0.985,
+      "clip_range": 0.2,
+      "ent_coef": 0.0,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "normalize_advantage": false,
+      "seed": 623302,
+      "device": "cpu",
+      "use_sde": false
+    },
+    "arm": "credit",
+    "critic": "db4c097feec8a8fd3ddc33edb68411638259c06ffa3ec63a3f6608c173ef9f50",
+    "stream": "f76571c23066e7fcea4338326e55718af1f45ca363e89e7fad7b20c76c60d7b7",
+    "torch": "2.11.0+cu130",
+    "sb3": "2.9.2",
+    "mujoco": "3.12.0",
+    "numpy": "2.3.1",
+    "code": "166f492a47fc65ec987678a44abbab68a75020093a8a23eb65cc360eee02bef5",
+    "xml": "ac13373c7ac9003a5311c4704b314ed11149b3dd7600bbc02770487300f9ad2d",
+    "originals": {
+      "train.py": "c98129ed5ab29240e7abee23bb492d8c6fb86c87c34e1b909739cfe9d8c99201",
+      "environment.py": "f5aca84975c2a17cd387f94ee5c972fd67f945c6fc829324e2265a8b558fca15",
+      "exam.py": "800e404a5a54ed6301a36ff8478343ebd7b1da3b9f2b402e2bc3e4c96c7e6d11"
+    },
+    "decisions": 1048576,
+    "updates": 512,
+    "cpu": 551.898,
+    "seconds": 560.97,
+    "setup": "b0bfd467d8b9702c1a9621e22615bd6d8a30e4a36c0c16928067f87cb104a6ad",
+    "progress": "a44cf7fe6564bd4afdf960155a1191873701c19dfa3ef1ec1a684bd5087cf44f",
+    "weights": {
+      "0": "0a89e964ec27f8ff2a2c2cea65a0d17cd38d799e80eb70710d2d7016c4095044",
+      "16": "ac97394fdafa9fde9916b2ab1210deaabf005fc64cd9c9258b3da26fce277ec5",
+      "32": "36e71e203dc59bb345eb95ac7952eabd223e7bfd00497cd92b2302481db1eb52"
+    }
+  }
+]
