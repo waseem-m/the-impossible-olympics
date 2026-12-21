@@ -13,3 +13,18 @@
 ```
 
 **Source boundary.** Gaussian PPO is the [course baseline](../../finals/COURSE.md). [Policy Distillation](https://arxiv.org/abs/1511.06295) motivates matching teacher actions. [CLEAR](https://proceedings.neurips.cc/paper_files/paper/2019/hash/fa7cdfad1a5aaf8370ebeda47a1ff1c3-Abstract.html) combines behavioural cloning, replay and off-policy learning with new practice. Here the training-only replay supplies mean targets from a fixed earlier self. Only fresh rollouts supply PPO returns. This simpler research extension isolates one memory and never replays a return. Equal fixed unit covariance would give the squared-error loss as Gaussian KL. The athlete actually learns its own exploration spread, so we do not claim full distribution matching.
+
+## Outcome and checks
+
+See [the decision record](SELECTION.md) for the triggered extension and choice. The [cost ledger](evidence/pilots/cost.csv) counts all 16 fits, including reruns from scratch. Both unpadded [stock controls](evidence/pilots/stock-check.json) add 3,932,160 decisions. The total was 41,680,896 decisions, including unsuccessful practice. Both stock finals were byte-identical to the corresponding zero-weight checkpoint at 60 slots. They ran under different loads, so their elapsed times do not estimate overhead.
+
+On a separate [alternating CPU benchmark](evidence/pilots/overhead.json), 56 forward and backward minibatches took a median 203.9 ms without the extra path, 254.5 ms with zero weight and 255.3 ms with positive weight. The benchmark uses real pilot observations, fixed synthetic residuals and fixed weights. It includes neither physics nor Adam steps. It exercises the same operations at coefficient 0.3. The medians do not estimate the end-to-end cost on another machine. [Saved-state action errors](evidence/pilots/drift.csv) are not behavioural pass rates.
+
+```bash
+./run -m memory.extend results/memory/pilot84
+./run -m memory.extend results/memory/pilot84 --grade results/memory/pilot
+./run -m memory.stock results/memory/stock
+./run -m memory.stock results/memory/stock --check results/memory/pilot
+./run -m memory.overhead results/memory/pilot/plain-4001 results/memory/timing-new.json
+./run -m memory.pilots
+```

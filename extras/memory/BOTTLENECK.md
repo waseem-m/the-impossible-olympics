@@ -70,3 +70,11 @@ From `extras/` in the [project environment](../../README.md) run the following. 
 ./run -m memory.crossing results/memory/obstacle-repeat --workers 9
 ./run -m memory.crossing_report results/memory/obstacle-check --pack results/memory/obstacle-repeat
 ```
+
+### Classroom reveal
+
+[The Vanishing Hurdle](films/The_Vanishing_Hurdle.mp4) asks which lane reaches 15 m upright. Pause just before the first reveal. We stop each lane at the first fall or the diagnostic line and hold its last real pose. The foot inset redraws the same simulated shapes at 3× scale. The first impact plays at one-fifth speed, 4 ms per frame, surrounded by 50 fps real time and explicitly marked pauses. The outlined bar exists in the runner's inputs, without a physical collision pair.
+
+These are **illustrations selected by outcome**. For each desired arrival pattern in solid, projected, empty order (011, 001, 000), take the first eligible seed and key in ascending order. Require a second cue before 4.4 s and three arrivals or falls by 8 s. Require contact on the solid bar for 011 and none for the others. For 000 keep all three terminal displacements at least 9.75 m for legibility. This chose Academy 3301 on 330036, 330019 and 330042. The last slide includes all 596 eligible starts from 15 training seeds. These frequencies cannot be estimated from the three selected cases.
+
+From `extras/` run `./live/run -m memory.vanish ../memory/films --verify` to replay and check the published film. Use `./live/run -m memory.vanish ../results/memory/vanish-new` for a new 1080p50 master. A preview with `--preview` requires its own fresh folder.
