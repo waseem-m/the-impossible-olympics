@@ -1,0 +1,146 @@
+{
+  "version": "academy-final-1",
+  "card": {
+    "seed": 3301,
+    "unit": 128,
+    "key": 333001,
+    "field": [
+      "Academy",
+      "Mixed",
+      "Refreshers"
+    ],
+    "twin": "Academy"
+  },
+  "actors": [
+    {
+      "name": "Academy 3301 u128",
+      "fingerprint": "409882b25ec4248ccd8bf1dcfcbc1240ee98f4b515956508d359467d11170320"
+    },
+    {
+      "name": "Academy 3301 u128",
+      "fingerprint": "409882b25ec4248ccd8bf1dcfcbc1240ee98f4b515956508d359467d11170320"
+    }
+  ],
+  "course": [
+    [
+      6.0,
+      0.12
+    ],
+    [
+      13.0,
+      0.32
+    ],
+    [
+      20.0,
+      0.22
+    ]
+  ],
+  "lanes": [
+    {
+      "clock": 12,
+      "calls": 622,
+      "key": 333001,
+      "skill": "race",
+      "success": 0,
+      "status": "fall",
+      "stop": 2485,
+      "finish": null,
+      "metres": 12.38886,
+      "fall": 2485,
+      "hit": -1,
+      "rest": 0,
+      "jumps": 1,
+      "prefix": 1,
+      "peak": 0.36304,
+      "apex": 1.68463,
+      "off": 1256,
+      "land": 1511,
+      "supports": 6,
+      "leads": 0,
+      "late": 0,
+      "exposed": 0,
+      "commands": "ab67aac81bf116fe2ca5d5345f82d5842b7b80e143d8248b380b8205e0616d21",
+      "trace": "9ec5be712acfa0f7529c1adf8727a1d98eaf4865c91e59dad5e50be7fb1b9da0",
+      "hurdles": [
+        {
+          "hit": -1,
+          "cross": 1428,
+          "land": 1511,
+          "passed": 1545,
+          "check": 1611,
+          "jump": 1
+        },
+        {
+          "hit": -1,
+          "cross": -1,
+          "land": -1,
+          "passed": -1,
+          "check": -1,
+          "jump": 0
+        },
+        {
+          "hit": -1,
+          "cross": -1,
+          "land": -1,
+          "passed": -1,
+          "check": -1,
+          "jump": 0
+        }
+      ]
+    },
+    {
+      "clock": 20,
+      "calls": 1080,
+      "key": 333001,
+      "skill": "race",
+      "success": 0,
+      "status": "contact",
+      "stop": 4319,
+      "finish": null,
+      "metres": 20.87123,
+      "fall": 4319,
+      "hit": 1535,
+      "rest": 0,
+      "jumps": 1,
+      "prefix": 0,
+      "peak": 0.4044,
+      "apex": 1.646,
+      "off": 1279,
+      "land": 1552,
+      "supports": 4,
+      "leads": 0,
+      "late": 0,
+      "exposed": 0,
+      "commands": "eadf69151c9a95df320f3b6385f9eaf29a070911e4e113f113fb55dc103ee95e",
+      "trace": "b8d4bed4e218f7373d7c5a352624c54c0cac2fd1d5ced00b0c963ce4757bd80e",
+      "hurdles": [
+        {
+          "hit": 1535,
+          "cross": 1488,
+          "land": 1552,
+          "passed": 1572,
+          "check": 1652,
+          "jump": 0
+        },
+        {
+          "hit": -1,
+          "cross": 2792,
+          "land": 2960,
+          "passed": 2885,
+          "check": 3060,
+          "jump": 1
+        },
+        {
+          "hit": 4187,
+          "cross": 4192,
+          "land": -1,
+          "passed": -1,
+          "check": -1,
+          "jump": 0
+        }
+      ]
+    }
+  ],
+  "winners": [],
+  "end": 4319
+}

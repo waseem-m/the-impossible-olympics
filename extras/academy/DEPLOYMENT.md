@@ -4,7 +4,17 @@ The Academy runs paired training and exams on a specific 24 m course. The [live 
 
 The classroom choice is student **3301** in all seven timetables, selected before the study outcomes were available. The nine ages match the interactive lesson replay. U000 is the random initial actor. U128 is graduation. The names include the arm and seed. Several early entries really do have identical weights because their practice is identical up to that point.
 
-## One student, two ways to watch
+## The 24 m final and two clocks
+
+Use `./academy/play` from `extras/` in a checkout with both features. This live event has exactly the three-bar Academy task, contact rules and race limit. Choose three different coaches, a training seed and a shared checkpoint. Randomize the start with R or restore the film's start with D. Change the lineup, pause or repeat. Every new race starts at reset with live controller calls. Use the [controls and verification guide](REPRODUCE.md#live-24-m-classroom-final).
+
+The **C** key changes the question. What if the student sees the wrong fraction of time remaining? Watch two copies of one checkpoint with identical physical deadlines. Both use the same 12 s course. The lower lane gets a signal scaled for 20 s. Compare the last foot across the bar.
+
+[![At 3.070 s one trailing foot is still airborne and the other touches the first bar.](classroom/Clock.jpg)](films/The_Second_Clock.mp4)
+
+[View the clip](films/The_Second_Clock.mp4) · [Read the 2,688 paired results](CLOCK_RESULTS.md) · [Verify the recorded setup](evidence/final-x11.json)
+
+## Lesson replay and the open Arena
 
 ![The recorded replay with training sliders, a shared track and four classroom shortcuts](classroom/Replay.jpg)
 
@@ -105,3 +115,14 @@ Both hurdle fields gave no legal winner on the single shared start for all 16 tr
 The in-memory SDL test without competing training jobs displayed 3,600 of 3,600 ticks across Earth, hurdles, pool and a mixed heat. Each of the first three ran for 20 simulated seconds. The mixed heat stopped at 12 seconds after all lanes fell. The largest difference between simulation and wall time was 0.019 s or less. These figures exclude menu loading. A physical projector, desktop compositor and input handling can introduce additional delays. See [live checks under training load](https://github.com/waseem-m/the-impossible-olympics/blob/2b7a4c72bb99de0d8845d448b88c4ac64654946e/extras/arena_runtime/CHECKS.md).
 
 From a combined checkout, run `./live/run -m academy.rehearse ../academy/evidence/rehearse-public.json --verify` from `extras/`. For all saved ages export the optional library first, then supply `--extra` with its absolute path and verify the corresponding full receipt table. For separate checkouts, run the live branch's `./live/run` with this branch's absolute path to `rehearse.py`.
+
+### Desktop rehearsal on 21 December
+
+We launched both applications in an isolated 1366 × 768 X11 session with Metacity and software SDL. The Academy test used real keyboard and mouse events to change a lineup, switch to the paired final, enter full screen, start, pause, continue and step the slow replay from 0.158 s to 0.160 s. Both lane records matched the film exactly. A bare X server without a window manager failed to resize the full-screen window. The same test in windowed mode on that server passed with a byte-identical receipt. A physical projector still needs rehearsal.
+
+In a separate live hurdle test, the G key requested 25% gravity at 5.12 s, applied at 5.20 s. Restoring the normal schedule was requested at 10.96 s and applied at 11.00 s. The comparison replay opened after the finish. These timings depend on when the keys reach the player. The resulting [crowd receipt](evidence/crowd-x11.json) differs from the scripted demonstration. Repeating both races from reset verified their recorded commands, motion and scores.
+
+```bash
+./academy/play --verify academy/evidence/final-x11.json
+./arena_runtime/play --verify academy/evidence/crowd-x11.json
+```

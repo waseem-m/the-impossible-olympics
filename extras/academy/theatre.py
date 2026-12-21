@@ -25,6 +25,7 @@ POSTERS = (
     ),
     ("Graduation_Day", "Graduation day", "Class exam", "Does the filmed heat tell the whole story?"),
     ("The_Lane_Swap", "The lane swap", "Live Arena", "Can changing the opponents change a run?"),
+    ("The_Second_Clock", "Two clocks", "Extra", "Can a clock change a jump?"),
 )
 COACHES = {
     "direct": ("Direct", "Race from the first day"),

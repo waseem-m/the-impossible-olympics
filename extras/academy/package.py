@@ -25,7 +25,13 @@ SUPPORT = (
     "protocol.py",
     "rules.py",
 )
-MOVIES = ("Flight_School", "Red_Light_Green_Light", "Graduation_Day", "The_Lane_Swap")
+MOVIES = (
+    "Flight_School",
+    "Red_Light_Green_Light",
+    "Graduation_Day",
+    "The_Lane_Swap",
+    "The_Second_Clock",
+)
 START = """THE IMPOSSIBLE OLYMPICS     /     CLASS COPY
 
 Extract this folder completely. Keep the project private.
@@ -46,6 +52,9 @@ S replays at quarter speed. The left and right keys step through that
 replay in 2 ms increments. Fresh receipts go in runtime/results/academy.
 If needed, chmod +x runtime/academy/play. The full version includes
 halfway and graduation checkpoints for all 16 Academy training seeds.
+Check the classroom rehearsals from the extracted folder with
+  runtime/academy/play --verify runtime/academy/evidence/final-x11.json
+  runtime/arena_runtime/play --verify runtime/academy/evidence/crowd-x11.json
 
 """
 PRACTICE = """Open academy/Academy.html in a browser for 441 recorded trials.
@@ -137,6 +146,8 @@ def practice(full):
     yield "runtime/academy/athletes/manifest.json", stamp, False
     yield "runtime/academy/athletes/means-3301.npz", actors, False
     if full:
+        for name in ("final-x11.json", "crowd-x11.json"):
+            yield "runtime/academy/evidence/" + name, (HERE / "evidence" / name).read_bytes(), False
         for name in (
             "__init__.py",
             "environment.py",

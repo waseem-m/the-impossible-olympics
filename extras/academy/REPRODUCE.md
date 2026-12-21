@@ -15,6 +15,7 @@ python3 academy/workload.py --check academy/evidence/workload.json
   academy.test_workload academy.test_cases academy.test_early academy.test_umpire academy.test_exploration \
   academy.test_parallel academy.test_bell
 ./run -m academy.validate
+./run -m academy.clock_check academy/evidence/clock --verify
 ./run -m academy.book academy/evidence/confirm.npz academy/classroom/Report_Card.html --verify
 ./run -m academy.theatre --verify
 node academy/check_theatre.js academy/classroom/index.html
@@ -121,6 +122,18 @@ The [deployment guide](DEPLOYMENT.md) covers the live bridge and optional privat
 
 The quiz uses the complete published exam and both published libraries. It applies the fixed [outcome selection](JURY.md). Keep the full comparison beside any illustrative example. Neither choosing a coach in class nor changing an Arena race can modify a policy or an exam record.
 
+### The second clock
+
+This [post-rehearsal experiment](CLOCK.md) is independent of the primary comparisons. It uses public frozen mean weights and 24 new development starts. The normal lane is resimulated with the original examiner for every pair. Compare `starts.csv`, `blocks.csv` and `effects.csv` byte for byte on the reference stack. The companion film uses the preassigned classroom start, outside the 24 new starts. Its close-up shows synchronized samples at one tenth speed with a hold at the first contact in the slower-cue lane. The film reads the published paired results.
+
+```bash
+./run -m academy.clock_check results/academy/new-clock --workers 6
+./run -m academy.clock_check results/academy/new-clock --verify
+./live/run -m academy.clock_film ../results/academy/clock-preview --preview
+./live/run -m academy.clock_film ../results/academy/clock-movie
+./live/run -m academy.clock_film ../academy/films --verify
+```
+
 ### Live exhibition film
 
 [The lane swap](DEPLOYMENT.md) uses the real-time player library to rerun three recorded classroom challenges. From a checkout with both features run the following. A separate live checkout works too. In that case, use the live checkout's `./live/run` and the absolute path to this branch's `lane_swap.py` in place of `-m academy.lane_swap`. Point the output to a new folder.
@@ -167,4 +180,4 @@ python3 academy/package.py results/academy/practice.zip --with-students --live-r
 
 The second command adds all 63 classroom actors, the three live challenges with their receipts and the recorded lesson player. These two compact versions need only the two feature revisions in Git. Neither needs a local training archive or a full-resolution release.
 
-The full local release additionally uses the existing `arena/Arena.html` fallback and a sibling `academy/` containing the four 1080p movies, generated pages, study PDF and Jury.json. Place those two directories under a fresh release location. Use `./run -m academy.theatre --masters PATH_TO_RELEASE/academy` to regenerate the local index with matching paths. Then use `python3 academy/package.py results/academy/class.zip --release PATH_TO_RELEASE --live-ref "$live"`. In the extracted `Olympics/` folder run `sha256sum -c CHECKSUMS` and read `START_HERE.txt`. The full version adds the 24 m game and 210 further halfway and final checkpoints. These can also enter the main Arena via `runtime/arena_runtime/play --library runtime/academy/graduates`. If the live commit is unavailable on a shallow clone, fetch the [live branch](https://github.com/waseem-m/the-impossible-olympics/pull/8) or specify a separately verified revision containing it.
+The full local release additionally uses the existing `arena/Arena.html` fallback and a sibling `academy/` containing the five 1080p movies, generated pages, study PDF and Jury.json. Place those two directories under a fresh release location. Use `./run -m academy.theatre --masters PATH_TO_RELEASE/academy` to regenerate the local index with matching paths. Then use `python3 academy/package.py results/academy/class.zip --release PATH_TO_RELEASE --live-ref "$live"`. In the extracted `Olympics/` folder run `sha256sum -c CHECKSUMS` and read `START_HERE.txt`. The full version adds the 24 m game and 210 further halfway and final checkpoints. These can also enter the main Arena via `runtime/arena_runtime/play --library runtime/academy/graduates`. If the live commit is unavailable on a shallow clone, fetch the [live branch](https://github.com/waseem-m/the-impossible-olympics/pull/8) or specify a separately verified revision containing it.

@@ -12,7 +12,8 @@ const choices = Array.from(html.matchAll(/name="coach" value="([^"]+)"/g),
  ([,value])=>({value,click(){this.onchange()}}));
 const totals = Array.from(html.matchAll(/class="score">([\d,]+) \/ ([\d,]+)[^%]+?([\d.]+)%/g));
 const counts = Array.from(html.matchAll(/<svg class="hint"[\s\S]+?aria-label="(\d+)[^"]+">([\s\S]+?)<\/svg>/g));
-assert.equal(cards.length,rehearsal ? 1 : 4);
+assert.equal(cards.length,rehearsal ? 1 : 5);
+if (!rehearsal) assert.match(cards[4].film,/The_Second_Clock\.mp4$/);
 assert.equal(choices.length,5);
 assert.equal(totals.length,5);
 assert.equal(counts.length,5);
