@@ -7,9 +7,9 @@ import json
 from memory.train import PILOT, PILOT_SEEDS
 
 
-def select(cells):
+def select(cells, unit=20):
     d = {(r["arm"], int(r["seed"]), r["skill"]): int(r["passes"])
-         for r in cells if int(r["unit"]) == 20}
+         for r in cells if int(r["unit"]) == unit}
     skills = ("stand", "recover", "run")
     assert set(d) == {(a, s, t) for a in PILOT for s in PILOT_SEEDS for t in skills}
     assert all(0 <= n <= 24 for n in d.values())
@@ -29,5 +29,7 @@ def select(cells):
 if __name__ == "__main__":
     p = ArgumentParser()
     p.add_argument("table", type=Path)
-    with p.parse_args().table.open() as f:
-        print(json.dumps(select(list(csv.DictReader(f))), indent=2))
+    p.add_argument("--unit", type=int, default=20, choices=(20, 28))
+    a = p.parse_args()
+    with a.table.open() as f:
+        print(json.dumps(select(list(csv.DictReader(f)), a.unit), indent=2))
