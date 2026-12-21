@@ -4,6 +4,8 @@
 
 The HTML players work from a downloaded directory without Python or a network. Leave the adjacent media folders in place for the [screening room](classroom/index.html). Each of the other three interactive pages embeds its own data. Treat this work as a development study. All random starts here come from the new Academy specifications.
 
+From `extras/` run **`./academy/check_release`** for the study tests, published tables, films, quiz and players. With Live Arena in the same checkout the command also checks both live games and repeats five receipts. Use **`./academy/check_release --deep 8`** to include all 441 lessons, 33 live challenges and 10,752 graduation races with up to eight simultaneous workers on the last check. The longer command needs the combined checkout. Each invocation writes its own checks under `results/academy/`. Both run on CPU without training, the original study data bank or a network connection.
+
 For simulation use the repository's [Linux setup](../../README.md) with Python 3.12, [pinned packages](../requirements.txt), the supplied Gymnasium and Stable-Baselines3 packages, and a compatible CPU version of PyTorch. Run from `extras/` unless noted. Use `OLYMPICS_PYTHON` for an external interpreter. The two launchers set the import paths and thread counts. `./live/run` puts the working directory inside `extras/live/` so its examples use one additional `../`. Keep Python assertions enabled. Node tests use built-in modules. FFmpeg and ffprobe are needed for movie production and verification.
 
 ```bash
@@ -15,12 +17,13 @@ python3 academy/workload.py --check academy/evidence/workload.json
   academy.test_workload academy.test_cases academy.test_early academy.test_umpire academy.test_exploration \
   academy.test_parallel academy.test_bell
 ./run -m academy.validate
+./run -m academy.cue_check
 ./run -m academy.clock_check academy/evidence/clock --verify
 ./run -m academy.book academy/evidence/confirm.npz academy/classroom/Report_Card.html --verify
 ./run -m academy.theatre --verify
 node academy/check_theatre.js academy/classroom/index.html
 node academy/check_lab.js academy/classroom/Academy.html
-node academy/check_book.js academy/classroom/Report_Card.html
+node academy/check_book.js academy/classroom/Report_Card.html academy/evidence/summary/head_to_head.csv
 node academy/check_jury.js academy/classroom/Jury.html
 ```
 
@@ -35,14 +38,18 @@ mkdir -p results/academy
 ./run -m academy.export academy/athletes --verify
 ./run -m academy.export academy/graduates --verify
 ./run -m academy.projection academy/classroom/Academy.html
+./live/run -m academy.flight_proof
 ./live/run -m academy.cinema ../academy/films --verify
 ./live/run -m academy.jury ../academy/classroom --verify --qa ../results/academy/anchors.json
 node academy/check_jury.js academy/classroom/Jury.html results/academy/anchors.json
 ./run -m academy.umpire results/academy/one-check --published --seeds 3301 --workers 2
+./run -m academy.margin_check --verify --workers 4
 ./run -m academy.umpire results/academy/all-checks --published --workers 8
 ```
 
 The two actor libraries contain deterministic means. Training from scratch is needed to reconstruct value networks, optimizer dynamics, full histories, training log diagnostics, alternate-rate policies, early checkpoints beyond the public selection and new transfer branches. There is no need to open any previous evaluation bank. For optional CUDA and CPU numerical checks and measures of actual concurrency see [local compute](COMPUTE.md).
+
+The separate [Flight School library](evidence/flight/manifest.json) contains 14 deterministic pilot actors, outside the seven-schedule comparison. The [verifier](flight_proof.py) reconstructs the two vertical-jump curves and checks the exact 336-row table hash, the 14 summary rows and the three filmed pose histories. The film credits retain the original full checkpoint digests. For an optional new 1080p copy run `./live/run -m academy.flight_proof --render ../results/academy/flight-copy`. With the original pilot checkpoints available locally, `--export ../results/academy/flight-library` also creates a fresh compact library and compares motor commands with the full checkpoints.
 
 ## Repeat training in a separate working copy
 
@@ -86,6 +93,8 @@ sha256sum --check --quiet academy/evidence/confirm.sha256
 
 For concurrent grading use `--seeds` on `academy.examine` with complete, non-overlapping blocks. The released study started grading completed cohorts during training. Each grade file is exclusive to one seed and protected by its own digest. Once all grades exist, run the packing and analysis commands once. The transfer analysis starts new training branches from the specified mean weights. Critics, exploration spreads and optimizer state reset. The [protocol](PROTOCOL.md) lists their separate budgets.
 
+The native graduation check also ran in three disjoint batches, training seeds 3301–3310, 3311–3314 and 3315–3316. They were combined in seed order. The single `academy.umpire` command above performs the same operations on the training archive. The deep release check repeats the full set in one run from the public mean policies and compares every CSV and flag byte.
+
 To overlap transfer practice with other primary fits, optionally run the command below when all seven schedules for both specified seeds are complete. Choose disjoint seed numbers for each invocation. `academy.early` checks the original ledgers and calls the same `transfer.fit` function on exactly the seven planned restarts per seed. It refuses to touch an existing restart directory. It neither scores branches nor writes aggregate tables.
 
 ```bash
@@ -107,6 +116,8 @@ Section 04 of the report card uses [eight-unit windows](exploration.py) in the p
 
 The checker recovers integer counts from the logged fractions, verifies that each update has the expected denominator and checks reconstructed averages against each full-run ledger entry. With only the public files, `./run -m academy.exploration academy/evidence --verify` checks the totals and final spread. Regenerating all intermediate values requires the original training logs and policy checkpoints. Action noise, clipping and coverage of useful states are different quantities. These diagnostics cannot establish whether increasing exploration would help.
 
+The separate [cue audit](CUE_AUDIT.md) examines sensitivity to command inputs that were zero throughout practice. It can reproduce each graduate's first action contrast from the public actors.
+
 ### Classroom exports
 
 The [deployment guide](DEPLOYMENT.md) covers the live bridge and optional private libraries. Run the following in a checkout that also has the newly trained raw checkpoints. Movie generation from the public actors reads the published summary inputs by default. To compare a fresh experiment, pass `--signals ../results/academy/signals --exam ../results/academy/confirm.npz` and `--library ../results/academy/library` to the movie command.
@@ -121,6 +132,22 @@ The [deployment guide](DEPLOYMENT.md) covers the live bridge and optional privat
 ```
 
 The quiz uses the complete published exam and both published libraries. It applies the fixed [outcome selection](JURY.md). Keep the full comparison beside any illustrative example. Neither choosing a coach in class nor changing an Arena race can modify a policy or an exam record.
+
+The head-to-head view in the report card pairs every graduation start in its original order. The curves count those with a legal finish by each instant. The cursor starts at the prespecified eight-second checkpoint. Other cursor positions are descriptive. Double failures award no medal. Empty time comparisons stay empty. The separate [browser test](check_book.js) compares the curves' underlying finish records with all 672 ordered pair summaries.
+
+### Regenerate the study PDF
+
+First check the [published file digests](report.sha256) with `sha256sum --quiet --check academy/report.sha256`. This includes the paper, interpretation, report code, input tables and cover film. It is part of `./academy/check_release`. The separate checks above recompute the science.
+
+The [report](report.py) uses the published archive and tables, one frame from the verified Graduation Day screening copy, the bundled Lato fonts and reviewed interpretations tied to the exam hash in [reading.json](reading.json). Use ReportLab 5.1.0 in your isolated project environment. The [public data check](report_data.py) has no ReportLab dependency. A successful rebuild should preserve the tables and labels. Exact PDF bytes depend on the software stack.
+
+```bash
+./run -m academy.report_data
+./run -m academy.report results/academy/check-report.pdf
+pdfinfo results/academy/check-report.pdf
+```
+
+The PDF contains 12 pages. Rendering needs FFmpeg. Only the last inspection command needs Poppler. A fresh experiment needs a new interpretation and evidence hash. The rendering code refuses to attach the old captions to a different primary archive.
 
 ### The second clock
 
@@ -179,5 +206,13 @@ python3 academy/package.py results/academy/practice.zip --with-students --live-r
 ```
 
 The second command adds all 63 classroom actors, the three live challenges with their receipts and the recorded lesson player. These two compact versions need only the two feature revisions in Git. Neither needs a local training archive or a full-resolution release.
+
+To make the **complete 720p classroom package** without private training folders or film masters, use the Academy checkout and a local revision that contains both the live and recorded Arena. The command below uses the main revision after the live merge. In a combined checkout with both features verified you can also use `--live-ref HEAD`. The command uses only the Python standard library and Git. Extract the entire folder before opening `Olympics/runtime/academy/classroom/index.html`. The recorded Arena is at `Olympics/arena/Arena.html`.
+
+```bash
+mkdir -p results/academy
+python3 academy/package.py results/academy/screening.zip --screening \
+  --live-ref 1ba43d38b2f99e9cb73b1dd193b396bdd78f5ba5
+```
 
 The full local release additionally uses the existing `arena/Arena.html` fallback and a sibling `academy/` containing the five 1080p movies, generated pages, study PDF and Jury.json. Place those two directories under a fresh release location. Use `./run -m academy.theatre --masters PATH_TO_RELEASE/academy` to regenerate the local index with matching paths. Then use `python3 academy/package.py results/academy/class.zip --release PATH_TO_RELEASE --live-ref "$live"`. In the extracted `Olympics/` folder run `sha256sum -c CHECKSUMS` and read `START_HERE.txt`. The full version adds the 24 m game and 210 further halfway and final checkpoints. These can also enter the main Arena via `runtime/arena_runtime/play --library runtime/academy/graduates`. If the live commit is unavailable on a shallow clone, fetch the [live branch](https://github.com/waseem-m/the-impossible-olympics/pull/8) or specify a separately verified revision containing it.

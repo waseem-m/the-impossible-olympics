@@ -1,6 +1,6 @@
 # Race a student in Live Arena
 
-The Academy runs paired training and exams on a specific 24 m course. The [live exhibition](https://github.com/waseem-m/the-impossible-olympics/tree/live-mujoco-arena/extras/arena_runtime) uses the same biped in an open-ended race against the clock, with different starts, a longer time input and optional interventions. It is a separate test of how the athlete behaves. It cannot replace the matched exam.
+The Academy runs paired training and exams on a specific 24 m course. The [live exhibition](https://github.com/waseem-m/the-impossible-olympics/tree/main/extras/arena_runtime) uses the same biped in an open-ended race against the clock, with different starts, a longer time input and optional interventions. It is a separate test of how the athlete behaves. It cannot replace the matched exam.
 
 The classroom choice is student **3301** in all seven timetables, selected before the study outcomes were available. The nine ages match the interactive lesson replay. U000 is the random initial actor. U128 is graduation. The names include the arm and seed. Several early entries really do have identical weights because their practice is identical up to that point.
 

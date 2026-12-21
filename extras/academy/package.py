@@ -5,8 +5,10 @@ from hashlib import sha256
 from io import BytesIO
 import json
 from pathlib import Path, PurePosixPath
+import shutil
 import subprocess
 import tarfile
+from tempfile import TemporaryFile
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 HERE = Path(__file__).resolve().parent
@@ -38,6 +40,8 @@ Extract this folder completely. Keep the project private.
 
 """
 FILMS = """Open academy/index.html in a browser. Start with an audience prediction.
+Pick a coach with keys 1 to 5, play Graduation Day and reveal the class scores.
+Then try Red Light, Green Light. Did the student fall or run away from home?
 The films, report card, lesson replays, rules quiz and PDF work offline.
 The earlier recorded Arena is at arena/Arena.html.
 
@@ -52,7 +56,9 @@ S replays at quarter speed. The left and right keys step through that
 replay in 2 ms increments. Fresh receipts go in runtime/results/academy.
 If needed, chmod +x runtime/academy/play. The full version includes
 halfway and graduation checkpoints for all 16 Academy training seeds.
-Check the classroom rehearsals from the extracted folder with
+To add the other 15 students per coach to the configurable live Arena use
+  runtime/arena_runtime/play --library runtime/academy/graduates
+Check the classroom rehearsals from the extracted Olympics folder with
   runtime/academy/play --verify runtime/academy/evidence/final-x11.json
   runtime/arena_runtime/play --verify runtime/academy/evidence/crowd-x11.json
 
@@ -102,8 +108,7 @@ def git(*args):
     return subprocess.check_output(["git", "-C", str(HERE.parent.parent), *args])
 
 
-def runtime(revision):
-    commit = git("rev-parse", "--verify", revision + "^{commit}").strip().decode("ascii")
+def runtime(commit):
     paths = [f"extras/{p}" for p in (*LIVE_PATHS, *SUPPORT)]
     content = git("archive", "--format=tar", commit, "--", *paths)
     with tarfile.open(fileobj=BytesIO(content)) as source:
@@ -118,6 +123,13 @@ def runtime(revision):
 
 def exhibition(root):
     academy = root / "academy"
+    # A classroom must not combine an old exam or jury with the new films.
+    for name in ("Academy.html", "Report_Card.html", "Jury.html", "Jury.json"):
+        if (academy / name).read_bytes() != (HERE / "classroom" / name).read_bytes():
+            raise ValueError(f"The release has a different classroom file: {name}")
+    paper = "Academy_Study.pdf"
+    if (academy / paper).read_bytes() != (HERE.parent / "output/pdf" / paper).read_bytes():
+        raise ValueError("Use the matching Academy study PDF")
     for name in (
         "index.html",
         "Report_Card.html",
@@ -135,9 +147,33 @@ def exhibition(root):
     yield "arena/Arena.html", (root / "arena/Arena.html").read_bytes(), False
 
 
-def practice(full):
-    yield "START_HERE.txt", (START + (FILMS if full else PRACTICE) + LIVE).encode(), False
-    yield "academy/Academy.html", (HERE / "classroom/Academy.html").read_bytes(), False
+def screenings(commit):
+    """Keep repository-relative paths so the original screening room works offline."""
+    yield "arena/Arena.html", git("show", commit + ":extras/arena_live/Arena.html"), False
+    paper = "output/pdf/Academy_Study.pdf"
+    yield "runtime/" + paper, (HERE.parent / paper).read_bytes(), False
+    for name in ("index.html", "Report_Card.html", "Jury.html", "Jury.json"):
+        yield "runtime/academy/classroom/" + name, (HERE / "classroom" / name).read_bytes(), False
+    for name in MOVIES:
+        proof = (HERE / "films" / (name + ".json")).read_bytes()
+        receipt = (HERE / "films" / (name + "-copy.json")).read_bytes()
+        clip = (HERE / "films" / (name + ".mp4")).read_bytes()
+        meta = json.loads(receipt)
+        assert meta["master_sha256"] == json.loads(proof)["sha256"]
+        assert meta["copy_sha256"] == sha256(clip).hexdigest()
+        base = "runtime/academy/films/" + name
+        yield base + ".mp4", clip, False
+        yield base + ".json", proof, False
+        yield base + "-copy.json", receipt, False
+
+
+def practice(full, screening=False):
+    intro = FILMS if full else PRACTICE
+    booklet = "runtime/academy/classroom/" if screening else "academy/"
+    if screening:
+        intro = intro.replace("academy/index.html", booklet + "index.html")
+    yield "START_HERE.txt", (START + intro + LIVE).encode(), False
+    yield booklet + "Academy.html", (HERE / "classroom/Academy.html").read_bytes(), False
     stamp = (HERE / "athletes/manifest.json").read_bytes()
     entries = json.loads(stamp)["entries"]
     assert len(entries) == 63 and {r["seed"] for r in entries} == {3301}
@@ -181,7 +217,12 @@ def practice(full):
             yield "runtime/academy/" + item.relative_to(HERE).as_posix(), item.read_bytes(), False
 
 
-def build(path, release, revision, with_students=False):
+def pack(stream, release, revision, with_students, screening):
+    commit = (
+        git("rev-parse", "--verify", "--end-of-options", revision + "^{commit}")
+        .strip()
+        .decode("ascii")
+    )
     receipts = {}
 
     def output(key, content, executable):
@@ -194,25 +235,39 @@ def build(path, release, revision, with_students=False):
         z.writestr(entry, content)
         receipts[key] = sha256(content).hexdigest()
 
-    with ZipFile(path, "x") as z:
-        for record in runtime(revision):
+    with ZipFile(stream, "w") as z:
+        for record in runtime(commit):
             output(*record)
-        if release or with_students:
-            for record in practice(bool(release)):
+        if release or with_students or screening:
+            for record in practice(bool(release) or screening, screening):
+                output(*record)
+        if screening:
+            for record in screenings(commit):
                 output(*record)
         if release:
-            assert (release / "academy/Academy.html").read_bytes() == (
-                HERE / "classroom/Academy.html"
-            ).read_bytes()
             for record in exhibition(release):
                 output(*record)
         text = "".join(f"{h}  {k}\n" for k, h in sorted(receipts.items()))
         output("CHECKSUMS", text.encode(), False)
-    with ZipFile(path) as z:
+    with ZipFile(stream) as z:
         assert len(z.infolist()) == len(receipts)
         for name, h in receipts.items():
             assert sha256(z.read("Olympics/" + name)).hexdigest() == h
-    print(len(receipts), "files", path.stat().st_size, "bytes", sha256(path.read_bytes()).hexdigest())
+    return len(receipts)
+
+
+def build(path, release, revision, with_students=False, screening=False):
+    if not __debug__:
+        raise SystemExit("Keep Python assertions enabled when checking a release")
+    if path.exists():
+        raise FileExistsError(f"Choose an unused package name, {path} exists")
+    # A missing or invalid input should leave no half-built archive for the lecturer.
+    with TemporaryFile(dir=path.parent) as stream:
+        count = pack(stream, release, revision, with_students, screening)
+        stream.seek(0)
+        with path.open("xb") as out:
+            shutil.copyfileobj(stream, out)
+    print(count, "files", path.stat().st_size, "bytes", sha256(path.read_bytes()).hexdigest())
 
 
 if __name__ == "__main__":
@@ -227,7 +282,12 @@ if __name__ == "__main__":
     )
     mode.add_argument("--runtime-only", action="store_true")
     mode.add_argument(
+        "--screening",
+        action="store_true",
+        help="Add all five 720p films, both live modes, the study and recorded Arena from Git",
+    )
+    mode.add_argument(
         "--with-students", action="store_true", help="Add 63 students, tickets and their replay page"
     )
     options = parser.parse_args()
-    build(options.file, options.release, options.live_ref, options.with_students)
+    build(options.file, options.release, options.live_ref, options.with_students, options.screening)
