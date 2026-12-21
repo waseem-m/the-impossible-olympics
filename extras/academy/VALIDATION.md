@@ -19,3 +19,15 @@ From `extras/`, run `./run -m academy.umpire results/academy/new-pilot-check --p
 The [handoff test](test_academy.py) runs a published graduate with and without the training reward on six identical race starts. It also checks the early pilot when its local weights are installed. These paths must agree at every decision. The trainer checks a fall at the end of the control step, up to four physics samples. The examiner retains the trace through the first invalid pose. The test checks the integrated positions through the decision boundary and locates the first invalid 2 ms sample separately. Comparing the complete step against the already cut trace caused an indexing error in the first version of this release test. No simulator or ruling was changed.
 
 The [public verifier](validate.py) independently counts both orders of each head-to-head pairing. It compares ticks only when both qualify, keeps ties separate from two failures and leaves the time gap empty if there are no mutual finishes. It also checks each geometry disagreement column, since opposite errors can cancel in the total number of jumps. The [browser checks](check_book.js) reconstruct the matchups from the embedded ordered finish times. The display cursor never changes a ruling or an observation.
+
+## Full graduation check, 21 December
+
+A second pass with native MuJoCo transforms reproduced all 10,752 graduation races (112 students × 96 starts). Across [29,278,403 poses](evidence/umpire/graduation.csv), 32,256 bar opportunities and 7,376 credited jumps, the two implementations gave [zero disagreements](evidence/umpire/flags.json) on sampled rulings, event timing or terminal measurements. This covers unsuccessful runs too. The official score uses solver contacts and pose checks every 2 ms.
+
+### One borderline finish
+
+Of 296 legal finishes, 295 also showed separation throughout the prescribed linear interpolation of joint coordinates. The other case belongs to Running first, seed 3312, key 330018. At its second bar (13 m, 22 cm), the trailing foot cleared by 0.603 and 0.282 mm at the two neighbouring samples. Halfway between them at 4.785 s the interpolated capsule overlapped the bar by 0.191 mm. This is a geometric sensitivity check. The interpolated pose has no measured contact force. Changing the simulator step size could also change the whole trajectory.
+
+The [bar records](evidence/umpire/interpolation.csv) contain 887 separated passages, one overlap and zero unresolved checks. The minimum discrete gap covers the full trial. The witness tick is a sampled point or a fractional tick found by adaptive subdivision. A negative witness suffices to show overlap and need not be the most negative possible gap. The two adjacent gaps use that same capsule, numbered from zero in [exam order](exam.py). For an integer tick the left endpoint is the witness itself. The [checker](margin_check.py) repeats the sweep from the public policies and recovers each witness distance from a second planar pose formula.
+
+The original result stays 37/1,536 (2.41%). Excluding this finish would give 36/1,536 (2.34%). Running first is a secondary arm. No primary contrast changes.
