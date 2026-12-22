@@ -1,0 +1,36 @@
+{
+  "code": {
+    "script": "c87df5704e5bad0aff96418bf82a798b536cb4ec16b39470279c8e0039adec7a",
+    "plan": "797c90873e1e4aa277a413a0fdaad2c42b46c7107196f4ff5f20e96a9133afa2",
+    "teacher": "0dab625dc16f38f65eba8a43ab88a9401c52f5b7084481a589f756919f06ff10",
+    "features": "ce393272e06b363db3183969a65a3786448cbd3bad2be9f336bdb452c3a0ca3c",
+    "ancestry": "a517a8cccef14d6d7e96664156644c4300ba52be3695eacfe5cfde100772b8b5",
+    "objective": "9d3052e9bbdb521d27e960f9065a2e5f53023f6bac6a0bbf46fb976f1b069c94",
+    "signature": "9519a7e6b892f6347c68ea29a5fdcf06f6d68a71b485c27ebccd0243c9b769f1"
+  },
+  "pilot": true,
+  "practice": "a517a8cccef14d6d7e96664156644c4300ba52be3695eacfe5cfde100772b8b5",
+  "entries": [
+    {
+      "rep": -1,
+      "seed": 88400,
+      "used": 33024,
+      "sample": "bc06d560184bef6a1e10512d6e0a852fa8956ef3831dd74bf11924f28db2f32a",
+      "weights": "cf85e9044fcc93c662e42d13aaec26d0d48c64a590e55fd0f207fcc5fb24d5de"
+    }
+  ],
+  "samples": "5994e830d45398707c82894565836dd62ec01555adf32555d9ec20a1926cf39b",
+  "initial": "c83ca3d0282924999b32bf607a856ac852818bf6f7ea5e6c1bae3cd257badfbb",
+  "parameters": 390,
+  "steps": 1024,
+  "batch": 256,
+  "actor": "4990e4b8e1f724e668dbbb483fdd23ae4fdcaaf26ab7b2e3358dfe3c35f693da",
+  "history": "80242383a507b2edc79ab456f64f09c2da3a642791acfd2e7080fe72a0453afa",
+  "lr": 0.0002,
+  "device": "cuda",
+  "hardware": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "torch": "2.11.0+cu130",
+  "cpu": 5.846298134000001,
+  "optimizer": 11.109830628000054,
+  "elapsed": 12.190122226998938
+}
