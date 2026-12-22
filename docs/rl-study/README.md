@@ -5,6 +5,8 @@
 
 **Version 1.1 · evidence through 23 December 2026, 01:14:40 Jerusalem (22 December, 23:14:40 UTC)**
 
+[Print edition · 85 pages](The_Impossible_Olympics_v1.1.pdf) · [How to rebuild](PRINT.md)
+
 [Previous edition](https://github.com/waseem-m/the-impossible-olympics/blob/6434db5787bb009d3eb4316641d7e66e5fe09009/docs/rl-study/README.md) · [Revisions and cutoff](versions.md) · [What changed](maintenance.md#changelog)
 
 ## Executive summary
