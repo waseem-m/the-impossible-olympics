@@ -1,0 +1,28 @@
+{
+  "direct": {
+    "consider_expansion": false,
+    "full_minus_masked": [
+      [
+        0.0,
+        -0.22916666666666666
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "sequential": {
+    "consider_expansion": false,
+    "full_minus_masked": [
+      [
+        0.0,
+        -0.020833333333333332
+      ],
+      [
+        0.0,
+        -0.020833333333333332
+      ]
+    ]
+  }
+}
