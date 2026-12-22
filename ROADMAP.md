@@ -95,6 +95,8 @@ One Gaussian PPO controller learns six continuous joint commands. The body and n
 
 **What to compare.** The [five-arm retention study](extras/memory/PROTOCOL.md) has its own locked analysis. The [race extension](extras/memory/EXTENSION.md) adds Direct and Progressive PPO at 12,582,912 decisions each, paired starts and learning curves. [More practice](extras/memory/LONGER.md) compares longer preparation with extra race experience. Each is a distinct question and has its own success criteria.
 
+**Longer careers.** The [prespecified resource check](extras/memory/evidence/allocation.json) counted 4,303 completed slots across the three concurrent schedules in two hours. At 0.598 slots/s this was below 1.05, so the longer test covers four paired seeds and all six schedules. That gives 24 athletes, each with 25,165,824 decisions. We made this choice before grading. The two 128-unit studies retain all 16 seeds.
+
 ### In parallel with retention · Hurdle acquisition
 
 Of the Academy's 690 first clearances, 71 extended to a second. [Replay the failures](extras/memory/BOTTLENECK.md) from identical starts with a physical obstacle, a visible collision-free obstacle and empty ground. Cross actual and indicated heights. Use the failures to motivate small training pilots. Expand promising interventions against unchanged, budget-matched controls and measure legal 24 m finishes on fresh development starts. Keep the original physics and referee. An athlete can remember how to stand without having learned to jump repeatedly.
@@ -109,6 +111,8 @@ Of the Academy's 690 first clearances, 71 extended to a second. [Replay the fail
 * [Conditional output](https://github.com/waseem-m/the-impossible-olympics/blob/7ed5ee0fa57ff4ef0e5171b02c134ef35ddae7ae/extras/teacher/STILL.md) asks whether command cues can separate incompatible movements at low memory cost. [Joint competence](https://github.com/waseem-m/the-impossible-olympics/blob/7ed5ee0fa57ff4ef0e5171b02c134ef35ddae7ae/extras/teacher/DUAL.md) tests balance and hurdles from reset.
 * [Two ages of Spring](https://github.com/waseem-m/the-impossible-olympics/blob/7ed5ee0fa57ff4ef0e5171b02c134ef35ddae7ae/extras/teacher/SPRINT.md) test recovery and improvement with PPO, policy copying, a KL anchor and Proximal Policy Distillation. [Learning from alternative paths](https://github.com/waseem-m/the-impossible-olympics/blob/7ed5ee0fa57ff4ef0e5171b02c134ef35ddae7ae/extras/teacher/CLOSING.md) tests whether a student can beat an earlier champion and a simple two-policy handoff.
 
+[Watch The Time Machine](https://github.com/waseem-m/the-impossible-olympics/blob/c312835f6234fdcee39aedd512b381a5bae6969b/extras/teacher/FILM.md). A student with one extra output beat its earlier self 43–0 on 48 screening races, then lost 10–29 against using both networks. [The follow-up](https://github.com/waseem-m/the-impossible-olympics/blob/c312835f6234fdcee39aedd512b381a5bae6969b/extras/teacher/OVERTIME.md) tests both comparisons over new practice sets. The hero of the film is one historical athlete.
+
 ## 5. Adversarial opponents
 
 **Idea.** Freeze a biped and train a PPO rival to choose when to announce one weak-leg interval. The proposed 20-second event gives two seconds of warning, then seven seconds at 35% left drive. Only timing changes. The rival sees the clock, torso motion and foot contacts.
@@ -117,7 +121,7 @@ Of the Academy's 690 first clearances, 71 extended to a second. [Replay the fail
 
 **Delivery.** Complete the timing comparison, a reproducible pair of races and the strongest simple baseline before 31 December. The rival must keep the same impairment duration and strength. Use common start keys and record actual exposure, including falls before onset.
 
-**Decision.** Does state-dependent timing outperform a clock? A successful rival demonstrates vulnerability. Improving robustness would require retraining athletes and evaluating fresh opponents. Keep self-play and alternating updates as separate research ideas.
+**Decision.** Does state-dependent timing outperform a clock? A successful rival demonstrates vulnerability. Test a possible defence in [a separate pilot](https://github.com/waseem-m/the-impossible-olympics/blob/584c6da27eb5e684812cb78631fae7ebdec1eecd/extras/response/PILOT.md). Can Relay use its own experience to choose when to start responding to a public warning? Keep the same physics, rivals and motor network. Compare practice with the actual opponent and the same times shuffled across starts. Keep self-play and alternating updates as separate research ideas.
 
 [Scope and rival proposal](https://github.com/waseem-m/the-impossible-olympics/pull/2) · [Frozen comparison](https://github.com/waseem-m/the-impossible-olympics/blob/6f1ac930f2158639f1b2705e87b4c25b598dac3f/extras/rival/PROTOCOL.md) · [Play the timing challenge](https://github.com/waseem-m/the-impossible-olympics/blob/6f1ac930f2158639f1b2705e87b4c25b598dac3f/extras/rival/SHOW.md)
 
