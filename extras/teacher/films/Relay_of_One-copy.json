@@ -1,0 +1,6 @@
+{
+  "master_sha256": "dee59544b1724c93dbf364e5bb35de5f9734d3d5bd0a2b1f74f67a7b83d665e8",
+  "frames": 2429,
+  "copy_sha256": "ec49c1c3e8086822802b3542cf164c344d3817596518beee36cdd7e5a6be76a5",
+  "codec": "h264_nvenc"
+}

@@ -1,0 +1,31 @@
+{
+  "code": {
+    "main": "fc2f8e3ec4e391358bb6fe34a29b4c6ead2521cb5aad2a4802788782bf530218",
+    "rule": "88fffd4dea5f0e5863d088b9dcb942f81a3e035f89220f6a5dfae65bddc031d1",
+    "source": "5d22c3ddc36b2da86f68a3426b361d174cc35d15530c6a63a04090921f191019",
+    "versions": {
+      "next_bar.py": "37d91605e355995e4cebfa17787a3bb18ae7c3d990bba34bb3fb647de09dcfb3",
+      "NEXT_BAR.md": "f8992f34b117bb56a2923b699bf104117659e0364c7ac20974818abac17bb9f9",
+      "receipt.json": "b2eb11ae101c4ae43576f6382aed56500da77a8701329a884a331a1cb256060e",
+      "archive.py": "876dc2c40fd836c87b2e36b6f6243562f78586c36d9d50d5826c0c7d572013d8",
+      "bell.py": "28499580fee862e34c19343c8286f827cd156c9f138af1ac4a836029d7a49ec0",
+      "environment.py": "f5aca84975c2a17cd387f94ee5c972fd67f945c6fc829324e2265a8b558fca15",
+      "exam.py": "800e404a5a54ed6301a36ff8478343ebd7b1da3b9f2b402e2bc3e4c96c7e6d11",
+      "examine.py": "b06b4a32d8fd6e0ad85ed5172b60423ad5224c56773804a043b7dd5696ef979a",
+      "umpire.py": "f26d881d5a6c41ba7c97802eecd434212b1954a3367d40e5c81f8454554c1a6a"
+    }
+  },
+  "quick": false,
+  "workers": 2,
+  "elapsed": 736.5529134690005,
+  "cpu": 256.1483587320001,
+  "repeated": 78438,
+  "example": 5314,
+  "cases": 437464,
+  "files": {
+    "cases.csv": "3e74d230ad45f5b1001d2846be9f8e7afdea41802598785d2457ce78ab176040",
+    "example.csv": "1644bc36f3b7375eeae9b3990a0ee7d1f542f3dfa4cb19d98d48d7232859caef",
+    "paired.csv": "e2a189b53eff2c117ab0ccaeab961c5dca929bb012c99d3460f7d801ad8c01ba",
+    "summary.csv": "f65a057085a99549b64be0695eba0dafe18b1759e4cf7d186e198b4f504a59a6"
+  }
+}
