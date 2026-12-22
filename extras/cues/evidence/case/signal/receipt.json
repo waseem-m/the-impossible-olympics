@@ -1,0 +1,36 @@
+{
+  "sources": {
+    "collect.py": "52ac91b9a33526eb9a6868686178511066fc09eb37149cf218498ea48479daaa",
+    "testbed.py": "6a92d673e50c19ac5c13e6221e64f32e44fac906169ed7bc7cfd93770c5256e9",
+    "PROTOCOL.md": "54b6723fb5814d19f432e4c683aaaedf848a716fc4d3402aa2dfa1a8bd7b5f6f",
+    "exam.py": "800e404a5a54ed6301a36ff8478343ebd7b1da3b9f2b402e2bc3e4c96c7e6d11",
+    "environment.py": "f5aca84975c2a17cd387f94ee5c972fd67f945c6fc829324e2265a8b558fca15",
+    "export.py": "85ef14ad7caa88b0194ac2a3eb7470eb90c3b60c10a0b7be2765b9d0f09cb432",
+    "actors.py": "bfe0a4c481e33df4262b3ec628fc602d8c1a9558ef486448c39a948b8523da44",
+    "geometry.py": "e280031623c96203f35a8bbca87778c4a46d195c1d209793251f5f21cbc50a4a",
+    "measure.py": "c14a58f78c213e9c6a1b6bb312ebd92c2e8eb5a996789cab4cca57482a3901a2",
+    "walker2d.xml": "ac13373c7ac9003a5311c4704b314ed11149b3dd7600bbc02770487300f9ad2d"
+  },
+  "part": "signal",
+  "seeds": [
+    4101
+  ],
+  "methods": [
+    "coach"
+  ],
+  "parents": [
+    {
+      "seed": 4101,
+      "method": "coach",
+      "unit": 128,
+      "mean": "b069a1c9fffc932decebfd10195c141749aa582aba23fdf2e7bb1f482c57b3e3",
+      "source": "8ac95e64daf58315711ed899fed4979a5c5d5593c491f6ddc0e704b37bb811e1"
+    }
+  ],
+  "cpu": 67.85283686300001,
+  "wall": 252.3935303929975,
+  "workers": 1,
+  "rows": 312,
+  "commands": 184523,
+  "digest": "b840bfc0c58e731dd5509dfad85acad15997735c8615e8d0e9203424a67df639"
+}
