@@ -1,0 +1,176 @@
+{
+  "sources": {
+    "collect.py": "52ac91b9a33526eb9a6868686178511066fc09eb37149cf218498ea48479daaa",
+    "testbed.py": "6a92d673e50c19ac5c13e6221e64f32e44fac906169ed7bc7cfd93770c5256e9",
+    "PROTOCOL.md": "54b6723fb5814d19f432e4c683aaaedf848a716fc4d3402aa2dfa1a8bd7b5f6f",
+    "exam.py": "800e404a5a54ed6301a36ff8478343ebd7b1da3b9f2b402e2bc3e4c96c7e6d11",
+    "environment.py": "f5aca84975c2a17cd387f94ee5c972fd67f945c6fc829324e2265a8b558fca15",
+    "export.py": "85ef14ad7caa88b0194ac2a3eb7470eb90c3b60c10a0b7be2765b9d0f09cb432",
+    "actors.py": "bfe0a4c481e33df4262b3ec628fc602d8c1a9558ef486448c39a948b8523da44",
+    "geometry.py": "e280031623c96203f35a8bbca87778c4a46d195c1d209793251f5f21cbc50a4a",
+    "measure.py": "c14a58f78c213e9c6a1b6bb312ebd92c2e8eb5a996789cab4cca57482a3901a2",
+    "walker2d.xml": "ac13373c7ac9003a5311c4704b314ed11149b3dd7600bbc02770487300f9ad2d"
+  },
+  "part": "group",
+  "seeds": [
+    4107,
+    4108,
+    4115,
+    4116
+  ],
+  "methods": [
+    "plain",
+    "coach",
+    "recent",
+    "review",
+    "late"
+  ],
+  "parents": [
+    {
+      "seed": 4107,
+      "method": "plain",
+      "unit": 128,
+      "mean": "1c45c638896fc6b7cde27bde5afea9bf0061b1d8e1dc7a60c17a5a810313eab7",
+      "source": "81bcdb22c5eca3f7e765a0f0da1c99367fa69a999a488ef737ecfca9587f7d5b"
+    },
+    {
+      "seed": 4107,
+      "method": "coach",
+      "unit": 128,
+      "mean": "0b70f0586a1903ec671dcff664519113faeae50fdb46dbabb7d341a1d5785047",
+      "source": "9bc704858610d7215c32a1e687f25b9cca06d0fe52427f465e4ea21c74310df7"
+    },
+    {
+      "seed": 4107,
+      "method": "recent",
+      "unit": 128,
+      "mean": "95cb2b36c0d3f15f6ac1871506c9b655d5875281630cb968078c3a199bd6ccee",
+      "source": "0605e7584fe37d4706f49e85425b808df16f1f33d2540d77c771e01409e647d6"
+    },
+    {
+      "seed": 4107,
+      "method": "review",
+      "unit": 128,
+      "mean": "464a8d6275631e955cd3f8622eb5b3ceacce06621bece27db349b0caef8fc200",
+      "source": "9de5c0ad7502d29fb384eb6b0ab5323951deb82010dbc3409ac2ec7745f2e70d"
+    },
+    {
+      "seed": 4107,
+      "method": "late",
+      "unit": 128,
+      "mean": "b23f6244fe1cb91315fe9ee8738431c6ccbf0a857d02589b5f7efac708685fbf",
+      "source": "cd9887ca96d23388ac3078274f9a99de087e74e1e6c3e2412b25ce4c55b585d6"
+    },
+    {
+      "seed": 4108,
+      "method": "plain",
+      "unit": 128,
+      "mean": "e21b37a4a8721dda4dd5f43e532e6b0da48af3513b62fecdb8d4c0423c3a3657",
+      "source": "3bf5b7a1517bea6794ed321067976b2ae8425416a3f8f6e0592a4557fa62c530"
+    },
+    {
+      "seed": 4108,
+      "method": "coach",
+      "unit": 128,
+      "mean": "8c0b1b69353f2524ddf22cdf78a153a1872457f8e03b21589e6e826025eb8eec",
+      "source": "3d013169ef09c8edb8c0f82725a8a6d036ea65ba7be40b64edd8bc7c912410ee"
+    },
+    {
+      "seed": 4108,
+      "method": "recent",
+      "unit": 128,
+      "mean": "4170e73a0bea7d7a95ba828de5d6f0d2dac51058440b1a7adee6341061cbc708",
+      "source": "36218ead9914a433f61fa073699dfa813c4529488dc4bdeee0fea646c87b9f58"
+    },
+    {
+      "seed": 4108,
+      "method": "review",
+      "unit": 128,
+      "mean": "8e9a75c45b67b0eb2c8f8693d53b514032801903adf67889425813dc4152f812",
+      "source": "990bdef9c27ec12171e4fcb6abb8807baf8b44bc97514de2beffd7ca30488529"
+    },
+    {
+      "seed": 4108,
+      "method": "late",
+      "unit": 128,
+      "mean": "2f17a30259394e472a44c612adbd34e2a7c913fabc7dab48d492e08277d2f11e",
+      "source": "ba1d36768fb10b13d027f7ec08a54518e58d3561f0db339a5b7f9118a41169a8"
+    },
+    {
+      "seed": 4115,
+      "method": "plain",
+      "unit": 128,
+      "mean": "3a9e05f5deab1db2f4f1652dc24e1f6b4a33654158699b140a0d6bfb0774a893",
+      "source": "7cd5be29daa7d1d3ebc03524cb05ece26b7037a653e1bf4c59644b9293e616a0"
+    },
+    {
+      "seed": 4115,
+      "method": "coach",
+      "unit": 128,
+      "mean": "6712ce917d453a682de04d5a40a82d4e72b2e096e5f8e480aa148229749b14b5",
+      "source": "4bebb3dff3120f74fb0296af38e1d6264f2ef3ed9fc7633eb80283369d6b83fb"
+    },
+    {
+      "seed": 4115,
+      "method": "recent",
+      "unit": 128,
+      "mean": "6a3e12f059a4c494a40d341bacab8365463085e7680a825d43a85702bafccc80",
+      "source": "4452a295c1864bd50139e2ecfd5ee2a26797f62f4980aa59057015ce36da1769"
+    },
+    {
+      "seed": 4115,
+      "method": "review",
+      "unit": 128,
+      "mean": "6aeaa959d8f25cb83027f8a47bfe89df2a32f62a32da1c55725ec50f6d9f075d",
+      "source": "e594f90881a1991f2086097750ed21ff792eeede9fb705dfa13bf693f5c27fc3"
+    },
+    {
+      "seed": 4115,
+      "method": "late",
+      "unit": 128,
+      "mean": "9bf6366ac4c7b15d8cb2a15fe9368acc61eeb8fd038406ce211c5808516c7033",
+      "source": "a7d2e9dc8ff351fd956546084a2c66d9ea89ecce91c64f814e9db4d23270dcfd"
+    },
+    {
+      "seed": 4116,
+      "method": "plain",
+      "unit": 128,
+      "mean": "ebd48769241fdbab6a8b151784eb25602ace4cc7e9d00be678bb1b3af3e3dcb3",
+      "source": "a9a4bcbf20ea57946c50e37df79a85f0babac60df39a22146c8b6d0fc69a729d"
+    },
+    {
+      "seed": 4116,
+      "method": "coach",
+      "unit": 128,
+      "mean": "b122f0299330b9ccdddf2c9c47a49d1a9168b8b08df6443737a8c35e2a3abd1c",
+      "source": "92084e106c41655285885255acfa2d2e4a29420d00874c9aa77430055150cd3a"
+    },
+    {
+      "seed": 4116,
+      "method": "recent",
+      "unit": 128,
+      "mean": "3f9664153d7da61144bca42f199fd7fe63f9b2b179f8619118d567189c6e3b0c",
+      "source": "1c54424d102cf115b0f8f95c3498b2ebc307cefd02f3067cc89a3feddc8e8e1c"
+    },
+    {
+      "seed": 4116,
+      "method": "review",
+      "unit": 128,
+      "mean": "ccd36e3129cd6d475dd27f643171d87296c74324ee1f134ce9d3497bc4502b89",
+      "source": "819e37b7af2b87b1cd76c5031fc6215ea701b0f6a1a5be6d2c8c83bfc0a15a97"
+    },
+    {
+      "seed": 4116,
+      "method": "late",
+      "unit": 128,
+      "mean": "0408eef151735716f7190f79217f2312b490bd8cd85c755d096875b34671db47",
+      "source": "69027488925373f4565733d35e19422d0ffb565bf19ad41b3ecd6e785cb8b885"
+    }
+  ],
+  "cpu": 44.25959337200002,
+  "wall": 14.93564789800439,
+  "workers": 3,
+  "rows": 480,
+  "commands": 405945,
+  "digest": "7109e87cfaf59a4634771f4d437c5eb42ee6d0d2f67d9ad8e77a5c909fa84a1e"
+}
