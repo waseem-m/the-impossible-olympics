@@ -84,6 +84,13 @@ def check_block(batch):
         assert r["optimizer"]==688128
 
 
+def unchanged_slots(arm, seed):
+    """Prefix through the first change of lesson or annealing, whichever is earlier."""
+    short = baselines.schedule(arm, seed) if arm in baselines.ADDED else train.curriculum(arm, seed)[0]
+    boundary = next((i for i, (x, y) in enumerate(zip(short, longer.plan(arm))) if x != y), len(short))
+    return min(192, boundary)
+
+
 def prove(source, seed):
     block = {}
     costs = []
@@ -95,9 +102,11 @@ def prove(source, seed):
         if a in STOCK:
             old = "study" if a in REGULAR else "field"
             original = source/old/f"{a}-{seed}"
+            common = unchanged_slots(a,seed)
+            assert common == (96 if a=="progressive" else 192)
             assert all(sha(original/(mark+".pt"))==digest for mark,digest in data["marks"].items()
-                       if int(mark)<=192 and (original/(mark+".pt")).exists())
-            assert sha(original/"192.pt")==data["marks"]["192"]
+                       if int(mark)<=common and (original/(mark+".pt")).exists())
+            assert sha(original/f"{common}.pt")==data["marks"][str(common)]
     check_block(block)
     return block,costs
 
