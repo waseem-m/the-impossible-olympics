@@ -1,0 +1,26 @@
+{
+  "fits": 26,
+  "marks": [
+    256,
+    1024
+  ],
+  "policies": 74,
+  "training_actions": 719437,
+  "supervised_rows": 6815744,
+  "source": "9d3052e9bbdb521d27e960f9065a2e5f53023f6bac6a0bbf46fb976f1b069c94",
+  "protocol": "d42782ec40c7d80920791b03a70b0bcd41a2774452800d51c87834b0c552cebb",
+  "archive": "b2eb11ae101c4ae43576f6382aed56500da77a8701329a884a331a1cb256060e",
+  "torch": "2.11.0+cu130",
+  "device": "cuda",
+  "hardware": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "torch_bytes": 286840320,
+  "fit_seconds": 11.256209851000676,
+  "cpu": 9.265928773999999,
+  "seconds": 18.85042819699993,
+  "files": {
+    "fits.csv": "422f3dbfaba965ca5456f44664fb429f22f697e9540bfec1f9ffa7475b610610",
+    "manifest.csv": "4861fcce53c7ca2c9e4036c5fdc0f8483e24173bd5c0c12f246c777d186aae47",
+    "policies.npz": "1ab442d142022732122b13b1d663e5fc244841f08c148d1e7c89b446528f26bd",
+    "training.npz": "3fe0d6779ea20adb6fa65dde35577be9434ca31b6b236f366434232515709bee"
+  }
+}
