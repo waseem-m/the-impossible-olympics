@@ -1,0 +1,19 @@
+{
+  "decisions": 228121,
+  "files": {
+    "live/actors.py": "bfe0a4c481e33df4262b3ec628fc602d8c1a9558ef486448c39a948b8523da44",
+    "live/models/walker2d.xml": "ac13373c7ac9003a5311c4704b314ed11149b3dd7600bbc02770487300f9ad2d",
+    "live/pilots.py": "5daba4967ebe7aac1939194b6719043603bfba87171e434f5f4317a9b34815db",
+    "live/specialists/dd20970a6ab80f4e39591a7d2693b7fa4170dd7ed835562dd322610c557990a1.pt": "dd20970a6ab80f4e39591a7d2693b7fa4170dd7ed835562dd322610c557990a1",
+    "live/specialists/roster.json": "ca23fa684ac3a312aabdc0ee3c1e4cf81e5327fa2fc2ef0a23c84ccaae854f00",
+    "running.py": "41c88169ec2e36cd8da4fc86e8ca58ef6f33e12c4a80c3d40e0b715f078ed17e",
+    "surprise/course.py": "74456bcba5a127abf33c7e24c614ba18044bdbcf647eb96b77cbdae8bc36cd8c"
+  },
+  "mujoco": "3.12.0",
+  "numpy": "2.3.1",
+  "protocol": "749c84700c9863e0799fe252e82570d41fa3769e59f73d8ddb2ffa370c2fc8dd",
+  "raw": "7b19f5d9dc1f4cbe987273172a256154ea24f7fd147a62a930c1856c8f6f80f8",
+  "torch": "2.11.0+cu130",
+  "wall": 72.97904577301233,
+  "worker_cpu": 71.979405095
+}
