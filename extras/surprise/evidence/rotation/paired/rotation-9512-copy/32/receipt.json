@@ -1,0 +1,11 @@
+{
+  "age": 32,
+  "decisions": 82887,
+  "model": "c521c44f5e9403b3f0ab2d291e69be5483989b34a63b09523cd4ece6cc863743",
+  "sums": {
+    "behaviour.csv": "294190d5348672dd3f08e849665dcf84dc62a028ba613527ef97262c111f164a",
+    "runs.csv": "ddbd3cf98a8c60a5f8000c3351a650b61d753a03e8c889d192e0d1a7de1cad95"
+  },
+  "wall": 42.51825841900427,
+  "worker_cpu": 41.50095094300002
+}

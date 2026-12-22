@@ -1,0 +1,101 @@
+{
+  "eval": {
+    "decisions": 153592,
+    "sums": {
+      "behaviour.csv": "1520ad807df871cbdedc0f875aca3ecd0cf93981ebdb9b3be7d8af117debd06b",
+      "runs.csv": "09c3f5e1229164ff9cc084b75e18d35b4b0a1ef2b406e7ea0e54fc6231797233"
+    },
+    "wall": 79.32874464000633,
+    "worker_cpu": 77.28725195699997
+  },
+  "fit": {
+    "addendum": "eaa6a78ef8144ce116dad279521c5027066c2f4c36a768aa300c948b5717bd19",
+    "arm": "coach",
+    "clock": "f4bae80a4f34f5d5e9ff31423fecc6ab1f419beda7db8523ee8887147e37cfeb",
+    "code": "b852f9c895d582bdabe64c1164bfb5fab6914d95824efeb7dc9e2360d121d78f",
+    "decisions": 131072,
+    "files": {
+      "live/actors.py": "bfe0a4c481e33df4262b3ec628fc602d8c1a9558ef486448c39a948b8523da44",
+      "live/models/walker2d.xml": "ac13373c7ac9003a5311c4704b314ed11149b3dd7600bbc02770487300f9ad2d",
+      "live/pilots.py": "5daba4967ebe7aac1939194b6719043603bfba87171e434f5f4317a9b34815db",
+      "live/specialists/dd20970a6ab80f4e39591a7d2693b7fa4170dd7ed835562dd322610c557990a1.pt": "dd20970a6ab80f4e39591a7d2693b7fa4170dd7ed835562dd322610c557990a1",
+      "live/specialists/roster.json": "ca23fa684ac3a312aabdc0ee3c1e4cf81e5327fa2fc2ef0a23c84ccaae854f00",
+      "running.py": "41c88169ec2e36cd8da4fc86e8ca58ef6f33e12c4a80c3d40e0b715f078ed17e",
+      "surprise/course.py": "74456bcba5a127abf33c7e24c614ba18044bdbcf647eb96b77cbdae8bc36cd8c"
+    },
+    "final": "4f698b9015e08edee4486c7bc897539d3468966e07fa7c0186a87c903a530ca7",
+    "first": "8613ffec04176f5648dd5911b2e9f9f4b820da64e2ad6d043387132add18a906",
+    "halfway": "c68850a941dbae75308a2b897f1c3e93a0e8163b52e5a1085aac346b57d0a9ff",
+    "init": "74a5a0c03c3a9419fae0a8dbb31c788aec9d91ce686f2f0d1af4ab0e5b1ea14a",
+    "learner": "412f85b96f1e2b8f44023734d21d95244d8a2ce6589345d66ebc23a9d993ace4",
+    "mujoco": "3.12.0",
+    "numpy": "2.3.1",
+    "parameters": 9731,
+    "pilot": "c0d5abc96559ac8331d918eab57d3270f6ac1ee1724241a671416caa35c6544d",
+    "protocol": "f594f7d523d4830aec8994f5bedc5be2d8e890ec879768eec00ddf0e575298e4",
+    "seed": 9512,
+    "simulation_cpu": 35.0867402829997,
+    "torch": "2.11.0+cu130",
+    "train": "f452eeb3a05a4d25033aa57eb69e7b8be06f0f57d48bf8ad014b5d8ddf69d6bd",
+    "update_cpu": 25.69788696400019,
+    "updates": 3072,
+    "wall": 62.42748390699853,
+    "worker_cpu": 60.866610251
+  },
+  "paired": {
+    "32": "a652090340610caa73033198352cb1893693ba1e146d6f68220d8908058240b6",
+    "64": "b5cf5b3cae9d24ae9d031fcca1befd011237937e5614a6df453316b3b208f3fa"
+  },
+  "spec": [
+    "rotation",
+    "coach",
+    9512,
+    64,
+    [
+      9503000,
+      9503001,
+      9503002,
+      9503003,
+      9503004,
+      9503005,
+      9503006,
+      9503007,
+      9503008,
+      9503009,
+      9503010,
+      9503011,
+      9503012,
+      9503013,
+      9503014,
+      9503015
+    ],
+    [
+      "earth",
+      "moon",
+      "ice",
+      "leg",
+      "mix"
+    ]
+  ],
+  "stamp": {
+    "addendum": "eaa6a78ef8144ce116dad279521c5027066c2f4c36a768aa300c948b5717bd19",
+    "code": "b852f9c895d582bdabe64c1164bfb5fab6914d95824efeb7dc9e2360d121d78f"
+  },
+  "version": {
+    "files": {
+      "live/actors.py": "bfe0a4c481e33df4262b3ec628fc602d8c1a9558ef486448c39a948b8523da44",
+      "live/models/walker2d.xml": "ac13373c7ac9003a5311c4704b314ed11149b3dd7600bbc02770487300f9ad2d",
+      "live/pilots.py": "5daba4967ebe7aac1939194b6719043603bfba87171e434f5f4317a9b34815db",
+      "live/specialists/dd20970a6ab80f4e39591a7d2693b7fa4170dd7ed835562dd322610c557990a1.pt": "dd20970a6ab80f4e39591a7d2693b7fa4170dd7ed835562dd322610c557990a1",
+      "live/specialists/roster.json": "ca23fa684ac3a312aabdc0ee3c1e4cf81e5327fa2fc2ef0a23c84ccaae854f00",
+      "running.py": "41c88169ec2e36cd8da4fc86e8ca58ef6f33e12c4a80c3d40e0b715f078ed17e",
+      "surprise/course.py": "74456bcba5a127abf33c7e24c614ba18044bdbcf647eb96b77cbdae8bc36cd8c"
+    },
+    "learner": "412f85b96f1e2b8f44023734d21d95244d8a2ce6589345d66ebc23a9d993ace4",
+    "mujoco": "3.12.0",
+    "numpy": "2.3.1",
+    "pilot": "c0d5abc96559ac8331d918eab57d3270f6ac1ee1724241a671416caa35c6544d",
+    "protocol": "f594f7d523d4830aec8994f5bedc5be2d8e890ec879768eec00ddf0e575298e4",
+    "torch": "2.11.0+cu130"
+  }
+}

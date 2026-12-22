@@ -1,0 +1,230 @@
+{
+  "name": "The_Blind_Medley",
+  "frames": 1860,
+  "fps": 50,
+  "sha256": "06ccfe160c6a24e96fe625562e12bff61b5a972bb5872628c840ec800c1db57d",
+  "beats": [
+    [
+      0,
+      "intro"
+    ],
+    [
+      130,
+      "tick"
+    ],
+    [
+      160,
+      "tick"
+    ],
+    [
+      190,
+      "go"
+    ],
+    [
+      426,
+      1
+    ],
+    [
+      694,
+      2
+    ],
+    [
+      982,
+      0
+    ],
+    [
+      1231,
+      "end"
+    ],
+    [
+      1505,
+      "tick"
+    ]
+  ],
+  "data": {
+    "key": 9503000,
+    "medley": {
+      "9511-coach": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "9512-coach": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "9511-ppo": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "9512-ppo": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "finishes": {
+      "dark": 19,
+      "ppo": 35,
+      "coach": 59,
+      "copy": 49,
+      "label": 46,
+      "present": 43
+    },
+    "event": "mix",
+    "seed": 9511,
+    "graduate": "d5fbdf802047e85441a13f10ad91674b746c30211016c7e6e036337ba16dbd03",
+    "control": "dd20970a6ab80f4e39591a7d2693b7fa4170dd7ed835562dd322610c557990a1",
+    "trials": [
+      {
+        "role": "dark",
+        "mode": "dark",
+        "key": 9503000,
+        "event": "mix",
+        "schedule": "0-0 589-1 1258-2 1979-0",
+        "stop": 1385,
+        "finish": 0,
+        "metres": 27.391302045018655,
+        "reaches": 1,
+        "survives": 1,
+        "restored": 0,
+        "steady": 0,
+        "pre": 6.561617875399666,
+        "initial": 6.374838199754132,
+        "interval": 15.742931627870826,
+        "recovery": 0.0,
+        "start": "27d65e7f6353ae3e487283fd12abb2403c6a9b26ce5b892fa214234f8b3375b0",
+        "early": "7c31277f8be7efbedd80656607c5272410e728911090d4e1e92dbf1153713571",
+        "prefix": "e4e9a09031a20756e0716c32dd2ec82628f0d1b0c954fddca16a7d5c5a338c24",
+        "whole": "e3b446191f017ce04ec0f353c1d0a4af6ce0a3b80289fb1f3b8b04171dda4013",
+        "poses": "bc1944743bf0650748a94e525594c063b849c42ba67bf8715c8192f14d77c153"
+      },
+      {
+        "role": "coach",
+        "key": 9503000,
+        "event": "mix",
+        "schedule": "0-0 589-1 1258-2 1979-0",
+        "stop": 2500,
+        "finish": 1,
+        "metres": 41.30756334037533,
+        "reaches": 1,
+        "survives": 1,
+        "restored": 1,
+        "steady": 1,
+        "pre": 5.779358952370954,
+        "initial": 5.701375503000193,
+        "interval": 21.74358082123657,
+        "recovery": 3.9386817880065585,
+        "start": "27d65e7f6353ae3e487283fd12abb2403c6a9b26ce5b892fa214234f8b3375b0",
+        "whole": "08bc52a0ea09bd3799f7a09a97ff8c5018991f00359154f21a5c9fc606117d80",
+        "poses": "d8440bcd7d37c4135ce63d67d67f7bd9ed34051b1c304710ced57fe47893aa9e"
+      },
+      {
+        "role": "present",
+        "mode": "present",
+        "key": 9503000,
+        "event": "mix",
+        "schedule": "0-0 589-1 1258-2 1979-0",
+        "stop": 1140,
+        "finish": 0,
+        "metres": 22.266341795163378,
+        "reaches": 1,
+        "survives": 1,
+        "restored": 0,
+        "steady": 0,
+        "pre": 6.561617875399666,
+        "initial": 5.821299919097294,
+        "interval": 10.617971378015548,
+        "recovery": 0.0,
+        "start": "27d65e7f6353ae3e487283fd12abb2403c6a9b26ce5b892fa214234f8b3375b0",
+        "early": "7c31277f8be7efbedd80656607c5272410e728911090d4e1e92dbf1153713571",
+        "prefix": "e4e9a09031a20756e0716c32dd2ec82628f0d1b0c954fddca16a7d5c5a338c24",
+        "whole": "96e8561b3e9000923f19654d6fa53d0346a712f9b86931a239004d8a421dd1b4",
+        "poses": "634a8ea4f03503d381526d2b7d3435f9dea4b65370f13aa03a1d74176b10d370"
+      }
+    ],
+    "changes": {
+      "dark": 31.472548139773806,
+      "ppo": 30.212861151169776,
+      "coach": 29.113474570409778,
+      "copy": 31.9922929729595,
+      "label": 28.74607444399607,
+      "present": 41.59748618685303
+    },
+    "earth": {
+      "coach": 51.9179663232103,
+      "dark": 62.24838346003443
+    },
+    "selection": "first scheduled student and evaluation start"
+  },
+  "video": [
+    "h264_nvenc",
+    "-preset",
+    "p6",
+    "-tune",
+    "hq",
+    "-rc",
+    "vbr",
+    "-cq",
+    "17",
+    "-b:v",
+    "0",
+    "-pix_fmt",
+    "yuv420p"
+  ],
+  "seconds": 27.631
+}
