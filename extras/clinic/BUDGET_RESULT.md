@@ -2,6 +2,8 @@
 
 **Spring is a hurdle specialist.** It inherited five earlier stages of practice and continued on a hurdle curriculum. Direct PPO began with random weights, then practised the full Academy race throughout. Our original demonstration used a selected version of Spring. Its 46/48 result was real, but the comparison hid two important differences, earlier practice and the choice of checkpoint.
 
+[Watch Three Ages of Spring](films/Three_Ages_of_Spring.mp4) · [How we fixed the start](THREE_AGES.md). Before the reveal, vote for a checkpoint. In the 1/10-speed replay, red rings mark first contact at the third barrier. All three lanes share the same simulation clock, down to 2 ms.
+
 ![Spring at 16 ages and the Academy schedules](figures/budget/three-ages.png)
 
 ## A surprisingly weak version of Spring
@@ -57,3 +59,12 @@ From the extras directory, use the repository environment and run
 ```
 
 The first three checks use the published trial records, means, hashes and figure. The last replays a first start for every archived graduate and selected student, the two first starts for every age of Spring and every flagged pass. Add `--every` with a different empty output to replay all 19,608 records, including the 168 rechecked selection starts. The [locked plan](BUDGET.md) explains the raw reproduction with the original training archive. The public actors contain the six deployment tensors. Optimizer states and the original unabridged training logs stay in the local research archive.
+
+Verify the screening copy and regenerate a fresh master with
+
+```sh
+./live/run -m clinic.ages ../clinic/films --verify
+./live/run -m clinic.ages ../results/clinic/another-master
+```
+
+The first command checks the hashes and re-simulates all three lanes. The second uses the CPU. For the optional NVENC path, set `OLYMPICS_RIVAL_EXTRAS` to the absolute path of the [timing branch's extras directory](https://github.com/waseem-m/the-impossible-olympics/tree/timing-rival/extras) in a sibling checkout until both branches are merged and add `--gpu` to the second command. Encoders can vary. The 1,773 frames and underlying trajectory records must agree.
