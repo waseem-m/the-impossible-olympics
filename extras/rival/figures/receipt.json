@@ -1,0 +1,17 @@
+{
+  "sources": {
+    "exploration/curves": "e7e03fdb1f21fb3fbde9fb58e63705b5e3e1c5d16dfa87c46472e2b2f5603ac1",
+    "challenge/summary": "e99ae29c456fbcd4fd69f752d07e7a5494e40a8bbff2ece7fe3b8ea5b0fba55f",
+    "challenge/benefit": "c3aed61e690db7315fd6cf371df69ded27248a5152a752b2017db0a2718324eb",
+    "challenge/seeds": "24bd7cf9f7da96970f8af35825909ebbcd028e4cccd4db47a5a970d6eb846cb0",
+    "challenge/timing": "f62a83e8b7452443b4f659bd4b0363d1a36f6c967d3f2f679c70d234e5db6830",
+    "challenge/frequencies": "b9a6df781170cdc8e957a30e2342e67d2f9a1ce799c375702a05820dfb3b1cbb",
+    "window/decisions": "12c118dcf748f014a8d8581930d77d3e14ed084b637b0339bfaa3138c152efc8",
+    "window/means": "dcb20069553b489e04922d71161318598750be0911ce03310e7896c02763b996"
+  },
+  "plots": {
+    "comparison.png": "a3af5009e2bc9919cb1e48dd5524d3e9d0eb8a64c69d62f076ea6d90dc31d299",
+    "moments.png": "642dfd988e3a05480347080c56c7ca1063b035e47d0ad73ba86dd03d8641ee09",
+    "trajectories.png": "c36ec98f47a6e81d6209fefe85da468de7f689b120b393df5b29648aef169ffc"
+  }
+}
