@@ -1,0 +1,14 @@
+{
+  "kind": "approach",
+  "source": "0eacb561157cf1050a1d3929aea68ff078eedd1199d7bf901b934896f05d7ec7",
+  "rules": "a421d39c24ee4390c8ced0372f1685f15b088d5b515f15771d188e0447dcf2aa",
+  "files": {
+    "ledger.csv": "b44f2bf3de160c78b7523d3027abfbfa37e4ea81127d7a95250e55b29a646f58",
+    "lineages.json": "7c4381a0c332a7a646a127845914144c0f7d2c97511337d78d8cc70fc4b13404",
+    "receipt.json": "c34af8093cb0b105dd0a56016b2b32fbb881a0fed68910125e0a5da04723db5e",
+    "roster.csv": "c8878d760f8163945cc69bc0c964eb363148ffc518ffcbaad8200b2d61ef6ffd",
+    "starts.csv.gz": "1efb697f81b1c710e2c66bdd151ef5749b525921abbcf4f6c2ada303071a42af",
+    "students.npz": "3b038319487623ad0b5ee37650da29faa96354548bf2b9e179cbf16e35c76ebc",
+    "summary.csv": "564b08d4426cefbb393ad11f40e378f1e20b277efa07d5d00e25392559e346b4"
+  }
+}
