@@ -19,6 +19,16 @@ How do the rewards, practice conditions and information we give an athlete chang
 
 **Fifteen-minute cut.** Ask the room to choose a coach. Show one uninterrupted race and compare that prediction with all paired starts. Then let the audience try one intervention and replay the same starting state without it. Keep one negative result, a short explanation of Gaussian PPO and enough time to discuss uncertainty. Other events and unselected comparisons remain in the supplement.
 
+### 22 December scope decision
+
+Use three short demonstrations to tell one story about what the policy learned. Reserve the introduction for the problem, Gaussian PPO, the matched budget and the difference between a new training seed and another start.
+
+1. **What did the athlete keep?** Finish the registered Memory Coach, Direct and Progressive comparisons and the allocated four-seed budget check. Report acquisition separately from retention. Use the [4101 observation experiment](https://github.com/waseem-m/the-impossible-olympics/tree/stride-cues/extras/cues) as a test of behaviour on identical ground. Show the full cohort beside the selected runner.
+2. **Can a student teach itself?** Lead with [Spring’s rematch](https://github.com/waseem-m/the-impossible-olympics/blob/athlete-teacher/extras/teacher/REMATCH_RESULT.md) against equal extra PPO. Distinguish recovering an earlier level from setting a record. Finish scoring the already trained specialist transfer, two-skill and race-speed controls. One specialist teaching other runners is a different experiment.
+3. **Can a rival learn from a decision it never took?** Pair the timing game with [the alternative choices study](https://github.com/waseem-m/the-impossible-olympics/blob/alternative-decisions/extras/choices/RESULTS.md). Include the sign change under sampling. Complete the existing second-opponent and runner-response checks before drawing a general conclusion.
+
+**Stop rule for this cut.** Keep running jobs and locked evaluations intact. End work on fixed last-bar switches and joint offsets after their failed screens. Defer new teacher variants, new sports, open-ended opponent training and separate films for minor comparisons. Spend the remaining production effort on one clear visual per question, working offline playback and the live audience choice. Previous pilot rules and unfavorable outcomes remain visible. A promising exploratory result can motivate the next study without starting it before the talk.
+
 ## 1. Competitive hurdles
 
 **Why this matters.** On 100 varied courses the same cat cleared all seven hurdles 67 times with accurate readings and 83 times with a constant 40 cm reading. Among 54 mutual successes, the accurate reading led at the last hurdle 51 times. A clearance leaderboard and a race can reward different behaviours. These are retrospective seventh-hurdle results, not 80 m finish times.
