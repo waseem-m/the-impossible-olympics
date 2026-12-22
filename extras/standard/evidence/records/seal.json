@@ -1,0 +1,34 @@
+{
+  "files": {
+    "development.csv": "5b1878ff61921ccc9f480202098c1afbaeb1288fe9908cdcbbd184c4eef2fa2e",
+    "probes.csv": "fe9b9ded3d313052a4f423d4fca9aea3053cc48e41fdacfa93d4188294fb85b3"
+  },
+  "setup": {
+    "course": "4e6c4d796949a68e42eb438e6cd36a3a0d34c48256167d0a46728014bed23715",
+    "env": {
+      "academy/environment.py": "f5aca84975c2a17cd387f94ee5c972fd67f945c6fc829324e2265a8b558fca15",
+      "academy/exam.py": "800e404a5a54ed6301a36ff8478343ebd7b1da3b9f2b402e2bc3e4c96c7e6d11",
+      "academy/examine.py": "b06b4a32d8fd6e0ad85ed5172b60423ad5224c56773804a043b7dd5696ef979a",
+      "academy/umpire.py": "f26d881d5a6c41ba7c97802eecd434212b1954a3367d40e5c81f8454554c1a6a",
+      "clinic/sight.py": "13ad8b34b707b5723244286cd46718b4d4c412100b5f1ebef90761376ec42c94",
+      "clinic/visitors.py": "e455f5af404c78091a6c58cdbc8c27e17d06e7d72574281a7f75578047eecf69",
+      "extras/geometry.py": "e280031623c96203f35a8bbca87778c4a46d195c1d209793251f5f21cbc50a4a",
+      "extras/measure.py": "c14a58f78c213e9c6a1b6bb312ebd92c2e8eb5a996789cab4cca57482a3901a2",
+      "extras/running.py": "41c88169ec2e36cd8da4fc86e8ca58ef6f33e12c4a80c3d40e0b715f078ed17e",
+      "live/actors.py": "bfe0a4c481e33df4262b3ec628fc602d8c1a9558ef486448c39a948b8523da44",
+      "models/walker2d.xml": "ac13373c7ac9003a5311c4704b314ed11149b3dd7600bbc02770487300f9ad2d",
+      "standard/catalog.py": "53a216e9471f9bd2f508fa4cf7dfbbc8c79fd721a3d9be8349a24fcba4c2ad7e",
+      "standard/courses.py": "bfa3a38338ae2cc7898baa200514f1c507914fd34b9cc702a74ff3e577f7c1f6",
+      "standard/files.py": "7f2d8bcb6dad227aee30dba8486f2d07eb8488d8584b63aa8e0d6f2c6928d578",
+      "standard/judging.py": "a0d62d8f7226ae3fff5ed19c821c35c3066f1c29cded3a9b6334aac93367a343",
+      "standard/preflight.py": "f2c7584591178b77e549d3a692fda0dfd06703cb7261342459c248df6b5d4b4a",
+      "standard/venue.py": "70c1f238d8afc27f6c87abd8c9cd05ae36f16acbff876dc726ee51770c095780",
+      "teacher/opening_test.py": "e8feac23dc3d50f89a3435bc72c58d78872e184f6b7c1f669d5d6e68710967b5",
+      "teacher/relay.py": "0dab625dc16f38f65eba8a43ab88a9401c52f5b7084481a589f756919f06ff10",
+      "tools/between.py": "5836d85b027201bf893ec8288904d166f8459433e78b3d3828159e0e8320a189"
+    },
+    "mujoco": "3.12.0",
+    "numpy": "2.3.1",
+    "torch": "2.11.0+cu130"
+  }
+}

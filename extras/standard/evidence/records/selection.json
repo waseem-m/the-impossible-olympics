@@ -1,0 +1,35 @@
+{
+  "controls": {
+    "analysis": "064e2194c6524d52e8f2adbc02b6c106f594aafde177d0741db764b3bbdca9e1",
+    "inputs": "5b719ceda905dbcd07d71b5062fea9c2d3606857659963a1cfb718d7238b56aa",
+    "manifest": {
+      "curves.csv": "6b8d1f3fa3cb04e8ac7ed368ac3c421b4d9cf7318ed8ba02312da1908f716149",
+      "participants.csv": "57be520f4c62d43278a5919815c1549cc43e4c98a729a89cfa8dfd66b4103bb0",
+      "validation.csv": "b4e4fd1ca86d72402aa41a388356cf8e2d007cf4c90f0b693edc07ac39480c92"
+    },
+    "namespace": "70be101928c8ef3a9c1dac328a2269214f63a89bb48486d159931b7ceb9ee0bf",
+    "validation": "ae52c336b828e5996182ce8eaba681a21ab6426f5bc3b48f648c8e0f78119d53"
+  },
+  "main": {
+    "analysis": "064e2194c6524d52e8f2adbc02b6c106f594aafde177d0741db764b3bbdca9e1",
+    "inputs": "5b3808a935b8469398cb0dbc33c7f0bbe84385ee7ceba189bf139a2fe2773340",
+    "manifest": {
+      "curves.csv": "19ff1d623c7f69a3ac98bf20746153bcdb23709e87244b48de1f4bd287c0cd69",
+      "participants.csv": "15cfa324bf56dcdbd49b755bfa4f64a4bc4f514cd937b5c71c3396d5721b4fab",
+      "validation.csv": "32302cf8c0a5336bea71ed50e4a2c46491234bd4356e9d3d334de063424c17a1"
+    },
+    "namespace": "70be101928c8ef3a9c1dac328a2269214f63a89bb48486d159931b7ceb9ee0bf",
+    "validation": "2f5f6e8d765b732eff69cfce3b254bcd4b32cd3f2ca7e7513caf2e52aefd1eb8"
+  },
+  "replication": {
+    "analysis": "064e2194c6524d52e8f2adbc02b6c106f594aafde177d0741db764b3bbdca9e1",
+    "inputs": "809ce55db0d6471692aea24aa15407edbf867d379d07934127abbcac18cb0ee3",
+    "manifest": {
+      "curves.csv": "5f6442e39d89aeeda0d9437e67e7be3198682f790725a5c59288db659066a29a",
+      "participants.csv": "264a7169662559899fabc2acd40938667490fc3b85c60cb29a9dfd6f2f7937a2",
+      "validation.csv": "042183c0481de936f7551bf426df587aa5ac32c99c2f7e94be878488560bee1b"
+    },
+    "namespace": "70be101928c8ef3a9c1dac328a2269214f63a89bb48486d159931b7ceb9ee0bf",
+    "validation": "feaa770ffd43599b426079877c18a2cbce739aabb907275c43f0c4cf8aadca88"
+  }
+}

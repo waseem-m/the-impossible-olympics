@@ -1,0 +1,12 @@
+{
+  "category": {
+    "eligible": 4,
+    "no_decline": 10,
+    "not_acquired": 232,
+    "unconfirmed_decline": 2
+  },
+  "code": "25d4ef4e5c49f29dbc02af8acf478fca0d40b81116ecf51eca750413aa3fea09",
+  "engine": "70be101928c8ef3a9c1dac328a2269214f63a89bb48486d159931b7ceb9ee0bf",
+  "protocol": "ea41c2db01fa3186876db42dab26c94b9d905431320c0cf2cf46e56aaa417e86",
+  "selection": "14b85464c668aa8a1349769be1a7aed0691c92acba820f0f97ddfe2d66a58c3a"
+}
