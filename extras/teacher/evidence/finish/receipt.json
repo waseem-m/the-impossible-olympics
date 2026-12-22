@@ -1,0 +1,27 @@
+{
+  "seed": 86422,
+  "hardware": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "device": "cuda",
+  "torch": "2.11.0+cu130",
+  "numpy": "2.3.1",
+  "quick": false,
+  "training": "13ee30157cb7a321bf65e6ff2ead75a84a77f991d85d6599502f88b574a9bd36",
+  "data": "7e1f90f47d3a22f35733cea064ed5d2c6d84ed8b47e2e5f83e732e52e5d8f5ed",
+  "updates": 1024,
+  "source": "da1ae40c9480b6d114caf2dfc0d93d8be240c0857ff80e14093ad80222c9f64b",
+  "parent": "3cfee1e69a6047fd8ee8650e624badbb2e92d7c614e5b4513917c591ec5717b4",
+  "rules": "f99e30ee39e620e589e49ca9b6438cb7887871237d3ef7b0e14811630596dc8d",
+  "batch": 256,
+  "indices": "b0945c665ff85da0bed766b57fff7cf9b4b24da3a77f3b3db460a27a93495407",
+  "seconds": 40.17614818899892,
+  "optimization": 24.74930040599793,
+  "cpu": 15.135831898,
+  "max_bytes": 822139904,
+  "files": {
+    "actors.npz": "3a1c058e45fcb5c79292602933b7544e8500cc7822f6ce26be6e7565bf77d391",
+    "feedback.csv": "40cc68959e2271d5bbff595dee33323a6c05cc88a87450d7eaa7f7cf48f16727",
+    "loss.csv": "a7333405bac6a881d1639e2239487f060a75978c43322d5275677b45d53a2a32",
+    "paths.csv": "0ad26dd0f27b68489fac0f8c9e9fc10c7cf273bbde731c3cac9955c1cca5b78c",
+    "students.csv": "d78c6696a5e673bc1ed89b3557bdcd49d5f11ab837822ac9d933e9a1c6ffe363"
+  }
+}
