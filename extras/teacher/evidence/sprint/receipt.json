@@ -1,0 +1,17 @@
+{
+  "n": 480,
+  "steps": 428618,
+  "cpu": 383.52881154700026,
+  "quick": false,
+  "seconds": 802.6829749280005,
+  "code": "9519a7e6b892f6347c68ea29a5fdcf06f6d68a71b485c27ebccd0243c9b769f1",
+  "files": {
+    "against-early.csv": "459c04baf9ddec46219e5f12cdeeb9a92fcd6ecaeee73f5a998964c58643f71f",
+    "against-late.csv": "78b6508b6a6092c338746f83326314dca29d33ebba475dd5fd48f081411973db",
+    "exam.csv": "5d19a57f8154ca018e89fb731395399f372105393467a0fb2ae068ed225ed9da",
+    "learning.csv": "4b87ee592c09b40b711ab00d1bc63323df3df5c72dc6f65cc55365ffb5d2d45f",
+    "parity.json": "b139b41d2aabbda9496ff66aab429bd8824d6f3b17bd4cd62e222f8093c33e3f",
+    "students.json": "fc372bb596f1e2959ba5f735590a2f6112d1d01be62d9178cb463d621602df05",
+    "students.npz": "db3f80aa72a583094a02731cecef562f1af2d02c5d763a581c5ae76539d7d32e"
+  }
+}
