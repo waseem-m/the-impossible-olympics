@@ -1,0 +1,131 @@
+{
+  "name": "Ask_the_Coach",
+  "frames": 1492,
+  "fps": 50,
+  "sha256": "10af18615bbc29eec46d9b677e9ef9bcd48acc5755c3fc91cd4b3f45207e58df",
+  "beats": [
+    [
+      0,
+      "intro"
+    ],
+    [
+      311,
+      "tick"
+    ],
+    [
+      336,
+      "tick"
+    ],
+    [
+      361,
+      "tick"
+    ],
+    [
+      386,
+      "go"
+    ],
+    [
+      736,
+      "end"
+    ],
+    [
+      832,
+      "intro"
+    ],
+    [
+      1030,
+      "tick"
+    ],
+    [
+      1149,
+      "intro"
+    ],
+    [
+      1286,
+      "end"
+    ]
+  ],
+  "data": {
+    "seed": 3305,
+    "start": 430000,
+    "data": "a4f6f6ec551a4e5107aa7613f41495ab9a155c357cc96be6f3944a0023993ab2",
+    "rules": "5c08629e6f1be5b9ed416e12d927ed23f13193a669c1b4b8fa13bd8885ab46df",
+    "scores": {
+      "frozen": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "demo-original": [
+        39,
+        30,
+        34,
+        25,
+        26,
+        31,
+        19,
+        17,
+        32,
+        13,
+        25,
+        39
+      ],
+      "query-original": [
+        42,
+        40,
+        36,
+        40,
+        38,
+        23,
+        30,
+        40,
+        23,
+        37,
+        40,
+        38
+      ]
+    },
+    "cases": [
+      {
+        "trace": "94af90574178ba89af152e68784368f577eba12ea4a87696e55b0151b6626dc1",
+        "result": "fall",
+        "tick": 1058
+      },
+      {
+        "trace": "252dcebe75ed749133d175729149c5c5d4dfda112325856c538af74afad042e1",
+        "result": "pass",
+        "tick": 3496
+      },
+      {
+        "trace": "048162232dda07b9244c71aebec19f99d8c96273a48ba26cf6e6dbf69a02ec02",
+        "result": "fall",
+        "tick": 2977
+      }
+    ]
+  },
+  "video": [
+    "h264_nvenc",
+    "-preset",
+    "p6",
+    "-tune",
+    "hq",
+    "-rc",
+    "vbr",
+    "-cq",
+    "17",
+    "-b:v",
+    "0",
+    "-pix_fmt",
+    "yuv420p"
+  ],
+  "seconds": 245.48
+}
