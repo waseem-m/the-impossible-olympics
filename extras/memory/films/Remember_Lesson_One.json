@@ -1,0 +1,1018 @@
+{
+  "name": "Remember_Lesson_One",
+  "frames": 2700,
+  "fps": 50,
+  "sha256": "1c969dac1881237bb17f1f6b053a2e01d45af0c9ddc056a053a4bd2441c0e832",
+  "beats": [
+    [
+      0,
+      "intro"
+    ],
+    [
+      284,
+      "tick"
+    ],
+    [
+      435,
+      1
+    ],
+    [
+      496,
+      "go"
+    ],
+    [
+      697,
+      1
+    ],
+    [
+      758,
+      "tick"
+    ],
+    [
+      909,
+      1
+    ],
+    [
+      970,
+      "tick"
+    ],
+    [
+      1121,
+      1
+    ],
+    [
+      1182,
+      "tick"
+    ],
+    [
+      1333,
+      1
+    ],
+    [
+      1394,
+      "tick"
+    ],
+    [
+      1472,
+      3
+    ],
+    [
+      1617,
+      1
+    ],
+    [
+      1678,
+      "go"
+    ],
+    [
+      1879,
+      1
+    ],
+    [
+      1940,
+      "go"
+    ],
+    [
+      2293,
+      1
+    ],
+    [
+      2386,
+      "end"
+    ]
+  ],
+  "data": {
+    "seed": 4101,
+    "reset": 414000,
+    "preassigned": true,
+    "rehearsal": false,
+    "source": "7a1fe1c8a9a2149bfc8a10be5689a60aa27455bf7b22384ed8e6cbbb85d359db",
+    "games": [
+      {
+        "version": "memory-1",
+        "card": {
+          "seed": 4101,
+          "unit": 4,
+          "key": 414000,
+          "arms": [
+            "plain",
+            "coach",
+            "recent"
+          ],
+          "task": "stand"
+        },
+        "actors": [
+          "6da2373615df560907d574d35fa330638bb22ffc97e071a519fd923dfa4dc5d3",
+          "6da2373615df560907d574d35fa330638bb22ffc97e071a519fd923dfa4dc5d3",
+          "6da2373615df560907d574d35fa330638bb22ffc97e071a519fd923dfa4dc5d3"
+        ],
+        "end": 1500,
+        "lanes": [
+          {
+            "clock": 3,
+            "calls": 375,
+            "key": 414000,
+            "skill": "stand",
+            "success": 1,
+            "status": "pass",
+            "stop": 1500,
+            "finish": null,
+            "metres": 0.01166,
+            "fall": -1,
+            "hit": -1,
+            "rest": 1,
+            "jumps": 0,
+            "prefix": 0,
+            "peak": 0,
+            "apex": 0,
+            "off": -1,
+            "land": -1,
+            "supports": 0,
+            "leads": 0,
+            "late": 0,
+            "exposed": 0,
+            "commands": "fbb4345c27ce4b2559dbea472b7be20e7c625e3855b4c1710d3fdc02697deec9",
+            "trace": "b9f868bc2c7f255114730eb707eddcd1b053b29ce0b194020d3fa7aa7d7e68fe",
+            "hurdles": []
+          },
+          {
+            "clock": 3,
+            "calls": 375,
+            "key": 414000,
+            "skill": "stand",
+            "success": 1,
+            "status": "pass",
+            "stop": 1500,
+            "finish": null,
+            "metres": 0.01166,
+            "fall": -1,
+            "hit": -1,
+            "rest": 1,
+            "jumps": 0,
+            "prefix": 0,
+            "peak": 0,
+            "apex": 0,
+            "off": -1,
+            "land": -1,
+            "supports": 0,
+            "leads": 0,
+            "late": 0,
+            "exposed": 0,
+            "commands": "fbb4345c27ce4b2559dbea472b7be20e7c625e3855b4c1710d3fdc02697deec9",
+            "trace": "b9f868bc2c7f255114730eb707eddcd1b053b29ce0b194020d3fa7aa7d7e68fe",
+            "hurdles": []
+          },
+          {
+            "clock": 3,
+            "calls": 375,
+            "key": 414000,
+            "skill": "stand",
+            "success": 1,
+            "status": "pass",
+            "stop": 1500,
+            "finish": null,
+            "metres": 0.01166,
+            "fall": -1,
+            "hit": -1,
+            "rest": 1,
+            "jumps": 0,
+            "prefix": 0,
+            "peak": 0,
+            "apex": 0,
+            "off": -1,
+            "land": -1,
+            "supports": 0,
+            "leads": 0,
+            "late": 0,
+            "exposed": 0,
+            "commands": "fbb4345c27ce4b2559dbea472b7be20e7c625e3855b4c1710d3fdc02697deec9",
+            "trace": "b9f868bc2c7f255114730eb707eddcd1b053b29ce0b194020d3fa7aa7d7e68fe",
+            "hurdles": []
+          }
+        ],
+        "winners": []
+      },
+      {
+        "version": "memory-1",
+        "card": {
+          "seed": 4101,
+          "unit": 28,
+          "key": 414000,
+          "arms": [
+            "plain",
+            "coach",
+            "recent"
+          ],
+          "task": "run"
+        },
+        "actors": [
+          "a04c21e5dfe485316af239aaa0c21e7999891abc768e68868fcf1653e0adeb2a",
+          "fb843b5e92cca65320b8fcb2fcc7e29c3abef7cbcff03b77fb5fa6030d164a21",
+          "ce47be53a7332e1580829a286078ce3395173737449df110ac2d7143f59d0d25"
+        ],
+        "end": 4000,
+        "lanes": [
+          {
+            "clock": 8,
+            "calls": 1000,
+            "key": 414000,
+            "skill": "run",
+            "success": 1,
+            "status": "pass",
+            "stop": 4000,
+            "finish": null,
+            "metres": 17.83356,
+            "fall": -1,
+            "hit": -1,
+            "rest": 0,
+            "jumps": 0,
+            "prefix": 0,
+            "peak": 0,
+            "apex": 0,
+            "off": -1,
+            "land": -1,
+            "supports": 17,
+            "leads": 0,
+            "late": 0,
+            "exposed": 0,
+            "commands": "41db0e9914a24b3772b46c05529613edc95ee3a474eef4ce9929e0d6dd45839c",
+            "trace": "91b445ab4b89044046b24cd5e317baeb2274bad766d0c5a6f1c5d276b9ce7d8c",
+            "hurdles": []
+          },
+          {
+            "clock": 8,
+            "calls": 1000,
+            "key": 414000,
+            "skill": "run",
+            "success": 1,
+            "status": "pass",
+            "stop": 4000,
+            "finish": null,
+            "metres": 21.1252,
+            "fall": -1,
+            "hit": -1,
+            "rest": 0,
+            "jumps": 0,
+            "prefix": 0,
+            "peak": 0,
+            "apex": 0,
+            "off": -1,
+            "land": -1,
+            "supports": 25,
+            "leads": 25,
+            "late": 7,
+            "exposed": 0,
+            "commands": "7f8d8de27ebcba37ec9d88dd3aa4002ac3614ea9c3bd2d3161c49dd8abf1090c",
+            "trace": "9f52cfd25636ae19d90814aaab6ef5b28c856c680c7b033ee0ef029b25e19361",
+            "hurdles": []
+          },
+          {
+            "clock": 8,
+            "calls": 478,
+            "key": 414000,
+            "skill": "run",
+            "success": 0,
+            "status": "fall",
+            "stop": 1910,
+            "finish": null,
+            "metres": 8.17911,
+            "fall": 1910,
+            "hit": -1,
+            "rest": 0,
+            "jumps": 0,
+            "prefix": 0,
+            "peak": 0,
+            "apex": 0,
+            "off": -1,
+            "land": -1,
+            "supports": 7,
+            "leads": 6,
+            "late": 5,
+            "exposed": 0,
+            "commands": "4e614e01b0fe3830d2c924303f5602966189ef2a66d2e0612476d95a5cc968ea",
+            "trace": "12f03526f20a67912cf321feb3e4333b09d498157a195cceff246a02feae2f01",
+            "hurdles": []
+          }
+        ],
+        "winners": []
+      },
+      {
+        "version": "memory-1",
+        "card": {
+          "seed": 4101,
+          "unit": 28,
+          "key": 414000,
+          "arms": [
+            "plain",
+            "coach",
+            "recent"
+          ],
+          "task": "stand"
+        },
+        "actors": [
+          "a04c21e5dfe485316af239aaa0c21e7999891abc768e68868fcf1653e0adeb2a",
+          "fb843b5e92cca65320b8fcb2fcc7e29c3abef7cbcff03b77fb5fa6030d164a21",
+          "ce47be53a7332e1580829a286078ce3395173737449df110ac2d7143f59d0d25"
+        ],
+        "end": 1500,
+        "lanes": [
+          {
+            "clock": 3,
+            "calls": 373,
+            "key": 414000,
+            "skill": "stand",
+            "success": 0,
+            "status": "fall",
+            "stop": 1492,
+            "finish": null,
+            "metres": 2.99705,
+            "fall": 1492,
+            "hit": -1,
+            "rest": 0,
+            "jumps": 0,
+            "prefix": 0,
+            "peak": 0,
+            "apex": 0,
+            "off": -1,
+            "land": -1,
+            "supports": 0,
+            "leads": 0,
+            "late": 0,
+            "exposed": 0,
+            "commands": "c2ebadec5f32b5574422449388195fbf555d7a4407fa051fbacbb1e10dcb112c",
+            "trace": "f272a3db41fdce24f016c6946ad735cb8be8374acd13e68da795fd5f3e64e5e0",
+            "hurdles": []
+          },
+          {
+            "clock": 3,
+            "calls": 375,
+            "key": 414000,
+            "skill": "stand",
+            "success": 1,
+            "status": "pass",
+            "stop": 1500,
+            "finish": null,
+            "metres": 0.01175,
+            "fall": -1,
+            "hit": -1,
+            "rest": 1,
+            "jumps": 0,
+            "prefix": 0,
+            "peak": 0,
+            "apex": 0,
+            "off": -1,
+            "land": -1,
+            "supports": 0,
+            "leads": 0,
+            "late": 0,
+            "exposed": 0,
+            "commands": "48bc84c5e50c9e8fc36e1e609a52c5ffc44baca007c1f9bae51206346c17b12a",
+            "trace": "98de1e352d982d8dbd6aa4052170f07804fbcc15b49cbe8ae8c91882cb7fdaa0",
+            "hurdles": []
+          },
+          {
+            "clock": 3,
+            "calls": 375,
+            "key": 414000,
+            "skill": "stand",
+            "success": 1,
+            "status": "pass",
+            "stop": 1500,
+            "finish": null,
+            "metres": 0.1291,
+            "fall": -1,
+            "hit": -1,
+            "rest": 1,
+            "jumps": 0,
+            "prefix": 0,
+            "peak": 0,
+            "apex": 0,
+            "off": -1,
+            "land": -1,
+            "supports": 0,
+            "leads": 0,
+            "late": 0,
+            "exposed": 0,
+            "commands": "a57df5d497e6ab3e1b3d85f91cdba30f4972f579dac6a59c782f4ade9918ff2b",
+            "trace": "d3494752bf56982dcbf765a0f23c71aadbc7f35e039540849d27ffb47b41ceaf",
+            "hurdles": []
+          }
+        ],
+        "winners": []
+      },
+      {
+        "version": "memory-1",
+        "card": {
+          "seed": 4101,
+          "unit": 64,
+          "key": 414000,
+          "arms": [
+            "plain",
+            "coach",
+            "recent"
+          ],
+          "task": "stand"
+        },
+        "actors": [
+          "5e48d56224a0bfefe4a2ec7be9bc081fb8591ef04fa6a307ffd519b07cad528f",
+          "14c288da43628bc16aa7ed09e1e555ee1138a34dbbd5db8d2fce065225d4ad3c",
+          "d437d204ad380e15dd23b4fc79ec75715acf52449a3ac16ee0bf250361fc0d1e"
+        ],
+        "end": 1500,
+        "lanes": [
+          {
+            "clock": 3,
+            "calls": 260,
+            "key": 414000,
+            "skill": "stand",
+            "success": 0,
+            "status": "fall",
+            "stop": 1040,
+            "finish": null,
+            "metres": 2.84701,
+            "fall": 1040,
+            "hit": -1,
+            "rest": 0,
+            "jumps": 0,
+            "prefix": 0,
+            "peak": 0,
+            "apex": 0,
+            "off": -1,
+            "land": -1,
+            "supports": 0,
+            "leads": 0,
+            "late": 0,
+            "exposed": 0,
+            "commands": "21b77eb68f33802995d613546a5831b1b7baf6f754d8c9adf69a8ccad94d022b",
+            "trace": "698c05a176f18a485c3eed97a496ccf07e8da3718f5a0b17dafb8cab8e7b1c84",
+            "hurdles": []
+          },
+          {
+            "clock": 3,
+            "calls": 375,
+            "key": 414000,
+            "skill": "stand",
+            "success": 1,
+            "status": "pass",
+            "stop": 1500,
+            "finish": null,
+            "metres": 0.01163,
+            "fall": -1,
+            "hit": -1,
+            "rest": 1,
+            "jumps": 0,
+            "prefix": 0,
+            "peak": 0,
+            "apex": 0,
+            "off": -1,
+            "land": -1,
+            "supports": 0,
+            "leads": 0,
+            "late": 0,
+            "exposed": 0,
+            "commands": "eb841560abffd1f4b604675b521301f38c7f62264c0b25a141b58c3a235aa434",
+            "trace": "95654a705492e3c1304df02127eacc7ce15419792c91b007fd9c68e23ea776a0",
+            "hurdles": []
+          },
+          {
+            "clock": 3,
+            "calls": 375,
+            "key": 414000,
+            "skill": "stand",
+            "success": 1,
+            "status": "pass",
+            "stop": 1500,
+            "finish": null,
+            "metres": 0.26721,
+            "fall": -1,
+            "hit": -1,
+            "rest": 1,
+            "jumps": 0,
+            "prefix": 0,
+            "peak": 0,
+            "apex": 0,
+            "off": -1,
+            "land": -1,
+            "supports": 0,
+            "leads": 0,
+            "late": 0,
+            "exposed": 0,
+            "commands": "50d4842b9efb3f9c016a16bd32548e063e20bf2784e768693d16078b3cc116bb",
+            "trace": "0a91406b251dc124d07b557a98a51adad88e2bcb012ba6c78b281e1c62908c51",
+            "hurdles": []
+          }
+        ],
+        "winners": []
+      },
+      {
+        "version": "memory-1",
+        "card": {
+          "seed": 4101,
+          "unit": 128,
+          "key": 414000,
+          "arms": [
+            "plain",
+            "coach",
+            "recent"
+          ],
+          "task": "stand"
+        },
+        "actors": [
+          "bfb26065fc2264e136c1eba9432257b6012672832a488b68f57c92fea14f4d52",
+          "b069a1c9fffc932decebfd10195c141749aa582aba23fdf2e7bb1f482c57b3e3",
+          "a1d0a68b84dfc839e7781016922618e1b719ae5ce61ccd7cfe18370b0ee38455"
+        ],
+        "end": 1500,
+        "lanes": [
+          {
+            "clock": 3,
+            "calls": 336,
+            "key": 414000,
+            "skill": "stand",
+            "success": 0,
+            "status": "fall",
+            "stop": 1341,
+            "finish": null,
+            "metres": 2.3925,
+            "fall": 1341,
+            "hit": -1,
+            "rest": 0,
+            "jumps": 0,
+            "prefix": 0,
+            "peak": 0,
+            "apex": 0,
+            "off": -1,
+            "land": -1,
+            "supports": 0,
+            "leads": 0,
+            "late": 0,
+            "exposed": 0,
+            "commands": "382e77a04a4ce0cafe2713dee00b7f56262662f5e2092ee1733a3575c25422a4",
+            "trace": "5080851a6c7b5aac540f2ddb79cd6e4be4b005a7ebd19b96883503b86446a528",
+            "hurdles": []
+          },
+          {
+            "clock": 3,
+            "calls": 375,
+            "key": 414000,
+            "skill": "stand",
+            "success": 1,
+            "status": "pass",
+            "stop": 1500,
+            "finish": null,
+            "metres": 0.01116,
+            "fall": -1,
+            "hit": -1,
+            "rest": 1,
+            "jumps": 0,
+            "prefix": 0,
+            "peak": 0,
+            "apex": 0,
+            "off": -1,
+            "land": -1,
+            "supports": 0,
+            "leads": 0,
+            "late": 0,
+            "exposed": 0,
+            "commands": "3d879715fe95aa90cdd9b61f4eba6bbad58fc66260f66f2d40f03b708655afb3",
+            "trace": "4505d1fd2ee2b2561908e72d19b9402977d1ef6910517529b80e8492546ff6d9",
+            "hurdles": []
+          },
+          {
+            "clock": 3,
+            "calls": 375,
+            "key": 414000,
+            "skill": "stand",
+            "success": 0,
+            "status": "miss",
+            "stop": 1500,
+            "finish": null,
+            "metres": 1.7334,
+            "fall": -1,
+            "hit": -1,
+            "rest": 0,
+            "jumps": 0,
+            "prefix": 0,
+            "peak": 0,
+            "apex": 0,
+            "off": -1,
+            "land": -1,
+            "supports": 0,
+            "leads": 0,
+            "late": 0,
+            "exposed": 0,
+            "commands": "dca13a38aa4fb3e499a4db454bf0dd3327870f203b3d98e2de5bdd95bbc2f7bc",
+            "trace": "b8c5eb6a661cdbf30d06af85b1fa76aa5b3b263cf623b0a248dac3c440c72e0d",
+            "hurdles": []
+          }
+        ],
+        "winners": []
+      },
+      {
+        "version": "memory-1",
+        "card": {
+          "seed": 4101,
+          "unit": 128,
+          "key": 414000,
+          "arms": [
+            "plain",
+            "coach",
+            "recent"
+          ],
+          "task": "recover"
+        },
+        "actors": [
+          "bfb26065fc2264e136c1eba9432257b6012672832a488b68f57c92fea14f4d52",
+          "b069a1c9fffc932decebfd10195c141749aa582aba23fdf2e7bb1f482c57b3e3",
+          "a1d0a68b84dfc839e7781016922618e1b719ae5ce61ccd7cfe18370b0ee38455"
+        ],
+        "end": 1008,
+        "lanes": [
+          {
+            "clock": 3,
+            "calls": 162,
+            "key": 414000,
+            "skill": "recover",
+            "success": 0,
+            "status": "fall",
+            "stop": 645,
+            "finish": null,
+            "metres": 0.33067,
+            "fall": 645,
+            "hit": -1,
+            "rest": 0,
+            "jumps": 0,
+            "prefix": 0,
+            "peak": 0,
+            "apex": 0,
+            "off": -1,
+            "land": -1,
+            "supports": 0,
+            "leads": 0,
+            "late": 0,
+            "exposed": 1,
+            "commands": "ede2cb193a5ce298f9caa9362587f2349f30051e5363a375d3ccb8b385cbbe12",
+            "trace": "a7dbd6efbad633199fda5042ecfaef84ba3d4568078a2d9875b17fa756dc345b",
+            "hurdles": []
+          },
+          {
+            "clock": 3,
+            "calls": 178,
+            "key": 414000,
+            "skill": "recover",
+            "success": 0,
+            "status": "fall",
+            "stop": 711,
+            "finish": null,
+            "metres": -1.02195,
+            "fall": 711,
+            "hit": -1,
+            "rest": 0,
+            "jumps": 0,
+            "prefix": 0,
+            "peak": 0,
+            "apex": 0,
+            "off": -1,
+            "land": -1,
+            "supports": 0,
+            "leads": 0,
+            "late": 0,
+            "exposed": 1,
+            "commands": "e09358bc76c9c0f86e727beb405c0525c86ca299079056c3cf5cce43e738e882",
+            "trace": "beed17218579bb3ff6f342bb3012ee1dcd06ecf97d00a3feee92fbf427561e29",
+            "hurdles": []
+          },
+          {
+            "clock": 3,
+            "calls": 252,
+            "key": 414000,
+            "skill": "recover",
+            "success": 0,
+            "status": "fall",
+            "stop": 1008,
+            "finish": null,
+            "metres": -0.96492,
+            "fall": 1008,
+            "hit": -1,
+            "rest": 0,
+            "jumps": 0,
+            "prefix": 0,
+            "peak": 0,
+            "apex": 0,
+            "off": -1,
+            "land": -1,
+            "supports": 0,
+            "leads": 0,
+            "late": 0,
+            "exposed": 1,
+            "commands": "097febcae37bc37f7e6aa4a0bf6df9ef940c3449fd65e613dc4cd55384d38b9d",
+            "trace": "336f369192c91512e8bde02178bc957c48328584bc8e2616cbe9817d6f9ea88a",
+            "hurdles": []
+          }
+        ],
+        "winners": []
+      },
+      {
+        "version": "memory-1",
+        "card": {
+          "seed": 4101,
+          "unit": 128,
+          "key": 414000,
+          "arms": [
+            "plain",
+            "coach",
+            "recent"
+          ],
+          "task": "run"
+        },
+        "actors": [
+          "bfb26065fc2264e136c1eba9432257b6012672832a488b68f57c92fea14f4d52",
+          "b069a1c9fffc932decebfd10195c141749aa582aba23fdf2e7bb1f482c57b3e3",
+          "a1d0a68b84dfc839e7781016922618e1b719ae5ce61ccd7cfe18370b0ee38455"
+        ],
+        "end": 4000,
+        "lanes": [
+          {
+            "clock": 8,
+            "calls": 1000,
+            "key": 414000,
+            "skill": "run",
+            "success": 0,
+            "status": "miss",
+            "stop": 4000,
+            "finish": null,
+            "metres": 11.42214,
+            "fall": -1,
+            "hit": -1,
+            "rest": 0,
+            "jumps": 0,
+            "prefix": 0,
+            "peak": 0,
+            "apex": 0,
+            "off": -1,
+            "land": -1,
+            "supports": 1,
+            "leads": 0,
+            "late": 0,
+            "exposed": 0,
+            "commands": "5373ea35eed68cfa504cea1fb6cdad1fa61a33f56651adcaf0775c924aa4fceb",
+            "trace": "fd8bac2208c88ddc24541551f190dffd14a677cd81c7d2a80a9f3b6a22aa9e03",
+            "hurdles": []
+          },
+          {
+            "clock": 8,
+            "calls": 330,
+            "key": 414000,
+            "skill": "run",
+            "success": 0,
+            "status": "fall",
+            "stop": 1320,
+            "finish": null,
+            "metres": 7.83278,
+            "fall": 1320,
+            "hit": -1,
+            "rest": 0,
+            "jumps": 0,
+            "prefix": 0,
+            "peak": 0,
+            "apex": 0,
+            "off": -1,
+            "land": -1,
+            "supports": 7,
+            "leads": 6,
+            "late": 6,
+            "exposed": 0,
+            "commands": "5c707c276c0d04e2d4ca7e047a209208b369a71798a24c03ba0bca242a8fcbd5",
+            "trace": "ead2a1fae717d82385cf63795d64c49159ce5c1bc42abe523892ffd90353defb",
+            "hurdles": []
+          },
+          {
+            "clock": 8,
+            "calls": 643,
+            "key": 414000,
+            "skill": "run",
+            "success": 0,
+            "status": "fall",
+            "stop": 2571,
+            "finish": null,
+            "metres": 14.12163,
+            "fall": 2571,
+            "hit": -1,
+            "rest": 0,
+            "jumps": 0,
+            "prefix": 0,
+            "peak": 0,
+            "apex": 0,
+            "off": -1,
+            "land": -1,
+            "supports": 12,
+            "leads": 6,
+            "late": 2,
+            "exposed": 0,
+            "commands": "48fe70228d579eb731f9cd0c5a07e0ba8f9056d4aec061821eac342c6994a2d9",
+            "trace": "42e32f76bc307ceaf61731b60c1fbae7b0f8324f402757c11c2bdef44c124f38",
+            "hurdles": []
+          }
+        ],
+        "winners": []
+      },
+      {
+        "version": "memory-1",
+        "card": {
+          "seed": 4101,
+          "unit": 128,
+          "key": 414000,
+          "arms": [
+            "direct",
+            "coach",
+            "progressive"
+          ],
+          "task": "race"
+        },
+        "actors": [
+          "9b38915e66ded9ebfa37902dfbd1cd03e5a3478dd7a3ecf4868913cd95fdc581",
+          "b069a1c9fffc932decebfd10195c141749aa582aba23fdf2e7bb1f482c57b3e3",
+          "9240b9000e6ff7cd5424b71fefcacd0c331bf70ce1ed1bcf4899e8363e2ae774"
+        ],
+        "end": 3515,
+        "lanes": [
+          {
+            "clock": 12,
+            "calls": 822,
+            "key": 414000,
+            "skill": "race",
+            "success": 1,
+            "status": "pass",
+            "stop": 3287,
+            "finish": 3287,
+            "metres": 24.0054,
+            "fall": -1,
+            "hit": -1,
+            "rest": 0,
+            "jumps": 3,
+            "prefix": 3,
+            "peak": 0.66567,
+            "apex": 1.36844,
+            "off": 1093,
+            "land": 1309,
+            "supports": 13,
+            "leads": 0,
+            "late": 0,
+            "exposed": 0,
+            "commands": "1dcce95d6648f5628953461b4d77758efd70a8eae862c3e9b0a637b38f63add0",
+            "trace": "13e4e1b43ffad67169a9065528b9ac89fb7a48f2a069e605b7e3a46413bd359d",
+            "hurdles": [
+              {
+                "hit": -1,
+                "cross": 1146,
+                "land": 1309,
+                "passed": 1245,
+                "check": 1409,
+                "jump": 1
+              },
+              {
+                "hit": -1,
+                "cross": 1921,
+                "land": 2089,
+                "passed": 2028,
+                "check": 2189,
+                "jump": 1
+              },
+              {
+                "hit": -1,
+                "cross": 2772,
+                "land": 2916,
+                "passed": 2904,
+                "check": 3016,
+                "jump": 1
+              }
+            ]
+          },
+          {
+            "clock": 12,
+            "calls": 879,
+            "key": 414000,
+            "skill": "race",
+            "success": 1,
+            "status": "pass",
+            "stop": 3515,
+            "finish": 3515,
+            "metres": 24.00421,
+            "fall": -1,
+            "hit": -1,
+            "rest": 0,
+            "jumps": 3,
+            "prefix": 3,
+            "peak": 0.43543,
+            "apex": 1.35298,
+            "off": 1052,
+            "land": 1247,
+            "supports": 21,
+            "leads": 0,
+            "late": 0,
+            "exposed": 0,
+            "commands": "bc1d322ac48f0cdc5afb50f78b318141d40de7bdc3a68850710ee03b0e089dd7",
+            "trace": "bb624bb474c660df981bbbeea2798f8bb9fec145029ff9335313b2d9da4babf2",
+            "hurdles": [
+              {
+                "hit": -1,
+                "cross": 1139,
+                "land": 1247,
+                "passed": 1214,
+                "check": 1347,
+                "jump": 1
+              },
+              {
+                "hit": -1,
+                "cross": 2034,
+                "land": 2172,
+                "passed": 2112,
+                "check": 2272,
+                "jump": 1
+              },
+              {
+                "hit": -1,
+                "cross": 2948,
+                "land": 3045,
+                "passed": 3047,
+                "check": 3145,
+                "jump": 1
+              }
+            ]
+          },
+          {
+            "clock": 12,
+            "calls": 774,
+            "key": 414000,
+            "skill": "race",
+            "success": 0,
+            "status": "contact",
+            "stop": 3093,
+            "finish": null,
+            "metres": 20.80486,
+            "fall": 3093,
+            "hit": 2262,
+            "rest": 0,
+            "jumps": 1,
+            "prefix": 1,
+            "peak": 0.55636,
+            "apex": 1.66715,
+            "off": 1111,
+            "land": 1388,
+            "supports": 13,
+            "leads": 0,
+            "late": 0,
+            "exposed": 0,
+            "commands": "82453d1fc2f9bb4329b1fe83eaa0a52a1c97e7959d4fc9512a3575671801ffc8",
+            "trace": "5e0ca6d9ebc80580b479cc69a1c71bde992a7c255dfca88f2d477e3202b9d721",
+            "hurdles": [
+              {
+                "hit": -1,
+                "cross": 1226,
+                "land": 1388,
+                "passed": 1358,
+                "check": 1488,
+                "jump": 1
+              },
+              {
+                "hit": 2262,
+                "cross": 2213,
+                "land": -1,
+                "passed": 2317,
+                "check": -1,
+                "jump": 0
+              },
+              {
+                "hit": 2937,
+                "cross": 2969,
+                "land": 3092,
+                "passed": 3092,
+                "check": 3192,
+                "jump": 0
+              }
+            ]
+          }
+        ],
+        "winners": [
+          1
+        ]
+      }
+    ]
+  },
+  "video": [
+    "h264_nvenc",
+    "-preset",
+    "p6",
+    "-tune",
+    "hq",
+    "-rc",
+    "vbr",
+    "-cq",
+    "17",
+    "-b:v",
+    "0",
+    "-pix_fmt",
+    "yuv420p"
+  ],
+  "seconds": 95.565
+}
