@@ -1,0 +1,25 @@
+{
+  "provenance": {
+    "model": "3eccd8f44297a0b8873fe1044e14d1fb44f4b33256ce5250e2f01b69da974d84",
+    "selectors": "336e92f3f578e0c667aa8f59428a017eccd7b7fe4aac15243f162cff4ff9d6f7",
+    "source": "d14475d2687ad3d2eeb025ff3fe29baa514cc392d8313de5bcfd4b728e1c03f8",
+    "athlete": "0479234c67e3a1e0c051c3d2b706aae6dd3535017828c558954889db76c8615a",
+    "rivals": "fc754c075219507015701cc176670d704ab06af91abe1696f63586f5922bc702",
+    "checks": {
+      "track.py": "a1cf3549b2749b78febf19921b98babf9e154ec21f094ca629aa37490952d178",
+      "game.py": "490ed23d21b0939e3611a533208f7c412842a1a47115ed896b3c239335a87ee0",
+      "live_test.py": "260e1b975c950952ace6184802cf83b11dfa7e6691305afc11c34952fff256ee",
+      "evaluate.py": "70463780d1507258d520cfbc5bfafacd9887264959e6a45dab27532b6f0613ed",
+      "collect.py": "dfa3d79b08696f01911c2b5bbddfdc04099506167c691a8059c22cf2d852ec70"
+    }
+  },
+  "workers": 1,
+  "seconds": 1971.4367068349966,
+  "cpu": 366.3971215120001,
+  "played": 843747,
+  "extra": 60000,
+  "files": {
+    "actual.csv": "e51f91a4efa767da196fd413d3e0107118d6073f12e46f619bea8cd7690ac0f1",
+    "clean.csv": "4b924e4daa3f186283220d32eab233f8242eef7dbe9d06928971cb11f60b1ab1"
+  }
+}

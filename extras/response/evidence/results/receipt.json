@@ -1,0 +1,25 @@
+{
+  "info": {
+    "sources": {
+      "exams": "30cf7d2f8704c84aaf613d071def296e70111cff42173549ec9dbde578ab96db",
+      "policies": "3eccd8f44297a0b8873fe1044e14d1fb44f4b33256ce5250e2f01b69da974d84",
+      "method": "c7d848addd3f07c8a066785cd8327deabfa8352f49dbf34561038c421436dd02"
+    },
+    "fits": 96,
+    "delays": [
+      1.2,
+      0.0
+    ],
+    "exam": 480,
+    "draws": 24000
+  },
+  "files": {
+    "by-opponent.csv": "a7e2eb2059cd67c3b5cafb8063792d62c49d6ca561cf5aa86b8c03cfbaa94caf",
+    "by-seed.csv": "d6e197fbadcb2fb43546b9d9684fd32b68afb40e6d04f684ab91e144d680974e",
+    "choices.npz": "6af1b993a00c813de3d659b564281e8ee0b45325e071e9680124a413e7206d16",
+    "contrasts.csv": "d1227263851541481a3d302d5c6b1545aab4bad7f0a6b4f20564180f84ff5c9f",
+    "decisions.csv": "7f1e74de536c57f7193b5f08e27626bc632584e86f2855cf79f6eb1bbcc6d7f5",
+    "film.csv": "4a2d36dbf922b11b4a58a58e1c300235a10624b921f7b3d5184b1fa49ac00e24",
+    "measures.csv": "44395c9fc544f1203b1aa29d4d00b03d9a390e719401dc0326000f6b1394d47e"
+  }
+}
