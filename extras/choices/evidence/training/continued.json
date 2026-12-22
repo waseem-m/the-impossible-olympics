@@ -1,0 +1,710 @@
+{
+  "7101": {
+    "seed": 7101,
+    "initial": "f8f39aa8db6f58b4cd59efee9341132fe2f1c131c17f98f182424bdd8955e876",
+    "settings": {
+      "n_steps": 64,
+      "batch_size": 256,
+      "n_epochs": 6,
+      "learning_rate": 0.001,
+      "gamma": 1.0,
+      "gae_lambda": 1.0,
+      "clip_range": 0.2,
+      "normalize_advantage": true,
+      "ent_coef": 0.005,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "seed": 207101,
+      "device": "cpu",
+      "use_sde": false
+    },
+    "steps": [
+      {
+        "rollouts": 80,
+        "decisions": 163840,
+        "queries": 10058,
+        "distinct": 1306,
+        "updates": 3840,
+        "presentations": 983040,
+        "file": "ffc2e899e414a2fe436353ffe232f1ff3663c027c6cecc0a4389e65eabd31b98"
+      },
+      {
+        "rollouts": 320,
+        "decisions": 655360,
+        "queries": 40115,
+        "distinct": 1595,
+        "updates": 15360,
+        "presentations": 3932160,
+        "file": "69f53f0992f2fbdfee25262850469338e38a81c33fac7376495f55facc59c91c"
+      }
+    ],
+    "source": "03eccc210a87719d43b62283b9aadfca7cedf7538f9050c4a0a697e7d95b1b97",
+    "engine": {
+      "rival/track.py": "a1cf3549b2749b78febf19921b98babf9e154ec21f094ca629aa37490952d178",
+      "rival/game.py": "490ed23d21b0939e3611a533208f7c412842a1a47115ed896b3c239335a87ee0",
+      "rival/evaluate.py": "70463780d1507258d520cfbc5bfafacd9887264959e6a45dab27532b6f0613ed",
+      "rival/collect.py": "dfa3d79b08696f01911c2b5bbddfdc04099506167c691a8059c22cf2d852ec70",
+      "rival/live_test.py": "260e1b975c950952ace6184802cf83b11dfa7e6691305afc11c34952fff256ee",
+      "rival/PROTOCOL.md": "70233c357a2ca96f12fff88ce27af28c7e191a239137fe1d183e45eb8a35646d",
+      "running.py": "41c88169ec2e36cd8da4fc86e8ca58ef6f33e12c4a80c3d40e0b715f078ed17e",
+      "practice.py": "50394e8ffeebc99a02c7fa3b84e520e2cb2fcaff21b5e50b309097f2d94adab4",
+      "walk.py": "3553195d0bfe4d266d963bf7d0698e0cb4ee2147b7bd1b6a71d47fef22566c3e",
+      "live/actors.py": "bfe0a4c481e33df4262b3ec628fc602d8c1a9558ef486448c39a948b8523da44"
+    },
+    "log": "9d522a170b047286b277c3bb9b20fd6514b168e48174b00e5d2d5725a49101ae",
+    "counts": "fc37114e1089ec2c820f7707adb979c8dd8078d4115a5de7f03f460cc7725218",
+    "seconds": 379.11798438999904,
+    "cpu": 110.091879854,
+    "sb3": "2.9.2",
+    "torch": "2.11.0+cu130"
+  },
+  "7102": {
+    "seed": 7102,
+    "initial": "0f35765459751c25210a302d6fb7595485d1016a0b1500726075b4a814c96165",
+    "settings": {
+      "n_steps": 64,
+      "batch_size": 256,
+      "n_epochs": 6,
+      "learning_rate": 0.001,
+      "gamma": 1.0,
+      "gae_lambda": 1.0,
+      "clip_range": 0.2,
+      "normalize_advantage": true,
+      "ent_coef": 0.005,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "seed": 207102,
+      "device": "cpu",
+      "use_sde": false
+    },
+    "steps": [
+      {
+        "rollouts": 80,
+        "decisions": 163840,
+        "queries": 9572,
+        "distinct": 1097,
+        "updates": 3840,
+        "presentations": 983040,
+        "file": "86c3a5b4f29d4d6b90e96448b6880ab5814cd243f76694fd55c502ab14821349"
+      },
+      {
+        "rollouts": 320,
+        "decisions": 655360,
+        "queries": 37830,
+        "distinct": 1498,
+        "updates": 15360,
+        "presentations": 3932160,
+        "file": "cbc637a1ea549e3b468b318899e5e2cc37df399a959ef84b09574058edb6d429"
+      }
+    ],
+    "source": "03eccc210a87719d43b62283b9aadfca7cedf7538f9050c4a0a697e7d95b1b97",
+    "engine": {
+      "rival/track.py": "a1cf3549b2749b78febf19921b98babf9e154ec21f094ca629aa37490952d178",
+      "rival/game.py": "490ed23d21b0939e3611a533208f7c412842a1a47115ed896b3c239335a87ee0",
+      "rival/evaluate.py": "70463780d1507258d520cfbc5bfafacd9887264959e6a45dab27532b6f0613ed",
+      "rival/collect.py": "dfa3d79b08696f01911c2b5bbddfdc04099506167c691a8059c22cf2d852ec70",
+      "rival/live_test.py": "260e1b975c950952ace6184802cf83b11dfa7e6691305afc11c34952fff256ee",
+      "rival/PROTOCOL.md": "70233c357a2ca96f12fff88ce27af28c7e191a239137fe1d183e45eb8a35646d",
+      "running.py": "41c88169ec2e36cd8da4fc86e8ca58ef6f33e12c4a80c3d40e0b715f078ed17e",
+      "practice.py": "50394e8ffeebc99a02c7fa3b84e520e2cb2fcaff21b5e50b309097f2d94adab4",
+      "walk.py": "3553195d0bfe4d266d963bf7d0698e0cb4ee2147b7bd1b6a71d47fef22566c3e",
+      "live/actors.py": "bfe0a4c481e33df4262b3ec628fc602d8c1a9558ef486448c39a948b8523da44"
+    },
+    "log": "74b106ee2dbaab7810eab79767242240fe706fe5753488f6185d8fe136408397",
+    "counts": "f7366e0531e7f75b39a4483f84a89fe6a7f9b270a275cb69219884c5c6485654",
+    "seconds": 315.3513670059983,
+    "cpu": 113.83983194999999,
+    "sb3": "2.9.2",
+    "torch": "2.11.0+cu130"
+  },
+  "7103": {
+    "seed": 7103,
+    "initial": "c8f088ec61f47b5cbc411ef1b42307fc5fed2ba71548de19d750770be761f633",
+    "settings": {
+      "n_steps": 64,
+      "batch_size": 256,
+      "n_epochs": 6,
+      "learning_rate": 0.001,
+      "gamma": 1.0,
+      "gae_lambda": 1.0,
+      "clip_range": 0.2,
+      "normalize_advantage": true,
+      "ent_coef": 0.005,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "seed": 207103,
+      "device": "cpu",
+      "use_sde": false
+    },
+    "steps": [
+      {
+        "rollouts": 80,
+        "decisions": 163840,
+        "queries": 10115,
+        "distinct": 1499,
+        "updates": 3840,
+        "presentations": 983040,
+        "file": "2a7bfb61df2138a86f82853a5c3acd97bd14fe89e9c7f090130a7ed8d5ec3578"
+      },
+      {
+        "rollouts": 320,
+        "decisions": 655360,
+        "queries": 40678,
+        "distinct": 1780,
+        "updates": 15360,
+        "presentations": 3932160,
+        "file": "0ade8c5654b0f7177a2865cb2fcd6af3bc488f5aace6c20201809dc87ff1a78c"
+      }
+    ],
+    "source": "03eccc210a87719d43b62283b9aadfca7cedf7538f9050c4a0a697e7d95b1b97",
+    "engine": {
+      "rival/track.py": "a1cf3549b2749b78febf19921b98babf9e154ec21f094ca629aa37490952d178",
+      "rival/game.py": "490ed23d21b0939e3611a533208f7c412842a1a47115ed896b3c239335a87ee0",
+      "rival/evaluate.py": "70463780d1507258d520cfbc5bfafacd9887264959e6a45dab27532b6f0613ed",
+      "rival/collect.py": "dfa3d79b08696f01911c2b5bbddfdc04099506167c691a8059c22cf2d852ec70",
+      "rival/live_test.py": "260e1b975c950952ace6184802cf83b11dfa7e6691305afc11c34952fff256ee",
+      "rival/PROTOCOL.md": "70233c357a2ca96f12fff88ce27af28c7e191a239137fe1d183e45eb8a35646d",
+      "running.py": "41c88169ec2e36cd8da4fc86e8ca58ef6f33e12c4a80c3d40e0b715f078ed17e",
+      "practice.py": "50394e8ffeebc99a02c7fa3b84e520e2cb2fcaff21b5e50b309097f2d94adab4",
+      "walk.py": "3553195d0bfe4d266d963bf7d0698e0cb4ee2147b7bd1b6a71d47fef22566c3e",
+      "live/actors.py": "bfe0a4c481e33df4262b3ec628fc602d8c1a9558ef486448c39a948b8523da44"
+    },
+    "log": "0044dd50503262e2cebe97f94bd1d217761c66b574e8d07b042aa95b4e8fb647",
+    "counts": "f392ab3b0a78c4f30ebec8eecd1aea344d0608231b7dc31e2106c5226b6fe356",
+    "seconds": 356.8927855559996,
+    "cpu": 114.396121271,
+    "sb3": "2.9.2",
+    "torch": "2.11.0+cu130"
+  },
+  "7104": {
+    "seed": 7104,
+    "initial": "c3de9c4833b6e59e6db99d3dc0e0f45089315cadec1972562e3d89e0dcc94476",
+    "settings": {
+      "n_steps": 64,
+      "batch_size": 256,
+      "n_epochs": 6,
+      "learning_rate": 0.001,
+      "gamma": 1.0,
+      "gae_lambda": 1.0,
+      "clip_range": 0.2,
+      "normalize_advantage": true,
+      "ent_coef": 0.005,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "seed": 207104,
+      "device": "cpu",
+      "use_sde": false
+    },
+    "steps": [
+      {
+        "rollouts": 80,
+        "decisions": 163840,
+        "queries": 9977,
+        "distinct": 1296,
+        "updates": 3840,
+        "presentations": 983040,
+        "file": "37bb6a2efad34ac3ab220804fcc6a3cf314ae40b026a784c63048fdbd9090931"
+      },
+      {
+        "rollouts": 320,
+        "decisions": 655360,
+        "queries": 39881,
+        "distinct": 1528,
+        "updates": 15360,
+        "presentations": 3932160,
+        "file": "ccd162340abc40edc54a1d2b2c9c47fbcd56135bb535901b13aeabe22a3ef5c6"
+      }
+    ],
+    "source": "03eccc210a87719d43b62283b9aadfca7cedf7538f9050c4a0a697e7d95b1b97",
+    "engine": {
+      "rival/track.py": "a1cf3549b2749b78febf19921b98babf9e154ec21f094ca629aa37490952d178",
+      "rival/game.py": "490ed23d21b0939e3611a533208f7c412842a1a47115ed896b3c239335a87ee0",
+      "rival/evaluate.py": "70463780d1507258d520cfbc5bfafacd9887264959e6a45dab27532b6f0613ed",
+      "rival/collect.py": "dfa3d79b08696f01911c2b5bbddfdc04099506167c691a8059c22cf2d852ec70",
+      "rival/live_test.py": "260e1b975c950952ace6184802cf83b11dfa7e6691305afc11c34952fff256ee",
+      "rival/PROTOCOL.md": "70233c357a2ca96f12fff88ce27af28c7e191a239137fe1d183e45eb8a35646d",
+      "running.py": "41c88169ec2e36cd8da4fc86e8ca58ef6f33e12c4a80c3d40e0b715f078ed17e",
+      "practice.py": "50394e8ffeebc99a02c7fa3b84e520e2cb2fcaff21b5e50b309097f2d94adab4",
+      "walk.py": "3553195d0bfe4d266d963bf7d0698e0cb4ee2147b7bd1b6a71d47fef22566c3e",
+      "live/actors.py": "bfe0a4c481e33df4262b3ec628fc602d8c1a9558ef486448c39a948b8523da44"
+    },
+    "log": "06c10b3ea5d270a0a915d6c2ac3746c5e9f69a889816263c5d4e9cd7525f03e4",
+    "counts": "1d3550a6ce5d66b1754f2d53caa00947367564799d66f1eee38d2a86669f32d4",
+    "seconds": 323.2507028149994,
+    "cpu": 111.88937545399999,
+    "sb3": "2.9.2",
+    "torch": "2.11.0+cu130"
+  },
+  "7105": {
+    "seed": 7105,
+    "initial": "c7722e38d9f6c6227c36bc47a119f3dadc3d39d34398c8b88127259398c0a65b",
+    "settings": {
+      "n_steps": 64,
+      "batch_size": 256,
+      "n_epochs": 6,
+      "learning_rate": 0.001,
+      "gamma": 1.0,
+      "gae_lambda": 1.0,
+      "clip_range": 0.2,
+      "normalize_advantage": true,
+      "ent_coef": 0.005,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "seed": 207105,
+      "device": "cpu",
+      "use_sde": false
+    },
+    "steps": [
+      {
+        "rollouts": 80,
+        "decisions": 163840,
+        "queries": 10066,
+        "distinct": 1321,
+        "updates": 3840,
+        "presentations": 983040,
+        "file": "5fdc7c96309f302e982aede85dd1e398016c473e7c489c5bdfd6d2ff5b0ef28b"
+      },
+      {
+        "rollouts": 320,
+        "decisions": 655360,
+        "queries": 40727,
+        "distinct": 1707,
+        "updates": 15360,
+        "presentations": 3932160,
+        "file": "df8e27828336866061e2bd6b78785d306e2c45fadb2e0a444ea3d80c93f73277"
+      }
+    ],
+    "source": "03eccc210a87719d43b62283b9aadfca7cedf7538f9050c4a0a697e7d95b1b97",
+    "engine": {
+      "rival/track.py": "a1cf3549b2749b78febf19921b98babf9e154ec21f094ca629aa37490952d178",
+      "rival/game.py": "490ed23d21b0939e3611a533208f7c412842a1a47115ed896b3c239335a87ee0",
+      "rival/evaluate.py": "70463780d1507258d520cfbc5bfafacd9887264959e6a45dab27532b6f0613ed",
+      "rival/collect.py": "dfa3d79b08696f01911c2b5bbddfdc04099506167c691a8059c22cf2d852ec70",
+      "rival/live_test.py": "260e1b975c950952ace6184802cf83b11dfa7e6691305afc11c34952fff256ee",
+      "rival/PROTOCOL.md": "70233c357a2ca96f12fff88ce27af28c7e191a239137fe1d183e45eb8a35646d",
+      "running.py": "41c88169ec2e36cd8da4fc86e8ca58ef6f33e12c4a80c3d40e0b715f078ed17e",
+      "practice.py": "50394e8ffeebc99a02c7fa3b84e520e2cb2fcaff21b5e50b309097f2d94adab4",
+      "walk.py": "3553195d0bfe4d266d963bf7d0698e0cb4ee2147b7bd1b6a71d47fef22566c3e",
+      "live/actors.py": "bfe0a4c481e33df4262b3ec628fc602d8c1a9558ef486448c39a948b8523da44"
+    },
+    "log": "a49323aea54b7d90d28ed5146af09afb4458d1f1c3cb2c55799f4c0777a6231f",
+    "counts": "7529b1dfbf6027737598d71d0c0f5483362a0dfb3b18da6bf5360c1068f4c8cf",
+    "seconds": 334.2976474640018,
+    "cpu": 106.14306352900002,
+    "sb3": "2.9.2",
+    "torch": "2.11.0+cu130"
+  },
+  "7106": {
+    "seed": 7106,
+    "initial": "0d9041072f60e8e4cefbd10fc22acc74f047247a7838ac679422ffbe0ad2288e",
+    "settings": {
+      "n_steps": 64,
+      "batch_size": 256,
+      "n_epochs": 6,
+      "learning_rate": 0.001,
+      "gamma": 1.0,
+      "gae_lambda": 1.0,
+      "clip_range": 0.2,
+      "normalize_advantage": true,
+      "ent_coef": 0.005,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "seed": 207106,
+      "device": "cpu",
+      "use_sde": false
+    },
+    "steps": [
+      {
+        "rollouts": 80,
+        "decisions": 163840,
+        "queries": 9981,
+        "distinct": 1253,
+        "updates": 3840,
+        "presentations": 983040,
+        "file": "60756fcfe92913a0c49c2d9400d8a06b013f90a9d9cedaa0a3f250b337202f11"
+      },
+      {
+        "rollouts": 320,
+        "decisions": 655360,
+        "queries": 39996,
+        "distinct": 1599,
+        "updates": 15360,
+        "presentations": 3932160,
+        "file": "672e96d47cd0b2c4b316bf2b5653de9a774f9001e4ff37fc99467b20435cbff0"
+      }
+    ],
+    "source": "03eccc210a87719d43b62283b9aadfca7cedf7538f9050c4a0a697e7d95b1b97",
+    "engine": {
+      "rival/track.py": "a1cf3549b2749b78febf19921b98babf9e154ec21f094ca629aa37490952d178",
+      "rival/game.py": "490ed23d21b0939e3611a533208f7c412842a1a47115ed896b3c239335a87ee0",
+      "rival/evaluate.py": "70463780d1507258d520cfbc5bfafacd9887264959e6a45dab27532b6f0613ed",
+      "rival/collect.py": "dfa3d79b08696f01911c2b5bbddfdc04099506167c691a8059c22cf2d852ec70",
+      "rival/live_test.py": "260e1b975c950952ace6184802cf83b11dfa7e6691305afc11c34952fff256ee",
+      "rival/PROTOCOL.md": "70233c357a2ca96f12fff88ce27af28c7e191a239137fe1d183e45eb8a35646d",
+      "running.py": "41c88169ec2e36cd8da4fc86e8ca58ef6f33e12c4a80c3d40e0b715f078ed17e",
+      "practice.py": "50394e8ffeebc99a02c7fa3b84e520e2cb2fcaff21b5e50b309097f2d94adab4",
+      "walk.py": "3553195d0bfe4d266d963bf7d0698e0cb4ee2147b7bd1b6a71d47fef22566c3e",
+      "live/actors.py": "bfe0a4c481e33df4262b3ec628fc602d8c1a9558ef486448c39a948b8523da44"
+    },
+    "log": "b905e6240d6e4b464daddddb4f1fd6a7adfef9fa5950d1d5ffc21cfd7281dc5b",
+    "counts": "120f1a9ef9147220377d294ec9044d6e61d48db8e40eb5fad2611e9a9ba78250",
+    "seconds": 390.2607942720024,
+    "cpu": 114.29285005800003,
+    "sb3": "2.9.2",
+    "torch": "2.11.0+cu130"
+  },
+  "7107": {
+    "seed": 7107,
+    "initial": "8133e06e2089576915f8af9a4aa5a97232669d7ed4f2afd7eef604844d3d2630",
+    "settings": {
+      "n_steps": 64,
+      "batch_size": 256,
+      "n_epochs": 6,
+      "learning_rate": 0.001,
+      "gamma": 1.0,
+      "gae_lambda": 1.0,
+      "clip_range": 0.2,
+      "normalize_advantage": true,
+      "ent_coef": 0.005,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "seed": 207107,
+      "device": "cpu",
+      "use_sde": false
+    },
+    "steps": [
+      {
+        "rollouts": 80,
+        "decisions": 163840,
+        "queries": 9653,
+        "distinct": 1145,
+        "updates": 3840,
+        "presentations": 983040,
+        "file": "920eafc8ede54a488f0223d160807a02282af90e846e10203f13a5a6c86f58c7"
+      },
+      {
+        "rollouts": 320,
+        "decisions": 655360,
+        "queries": 38490,
+        "distinct": 1306,
+        "updates": 15360,
+        "presentations": 3932160,
+        "file": "430795cff17ebc5b9e9c9e0cfcf47d34c84bd0aee5943784e1fa45fa293e491c"
+      }
+    ],
+    "source": "03eccc210a87719d43b62283b9aadfca7cedf7538f9050c4a0a697e7d95b1b97",
+    "engine": {
+      "rival/track.py": "a1cf3549b2749b78febf19921b98babf9e154ec21f094ca629aa37490952d178",
+      "rival/game.py": "490ed23d21b0939e3611a533208f7c412842a1a47115ed896b3c239335a87ee0",
+      "rival/evaluate.py": "70463780d1507258d520cfbc5bfafacd9887264959e6a45dab27532b6f0613ed",
+      "rival/collect.py": "dfa3d79b08696f01911c2b5bbddfdc04099506167c691a8059c22cf2d852ec70",
+      "rival/live_test.py": "260e1b975c950952ace6184802cf83b11dfa7e6691305afc11c34952fff256ee",
+      "rival/PROTOCOL.md": "70233c357a2ca96f12fff88ce27af28c7e191a239137fe1d183e45eb8a35646d",
+      "running.py": "41c88169ec2e36cd8da4fc86e8ca58ef6f33e12c4a80c3d40e0b715f078ed17e",
+      "practice.py": "50394e8ffeebc99a02c7fa3b84e520e2cb2fcaff21b5e50b309097f2d94adab4",
+      "walk.py": "3553195d0bfe4d266d963bf7d0698e0cb4ee2147b7bd1b6a71d47fef22566c3e",
+      "live/actors.py": "bfe0a4c481e33df4262b3ec628fc602d8c1a9558ef486448c39a948b8523da44"
+    },
+    "log": "9026c9ae1aa0fbe3f67662de9d1e53f0f5bc4882a24981c95c210f6bf3a2ac8a",
+    "counts": "25cb3098d093dae9d6b9ba22c250803f2175e113ff1abd85d321e5dec3440f8e",
+    "seconds": 387.1545049160013,
+    "cpu": 115.29212818799999,
+    "sb3": "2.9.2",
+    "torch": "2.11.0+cu130"
+  },
+  "7108": {
+    "seed": 7108,
+    "initial": "63887a6383cfcc8b579727116440005ae1ee41f2c5e850c502a7e086d809d53e",
+    "settings": {
+      "n_steps": 64,
+      "batch_size": 256,
+      "n_epochs": 6,
+      "learning_rate": 0.001,
+      "gamma": 1.0,
+      "gae_lambda": 1.0,
+      "clip_range": 0.2,
+      "normalize_advantage": true,
+      "ent_coef": 0.005,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "seed": 207108,
+      "device": "cpu",
+      "use_sde": false
+    },
+    "steps": [
+      {
+        "rollouts": 80,
+        "decisions": 163840,
+        "queries": 10023,
+        "distinct": 1322,
+        "updates": 3840,
+        "presentations": 983040,
+        "file": "97d1b0026f2ce660ac6d2ebe5ccc974db02e502ed31f8d809f19091b8aa37c99"
+      },
+      {
+        "rollouts": 320,
+        "decisions": 655360,
+        "queries": 40362,
+        "distinct": 1835,
+        "updates": 15360,
+        "presentations": 3932160,
+        "file": "6ce8f3f11dc1e5ed45835306fa38172772311f74afe679351c0f04d6b870e50d"
+      }
+    ],
+    "source": "03eccc210a87719d43b62283b9aadfca7cedf7538f9050c4a0a697e7d95b1b97",
+    "engine": {
+      "rival/track.py": "a1cf3549b2749b78febf19921b98babf9e154ec21f094ca629aa37490952d178",
+      "rival/game.py": "490ed23d21b0939e3611a533208f7c412842a1a47115ed896b3c239335a87ee0",
+      "rival/evaluate.py": "70463780d1507258d520cfbc5bfafacd9887264959e6a45dab27532b6f0613ed",
+      "rival/collect.py": "dfa3d79b08696f01911c2b5bbddfdc04099506167c691a8059c22cf2d852ec70",
+      "rival/live_test.py": "260e1b975c950952ace6184802cf83b11dfa7e6691305afc11c34952fff256ee",
+      "rival/PROTOCOL.md": "70233c357a2ca96f12fff88ce27af28c7e191a239137fe1d183e45eb8a35646d",
+      "running.py": "41c88169ec2e36cd8da4fc86e8ca58ef6f33e12c4a80c3d40e0b715f078ed17e",
+      "practice.py": "50394e8ffeebc99a02c7fa3b84e520e2cb2fcaff21b5e50b309097f2d94adab4",
+      "walk.py": "3553195d0bfe4d266d963bf7d0698e0cb4ee2147b7bd1b6a71d47fef22566c3e",
+      "live/actors.py": "bfe0a4c481e33df4262b3ec628fc602d8c1a9558ef486448c39a948b8523da44"
+    },
+    "log": "628627e362dee307630709bcc04bd6a4f64f667c0d01c8dd85268c22abd216af",
+    "counts": "72563214cc915620953c81e2e98ed57e5642e3eab6582492adcc22aea72290bd",
+    "seconds": 333.805557134001,
+    "cpu": 107.789145373,
+    "sb3": "2.9.2",
+    "torch": "2.11.0+cu130"
+  },
+  "7109": {
+    "seed": 7109,
+    "initial": "7718d0504bac447e65dc77a8d197853fb0d153dc7d2852e742456541663ba2c4",
+    "settings": {
+      "n_steps": 64,
+      "batch_size": 256,
+      "n_epochs": 6,
+      "learning_rate": 0.001,
+      "gamma": 1.0,
+      "gae_lambda": 1.0,
+      "clip_range": 0.2,
+      "normalize_advantage": true,
+      "ent_coef": 0.005,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "seed": 207109,
+      "device": "cpu",
+      "use_sde": false
+    },
+    "steps": [
+      {
+        "rollouts": 80,
+        "decisions": 163840,
+        "queries": 9968,
+        "distinct": 1231,
+        "updates": 3840,
+        "presentations": 983040,
+        "file": "7a6794dcb923f853973febb9aaea850a01c88a5af938dea4ce444f18b6e8c5cf"
+      },
+      {
+        "rollouts": 320,
+        "decisions": 655360,
+        "queries": 39863,
+        "distinct": 1517,
+        "updates": 15360,
+        "presentations": 3932160,
+        "file": "2e8a5a1d6e6996cdd9a1aa185d4291039e12faf5ff0e92b6440a2803dcbb504f"
+      }
+    ],
+    "source": "03eccc210a87719d43b62283b9aadfca7cedf7538f9050c4a0a697e7d95b1b97",
+    "engine": {
+      "rival/track.py": "a1cf3549b2749b78febf19921b98babf9e154ec21f094ca629aa37490952d178",
+      "rival/game.py": "490ed23d21b0939e3611a533208f7c412842a1a47115ed896b3c239335a87ee0",
+      "rival/evaluate.py": "70463780d1507258d520cfbc5bfafacd9887264959e6a45dab27532b6f0613ed",
+      "rival/collect.py": "dfa3d79b08696f01911c2b5bbddfdc04099506167c691a8059c22cf2d852ec70",
+      "rival/live_test.py": "260e1b975c950952ace6184802cf83b11dfa7e6691305afc11c34952fff256ee",
+      "rival/PROTOCOL.md": "70233c357a2ca96f12fff88ce27af28c7e191a239137fe1d183e45eb8a35646d",
+      "running.py": "41c88169ec2e36cd8da4fc86e8ca58ef6f33e12c4a80c3d40e0b715f078ed17e",
+      "practice.py": "50394e8ffeebc99a02c7fa3b84e520e2cb2fcaff21b5e50b309097f2d94adab4",
+      "walk.py": "3553195d0bfe4d266d963bf7d0698e0cb4ee2147b7bd1b6a71d47fef22566c3e",
+      "live/actors.py": "bfe0a4c481e33df4262b3ec628fc602d8c1a9558ef486448c39a948b8523da44"
+    },
+    "log": "84062aec74171edd100d605684cd7b9deeab5375bf8cff24fd8275406b8cfff8",
+    "counts": "a3e904e5628b11350290fa878e272c5b287c96b1c392f017d2f51acafc0a1665",
+    "seconds": 349.81426646499676,
+    "cpu": 109.22244895200004,
+    "sb3": "2.9.2",
+    "torch": "2.11.0+cu130"
+  },
+  "7110": {
+    "seed": 7110,
+    "initial": "b830b5842f6b97e3fcc3a7db7b382df521aa9d69712bd80cdf1fd375300e0c65",
+    "settings": {
+      "n_steps": 64,
+      "batch_size": 256,
+      "n_epochs": 6,
+      "learning_rate": 0.001,
+      "gamma": 1.0,
+      "gae_lambda": 1.0,
+      "clip_range": 0.2,
+      "normalize_advantage": true,
+      "ent_coef": 0.005,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "seed": 207110,
+      "device": "cpu",
+      "use_sde": false
+    },
+    "steps": [
+      {
+        "rollouts": 80,
+        "decisions": 163840,
+        "queries": 9961,
+        "distinct": 1275,
+        "updates": 3840,
+        "presentations": 983040,
+        "file": "20aaf9657b5512b79a1b6e27f332a206d35162288c772059b3b45d02b53cb953"
+      },
+      {
+        "rollouts": 320,
+        "decisions": 655360,
+        "queries": 39934,
+        "distinct": 1695,
+        "updates": 15360,
+        "presentations": 3932160,
+        "file": "c6de5a0da59c19a032468cd338162e6933fbe974d0de7c1982b953752899db7c"
+      }
+    ],
+    "source": "03eccc210a87719d43b62283b9aadfca7cedf7538f9050c4a0a697e7d95b1b97",
+    "engine": {
+      "rival/track.py": "a1cf3549b2749b78febf19921b98babf9e154ec21f094ca629aa37490952d178",
+      "rival/game.py": "490ed23d21b0939e3611a533208f7c412842a1a47115ed896b3c239335a87ee0",
+      "rival/evaluate.py": "70463780d1507258d520cfbc5bfafacd9887264959e6a45dab27532b6f0613ed",
+      "rival/collect.py": "dfa3d79b08696f01911c2b5bbddfdc04099506167c691a8059c22cf2d852ec70",
+      "rival/live_test.py": "260e1b975c950952ace6184802cf83b11dfa7e6691305afc11c34952fff256ee",
+      "rival/PROTOCOL.md": "70233c357a2ca96f12fff88ce27af28c7e191a239137fe1d183e45eb8a35646d",
+      "running.py": "41c88169ec2e36cd8da4fc86e8ca58ef6f33e12c4a80c3d40e0b715f078ed17e",
+      "practice.py": "50394e8ffeebc99a02c7fa3b84e520e2cb2fcaff21b5e50b309097f2d94adab4",
+      "walk.py": "3553195d0bfe4d266d963bf7d0698e0cb4ee2147b7bd1b6a71d47fef22566c3e",
+      "live/actors.py": "bfe0a4c481e33df4262b3ec628fc602d8c1a9558ef486448c39a948b8523da44"
+    },
+    "log": "1a986c0ac9500d010dec409c8506036d7deb67122c947e888128473473b01a15",
+    "counts": "922a3603acf9d1c009c1bc140534afbe3f73ab743cdf464be1479f2b2a1f68f2",
+    "seconds": 404.17110514900196,
+    "cpu": 115.11618035500004,
+    "sb3": "2.9.2",
+    "torch": "2.11.0+cu130"
+  },
+  "7111": {
+    "seed": 7111,
+    "initial": "cb9ed4593eb30f749b8ddf8a0b11a4bb8496e421d9d1f864a0d9754915726be0",
+    "settings": {
+      "n_steps": 64,
+      "batch_size": 256,
+      "n_epochs": 6,
+      "learning_rate": 0.001,
+      "gamma": 1.0,
+      "gae_lambda": 1.0,
+      "clip_range": 0.2,
+      "normalize_advantage": true,
+      "ent_coef": 0.005,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "seed": 207111,
+      "device": "cpu",
+      "use_sde": false
+    },
+    "steps": [
+      {
+        "rollouts": 80,
+        "decisions": 163840,
+        "queries": 10102,
+        "distinct": 1337,
+        "updates": 3840,
+        "presentations": 983040,
+        "file": "2d9b0513277248fec043b34c28c5865ca79db3972377e1be9620f1a56a5c9d70"
+      },
+      {
+        "rollouts": 320,
+        "decisions": 655360,
+        "queries": 40334,
+        "distinct": 1682,
+        "updates": 15360,
+        "presentations": 3932160,
+        "file": "4847aa7d8224c472dbc047b86c116c0738e4b8eac282bdbdcef0465d5515a500"
+      }
+    ],
+    "source": "03eccc210a87719d43b62283b9aadfca7cedf7538f9050c4a0a697e7d95b1b97",
+    "engine": {
+      "rival/track.py": "a1cf3549b2749b78febf19921b98babf9e154ec21f094ca629aa37490952d178",
+      "rival/game.py": "490ed23d21b0939e3611a533208f7c412842a1a47115ed896b3c239335a87ee0",
+      "rival/evaluate.py": "70463780d1507258d520cfbc5bfafacd9887264959e6a45dab27532b6f0613ed",
+      "rival/collect.py": "dfa3d79b08696f01911c2b5bbddfdc04099506167c691a8059c22cf2d852ec70",
+      "rival/live_test.py": "260e1b975c950952ace6184802cf83b11dfa7e6691305afc11c34952fff256ee",
+      "rival/PROTOCOL.md": "70233c357a2ca96f12fff88ce27af28c7e191a239137fe1d183e45eb8a35646d",
+      "running.py": "41c88169ec2e36cd8da4fc86e8ca58ef6f33e12c4a80c3d40e0b715f078ed17e",
+      "practice.py": "50394e8ffeebc99a02c7fa3b84e520e2cb2fcaff21b5e50b309097f2d94adab4",
+      "walk.py": "3553195d0bfe4d266d963bf7d0698e0cb4ee2147b7bd1b6a71d47fef22566c3e",
+      "live/actors.py": "bfe0a4c481e33df4262b3ec628fc602d8c1a9558ef486448c39a948b8523da44"
+    },
+    "log": "1cf1a85220a9c9ec8770559c102d73d11f5c921f5af0636eda561529ee6b0fb4",
+    "counts": "e39b337699024c7f7c6e5ef59e49cbd64fab0d7a7ec5f5df5e4f1d394a72f10b",
+    "seconds": 394.1235355769968,
+    "cpu": 112.603102723,
+    "sb3": "2.9.2",
+    "torch": "2.11.0+cu130"
+  },
+  "7112": {
+    "seed": 7112,
+    "initial": "b274d713687733ccf40e0b1266e9343128e62b01c0365d7c83c5dace67434251",
+    "settings": {
+      "n_steps": 64,
+      "batch_size": 256,
+      "n_epochs": 6,
+      "learning_rate": 0.001,
+      "gamma": 1.0,
+      "gae_lambda": 1.0,
+      "clip_range": 0.2,
+      "normalize_advantage": true,
+      "ent_coef": 0.005,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "seed": 207112,
+      "device": "cpu",
+      "use_sde": false
+    },
+    "steps": [
+      {
+        "rollouts": 80,
+        "decisions": 163840,
+        "queries": 10116,
+        "distinct": 1392,
+        "updates": 3840,
+        "presentations": 983040,
+        "file": "522c2d853cc085806d0afdf8813a58a1df98e1720ac97c7390b29eb5ba89d56d"
+      },
+      {
+        "rollouts": 320,
+        "decisions": 655360,
+        "queries": 40460,
+        "distinct": 1663,
+        "updates": 15360,
+        "presentations": 3932160,
+        "file": "0d981f414ccd3d21780d980ca9c1865b32d150c3dba02f526991f3ab6428e9bf"
+      }
+    ],
+    "source": "03eccc210a87719d43b62283b9aadfca7cedf7538f9050c4a0a697e7d95b1b97",
+    "engine": {
+      "rival/track.py": "a1cf3549b2749b78febf19921b98babf9e154ec21f094ca629aa37490952d178",
+      "rival/game.py": "490ed23d21b0939e3611a533208f7c412842a1a47115ed896b3c239335a87ee0",
+      "rival/evaluate.py": "70463780d1507258d520cfbc5bfafacd9887264959e6a45dab27532b6f0613ed",
+      "rival/collect.py": "dfa3d79b08696f01911c2b5bbddfdc04099506167c691a8059c22cf2d852ec70",
+      "rival/live_test.py": "260e1b975c950952ace6184802cf83b11dfa7e6691305afc11c34952fff256ee",
+      "rival/PROTOCOL.md": "70233c357a2ca96f12fff88ce27af28c7e191a239137fe1d183e45eb8a35646d",
+      "running.py": "41c88169ec2e36cd8da4fc86e8ca58ef6f33e12c4a80c3d40e0b715f078ed17e",
+      "practice.py": "50394e8ffeebc99a02c7fa3b84e520e2cb2fcaff21b5e50b309097f2d94adab4",
+      "walk.py": "3553195d0bfe4d266d963bf7d0698e0cb4ee2147b7bd1b6a71d47fef22566c3e",
+      "live/actors.py": "bfe0a4c481e33df4262b3ec628fc602d8c1a9558ef486448c39a948b8523da44"
+    },
+    "log": "2aa79754e184f566e4eced6c27169730020fecf0241590e6563509c417e449b7",
+    "counts": "ac46ed88eafbc711b88c1ac76f04747415c9d99aceebeefc5f5de3449ee266dd",
+    "seconds": 345.00508129300215,
+    "cpu": 111.28040726300003,
+    "sb3": "2.9.2",
+    "torch": "2.11.0+cu130"
+  }
+}
