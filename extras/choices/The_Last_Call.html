@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The last call · The Impossible Olympics</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffca50;--soft:#b5cae7;--ink:#041429;--sky:#65e1ff}
+body{margin:0;color:#fafcff;background:radial-gradient(ellipse at 73% 12%,#143666,transparent 58%),linear-gradient(170deg,#091b36,#030e20);min-height:100vh;font-family:"Lato","Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(94%,1460px);margin:auto;padding:3vh 0}
+header,nav,article,section{display:flex;align-items:center}
+header{justify-content:space-between;gap:1em;border-bottom:1px solid #5d759877;padding:0 0 2vh}
+header strong{font-size:clamp(14px,1.7vw,26px);font-style:italic;font-weight:950;letter-spacing:-.03em}
+i{display:inline-block;width:.47em;height:1em;margin:0 2em 0 .22em;transform:skew(-26deg);background:#ff8050;box-shadow:.63em 0 var(--sky),1.26em 0 #c58cff;vertical-align:bottom}
+nav{gap:.3em;border-radius:8px;flex-shrink:0;background:var(--ink);padding:5px}
+button{font:inherit;font-weight:800;background:none;cursor:pointer;border:0;border-radius:5px;color:var(--soft);padding:.7em 1.4em;font-size:clamp(13px,1.2vw,20px)}
+button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+button:hover{box-shadow:inset 0 0 0 2px var(--gold)}
+b,em{font-weight:900}
+h1{font-size:clamp(27px,3.45vw,54px);margin:2.6vh 0 .25em;letter-spacing:-.04em;font-style:italic}
+p{margin:0;color:var(--soft);line-height:1.35;font-size:clamp(16px,1.57vw,24px)}
+section{gap:3.6vw;margin:3vh 0}
+article{flex:1;flex-direction:column;align-items:stretch;min-width:0}
+h2{display:flex;align-items:baseline;gap:1em;font-size:clamp(23px,2.15vw,34px);margin:0;padding-bottom:.42em;border-bottom:1px solid #5d7598}
+small{font-size:.52em;color:var(--soft);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.row{margin-top:1.6vh;display:grid;grid-template-columns:36% auto 22%;align-items:center;gap:1.4%;min-height:4.2vh;font-size:clamp(14px,1.44vw,23px)}
+.row b{text-align:right}
+.meter{height:1em;transform:skew(-18deg);background:repeating-linear-gradient(90deg,#213c5e 0 calc(16.666% - 1px),#031a36 calc(16.666% - 1px) 16.666%)}
+.fill{height:100%;background:currentColor;transition:width .46s ease-out}
+aside{border-left:6px solid var(--sky);background:#142c49;padding:2.1vh 2.3vw}
+h3{margin:0 0 .35em;font-size:clamp(19px,1.9vw,31px);color:var(--sky)}
+footer{margin-top:1.8vh;display:flex;justify-content:space-between;gap:1em;color:var(--soft);font-size:clamp(13px,1.2vw,18px);line-height:1.42}
+a{color:var(--gold);white-space:nowrap}
+@media(max-width:800px){main{width:91%}header,section,footer{flex-direction:column;align-items:stretch}nav{justify-content:space-between}button{flex:1}section{gap:24px}.row{margin-top:.65em;min-height:1.5em}header{gap:.7em}aside{padding:16px}h1{font-size:29px}}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+<main>
+<header><strong><i></i> THE IMPOSSIBLE OLYMPICS &nbsp; / &nbsp; THE LAST CALL</strong>
+<nav aria-label="Sample size"><button aria-pressed="true">One start</button><button aria-pressed="false">Full exam</button></nav></header>
+<h1>Can a rival learn a second opponent without forgetting?</h1>
+<p id="scope"></p>
+<section><article><h2>Relay <small>Original opponent</small></h2></article>
+<article><h2>Switch <small>New opponent</small></h2></article></section>
+<aside aria-live="polite"><h3 id="result"></h3><p id="why"></p></aside>
+<footer><span>20 s races. Shorter bars favour the rival. Memory uses old policy predictions. Mixed practice also gets old race scores.</span><a href="README.md">Evidence ↗</a></footer>
+</main>
+<script>
+const results=[[[31.026841138189756, 34.531121734947384], [55.26309422317739, 50.08612909045165], [31.026841138189756, 50.08612909045165], [31.026841138189756, 50.08612909045165]], [[37.83258647945126, 42.925355056718395], [50.17583902879141, 25.544700346497645], [37.92983518714767, 28.562781973369866], [40.24381604161948, 25.739974643286686]]];
+const buttons=[...document.querySelectorAll('button')], panels=[...document.querySelectorAll('article')];
+const $=name=>document.getElementById(name);
+const names=['Original rival','Switch only','With memory','Mixed practice'],colors=['#c1d2eb','#ff875c','#65e1ff','#cf9aff'];
+for(const panel of panels)names.forEach((title,i)=>{
+ const row=document.createElement('div');row.className='row';row.style.color=colors[i];
+ row.innerHTML='<strong></strong><div class="meter"><div class="fill"></div></div><b></b>';
+ row.firstChild.textContent=title;panel.append(row);
+});
+function show(which){
+ const scores=results[which];
+ buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(which===n)));
+ $('scope').textContent='Runner distance in metres   ·   '+(which?'12 PPO parents × 192 starts per opponent   ·   Deterministic decisions':'Start 387500   ·   Training seed 7105   ·   Chosen before the exam');
+ panels.forEach((panel,j)=>panel.querySelectorAll('.row').forEach((row,i)=>{
+   const d=scores[i][j];row.lastChild.textContent=d.toFixed(2)+' m';
+   row.querySelector('.fill').style.width=(100*d/60)+'%';
+ }));
+ const [p,n,m,b]=scores;
+ $('result').textContent=which?'Memory cost Switch '+(p[1]-m[1]).toFixed(2)+' m. Relay gained just '+(m[0]-p[0]).toFixed(2)+' m.':'Switch ran farther against the new rivals.';
+ $('why').textContent=which?'Against both opponents, memory beat Switch-only practice by '+((n[0]+n[1]-m[0]-m[1])/2).toFixed(2)+' m on average. Mixed practice scored similarly. Both athletes were known during practice.':'Memory preserved the original performance against Relay. On Switch, even the student with memory allowed '+(m[1]-p[1]).toFixed(2)+' m more than its parent. Would you bet on that pattern repeating?';
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i));
+document.onkeydown=e=>{if(e.key==='1'||e.key==='2')show(+e.key-1)};
+show(location.hash==='#exam'?1:0);
+</script></html>
