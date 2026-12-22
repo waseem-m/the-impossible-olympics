@@ -230,7 +230,11 @@ function reveal(show){
 }
 function load(n){
  if(n<0||n>=films.length)return;
- current=n;const f=films[n];movie.pause();id("error").hidden=true;id("screen").hidden=false;
+ current=n;const f=films[n];movie.pause();
+ // On local files the browser may reject rewriting the URL. Selection still works.
+ if(location.hash!=="#"+f.film){
+    try{history.replaceState(null,"","#"+f.film)}catch{}
+ }id("error").hidden=true;id("screen").hidden=false;
  movie.controls=false;movie.poster=f.image;movie.src=f.src;movie.setAttribute("aria-label",f.title);movie.load();rate(1);
  id("file").href=id("download").href=f.src;id("source").href=f.proof;
  id("quality").textContent=f.height+"p  ·  "+clock(f.seconds);
@@ -286,7 +290,15 @@ document.addEventListener("keydown",e=>{
    }
  }
 });
-load(0);
+function requested(hash){
+ const index=films.findIndex(f=>"#"+f.film===hash);
+ return index<0?0:index;
+}
+window.addEventListener("hashchange",()=>{
+ const index=requested(location.hash);
+ if(index!==current)load(index);
+});
+load(requested(location.hash));
 </script>
 </body>
 </html>

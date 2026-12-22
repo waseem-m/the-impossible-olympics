@@ -14,8 +14,11 @@ CHECKS = r"""
  const report=document.createElement("p");document.body.prepend(report);
  try{
   await document.fonts.ready;
+  must(requested("#missing-film")===0,"unknown bookmark");
+  must(current===1 && films[current].film==="Graduation_Day","direct link");
   for(const [index,film] of films.entries()){
    buttons[index].click();
+   must(requested("#"+film.film)===index && location.hash==="#"+film.film,"bookmark "+index);
    must(current===index && buttons[index].hasAttribute("aria-current"),"activation "+index);
    must(!shown && id("result").hidden,"spoiler "+index);
    must(document.documentElement.scrollWidth<=innerWidth,"overflow "+index);
@@ -66,7 +69,7 @@ def run(path,width,height,browser=None):
             "--disable-background-networking","--disable-component-update","--disable-default-apps",
             "--disable-sync","--no-default-browser-check","--disable-gpu","--disable-dev-shm-usage",
             "--user-data-dir="+profile,"--window-size="+str(width)+","+str(height),
-            "--virtual-time-budget=18000","--dump-dom",Path(page.name).resolve().as_uri()],
+            "--virtual-time-budget=18000","--dump-dom",Path(page.name).resolve().as_uri()+"#Graduation_Day"],
             capture_output=True,text=True,timeout=150)
         test = re.search(r"<p>THEATRE (PASS|FAILED) ([^<>]+)</p>",task.stdout)
         if task.returncode or test is None or test[1]!="PASS":

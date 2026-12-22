@@ -44,6 +44,14 @@ PROGRAM = (
           "and 281 without either. These are matched arrivals after a legal opening. "
           "Reaching that marker does not certify a legal race.",
           "BOTTLENECK.md","15 seeds • 596 eligible starts"),
+    Story("Self-teaching","clinic","Three_Ages_of_Spring","Three ages of Spring","Start fixed in advance",507,
+          "Which version finished the most races out of 144?",
+          ("Academy budget","Classroom pick","Last update"),1,
+          "The classroom pick finished 137. The last version fell back to 75.",
+          "This specialist inherited earlier lessons. At exactly 12,582,912 actions it finished 11 times. "
+          "It had already cleared the first two barriers 143 times. Another 1,310,720 actions got it to 137. "
+          "These are snapshots of one training history. The middle checkpoint was deliberately selected.",
+          "BUDGET_RESULT.md","Spring • 144 identical tests at each age"),
     Story("Self-teaching","teacher","Relay_of_One","A relay of one","Fastest selected success",1752,
           "How many of 144 new races will the selected relay finish?",
           ("None","1 to 11","12 or more"),0,
@@ -66,8 +74,9 @@ PROGRAM = (
           "A well-timed warning for one runner backfired on the other.",
           "The rival chooses when to announce, never how hard to hit. A fixed two-second warning precedes "
           "seven seconds of reduced drive. These illustrations were selected for their contrast. "
-          "The actual comparison uses every scheduled start.",
-          "SHOW.md","Two frozen athletes • one warning each"),
+          "Across 512 new starts, it cut Relay’s distance by 7.79 metres versus the tuned clock. "
+          "It let Switch run an extra 16.02 metres. The same timing rule transferred poorly.",
+          "README.md","12 PPO rivals • 512 starts per runner"),
     Story("The opponent","choices","The_Rival_Rewinds","The rival rewinds","Selected examples",692,
           "How often did feedback change the score in these 24 illustrations?",
           ("6","12","24"),0,

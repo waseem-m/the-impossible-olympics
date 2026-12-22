@@ -26,6 +26,8 @@ Specify a package folder outside this checkout, once per section, with `--source
 
 ## In class
 
+Bookmark any film for a quick launch. The filename without its extension follows a hash in the page address, for example `Screening.html#Graduation_Day`. Selecting a different film updates that address in browsers that support local history changes. A missing chapter returns to the first film. Direct links never include the vote or the revealed result.
+
 Use **1–4** to record a prediction before playing. Use **Space** for playback, **S** for slow motion, **F** to enlarge the video, **←/→** to skip five seconds and **R** to show or hide the evidence. **P/N** moves between films. Clips have no autoplay between questions. Press **?** for controls. Sound contains effects. All motion and numbers come from development runs. Highlight selection is disclosed beside the title. The two controls in the original Academy compare curricula on the same number of training steps. A film can still show an unusual individual race. Use the study evidence for general claims.
 
 ## Verify
