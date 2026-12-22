@@ -1,0 +1,29 @@
+{
+  "sources": {
+    "chance_screen.py": "3f70c2833919d9956687d14750d9a54423454601a2a1b363bda446425e04ee57",
+    "chance.py": "bfb076478b5a6ca3099c8fdf60c0112752057f30876aaace276ffdb5c04a5885",
+    "SECOND_CHANCE.md": "b22647a551aecb94c4e88939e5377985ec42d43d48f5f91aa2184cd1ca8e00c0",
+    "last_bar.py": "feb951b3f3204f893f083e61e28dfb9decb6c5085c1ead02171edf33e59bda9b",
+    "relay.py": "0dab625dc16f38f65eba8a43ab88a9401c52f5b7084481a589f756919f06ff10",
+    "receipt.json": "43f602da41d970e04bfd36ec5ece45aceaeaa9adc73fa5c09a55fc0bff8246c6"
+  },
+  "quick": false,
+  "decision": {
+    "choice": 9,
+    "best": 10,
+    "current": 8,
+    "perfect": 10,
+    "next": "stop"
+  },
+  "workers": 2,
+  "steps": 98791,
+  "audit": 40551,
+  "cpu": 103.31541555800001,
+  "wall": 247.07343278200278,
+  "files": {
+    "ceiling.csv": "cbaccfa38e0ba74f02622412e921879cf58eda588b811faeecbf62a710882c38",
+    "fixed.csv": "cc8af0695a6e989bfcb80abfe42c8bc21d39a6def24029c00d6764a4aeed55ce",
+    "states.npz": "2f39c3d23b9b229a4746737873187f364bce25af7af55e8a049e4099a6482d1c",
+    "trials.csv": "9efd14837957a0ad122ca0d3e61629ab3f41382af8a7352f6101f7fc8bfae756"
+  }
+}
