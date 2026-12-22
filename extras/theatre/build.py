@@ -108,7 +108,8 @@ def page(home,sources,overrides,talk=False):
     site = (HERE/"player.html.in").read_text()
     locations = {name:relative(home,EXTRAS/"stadium/fonts"/f"Lato-{name}.ttf")
                  for name in ("Regular","Black","BlackItalic")}
-    bonus = {"Olympic Academy":EXTRAS/"academy/classroom/index.html",
+    bonus = {"Final reveal":sources.get("choices",EXTRAS/"choices")/"The_Last_Call.html",
+             "Olympic Academy":EXTRAS/"academy/classroom/index.html",
              "Timing challenge":sources.get("rival",EXTRAS/"rival")/"booth/Timing_Challenge.html"}
     extras = {k:relative(home,v) for k,v in bonus.items() if v.is_file()}
     tokens = {**locations,"PROGRAM":encode(films),"MORE":encode(extras)}

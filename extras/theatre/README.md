@@ -14,7 +14,7 @@ The `--talk` cut requires the selected graduate from [stride-cues](https://githu
   --source rival=../../rival-dev/extras/rival
 ```
 
-Open with **The invisible hurdle**. Ask for a prediction, reveal the four counterfactuals and use the cohort to put the unusual graduate in context. Explain the decision problem, PPO and equal practice budgets. Play **The comeback** and distinguish recovery from a new personal best. Invite one opponent timing choice, then play **The rival rewinds**. End with the sampling reversal. Save the remaining films for discussion.
+Open with **The invisible hurdle**. Ask for a prediction, reveal the four counterfactuals and use the cohort to put the unusual graduate in context. Explain the decision problem, PPO and equal practice budgets. Play **The comeback** and distinguish recovery from a new personal best. Invite one opponent timing choice, then play **The rival rewinds**. Mention the sampling reversal. Close with **Final reveal**. Use 1 and 2 in the scoreboard to contrast a preassigned failure with all 192 starts against both opponents. Save the remaining films for discussion.
 
 ## Start
 
