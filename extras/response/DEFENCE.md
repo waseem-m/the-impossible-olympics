@@ -1,0 +1,36 @@
+# The athlete gets a rewind
+
+**Development investigation fixed before fitting, 22 December 2026.** [Screen](PILOT.md) · [Every pilot score](evidence/pilot/summary.csv). This is a separate test of counterfactual self-teaching under adversarial practice. All motor and attack policies stay frozen. Keep all the pilot's physical and information rules.
+
+## Why continue
+
+Against opponents reacting to Relay, 1.2 s of delay scored 39.53 m compared with 36.34 m immediately. A selector that knew every outcome would score 47.22 m. When those same announcement times were shuffled among the starts, waiting 1.2 s instead **cost** 5.67 m. These 48 starts with one rival pair meet both 3 m triggers. They do not establish a winning tactic. In particular, giving the controller less advance warning may hurt it against a less precise opponent.
+
+## Locked samples
+
+* Train on 400 new development keys 379000–379399 with rival pairs 7102–7106. Evaluate on 480 new keys 380000–380479 with rival pairs 7107–7112. Assign parent and reached-advice opponents in turn, cycling through pairs, 40 starts per individual. Leave pair 7101 exclusively in the screen. Sibling policies trained from one PPO parent form one pair. No championship or rival-study test starts.
+* At each split use one unmodified live game per key to fix the responsive schedule. Independently permute slots over the **same keys** with NumPy default_rng 57020 and 57021 for training and evaluation. For each assignment test all six responses from reset using [the pilot checks](pilot.py). Keep duplicate assignments and all early falls. Each split costs thirteen simulations per key before replay. Save physical states only at the first public warning. If none arrives store zeros, omit the row from fitting and count its outcome in evaluation. Actual decisions can be fewer than 2,500 per simulation.
+* Both training sources are used to fit separate selectors, at equal cost. Checkpoint every final selector before scoring any new evaluation outcomes. Also test each source on the other schedule, without adaptation. The selector reads the same 18 signals at one instant regardless of source or test schedule. A clean race never activates it. Verify equal unimpeded commands and poses as an additional check.
+
+## Which decision is taught?
+
+Given the observed pose, velocities and clock, choose one of six delays. An action changes only the observation passed to the running policy. A decision does not affect earlier rival actions. Let D be the six final distances for the athlete at that warning. The uniform-prior teacher assigns probability proportional to exp(D/8), with 8 m fixed as in the [rival feedback experiment](https://github.com/waseem-m/the-impossible-olympics/blob/alternative-decisions/extras/choices/PROTOCOL.md). Fit by cross entropy. This is distilling a hindsight distribution over **Relay's own responses** into a policy that sees the present. There is no other expert. The policy is a new one-step controller, separate from the motor actor.
+
+Compare with these controls.
+
+1. Immediate, all five constant delays, the best constant on each source's **training** starts, and a future-aware maximum on each test key. Resolve ties by shortest delay. Report 1.2 s regardless of how it looks.
+2. A teacher that names only the winning action. Another using the soft distribution but seeing only the clock. Both use the same network. For clock only zero the other 17 inputs after standardization.
+3. Direct optimization of the exact expected distance under the six probabilities. Use mean-centred D divided by 8 m and take a negative expectation for minimization. This matches simulator access and network passes with no teacher. Compare also a regression of all six distances. Estimate targets relative to a common centre of 40 m and scale by 8 m. Choose the largest prediction.
+4. A one-observation bandit baseline. Fit the same distance regression on one uniformly sampled delay per training key, shared across both sources. Use default_rng 57022, no outcome of another action and the same number of optimizer steps. This uses just one sixth of the response labels, made available by the full experimental table. It is a cheaper-information comparison.
+
+All networks use two 32-unit tanh layers, six outputs, PyTorch linear defaults and final **argmax**, equal initialization across arms within training seed, eight seeds 57030–57037. Standardize each feature on reached training rows only, population SD floored at 0.01. Use 128 full-batch Adam steps, rate 0.003, ε 0.00001, gradient norm cap 0.5. No early selection. Save every result and numerical state with the sources and compute receipts. Batched GPU training is permitted with independent gradient clipping and Adam state. Compare with the individual update and check deployment against a CPU forward pass. Software, hardware time, simulation counts and extra verification must be reported separately.
+
+## Decisions and uncertainty
+
+The main measure is distance, averaged first over fitted seeds at each key. Give survival and distance in the two seconds after restoration as secondary outcomes, with the stopping position carried forward after falls. The three priority contrasts on the responsive evaluation are the soft student trained against responsive opponents minus (i) the training-selected constant, (ii) the same method trained under shuffled times, (iii) direct optimization with the same responsive table. Positive favours the soft student. Use 24,000 paired percentile draws, RNG 57040. Resample the six opponent pairs, keys within each of their two opponents, and independently the eight fitting seeds. Use percentiles 1/120 and 119/120 for the three contrasts. Report each opponent pair and both schedules. A small number of pairs calls for caution. The crossed fitting seeds use one practice table. The estimates condition on that table, this runner, these responses and these families. A permuted schedule creates dependence and is a diagnostic, so condition on its realized matching.
+
+Before recommending the learned defence over a fixed one, require a positive lower endpoint against the training constant, no mean loss of more than 1 m to it under the shuffled test, and report whether survival also improves. Claims for opponent-aware practice or the soft teacher need the corresponding extra comparison. A single good response or a high oracle ceiling is insufficient. Never select settings on the new exams.
+
+Re-run the first soft student against **every** live responsive test assignment with both selectors deciding online. Compare complete traces and actions with the selected branches. Check clean behaviour on the first 12 test keys. A selected film may show the first gain and the first loss of at least 8 m relative to immediate among those 480, falling back to the largest and smallest signed change on distinct keys. Mark this as a selection. The full test is decisive.
+
+This method uses a one-step decision, expected return and PPO adversaries from the [course framework](../../METHODOLOGY.md). Full-information feedback, teacher distributions and the masking design are research extensions. It tests whether a learned reaction can complement a frozen gait. No equilibrium, physical controller retraining or robust performance beyond these matchups follows from this experiment.
