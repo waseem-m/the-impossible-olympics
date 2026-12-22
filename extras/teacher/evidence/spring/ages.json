@@ -1,0 +1,25 @@
+{
+  "ages": {
+    "early": {
+      "round": 1280,
+      "steps": 13893632,
+      "original": "259953799288d071003443c492b8a3e014895904f965f0588273a4073c047d97"
+    },
+    "late": {
+      "round": 1792,
+      "steps": 15990784,
+      "original": "35556b5cae5819d4b8948e10af5589ea21e34141a2eb5d41faabf194e9351641"
+    }
+  },
+  "keys": [
+    "mlp_extractor.policy_net.0.weight",
+    "mlp_extractor.policy_net.0.bias",
+    "mlp_extractor.policy_net.2.weight",
+    "mlp_extractor.policy_net.2.bias",
+    "action_net.weight",
+    "action_net.bias",
+    "log_std"
+  ],
+  "library": "3cfee1e69a6047fd8ee8650e624badbb2e92d7c614e5b4513917c591ec5717b4",
+  "body": "ac13373c7ac9003a5311c4704b314ed11149b3dd7600bbc02770487300f9ad2d"
+}
