@@ -174,7 +174,7 @@ What if the biped loses its physics gauge? Each cell below gives **mean metres a
 | Copy | 52.62 · 27 | 43.70 · 24 | 38.49 · 18 | 14.91 · 1 | 30.88 · 6 | 31.99 · 49/128 |
 | Label | 56.06 · 32 | 40.61 · 21 | 29.35 · 12 | 12.77 · 0 | 32.25 · 13 | 28.75 · 46/128 |
 
-**Where the story works.** On Moon → ice the self-taught student survived eight and nine starts across its two practices. PPO survived zero in both. The student also went 5.73 m farther on average. On the five keys where both frozen policies fell, it survived six of ten opportunities. The Label control reached almost the same distance with 13 survivors. Access to privileged targets in general could explain some of the benefit.
+**Where the story works.** On Moon → ice the self-taught student survived eight and nine starts across its two practices. PPO survived zero in both. The student also went 5.72 m farther on average. On the five keys where both frozen policies fell, it survived six of ten opportunities. The Label control reached almost the same distance with 13 survivors. Access to privileged targets in general could explain some of the benefit.
 
 **Where it breaks.** On all changes Coach lost 1.10 m to PPO. It remained upright on Earth but gave up 10.33 m against Dark. Copy gained 1.78 m over PPO, with opposite signs across practices. Only one trained attempt in 128 survived the weakened motor. Neither self-teaching method cleared the predefined distance and retention thresholds.
 
