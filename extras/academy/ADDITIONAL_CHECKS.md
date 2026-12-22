@@ -1,0 +1,17 @@
+# Two secondary checks before training the comparison seeds
+
+**15 December 2026.** The [screen](SCREEN.md) ended with 19 legal races in 336 starts at 0.00022 and 8 in 336 at 0.00034. Including valid prefixes gave scores 0.1478 and 0.0868 respectively. The common-rate rule picked 0.00022. Direct alone had zero legal finishes at that rate and four at the other rate. Use the [primary protocol](PROTOCOL.md) exactly as written. Answer the two additional questions below separately. Neither can change policy selection, the inference family or which primary comparisons are reported.
+
+## Does the common rate hide a stronger Direct baseline?
+
+Repeat **all seven** schedules at 0.00034, with the same 384 slots, plateau, final rate, checkpoint rule, starts and total decisions per student. Pair against the identical first four independent initialization blocks 3301–3304 at the selected rate. Use two whole blocks per batch, in numerical order. Allow a smaller two-block sensitivity only if compute time would endanger the 16-block primary comparison, its exams or controlled restarts. Decide the number from elapsed time before scoring these extra policies. Do not substitute other seeds. Charge 176,160,768 decisions per batch separately.
+
+Evaluate graduation only on the same 96 starts per student. Compare the legal fractions and valid prefix at both rates for each seed and schedule, including the change in each schedule's difference from Direct. This is an intentionally small diagnostic for dependence on one hyperparameter. It cannot select a rate for each schedule or establish that a sign will replicate. Never pool these dependent reruns with the main 16 blocks.
+
+## Red light, green light
+
+In the short pilot, some students failed a balance test while remaining upright. Can a graduate still distinguish a request to stay from a request to go? Use identical reset keys 333102–333125 for both instructions on the same empty track. Both trials last three seconds, with the same clock, terminal conditions, body and course. In the green trial set station inputs 18 and 19 to zero on every decision. This is the usual forward command with a shorter horizon. At reset the only changed input is the request to stand. No training, new reward or edits to scored lessons. A standing trial must match the ordinary independent frozen exam.
+
+Test all seven coaches at units 4, 12, 28 and 128 for all 16 paired seeds. These are common ages. Only Academy and No vertical have exactly the balance, recovery and running boundaries at the first three. Red requires the normal station test. Green needs an upright three-second finish at least six metres ahead. Summarize the paired fraction passing both, red departures without a fall, falls, differences in final displacement with position held at a fall, and mean absolute first-action change over the six clipped commands. First actions compare exactly the same state. Subsequent trajectories reflect feedback as well. On Academy, show how the same starts change from the end of recovery to the end of running and to graduation. Include the other schedules and all failures.
+
+A loss of command-following is a behavioural observation. A nonzero first-action contrast need not suffice for a successful movement. Disabling the command changes the inputs deliberately. This test cannot tell which weights store a skill or whether it has been erased. Use the separate actor-transfer and relearning branches to test whether earlier experience saves practice.

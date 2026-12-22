@@ -1,0 +1,2 @@
+{"driver": "dummy", "mode": "THE 24 M FINAL", "key": 333001, "verified": true, "frames": 324, "possible": 327, "simulation": 6.522, "wall": 6.5689, "max_spacing_ms": 40, "decisions": 2044}
+{"driver": "dummy", "mode": "THE SECOND CLOCK", "key": 333001, "verified": true, "frames": 431, "possible": 432, "simulation": 8.638, "wall": 8.6723, "max_spacing_ms": 40, "decisions": 1702}

@@ -10,9 +10,19 @@
 
 *One selected demonstration. Each lane freezes at its own peak. The number measures the lowest body point above the floor. To count a jump, the whole body must pass without touching the hurdle, the flight must cover the crossing and the athlete must land on its feet.*
 
+## Put a runner through the Olympic Academy
+
+Would you practise full races, start with low hurdles or learn one skill at a time? Open **`extras/academy/classroom/index.html`** after extraction. Vote on a coach, watch the class compete and inspect a disputed jump. For live races run `extras/academy/play` with the project interpreter. Press C to race two copies of one athlete under different clock cues.
+
+[Academy guide](extras/academy/README.md) · [Study PDF](extras/output/pdf/Academy_Study.pdf) · [Learning curves](extras/academy/classroom/Report_Card.html) · [Live controls](extras/academy/DEPLOYMENT.md) · [Reproduction](extras/academy/REPRODUCE.md)
+
 ## Watch the original five events
 
 After extracting the checkout, open **`finals/classroom/index.html`** and select **Race only**. Pick a champion and vote on the Medley order. **Start the show** includes the course presentation and the live PPO calculation. **Chapters** includes the ghost replay and controller handoffs. The [screening guide](finals/SCREENING.md) has controls and links to the [presenter notes](finals/classroom/Presenter.pdf) and [figure gallery](finals/generated/figures/index.html). All 14 clips keep their original frame counts, 50 fps and audio, with 720p video to keep the checkout manageable.
+
+## Let the audience change a race
+
+Launch `extras/arena_runtime/play` for the [Live Arena](extras/arena_runtime/README.md). Pick checkpoints, change the track and intervene while the trained policies control MuJoCo. Replay the same start with the crowd's decisions removed. [See the 53-second demonstration](extras/arena_runtime/films/The_Crowd_Experiment.mp4) or [inspect the replay checks](extras/arena_runtime/CHECKS.md).
 
 ## Find the swimming and hurdle videos
 
@@ -99,6 +109,7 @@ The main study uses **12.8 s** races. Live uses separate **20 s** development at
 
 ```bash
 python3 extras/tools/source_edition.py --verify
+./extras/academy/check_release
 ./finals/run -m unittest discover -s tests -v
 ./extras/run -m unittest discover -s tests -v
 ./finals/live/play --mode Biped --seed 81001 --smoke

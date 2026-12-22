@@ -1,0 +1,21 @@
+{
+  "event": "hurdles",
+  "key": 45330110,
+  "seconds": 20,
+  "first_cm": 600,
+  "gap_cm": 700,
+  "heights": [
+    12,
+    22,
+    32,
+    32,
+    22,
+    12,
+    26
+  ],
+  "names": [
+    "Academy 3301 u128",
+    "Mixed 3301 u128",
+    "Refreshers 3301 u128"
+  ]
+}

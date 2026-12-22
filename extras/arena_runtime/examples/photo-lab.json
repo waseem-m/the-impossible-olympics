@@ -1,0 +1,11 @@
+{
+  "event": "hurdles",
+  "names": [
+    "Vault",
+    "Gauge",
+    "Leap"
+  ],
+  "key": 45017600,
+  "seconds": 20,
+  "level": "varied"
+}

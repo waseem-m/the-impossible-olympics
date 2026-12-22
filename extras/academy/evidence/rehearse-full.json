@@ -1,0 +1,658 @@
+{
+  "entries": 3417,
+  "challenges": 48,
+  "start": 45330110,
+  "scope": "Exhibition only. Same reset for all challenges.",
+  "results": [
+    {
+      "seed": 3301,
+      "challenge": "ages",
+      "receipt": "3618195d27a821ff1efcbbe097a8be74c29b8636a3a5742c71cd85e96a9370a6",
+      "winners": [
+        3
+      ],
+      "poses": 23215,
+      "falls": 1,
+      "trajectories": [
+        "ec502d17c465602c6493e9dcb20e6a6d0db2dc62e8c73faa08422933221d2890",
+        "3bfe01ca90f765afc586dd254471ae4a07ae945e65b3d10306b033d70ae2d1a4",
+        "891fda2b9e535aa1209d1a40a45eb07e93b2396c95fecf4824737f15f4ff45f9"
+      ]
+    },
+    {
+      "seed": 3301,
+      "challenge": "rematch",
+      "receipt": "aa59c203af7594760a2cf24b2defbc64d79381dafd300b2ce86c68eb9b61863d",
+      "winners": [],
+      "poses": 9327,
+      "falls": 3,
+      "trajectories": [
+        "bd791c0878a6da5dc9ffef5f258f9a43ce3cbd4dfa78df18915b09fccedba0f8",
+        "9ecec357d92677c972ad94a97625d140fff2d13a2d2014f14bbafed8ad4e493f",
+        "509f020805fc9daf0ef272b9a8d908c5f1fdd0e804b2c6d390ad7be0567b6260"
+      ]
+    },
+    {
+      "seed": 3301,
+      "challenge": "remix",
+      "receipt": "569ca7a842d3a45ee4095337bb44736d8e2161f44f1b930b3eb7ce7426793f90",
+      "winners": [],
+      "poses": 7159,
+      "falls": 3,
+      "trajectories": [
+        "509f020805fc9daf0ef272b9a8d908c5f1fdd0e804b2c6d390ad7be0567b6260",
+        "fb816c3de2f7d02104162746e12950581b1ff41f69faf11d7c3c44c1d11329fd",
+        "b7e74d41a4a3c7000f5a4c1ca5e05968912cafda68db4b85745ded8ca168dd6b"
+      ]
+    },
+    {
+      "seed": 3302,
+      "challenge": "ages",
+      "receipt": "4475611497831e0d8fb22ff4ee795bed8bfdb4c79328c25f3b916c51da7d4b4d",
+      "winners": [
+        3
+      ],
+      "poses": 20843,
+      "falls": 1,
+      "trajectories": [
+        "18b72c3ac6345e05603703b4d28eb54e70e00ea840a34b4cd02709acd9c616d3",
+        "03d05573c9d5be814798b4bb6624e7f6164aa3a1a8c4f8d7342bb2b310bba5ad",
+        "e1072106cc9fdc02bfb2919a1162807a0e896477b695487f149e26c443a2fc85"
+      ]
+    },
+    {
+      "seed": 3302,
+      "challenge": "rematch",
+      "receipt": "f3b6f16cd69940417b85c101809e72e811f97d4e2139e9c88ce6f81a2a0a8940",
+      "winners": [],
+      "poses": 5023,
+      "falls": 3,
+      "trajectories": [
+        "aecf0bbed6e096a55bf0ab4a2ff6d30d615c1c5d8b31bcafb0e79ed11e34e581",
+        "24908759af59b6717bb726c8d1785c246bde0a3c66fe171a93c4027b6a3de6e5",
+        "34b2f014f3930e9d1ed47d1f9d972f8a89886a4ec4f9f8df75115474ab4f9736"
+      ]
+    },
+    {
+      "seed": 3302,
+      "challenge": "remix",
+      "receipt": "97a9555e50800152b79124006d02fe67180e7c14da42b3678bb270f3a20e245a",
+      "winners": [],
+      "poses": 9103,
+      "falls": 3,
+      "trajectories": [
+        "34b2f014f3930e9d1ed47d1f9d972f8a89886a4ec4f9f8df75115474ab4f9736",
+        "f33e4d2de3d8e8c3938b4ba6d6803cec627752c821e9df73372562d4cc4b55b0",
+        "e898ebf261bad4741c86c506b3e03c8b30c054b811665bec4444fc4ea8caee6c"
+      ]
+    },
+    {
+      "seed": 3303,
+      "challenge": "ages",
+      "receipt": "96b8a3f4974e9f307ad3519541a39f6aff814ccfba85c5e4c7e3ad9c05185023",
+      "winners": [],
+      "poses": 10487,
+      "falls": 3,
+      "trajectories": [
+        "c0e57cc576c7119f3bc54992f3031b8d893ff72f56ad3504e736c24d5cf5bc0f",
+        "589e3a95b9ba20e0d3d05738cc7e059fd1aae181aa51b38350024869d17b0955",
+        "6c4f93e31f27deef14a898490392893d19eed53b2f56697fba21765de8f4a11f"
+      ]
+    },
+    {
+      "seed": 3303,
+      "challenge": "rematch",
+      "receipt": "0145e69a5f328c559eb7b0490152124922d295fa2d1692fd147fd11e581fa0f1",
+      "winners": [],
+      "poses": 5179,
+      "falls": 3,
+      "trajectories": [
+        "9fef63ce88a30a01a3b68917c1e6e71c8aebcc4199e30951b959175c2c151aef",
+        "678a202df6d46fa0ceed5ae4f82852033b70edd9404ec029fedde4f160cfea6b",
+        "75cdd1997afbf28f410e76f55b5aaece0934f3729d9dcfd52ac74cc3d99c37aa"
+      ]
+    },
+    {
+      "seed": 3303,
+      "challenge": "remix",
+      "receipt": "8d76166feea7323a3ed19248535417b5b70d6f4dbfc2ad38f4d80f969e84fbd9",
+      "winners": [],
+      "poses": 6803,
+      "falls": 3,
+      "trajectories": [
+        "75cdd1997afbf28f410e76f55b5aaece0934f3729d9dcfd52ac74cc3d99c37aa",
+        "0c81277d95653e9c35d7db30affa408ad2004c29e9a683af592a40cca34280ec",
+        "a5c43dafaa11bc1ee327481d325506b6035640efa7133380e5443c4f07281afa"
+      ]
+    },
+    {
+      "seed": 3304,
+      "challenge": "ages",
+      "receipt": "c81c65ef3d64cd1c72bf208edac5f507aef1c95e1352ec2b906404806ea42e16",
+      "winners": [
+        2
+      ],
+      "poses": 13063,
+      "falls": 2,
+      "trajectories": [
+        "9030d1c50b79970fb696832b323407fcdf1900611a3d559eff53f387033eb871",
+        "b4ab87bd0c1efdddb3325355e7c6fbd040f19114b4270b78a5bdf8561300422b",
+        "8470420d50b90de9182e9e6e3048dc9b8a4f3bb991842d03974f3f58db3024e0"
+      ]
+    },
+    {
+      "seed": 3304,
+      "challenge": "rematch",
+      "receipt": "1369d07aec243e236f722a4973553f7903fb3c9fb293ccfe5c37f0cc6cd16333",
+      "winners": [],
+      "poses": 7347,
+      "falls": 3,
+      "trajectories": [
+        "35ba1438b8b7bf4cb786f199c3321bb8d5c062a467f5c949327f3cdaa9ff7335",
+        "d6603ba8d1f4d22f7869b4e89c5e22d6a9319aedde1f3e4c9a1f9a5f5f7beeea",
+        "e47403dc162604db657bbc4579e2a5e73d82a92f4cef3872291bb91ee21f45dd"
+      ]
+    },
+    {
+      "seed": 3304,
+      "challenge": "remix",
+      "receipt": "c6c1c5837ff3f566343f7ac4f2dd505dcae87210dd7eec6f95d3ce1618dad9d8",
+      "winners": [],
+      "poses": 8871,
+      "falls": 3,
+      "trajectories": [
+        "e47403dc162604db657bbc4579e2a5e73d82a92f4cef3872291bb91ee21f45dd",
+        "1694d03a904a3913691b9cb741d6c39de1d0e4d276a588aa1544e4047421ed66",
+        "f99ee6f580db332b69528ee55193ba1e27152d3560cf549a8a131ae3d9618830"
+      ]
+    },
+    {
+      "seed": 3305,
+      "challenge": "ages",
+      "receipt": "4dbd2e5aa29fccb57326bc38fadbcdee18cfb4a90676db0e9e8989e6315bd385",
+      "winners": [
+        2
+      ],
+      "poses": 15807,
+      "falls": 2,
+      "trajectories": [
+        "3fc8edac3786a603af6e8c16d2dadd754e8a4da06af8fd99fa6fc303b0ef1bc5",
+        "7f6a08692203d34ac93d1ae390e5379fac888f3e22045858fb0a1f4189e001a4",
+        "d3c56e7a8a801972288e31a92a6ebebfa6be7027610c73c4a806262cab946d2d"
+      ]
+    },
+    {
+      "seed": 3305,
+      "challenge": "rematch",
+      "receipt": "360650b02e3c9f5d9ca8f8a61d07c23910de31b2549b236801de4bf86db903d8",
+      "winners": [],
+      "poses": 7267,
+      "falls": 3,
+      "trajectories": [
+        "8ed97c5f50b110aebac2aca4ae6bdd41e92a274dd93ce21f5b2a7c8dce8b0335",
+        "431ccd1682a2aa38acc28647b2f5603e4f8ca4010168639f1713b56dd9540e2b",
+        "0ad1e15836195d15f1aee4d33f1e9de5319b09d294b2baf66754e9325c5fc37b"
+      ]
+    },
+    {
+      "seed": 3305,
+      "challenge": "remix",
+      "receipt": "c0668afeec048d0a9df70b4d78db14badda7bfc54b2505b032b94648db8dfdaf",
+      "winners": [],
+      "poses": 9371,
+      "falls": 3,
+      "trajectories": [
+        "0ad1e15836195d15f1aee4d33f1e9de5319b09d294b2baf66754e9325c5fc37b",
+        "32fe91986f6186e7efe0ff94736da495832b0f30df252a9b447c322f94de1fe7",
+        "523fe742da5584e209167241b6ef9d6077d55c892c6d13cf5cb049b505333185"
+      ]
+    },
+    {
+      "seed": 3306,
+      "challenge": "ages",
+      "receipt": "b85301526b33f0371624a5160a12d82e15625a62c3d7c9d6a1d86071fdb9ed18",
+      "winners": [],
+      "poses": 6099,
+      "falls": 3,
+      "trajectories": [
+        "b08059334263fbfc3debd1baa6964f7b992f5d7b5eeb015cfc8662d25e31dcec",
+        "2ac52fdf775497cec48d1ff8aaa01ccf919272c48d04f5a213d6fcbe7dcbe425",
+        "d9f93276762af803ffb3cccbbbd1968f570816a15e001800ef43c10961c62b01"
+      ]
+    },
+    {
+      "seed": 3306,
+      "challenge": "rematch",
+      "receipt": "cfda95b293c61f425fcec0c3842e069808c8cb58d8e093602f4e38412e48fe1c",
+      "winners": [],
+      "poses": 7339,
+      "falls": 3,
+      "trajectories": [
+        "50a729e4dc8478a48784599d6951d67dd0d98684b6c9a5a0608feb4bc912903b",
+        "e05684295c0927010219d099c663cae0a530bf4ec34dbed028b0bbe7cffa4562",
+        "898959e869de9beccdb69bb1d8c409306370bb5d2590a9ddcd811fddd1bc233c"
+      ]
+    },
+    {
+      "seed": 3306,
+      "challenge": "remix",
+      "receipt": "5eb492cccef2ac8abd7c2c0e7060b07dfc129fca626b68b985040daf5b431078",
+      "winners": [],
+      "poses": 7055,
+      "falls": 3,
+      "trajectories": [
+        "898959e869de9beccdb69bb1d8c409306370bb5d2590a9ddcd811fddd1bc233c",
+        "0863dde2d79e2da3efa140bc56a40d683549b9f934713b9aa5be56f459ae2aa1",
+        "2ecd0d8363ea01d8b695c62047a5067e21c4d03314b66a1a78fe825ae8896cc3"
+      ]
+    },
+    {
+      "seed": 3307,
+      "challenge": "ages",
+      "receipt": "8da9ed34f1f300b86283d0d565f4c7b8a4bdd2ce2dc30f12987157582aa2bfd1",
+      "winners": [
+        1
+      ],
+      "poses": 13059,
+      "falls": 2,
+      "trajectories": [
+        "5d5662d2b6c4bc162872730565bb00d75012c055d4e1df42e603f59ccf0251f0",
+        "8c6d5b06f3929f3dd153073178d073f9e38a4c5089dd5200b601e97ca0e1b39f",
+        "2358cbaf965e83d3c7ee5735c4877d629f748ebf84f184bd42e3aa637ab95722"
+      ]
+    },
+    {
+      "seed": 3307,
+      "challenge": "rematch",
+      "receipt": "2b21f5aeffde971c7c4643945be4a98e4d6d0b0d2d6c979cf075a1376e59af71",
+      "winners": [],
+      "poses": 4907,
+      "falls": 3,
+      "trajectories": [
+        "d38ebf865a5ecad81f15d6e67fbf0ad52005251d1d0f857e04546552e6180ea7",
+        "c80092ad6cc8d9e4de154fd60f95469b0849313417cf855588f99134f6133075",
+        "5b8543ecd6acdb0221c063ec6eafe5a810e06e58cd7f925027083a496ee4b1d5"
+      ]
+    },
+    {
+      "seed": 3307,
+      "challenge": "remix",
+      "receipt": "5c48b8cb3b9fb599c53b278ee7349521f231596b3e2de3a68ad5b93e8f42e668",
+      "winners": [],
+      "poses": 11211,
+      "falls": 3,
+      "trajectories": [
+        "5b8543ecd6acdb0221c063ec6eafe5a810e06e58cd7f925027083a496ee4b1d5",
+        "b751ba2e99ca1033c969fa0bf8152e255ab688e9847245c9ea367147cb2799c9",
+        "0d0e9647fb7fb60e9becf60b45579ebd46b5619416a71a104454002913138116"
+      ]
+    },
+    {
+      "seed": 3308,
+      "challenge": "ages",
+      "receipt": "59223af1c93d7e7f0a17ab53db2634a0a018fcf998273805b3f1e9ef6f1c3735",
+      "winners": [
+        1
+      ],
+      "poses": 17663,
+      "falls": 2,
+      "trajectories": [
+        "31cb14db14e9297c80d1aa29ab2b6c4acb324375facfec28b051f15c7c91d2db",
+        "62c2819591016da9590939c41c82762c2bbc60ba1ba383f4125cc38dedde4d3f",
+        "d69317b62f7e2a66ab43fae2d9444f96e599af47a7c34e67abbed1b237fd96db"
+      ]
+    },
+    {
+      "seed": 3308,
+      "challenge": "rematch",
+      "receipt": "25b692d1e085ab2c91a2cb54fce7c9a6c3c4100e6adca20bf091409cd47d2fdb",
+      "winners": [],
+      "poses": 5883,
+      "falls": 3,
+      "trajectories": [
+        "8ac8b0bd7046278ad741df2fbd05e6c821b99ffbcbede11b057b20f4fb967e08",
+        "3c0a6e6581af72b52e9a83d64f53fce9d9e3c7a53ed6a18fd71de96a2dc79459",
+        "13eb572bc4e23c86fbc184d0c5917c8f481e181d66db5a2fb2889ca8beb23322"
+      ]
+    },
+    {
+      "seed": 3308,
+      "challenge": "remix",
+      "receipt": "568fd61a4e1405bbdca13cd63a4c9857f7024517c316545aeb74668b58c56027",
+      "winners": [],
+      "poses": 6647,
+      "falls": 3,
+      "trajectories": [
+        "13eb572bc4e23c86fbc184d0c5917c8f481e181d66db5a2fb2889ca8beb23322",
+        "28c904b49a2230ce7806dffb8368f65b0324460c973498f4a921c8dd88c2847a",
+        "a979e40d4d72874f1b57a97b735a7aada0595488bd4ce27c253d10ec585752c7"
+      ]
+    },
+    {
+      "seed": 3309,
+      "challenge": "ages",
+      "receipt": "3bf3254bc82d41c63aec5c5df938df036370fce56243a7ad82f113edb9356320",
+      "winners": [
+        1
+      ],
+      "poses": 12567,
+      "falls": 2,
+      "trajectories": [
+        "9e564be32622112d376a749489652394bd693e4c1ff6b0edd4f0f63faed86642",
+        "f57868049bafc0735cd5fa0c39d56bb6e99e40efba832053610f38a5448f29f1",
+        "298f1ab08f49056daa207925a1ca3f56f2a37336fccf5dcd44ffeda8b38ab9ea"
+      ]
+    },
+    {
+      "seed": 3309,
+      "challenge": "rematch",
+      "receipt": "57665af0d399608b6f0cd712b1e4abb28ad4863e1266f9dca5f3cbe92516ef95",
+      "winners": [],
+      "poses": 6547,
+      "falls": 3,
+      "trajectories": [
+        "13dd7024478ca61ab904e3c0f5878ce7335bcd10d8b009591d0900ab83c7f7fc",
+        "d73d8f050ed11c42ad9310057a8140b51d136cafed466ef90c1e08d3e04dfdc7",
+        "d20a13f860e0f030143e87aeab9350490a80d724ede86f8514770ded69c1ee16"
+      ]
+    },
+    {
+      "seed": 3309,
+      "challenge": "remix",
+      "receipt": "1ce68089e0230b81594302de5a19908a84f1c97502fe7d9138d0147cf34a177d",
+      "winners": [],
+      "poses": 6447,
+      "falls": 3,
+      "trajectories": [
+        "d20a13f860e0f030143e87aeab9350490a80d724ede86f8514770ded69c1ee16",
+        "c2220c2e34921156e7467abee4a171606038bd0ad2c88954a5893f73ca7ff98f",
+        "9d28c7e49d2af10906428bf727fd2497100be372bbd7f653b318c219e537424a"
+      ]
+    },
+    {
+      "seed": 3310,
+      "challenge": "ages",
+      "receipt": "14b207f6ca221f83ad1ec5702c7ddc82204f210a00db7227ccf8dc4d0270b644",
+      "winners": [
+        3
+      ],
+      "poses": 30003,
+      "falls": 0,
+      "trajectories": [
+        "e57143017a4843869036b3e4cf1f895f4381d2a794a0519d8b8bb868e8c79fbd",
+        "0208b4bfd4b1a1338709f15622c4e043572531e7086eda1163004e8b91886048",
+        "c67ad17647f2aff09ab7393ae212e3d817ffa522848a632d76e1e60ea415d3de"
+      ]
+    },
+    {
+      "seed": 3310,
+      "challenge": "rematch",
+      "receipt": "995e5187de9e7c25a39bfa0665fea92c3b215ce80687e9fc5a852f2d440706f7",
+      "winners": [],
+      "poses": 8967,
+      "falls": 3,
+      "trajectories": [
+        "3446914aed4c1e97e2763d25aaa7742e3a1267661d9ed500bc99cc562ad82040",
+        "66200f79cd50d0e751fd7691c1d40c60953235c6c12cc37ab444090c88d58f39",
+        "5d9332270966d6e54780a68d8567b0ba1efc360a86fb483c5dbc30900367020e"
+      ]
+    },
+    {
+      "seed": 3310,
+      "challenge": "remix",
+      "receipt": "c700a2003473d91a27644f010665a700131ede9e2fbaefffbbabeaa76840ead0",
+      "winners": [],
+      "poses": 8611,
+      "falls": 3,
+      "trajectories": [
+        "5d9332270966d6e54780a68d8567b0ba1efc360a86fb483c5dbc30900367020e",
+        "50f0ae344039d3ec13010dff1ddff992dd3f45322164df206f4d5e4788814d5d",
+        "ea180337bf864305c0edfcd4f72262068de70f19be2babd7fe359371457bd08b"
+      ]
+    },
+    {
+      "seed": 3311,
+      "challenge": "ages",
+      "receipt": "e9116a72415335b36c2a4872c31c762b4d4f950c7cb3809e9835123355896404",
+      "winners": [
+        2
+      ],
+      "poses": 12475,
+      "falls": 2,
+      "trajectories": [
+        "3e227a617e0b734c550dfbee369e1c03ce6253475a42c4f87d35d0a97cff7203",
+        "fea4cf6c3396b94939589383930e30f4e425562be20815bcd1307bd91dab93a9",
+        "d158ac7ca5e53bfd2cfaed2a8bf94af4a532717ff932befad5f655deedef78c6"
+      ]
+    },
+    {
+      "seed": 3311,
+      "challenge": "rematch",
+      "receipt": "dc84fc3aa4ef3cbd98cdb18e55d8549d9c8bf4ff6547d0a50f9cf0c755abee65",
+      "winners": [],
+      "poses": 8419,
+      "falls": 3,
+      "trajectories": [
+        "0dcb508c062a302317d7c44627add04158617f9ff0df0f68476f39ddab6aa2e6",
+        "749da28e5b819623bdd7ea25c37cde4ddc886099bc50e4d9a1711ed6cfd631a2",
+        "514b1e0c55cb151dc2b25909af8ffb490d9371f251c8906311e18d38dc8ee49d"
+      ]
+    },
+    {
+      "seed": 3311,
+      "challenge": "remix",
+      "receipt": "1096be4720a1e67ed7cf274b33c57c0ced9fd96cfadc88c0cc5910c6ce1ef2b9",
+      "winners": [],
+      "poses": 6475,
+      "falls": 3,
+      "trajectories": [
+        "514b1e0c55cb151dc2b25909af8ffb490d9371f251c8906311e18d38dc8ee49d",
+        "72c3946708e8408faa07a94f446f3d6838a9861efa44f5902cfc3c55de50f37e",
+        "b2427553901aa9d5806219b8545af1e47a58b486d78d92c87caeaa0bb4a8cb85"
+      ]
+    },
+    {
+      "seed": 3312,
+      "challenge": "ages",
+      "receipt": "c0d58937a47b2c8d630505781fc9c296be32240a23b43a47a8015e860286c687",
+      "winners": [
+        2
+      ],
+      "poses": 21307,
+      "falls": 1,
+      "trajectories": [
+        "735ae3409c815952743b4bada9dba95cee68ae302534463f9ee59ccb6168911f",
+        "03a045076a037ee4d73121d732b1e9bea78e973c43880fa1ec106bf411df1490",
+        "f71f05623c95cda39e94517450fe0eb8edf9392e15b80eac0e53f3261991ada0"
+      ]
+    },
+    {
+      "seed": 3312,
+      "challenge": "rematch",
+      "receipt": "a3fc189930b14ace3045241b298420ed12e84ed67fcc5772ff3a6bac1f4bfe80",
+      "winners": [],
+      "poses": 11583,
+      "falls": 3,
+      "trajectories": [
+        "36a8eb3fdf953b6ed9af59f59df80b33dd3a39a7b44da8f9e0a1cc52a8b205d2",
+        "5d50560bd6172bb3f1a3be78c4dc9b97acceb16180d5b93066f81e313fb2ce8a",
+        "3cf7877eca62564b6cf493b28db9fe24a63c55a187f74b752eeec2f7815b0639"
+      ]
+    },
+    {
+      "seed": 3312,
+      "challenge": "remix",
+      "receipt": "47895a8ecf87faa8b9c9e71067b3f8ce6adb3c79a69303f30bffed5908d493fa",
+      "winners": [],
+      "poses": 8787,
+      "falls": 3,
+      "trajectories": [
+        "3cf7877eca62564b6cf493b28db9fe24a63c55a187f74b752eeec2f7815b0639",
+        "93b89c6b9da8f9da8a6a957d33b9476578fd087ce4c3fe80c7eda8ccd3d5ff25",
+        "f01cffff1191cba131f810a8885901c0b73f15167ca6aa9b762f6fa73d3c8e9c"
+      ]
+    },
+    {
+      "seed": 3313,
+      "challenge": "ages",
+      "receipt": "73ebd8b6d8795c7765396c33a319cf3871c3a131eb332a020538ae313c2721f8",
+      "winners": [
+        1
+      ],
+      "poses": 15775,
+      "falls": 2,
+      "trajectories": [
+        "cf8986b371aef32c59b885aa2c443a1b443f42f60069206e396c46e1dd1254db",
+        "4898c1f258ed9d813f12b76aa1b1a9d8ff9daaee1c34fac3188adc9f09f2d0c6",
+        "ccc829a28a9f10024480006044e831ba97484cda1ba8f5165ced8c8f51ac8401"
+      ]
+    },
+    {
+      "seed": 3313,
+      "challenge": "rematch",
+      "receipt": "d7f55ef6ed2310cd70a10c34df4b7e5b82f67abe8c93de5335a32ee9ff956ec3",
+      "winners": [],
+      "poses": 7499,
+      "falls": 3,
+      "trajectories": [
+        "df648ff3a423b39d05e0808707fbc63b1ce8cd6fc951d529d6f412b1425e2314",
+        "0c25ba8e44afbbdee99f05a448afd1786e6d53af5d9a135fa731c44e899a48c0",
+        "253b0dcea2312a83eb522b0349cea90857c5d534c5187124199d5eb5f2d7d7e3"
+      ]
+    },
+    {
+      "seed": 3313,
+      "challenge": "remix",
+      "receipt": "c0800f04cd382bc7289802761a3c1eb671f68eb4ba7d393a024e89b49b6bcaa4",
+      "winners": [],
+      "poses": 4779,
+      "falls": 3,
+      "trajectories": [
+        "253b0dcea2312a83eb522b0349cea90857c5d534c5187124199d5eb5f2d7d7e3",
+        "0f6b39007ee7f20b30a599a451941cb87ed48e1accdf0dd0f4ceb9ad7ebfd34b",
+        "4a35136f81544d1f3f3d7e55791a461b400c5b022a3a3fb5288dee8ac9c53e51"
+      ]
+    },
+    {
+      "seed": 3314,
+      "challenge": "ages",
+      "receipt": "38337ed87abff58587f2d879f4025ae4f3549d850e8542f6f65d2ebb03da6d2e",
+      "winners": [
+        2
+      ],
+      "poses": 12491,
+      "falls": 2,
+      "trajectories": [
+        "9baa34d286804e05c37efeca812014d463ebc7c3bd1225b183c611a8a7e21986",
+        "640dd1f62e0d1b8b81b7dc4faaf8ff23e018a7389b49492390d5142162617612",
+        "21b0b366ced10601cc1335b81732b8568d19356d24d7334cfef2f3eb0d592497"
+      ]
+    },
+    {
+      "seed": 3314,
+      "challenge": "rematch",
+      "receipt": "4d2ebaedd3529567ace7f1d8623f621cf6b02321d28f2f48e4639c2c1a3478ad",
+      "winners": [],
+      "poses": 8863,
+      "falls": 3,
+      "trajectories": [
+        "12ab5c8918109cd0ffb53429e887b699acfe75cc9a13372d920bf55083ed5c19",
+        "4a98fa01589c03b1a0f89eb3cc10a112c3e4624cd3a5c536105f6fef4ee93080",
+        "6ba9e6f894ca09b5d18de7ec17ad2c0f90afb4cbfe37604035a06d917ebece77"
+      ]
+    },
+    {
+      "seed": 3314,
+      "challenge": "remix",
+      "receipt": "e23c421c7a9b15c6aeb4605dd6f519006d3684543c5518c3c21fd9fa0a1241b9",
+      "winners": [],
+      "poses": 5431,
+      "falls": 3,
+      "trajectories": [
+        "6ba9e6f894ca09b5d18de7ec17ad2c0f90afb4cbfe37604035a06d917ebece77",
+        "a7d6638eef47c4d44937f7dded8a71936eb08ce2447b775ffee38a2d2033d19e",
+        "97dc472be8c2cc384157be112094c5c3889d1ef6812c8a2c61824a7cf88d59de"
+      ]
+    },
+    {
+      "seed": 3315,
+      "challenge": "ages",
+      "receipt": "4f6c7d6b624d60a11348e8d03064b250c5c27f78dcdf0d8b395cda0c11a329c6",
+      "winners": [
+        2
+      ],
+      "poses": 21943,
+      "falls": 1,
+      "trajectories": [
+        "4afe712f1093021e3e31f46cc424999c0b511e5708d919223bb95cfea20e35db",
+        "f9151b529117be4303775daadb5745596c571db7138930d132a37b3a585971b6",
+        "09a170a0e152f5ad3f8b6b84c1bdf33b273bfc9cce29d7c21f0a4e17327038e5"
+      ]
+    },
+    {
+      "seed": 3315,
+      "challenge": "rematch",
+      "receipt": "87879436d5c3d3d6c05ccee595632106e9207d23abd39d6993b7a8cc01968790",
+      "winners": [],
+      "poses": 7499,
+      "falls": 3,
+      "trajectories": [
+        "56b85cd1f4c487874b2c3361c8b9d86bc346673fc6371189dba768ce6293d9fc",
+        "cec9b3d4af779a71185991c9435f37cf0588c0f3a778b8293618df905c462255",
+        "2b9218249636253fea287ce1b2426db1cb5bda783f61cae3c0fda5014d66b3ba"
+      ]
+    },
+    {
+      "seed": 3315,
+      "challenge": "remix",
+      "receipt": "973b5da98b2f4b72147971e82eb23105f8864571dfe703cf12d68df214cea223",
+      "winners": [],
+      "poses": 7111,
+      "falls": 3,
+      "trajectories": [
+        "2b9218249636253fea287ce1b2426db1cb5bda783f61cae3c0fda5014d66b3ba",
+        "0f2159de94f8f0ee3eab1334d05db03b9849539b5c481303f9296273e50cdefa",
+        "394eda6243f10f0a022b7dc98ef34097fcdd3ccd255a4b3f323f5ed4e69a4655"
+      ]
+    },
+    {
+      "seed": 3316,
+      "challenge": "ages",
+      "receipt": "71b4787b14a271bc5e5ee4e9b557e17617459a00f6f45c03ea3fd60f8236fe33",
+      "winners": [],
+      "poses": 8411,
+      "falls": 3,
+      "trajectories": [
+        "440e88f6b8267adacef53008dd131ffedbb7449e2a4b1c1e48c50d733111a972",
+        "54700b8e6a16a883713b4641b945360c355b332a43d78585ad4c1bba4c8bfdb6",
+        "6eb92151e96c62cfb9ad3e47d9e050f47b6b9b9ab073357331407d7686b54bee"
+      ]
+    },
+    {
+      "seed": 3316,
+      "challenge": "rematch",
+      "receipt": "ca9ce0eab289ef04eba6251edbcf8b25799469c52945016957970ba9b9eeecad",
+      "winners": [],
+      "poses": 8515,
+      "falls": 3,
+      "trajectories": [
+        "a2c5a7d5541f5802d5df1c4ec78283a5ce07c9c88184a1e336d29a6667b916ec",
+        "68685c373ac4148efdca610b57d2f0bc5b5bbd6c6e7d18c58e9e665fc4bfec20",
+        "b558c98411a9480b0a542f9c9d08a017e4da6fbf50c35cf5c49b7135ee2933a8"
+      ]
+    },
+    {
+      "seed": 3316,
+      "challenge": "remix",
+      "receipt": "4e43efbc78fa16dba148b535063869327df0a753494ee8f688d9b44773dd1b89",
+      "winners": [],
+      "poses": 11583,
+      "falls": 3,
+      "trajectories": [
+        "b558c98411a9480b0a542f9c9d08a017e4da6fbf50c35cf5c49b7135ee2933a8",
+        "9cb5f59c5d8338381d373b166a5abc469a60f654106b7951b029791bdf3b2fc2",
+        "8197bc4598b489e1ad5bfc794ad61af8556e8790e30358802a4bd2949502823c"
+      ]
+    }
+  ]
+}

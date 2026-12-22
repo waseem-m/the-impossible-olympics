@@ -1,0 +1,88 @@
+#!/usr/bin/env bash
+# Run from any directory. Use the public release only. Never write to a study folder.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+usage() {
+    cat <<'HELP'
+Usage: extras/academy/check_release [--deep [WORKERS]]
+Run CPU tests and verify the published Academy tables, players and film records.
+Live checks run when extras/arena_runtime is installed alongside the Academy.
+--deep also requires Live Arena and repeats the 441 classroom lessons, the
+33 live challenges and all 10,752 graduation exams from exported policies.
+WORKERS controls parallel exam rechecks (default 4). No training or downloads.
+Requires the project Python environment, Node.js, FFmpeg, ffprobe and sha256sum.
+HELP
+}
+if [[ ${1:-} == --help || ${1:-} == -h ]]; then usage; exit 0; fi
+deep=0
+workers=${2:-4}
+if (( $# )); then
+    if [[ $1 != --deep || $# -gt 2 || ! $workers =~ ^[1-9][0-9]*$ ]]; then
+        usage >&2
+        exit 2
+    fi
+    deep=1
+fi
+
+export CUDA_VISIBLE_DEVICES="" SDL_VIDEODRIVER=dummy SDL_RENDER_DRIVER=software
+export PYTHONDONTWRITEBYTECODE=1
+unset PYTHONOPTIMIZE
+for tool in python3 node ffmpeg ffprobe sha256sum; do
+    command -v "$tool" >/dev/null || { echo "Missing program $tool" >&2; exit 2; }
+done
+live=0
+tests=(academy.test_plan academy.test_academy academy.test_examine academy.test_analysis
+       academy.test_signals academy.test_projection academy.test_validate academy.test_workload
+       academy.test_cases academy.test_early academy.test_umpire academy.test_exploration
+       academy.test_parallel academy.test_bell)
+if [[ -d arena_runtime ]]; then
+    live=1
+    tests+=(academy.test_match arena_runtime.test_desk arena_runtime.test_projection arena_runtime.test_race)
+elif (( deep )); then
+    echo "Use a combined checkout with extras/arena_runtime for --deep." >&2
+    exit 2
+else
+    echo "Study only. Live checks require extras/arena_runtime in the same checkout."
+fi
+mkdir -p results/academy
+out="$(mktemp -d "$PWD/results/academy/verification-XXXXXXXX")"
+echo "Saving independent checks under $out"
+sha256sum --quiet --check academy/report.sha256
+./live/run -m unittest -v "${tests[@]}"
+python3 academy/workload.py --check academy/evidence/workload.json
+./run -m academy.validate
+./run -m academy.cue_check
+./run -m academy.report_data
+./run -m academy.clock_check academy/evidence/clock --verify
+./run -m academy.book academy/evidence/confirm.npz academy/classroom/Report_Card.html --verify
+./run -m academy.theatre --verify
+./live/run -m academy.flight_proof
+./live/run -m academy.cinema ../academy/films --verify
+./live/run -m academy.clock_film ../academy/films --verify
+./live/run -m academy.jury ../academy/classroom --verify --qa "$out/anchors.json"
+node academy/check_jury.js academy/classroom/Jury.html "$out/anchors.json"
+node academy/check_theatre.js academy/classroom/index.html
+node academy/check_lab.js academy/classroom/Academy.html
+node academy/check_book.js academy/classroom/Report_Card.html academy/evidence/summary/head_to_head.csv
+for film in academy/films/*.mp4; do
+    ffmpeg -v error -nostdin -threads 2 -xerror -i "$film" -map 0:v:0 -map 0:a:0 -f null -
+done
+if (( live )); then
+    ./live/run -m academy.lane_swap ../academy/films --verify
+    ./academy/play --verify academy/evidence/final-x11.json
+    ./arena_runtime/play --verify academy/evidence/crowd-x11.json
+    for ticket in ages rematch remix; do
+        ./arena_runtime/play --verify "academy/tickets/receipts/$ticket.json"
+    done
+fi
+if (( deep )); then
+    ./run -m academy.projection academy/classroom/Academy.html
+    ./live/run -m academy.rehearse ../academy/evidence/rehearse-public.json --verify
+    ./run -m academy.margin_check --verify --workers "$workers"
+    ./run -m academy.umpire "$out/exams" --published --workers "$workers"
+    for file in graduation.csv flags.json; do
+        cmp "academy/evidence/umpire/$file" "$out/exams/$file"
+    done
+    echo "All graduation records and disagreement logs reproduced byte for byte."
+fi
+echo "Academy checks passed (live=$live, deep=$deep)."

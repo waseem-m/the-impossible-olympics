@@ -1,0 +1,81 @@
+{
+  "name": "Beat_the_Sprinter",
+  "frames": 1785,
+  "fps": 50,
+  "sha256": "e73847d4d16758ea9a0b9558254346b0dda2ddedd492608e53f898b8523d3254",
+  "beats": [
+    [
+      0,
+      "intro"
+    ],
+    [
+      185,
+      "go"
+    ],
+    [
+      1185,
+      "end"
+    ],
+    [
+      1300,
+      "intro"
+    ],
+    [
+      1600,
+      "end"
+    ]
+  ],
+  "data": {
+    "runs": [
+      {
+        "name": "Blitz",
+        "game": "earth",
+        "key": 380001,
+        "valid": true,
+        "metres": 132.6004556584654,
+        "stop": 20.0,
+        "fall": false,
+        "jumps": 0,
+        "hits": 0,
+        "initial": "0b3e8747b3f457b96798e526ae7ae9003192d754050185be1d2dc090a54fad0d",
+        "trace": "694203d4a69c91440121f8f17d7cb826db352b345b1bc7af4294968f78e0c34b",
+        "policy": "4f1fa514f97e5194a97400e23dd9b31b3d9a829dab1fba02b71d57dd03a87fbb"
+      },
+      {
+        "name": "Stride",
+        "game": "earth",
+        "key": 380001,
+        "valid": true,
+        "metres": 72.912866402296,
+        "stop": 20.0,
+        "fall": false,
+        "jumps": 0,
+        "hits": 0,
+        "initial": "90d97cbe6dfc155315fe6f3c0c61bf7a09f30e679d78ac05cb2e14003f658a79",
+        "trace": "cc83bb50084b112082926f663f07dff193f173db830acce48727d3d17fc7b87a",
+        "policy": "5c33878ac5e09ecdd176842fe82ba3265a9aa53ed38832e1205cf1b8fd7f5c0f"
+      },
+      {
+        "name": "Spring",
+        "game": "earth",
+        "key": 380001,
+        "valid": true,
+        "metres": 73.43895298296053,
+        "stop": 20.0,
+        "fall": false,
+        "jumps": 0,
+        "hits": 0,
+        "initial": "90d97cbe6dfc155315fe6f3c0c61bf7a09f30e679d78ac05cb2e14003f658a79",
+        "trace": "d483722342c1f27ca6a0ea70f435b2b86d7e5f0984b665ab712a877d8659b834",
+        "policy": "259953799288d071003443c492b8a3e014895904f965f0588273a4073c047d97"
+      }
+    ],
+    "winner": [
+      "Blitz"
+    ],
+    "bipeds": [
+      "Spring"
+    ],
+    "gap": 0.5260865806645256
+  }
+}

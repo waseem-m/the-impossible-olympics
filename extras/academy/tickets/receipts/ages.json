@@ -1,0 +1,149 @@
+{
+  "version": "live-arena-1",
+  "scope": "development exhibition",
+  "ticket": {
+    "event": "earth",
+    "names": [
+      "Academy 3301 u004",
+      "Academy 3301 u028",
+      "Academy 3301 u128"
+    ],
+    "key": 45330110,
+    "seconds": 20,
+    "physics": {
+      "gravity": 100,
+      "grip": 100,
+      "drive": 100,
+      "density": 100,
+      "viscosity": 100,
+      "current": 0
+    },
+    "level": "high",
+    "heights": [],
+    "first_cm": 0,
+    "gap_cm": 0,
+    "barriers": false,
+    "plan": []
+  },
+  "layout": [],
+  "events": [],
+  "applied": 0,
+  "end": 20000,
+  "quantum": 40,
+  "steps": 20,
+  "lanes": [
+    {
+      "name": "Academy 3301 u004",
+      "weights": "61420100df4df71dbc3e4d5d6ffe435100c2e617af4b974dce956a0eb439785e",
+      "controller": "89500cda7b44a84f6cf4417831e55d7c7fe23f52975649a7e216b9e0259bf31e",
+      "body": "walk",
+      "initial": "a27fb7b5d43eca8c2504beba888af3fa9702a4126df276686f13164895cd64da",
+      "calls": 2500,
+      "substeps": 10000,
+      "commands": "bb4093a900b1759ed9d26c16a884d2482aab84701831b8eecf22c8567f838025",
+      "states": "1cefdb201cc7984faca5a6afbaeebf8564dcbeee53d03f9af1a998a529fb2d21",
+      "trace": "ec502d17c465602c6493e9dcb20e6a6d0db2dc62e8c73faa08422933221d2890",
+      "stop_ms": 20000,
+      "fall": false,
+      "metres": 0.023978631349962434,
+      "mm": 24,
+      "legal": true,
+      "changes": [
+        [
+          0,
+          {
+            "gravity": 100,
+            "grip": 100,
+            "drive": 100,
+            "density": 100,
+            "viscosity": 100,
+            "current": 0
+          },
+          0
+        ]
+      ],
+      "bars": []
+    },
+    {
+      "name": "Academy 3301 u028",
+      "weights": "61420100df4df71dbc3e4d5d6ffe435100c2e617af4b974dce956a0eb439785e",
+      "controller": "190083513d2bb177f785b9880ac4c6d49968c4a846b05a08077e1221861d0ef7",
+      "body": "walk",
+      "initial": "a27fb7b5d43eca8c2504beba888af3fa9702a4126df276686f13164895cd64da",
+      "calls": 803,
+      "substeps": 3212,
+      "commands": "aaedc196e41832e77790861821f3b4692133af065b06faf043a017af1a634f77",
+      "states": "7ff4ee0f942f16974c8f30f865eeefe6c25af6b4eaca0db5df0bc9bd8c02102a",
+      "trace": "3bfe01ca90f765afc586dd254471ae4a07ae945e65b3d10306b033d70ae2d1a4",
+      "stop_ms": 6424,
+      "fall": true,
+      "metres": 12.287565067908503,
+      "mm": 12288,
+      "legal": false,
+      "changes": [
+        [
+          0,
+          {
+            "gravity": 100,
+            "grip": 100,
+            "drive": 100,
+            "density": 100,
+            "viscosity": 100,
+            "current": 0
+          },
+          0
+        ]
+      ],
+      "bars": []
+    },
+    {
+      "name": "Academy 3301 u128",
+      "weights": "61420100df4df71dbc3e4d5d6ffe435100c2e617af4b974dce956a0eb439785e",
+      "controller": "409882b25ec4248ccd8bf1dcfcbc1240ee98f4b515956508d359467d11170320",
+      "body": "walk",
+      "initial": "a27fb7b5d43eca8c2504beba888af3fa9702a4126df276686f13164895cd64da",
+      "calls": 2500,
+      "substeps": 10000,
+      "commands": "5a29030a81bb1669d5833fbe7a9a4d2f1e5bbc66b73a042b753a30b74a607d39",
+      "states": "77d2d3fc86d9b7a85339c6264b636f3af7bd5b5639b50a0ddd6e5f5b33ab0656",
+      "trace": "891fda2b9e535aa1209d1a40a45eb07e93b2396c95fecf4824737f15f4ff45f9",
+      "stop_ms": 20000,
+      "fall": false,
+      "metres": 53.86511601799833,
+      "mm": 53865,
+      "legal": true,
+      "changes": [
+        [
+          0,
+          {
+            "gravity": 100,
+            "grip": 100,
+            "drive": 100,
+            "density": 100,
+            "viscosity": 100,
+            "current": 0
+          },
+          0
+        ]
+      ],
+      "bars": []
+    }
+  ],
+  "winners": [
+    3
+  ],
+  "files": {
+    "vendor/gymnasium/envs/mujoco/assets/half_cheetah.xml": "11797a5d69e8ac955e89ca6fdd3a0087f1c990094fda401ac51420de1b6c5494",
+    "live/models/walker2d.xml": "ac13373c7ac9003a5311c4704b314ed11149b3dd7600bbc02770487300f9ad2d",
+    "live/models/swimmer.xml": "25b0d46bf5522920fea6a579353aee39d391ad9e2a0574b53f83704c11b21b12",
+    "running.py": "41c88169ec2e36cd8da4fc86e8ca58ef6f33e12c4a80c3d40e0b715f078ed17e",
+    "aquatics.py": "b8327d2388148ac56297cf49eb41ec8ed4debc63b8bfa53d0865a3cdc0316fa7",
+    "live/actors.py": "bfe0a4c481e33df4262b3ec628fc602d8c1a9558ef486448c39a948b8523da44",
+    "live/pilots.py": "5daba4967ebe7aac1939194b6719043603bfba87171e434f5f4317a9b34815db",
+    "live/meet.py": "f9250e412444b4396f3e56acfcd6a943a7d3eea2e6f06d76177e722804e3e5b3",
+    "measure.py": "c14a58f78c213e9c6a1b6bb312ebd92c2e8eb5a996789cab4cca57482a3901a2"
+  },
+  "simulator": "3.12.0",
+  "torch": "2.11.0+cu130",
+  "numpy": "2.3.1"
+}

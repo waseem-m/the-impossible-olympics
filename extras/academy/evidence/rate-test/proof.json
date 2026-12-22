@@ -1,0 +1,16 @@
+{
+  "count": 2688,
+  "seeds": [
+    3301,
+    3302,
+    3303,
+    3304
+  ],
+  "actors": "45fd019dd8d776cbea9c02f4077cf318786ca47ee006804885c0b5e694f54aa8",
+  "source": "477e0487f208b9cbebf94a7738d77eb8eeec3928d29fbb5b18e65a9594d1e5e1",
+  "primary": "2e63677052b1dbdd96e228df43c49ee59b4497151bd8fb9a6fe1f3e656a38655",
+  "tables": {
+    "paired.csv": "6f93b63301ff3a357ab14d020878004ed30cb6fed08862113caf9faae114e969",
+    "starts.csv": "dfc98e71c6f133f1b1ea48b1cdb94c4bf1bf58781e6488fc9ec08c52c794bfc2"
+  }
+}

@@ -1,0 +1,657 @@
+{
+  "library": "e5ee2770c3d2498ff4adbb33b701a52d787fde3a4fc6372d6b4f1f82ce8930e3",
+  "original": true,
+  "live_ticks": 3249,
+  "boundary_checks": 32490,
+  "entries": 3249,
+  "live_roster": 3354,
+  "exhibition": {
+    "version": "live-arena-1",
+    "scope": "development exhibition",
+    "ticket": {
+      "event": "hurdles",
+      "names": [
+        "Direct 3302 u128",
+        "Progressive 3302 u128",
+        "Academy 3302 u128"
+      ],
+      "key": 45330110,
+      "seconds": 20,
+      "physics": {
+        "gravity": 100,
+        "grip": 100,
+        "drive": 100,
+        "density": 100,
+        "viscosity": 100,
+        "current": 0
+      },
+      "level": "varied",
+      "heights": [],
+      "first_cm": 0,
+      "gap_cm": 0,
+      "barriers": false,
+      "plan": []
+    },
+    "layout": [
+      [
+        11.0,
+        0.24
+      ],
+      [
+        19.0,
+        0.11
+      ],
+      [
+        28.0,
+        0.16
+      ],
+      [
+        39.0,
+        0.31
+      ],
+      [
+        51.0,
+        0.16
+      ],
+      [
+        58.0,
+        0.12
+      ],
+      [
+        71.0,
+        0.24
+      ]
+    ],
+    "events": [
+      {
+        "asked": 200,
+        "effective": 200,
+        "override": {
+          "gravity": 70,
+          "grip": 74,
+          "drive": 100,
+          "density": 100,
+          "viscosity": 100,
+          "current": 0
+        },
+        "push": 0
+      },
+      {
+        "asked": 1000,
+        "effective": 1000,
+        "override": null,
+        "push": 0
+      }
+    ],
+    "applied": 2,
+    "end": 20000,
+    "quantum": 40,
+    "steps": 20,
+    "lanes": [
+      {
+        "name": "Direct 3302 u128",
+        "weights": "2b7d90fb141c8df1dbcb3618cedb5a1f9800cc2da151e0b159888521c49b11d7",
+        "controller": "98f1930ae910efa90f152af34c2784758ac3220ad6a986025950406b7aa02147",
+        "body": "walk",
+        "initial": "a27fb7b5d43eca8c2504beba888af3fa9702a4126df276686f13164895cd64da",
+        "calls": 2500,
+        "substeps": 10000,
+        "commands": "457025747fbf14555f451c9f5a1d98d22f2fee7aec3f7d7b0bca6321ed32c01e",
+        "states": "ef3dfa4d1a17f09dd000f335edcd4443d1183ba36292404247253c471bef6a97",
+        "trace": "dbd261228f12fd05733d4f7e0b16bde0a78a0f696ea99d874ff84609560406b7",
+        "stop_ms": 20000,
+        "fall": false,
+        "metres": 52.88808573937381,
+        "mm": 52888,
+        "legal": false,
+        "changes": [
+          [
+            0,
+            {
+              "gravity": 100,
+              "grip": 100,
+              "drive": 100,
+              "density": 100,
+              "viscosity": 100,
+              "current": 0
+            },
+            0
+          ],
+          [
+            200,
+            {
+              "gravity": 70,
+              "grip": 74,
+              "drive": 100,
+              "density": 100,
+              "viscosity": 100,
+              "current": 0
+            },
+            0
+          ],
+          [
+            1000,
+            {
+              "gravity": 100,
+              "grip": 100,
+              "drive": 100,
+              "density": 100,
+              "viscosity": 100,
+              "current": 0
+            },
+            0
+          ]
+        ],
+        "bars": [
+          {
+            "bar": 1,
+            "x": 11.0,
+            "height": 0.24,
+            "cross": 2054,
+            "hit": -1,
+            "passed": 2213,
+            "clean": 1,
+            "jump": 1,
+            "off": 1922,
+            "land": 2183,
+            "check": 2283,
+            "stable": 1,
+            "flight": 0.516,
+            "gap": 0.4958689030241555,
+            "apex": 1.592047429085582,
+            "force": 0.0
+          },
+          {
+            "bar": 2,
+            "x": 19.0,
+            "height": 0.11,
+            "cross": 3366,
+            "hit": 3323,
+            "passed": 3584,
+            "clean": 0,
+            "jump": 0,
+            "off": 3363,
+            "land": 3565,
+            "check": 3665,
+            "stable": 1,
+            "flight": 0.394,
+            "gap": 0.3891650144738045,
+            "apex": 1.4916341474855117,
+            "force": 740.7734595137954
+          },
+          {
+            "bar": 3,
+            "x": 28.0,
+            "height": 0.16,
+            "cross": 5015,
+            "hit": 5081,
+            "passed": 5103,
+            "clean": 0,
+            "jump": 0,
+            "off": 4833,
+            "land": 5110,
+            "check": 5210,
+            "stable": 1,
+            "flight": 0.55,
+            "gap": 0.4086769185396542,
+            "apex": 1.6106000639880078,
+            "force": 2934.9121171165034
+          },
+          {
+            "bar": 4,
+            "x": 39.0,
+            "height": 0.31,
+            "cross": 6922,
+            "hit": 6911,
+            "passed": 7134,
+            "clean": 0,
+            "jump": 0,
+            "off": 6704,
+            "land": 7208,
+            "check": 7308,
+            "stable": 1,
+            "flight": 1.0,
+            "gap": 0.4732673124820637,
+            "apex": 1.5897441751261934,
+            "force": 1646.7497932290985
+          },
+          {
+            "bar": 5,
+            "x": 51.0,
+            "height": 0.16,
+            "cross": 9519,
+            "hit": 9556,
+            "passed": 9647,
+            "clean": 0,
+            "jump": 0,
+            "off": 9415,
+            "land": 9616,
+            "check": 9716,
+            "stable": 1,
+            "flight": 0.398,
+            "gap": 0.2617430250948865,
+            "apex": 1.4030739222169413,
+            "force": 932.2368585621623
+          },
+          {
+            "bar": 6,
+            "x": 58.0,
+            "height": 0.12,
+            "cross": -1,
+            "hit": -1,
+            "passed": -1,
+            "clean": 0,
+            "jump": 0,
+            "off": -1,
+            "land": -1,
+            "check": -1,
+            "stable": 0,
+            "flight": 0.0,
+            "gap": 0.0,
+            "apex": 0.0,
+            "force": 0.0
+          },
+          {
+            "bar": 7,
+            "x": 71.0,
+            "height": 0.24,
+            "cross": -1,
+            "hit": -1,
+            "passed": -1,
+            "clean": 0,
+            "jump": 0,
+            "off": -1,
+            "land": -1,
+            "check": -1,
+            "stable": 0,
+            "flight": 0.0,
+            "gap": 0.0,
+            "apex": 0.0,
+            "force": 0.0
+          }
+        ]
+      },
+      {
+        "name": "Progressive 3302 u128",
+        "weights": "2b7d90fb141c8df1dbcb3618cedb5a1f9800cc2da151e0b159888521c49b11d7",
+        "controller": "e8a5e47a3905eaf7564ed4bbe01ddd1eb8e83c64bacb32d6375925d16a203614",
+        "body": "walk",
+        "initial": "a27fb7b5d43eca8c2504beba888af3fa9702a4126df276686f13164895cd64da",
+        "calls": 1773,
+        "substeps": 7092,
+        "commands": "bee39e7cdb22a13e1fb1eb84e76c56e375d760b068d936bda18c69702c4278fc",
+        "states": "4f33b586996ee3c8d9522aed856d8d561f5dd0ba4e91318e864f53ef8c1e7a6d",
+        "trace": "1b4e5a397f34ae2f3f35f86f603b21ee81ee7cd2c6bc8e3d7e959aa72a60a8c3",
+        "stop_ms": 14184,
+        "fall": true,
+        "metres": 40.443228935539814,
+        "mm": 40443,
+        "legal": false,
+        "changes": [
+          [
+            0,
+            {
+              "gravity": 100,
+              "grip": 100,
+              "drive": 100,
+              "density": 100,
+              "viscosity": 100,
+              "current": 0
+            },
+            0
+          ],
+          [
+            200,
+            {
+              "gravity": 70,
+              "grip": 74,
+              "drive": 100,
+              "density": 100,
+              "viscosity": 100,
+              "current": 0
+            },
+            0
+          ],
+          [
+            1000,
+            {
+              "gravity": 100,
+              "grip": 100,
+              "drive": 100,
+              "density": 100,
+              "viscosity": 100,
+              "current": 0
+            },
+            0
+          ]
+        ],
+        "bars": [
+          {
+            "bar": 1,
+            "x": 11.0,
+            "height": 0.24,
+            "cross": 2093,
+            "hit": -1,
+            "passed": 2216,
+            "clean": 1,
+            "jump": 1,
+            "off": 2054,
+            "land": 2293,
+            "check": 2393,
+            "stable": 1,
+            "flight": 0.47400000000000003,
+            "gap": 0.3540177270622767,
+            "apex": 1.5300728900153298,
+            "force": 0.0
+          },
+          {
+            "bar": 2,
+            "x": 19.0,
+            "height": 0.11,
+            "cross": 3287,
+            "hit": -1,
+            "passed": 3404,
+            "clean": 1,
+            "jump": 1,
+            "off": 3256,
+            "land": 3415,
+            "check": 3515,
+            "stable": 1,
+            "flight": 0.306,
+            "gap": 0.31982466089604383,
+            "apex": 1.4286585866869772,
+            "force": 0.0
+          },
+          {
+            "bar": 3,
+            "x": 28.0,
+            "height": 0.16,
+            "cross": 4847,
+            "hit": -1,
+            "passed": 4954,
+            "clean": 1,
+            "jump": 1,
+            "off": 4846,
+            "land": 5018,
+            "check": 5118,
+            "stable": 1,
+            "flight": 0.326,
+            "gap": 0.29919211430367715,
+            "apex": 1.3924118084971047,
+            "force": 0.0
+          },
+          {
+            "bar": 4,
+            "x": 39.0,
+            "height": 0.31,
+            "cross": 6794,
+            "hit": 6840,
+            "passed": 7047,
+            "clean": 0,
+            "jump": 0,
+            "off": 6794,
+            "land": 7056,
+            "check": 7156,
+            "stable": 0,
+            "flight": 0.52,
+            "gap": 0.5323633935328165,
+            "apex": 1.2426259381846096,
+            "force": 1681.3809547669005
+          },
+          {
+            "bar": 5,
+            "x": 51.0,
+            "height": 0.16,
+            "cross": -1,
+            "hit": -1,
+            "passed": -1,
+            "clean": 0,
+            "jump": 0,
+            "off": -1,
+            "land": -1,
+            "check": -1,
+            "stable": 0,
+            "flight": 0.0,
+            "gap": 0.0,
+            "apex": 0.0,
+            "force": 0.0
+          },
+          {
+            "bar": 6,
+            "x": 58.0,
+            "height": 0.12,
+            "cross": -1,
+            "hit": -1,
+            "passed": -1,
+            "clean": 0,
+            "jump": 0,
+            "off": -1,
+            "land": -1,
+            "check": -1,
+            "stable": 0,
+            "flight": 0.0,
+            "gap": 0.0,
+            "apex": 0.0,
+            "force": 0.0
+          },
+          {
+            "bar": 7,
+            "x": 71.0,
+            "height": 0.24,
+            "cross": -1,
+            "hit": -1,
+            "passed": -1,
+            "clean": 0,
+            "jump": 0,
+            "off": -1,
+            "land": -1,
+            "check": -1,
+            "stable": 0,
+            "flight": 0.0,
+            "gap": 0.0,
+            "apex": 0.0,
+            "force": 0.0
+          }
+        ]
+      },
+      {
+        "name": "Academy 3302 u128",
+        "weights": "2b7d90fb141c8df1dbcb3618cedb5a1f9800cc2da151e0b159888521c49b11d7",
+        "controller": "6d86afd7635092640c53028604d0d7eba0da70931f87b4fb7415c98162842883",
+        "body": "walk",
+        "initial": "a27fb7b5d43eca8c2504beba888af3fa9702a4126df276686f13164895cd64da",
+        "calls": 1388,
+        "substeps": 5552,
+        "commands": "aa876f392c16bab0445ad58e9c6c203c78acaf16ca04b102b3b2e10d5d67b678",
+        "states": "29bdfef6b474fab9ec390b5c298dfa989355673bb7a5f62a651d46a35dda1f75",
+        "trace": "0d3f18dbe5b8d3d27b56df9c01887f03bee8b106faacf1e8f31a37c255af7c58",
+        "stop_ms": 11104,
+        "fall": true,
+        "metres": 28.945039795014754,
+        "mm": 28945,
+        "legal": false,
+        "changes": [
+          [
+            0,
+            {
+              "gravity": 100,
+              "grip": 100,
+              "drive": 100,
+              "density": 100,
+              "viscosity": 100,
+              "current": 0
+            },
+            0
+          ],
+          [
+            200,
+            {
+              "gravity": 70,
+              "grip": 74,
+              "drive": 100,
+              "density": 100,
+              "viscosity": 100,
+              "current": 0
+            },
+            0
+          ],
+          [
+            1000,
+            {
+              "gravity": 100,
+              "grip": 100,
+              "drive": 100,
+              "density": 100,
+              "viscosity": 100,
+              "current": 0
+            },
+            0
+          ]
+        ],
+        "bars": [
+          {
+            "bar": 1,
+            "x": 11.0,
+            "height": 0.24,
+            "cross": 2153,
+            "hit": 2135,
+            "passed": 2256,
+            "clean": 0,
+            "jump": 0,
+            "off": 2053,
+            "land": 2278,
+            "check": 2378,
+            "stable": 1,
+            "flight": 0.444,
+            "gap": 0.33180946628703195,
+            "apex": 1.4404357042836513,
+            "force": 1885.5250480635157
+          },
+          {
+            "bar": 2,
+            "x": 19.0,
+            "height": 0.11,
+            "cross": 3312,
+            "hit": 3360,
+            "passed": 3452,
+            "clean": 0,
+            "jump": 0,
+            "off": -1,
+            "land": -1,
+            "check": -1,
+            "stable": 0,
+            "flight": 0.0,
+            "gap": 0.0,
+            "apex": 0.0,
+            "force": 387.9883723945276
+          },
+          {
+            "bar": 3,
+            "x": 28.0,
+            "height": 0.16,
+            "cross": 5345,
+            "hit": 5304,
+            "passed": -1,
+            "clean": 0,
+            "jump": 0,
+            "off": -1,
+            "land": -1,
+            "check": -1,
+            "stable": 0,
+            "flight": 0.0,
+            "gap": 0.0,
+            "apex": 0.0,
+            "force": 1388.4109434492314
+          },
+          {
+            "bar": 4,
+            "x": 39.0,
+            "height": 0.31,
+            "cross": -1,
+            "hit": -1,
+            "passed": -1,
+            "clean": 0,
+            "jump": 0,
+            "off": -1,
+            "land": -1,
+            "check": -1,
+            "stable": 0,
+            "flight": 0.0,
+            "gap": 0.0,
+            "apex": 0.0,
+            "force": 0.0
+          },
+          {
+            "bar": 5,
+            "x": 51.0,
+            "height": 0.16,
+            "cross": -1,
+            "hit": -1,
+            "passed": -1,
+            "clean": 0,
+            "jump": 0,
+            "off": -1,
+            "land": -1,
+            "check": -1,
+            "stable": 0,
+            "flight": 0.0,
+            "gap": 0.0,
+            "apex": 0.0,
+            "force": 0.0
+          },
+          {
+            "bar": 6,
+            "x": 58.0,
+            "height": 0.12,
+            "cross": -1,
+            "hit": -1,
+            "passed": -1,
+            "clean": 0,
+            "jump": 0,
+            "off": -1,
+            "land": -1,
+            "check": -1,
+            "stable": 0,
+            "flight": 0.0,
+            "gap": 0.0,
+            "apex": 0.0,
+            "force": 0.0
+          },
+          {
+            "bar": 7,
+            "x": 71.0,
+            "height": 0.24,
+            "cross": -1,
+            "hit": -1,
+            "passed": -1,
+            "clean": 0,
+            "jump": 0,
+            "off": -1,
+            "land": -1,
+            "check": -1,
+            "stable": 0,
+            "flight": 0.0,
+            "gap": 0.0,
+            "apex": 0.0,
+            "force": 0.0
+          }
+        ]
+      }
+    ],
+    "winners": [],
+    "files": {
+      "vendor/gymnasium/envs/mujoco/assets/half_cheetah.xml": "11797a5d69e8ac955e89ca6fdd3a0087f1c990094fda401ac51420de1b6c5494",
+      "live/models/walker2d.xml": "ac13373c7ac9003a5311c4704b314ed11149b3dd7600bbc02770487300f9ad2d",
+      "live/models/swimmer.xml": "25b0d46bf5522920fea6a579353aee39d391ad9e2a0574b53f83704c11b21b12",
+      "running.py": "41c88169ec2e36cd8da4fc86e8ca58ef6f33e12c4a80c3d40e0b715f078ed17e",
+      "aquatics.py": "b8327d2388148ac56297cf49eb41ec8ed4debc63b8bfa53d0865a3cdc0316fa7",
+      "live/actors.py": "bfe0a4c481e33df4262b3ec628fc602d8c1a9558ef486448c39a948b8523da44",
+      "live/pilots.py": "5daba4967ebe7aac1939194b6719043603bfba87171e434f5f4317a9b34815db",
+      "live/meet.py": "f9250e412444b4396f3e56acfcd6a943a7d3eea2e6f06d76177e722804e3e5b3",
+      "measure.py": "c14a58f78c213e9c6a1b6bb312ebd92c2e8eb5a996789cab4cca57482a3901a2"
+    },
+    "simulator": "3.12.0",
+    "torch": "2.11.0+cu130",
+    "numpy": "2.3.1"
+  }
+}
