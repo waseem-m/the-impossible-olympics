@@ -1,0 +1,27 @@
+{
+  "sources": {
+    "program": "d2a44018611245119c941d8ef29776b7c741df15cd4abb0a28c6c4f7dfe68941",
+    "protocol": "7c469dfe3ed668747308ff20a2b46d5cea7c42d3b9bdcc8dde48a5f1f6844b8d",
+    "archive": "400d4e3b63cc7eddf08d420a4ecb6635963d90abf4c057f000696ff33368ca10",
+    "original": {
+      "PROTOCOL.md": "70233c357a2ca96f12fff88ce27af28c7e191a239137fe1d183e45eb8a35646d",
+      "track.py": "a1cf3549b2749b78febf19921b98babf9e154ec21f094ca629aa37490952d178",
+      "game.py": "490ed23d21b0939e3611a533208f7c412842a1a47115ed896b3c239335a87ee0",
+      "collect.py": "dfa3d79b08696f01911c2b5bbddfdc04099506167c691a8059c22cf2d852ec70",
+      "evaluate.py": "70463780d1507258d520cfbc5bfafacd9887264959e6a45dab27532b6f0613ed",
+      "running.py": "41c88169ec2e36cd8da4fc86e8ca58ef6f33e12c4a80c3d40e0b715f078ed17e",
+      "walk.py": "3553195d0bfe4d266d963bf7d0698e0cb4ee2147b7bd1b6a71d47fef22566c3e",
+      "practice.py": "50394e8ffeebc99a02c7fa3b84e520e2cb2fcaff21b5e50b309097f2d94adab4",
+      "actors.py": "bfe0a4c481e33df4262b3ec628fc602d8c1a9558ef486448c39a948b8523da44"
+    }
+  },
+  "workers": 2,
+  "small": false,
+  "seconds": 3515.809150221001,
+  "cpu": 1288.3999068939997,
+  "files": {
+    "curves.csv": "e7e03fdb1f21fb3fbde9fb58e63705b5e3e1c5d16dfa87c46472e2b2f5603ac1",
+    "overhead.csv": "b3b0c6f23fb3c91e61b3c1026635bca04b11f43f73ff2425e82447a4727a8a13",
+    "visits.npz": "72de045c35ec6760b9d0a7eaa1e8e0939f83d70ff448554df357a01c0a73353c"
+  }
+}
