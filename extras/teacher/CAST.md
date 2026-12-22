@@ -1,0 +1,5 @@
+# Pick the demonstration before seeing the Stage E exam
+
+Use the **standard race, key 434004**, the first new Stage E key. Show the two opposing 2.000-second handoffs between Early and Late on this same start. Each athlete keeps its body. Only the function that supplies motor commands changes. Show the same start for the 5.504-second comparison between Early, Early with the late handoff, and the learned Closing output. Use actual commands, verdicts, simulated times and positions, including any falls. If the difference is subtle or absent, retain this start. Show the independent 24-start totals by course and identify both ages as one career.
+
+Short replays can slow the simulated clock and zoom around the decisive event. They must keep the same simulation tick for every lane. The marker on the second handoff denotes the first 8 ms command at or after 5.5 s. There is no reset or pose transition. The earlier 24/24 versus 1/24 example came from the practice block. Do not label it as new evidence.
