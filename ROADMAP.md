@@ -10,14 +10,14 @@ How do the rewards, practice conditions and information we give an athlete chang
 | 2 | The Olympic Academy | [Development study complete](extras/output/pdf/Academy_Study.pdf) · 16 paired seeds | Can athletes learn a difficult event without forgetting earlier skills? |
 | 3 | Live Interactive Arena | [Live on main](https://github.com/waseem-m/the-impossible-olympics/pull/8) · classroom rehearsal | How do trained policies respond when the audience builds a new race and changes it in progress? |
 | 4 | [Memory Coach](extras/memory/) | Active · 16 new paired seeds | Can a saved balance policy protect an old skill without sacrificing the race? |
-| 5 | [Adversarial opponents](https://github.com/waseem-m/the-impossible-olympics/pull/10) | Development study complete · defence in progress | Can a rival learn when a runner is vulnerable? |
-| 6 | Learning from Alternative Decisions | Active · actors frozen | Can feedback about all the other timings improve a rival at first sight? |
+| 5 | [Adversarial opponents](https://github.com/waseem-m/the-impossible-olympics/pull/10) | Complete · [defence inconclusive](https://github.com/waseem-m/the-impossible-olympics/pull/13) | Can a rival learn when a runner is vulnerable? |
+| 6 | [Learning from Alternative Decisions](https://github.com/waseem-m/the-impossible-olympics/pull/15) | Both studies complete | Can feedback about all the other timings improve a rival at first sight? |
 | 7 | Scientific review and presentation | Rehearse by 30 December | Which claims can we defend and demonstrate in 15 minutes? |
 | 8 | Additional Olympic sports | Post-course, events open | Which new decisions should athletes learn? |
 
 **31 December 2026 presentation.** Keep the [Academy](extras/academy/README.md) and the [live Arena](https://github.com/waseem-m/the-impossible-olympics/pull/8) available offline. Work through the next three studies in order. Freeze presentation candidates by 25 December. Check the projector and a second copy of the materials by 28 December. Reserve 29–30 December for rehearsal and fixes.
 
-**Fifteen-minute cut.** Ask the room to choose a coach. Show one uninterrupted race and compare that prediction with all paired starts. Then let the audience try one intervention and replay the same starting state without it. Keep one negative result, a short explanation of Gaussian PPO and enough time to discuss uncertainty. Other events and unselected comparisons remain in the supplement.
+**Fifteen-minute cut.** Use [the classroom player](https://github.com/waseem-m/the-impossible-olympics/pull/11) and [speaker notes](https://github.com/waseem-m/the-impossible-olympics/blob/classroom-theatre/extras/theatre/TALK.md). Have the room predict whether an imaginary hurdle can help a runner. Explain Gaussian PPO, memory and the controlled budgets. Show the recovery and let a volunteer choose a fault time. Close with the rival’s counterfactual lesson and the first-start reversal. Leave other events for discussion.
 
 ### 22 December scope decision
 
@@ -127,6 +127,8 @@ Of the Academy's 690 first clearances, 71 extended to a second. [Replay the fail
 
 [Three ages of Spring](https://github.com/waseem-m/the-impossible-olympics/blob/7367199090b043fc4f2171b34364c826411004d4/extras/clinic/BUDGET_RESULT.md) show why the old 46/48 demonstration alone could mislead. On 144 starts the cost-matched, classroom and last versions completed 11, 137 and 75 races. [Switching to past policies](https://github.com/waseem-m/the-impossible-olympics/blob/d4e1e90bc5619b731ce9faa09b276b66af3cd3d7/extras/teacher/PAST_RESULT.md) failed the practice gate. Even [rewinding to try 25 motor decisions](https://github.com/waseem-m/the-impossible-olympics/blob/d4e1e90bc5619b731ce9faa09b276b66af3cd3d7/extras/teacher/SECOND_RESULT.md) could only rescue two of the 24 practice attempts, both on the same low finish. Keep expert-assisted acquisition separate from teaching oneself.
 
+**Final specialist controls.** [Eight practice seeds](https://github.com/waseem-m/the-impossible-olympics/pull/12) improved from 484/768 legal finishes under extra PPO to 659 with copying and 661 with proximal distillation, all within Spring’s career. Simple extrapolation beat the trained closing move in paired wins. End this series. Under [external assistance](https://github.com/waseem-m/the-impossible-olympics/pull/14) all twelve struggling graduates improved, from 4/576 to 427/576 overall. Fresh learners achieved 453/576 with the same expert advice. Do not infer an advantage for expensive preparation in that setting.
+
 ## 5. Adversarial opponents
 
 **Idea.** Freeze a biped and train a PPO rival to choose when to announce one weak-leg interval. The 20-second event gives two seconds of warning, then seven seconds at 35% left drive. Only timing changes. The rival sees the clock, torso motion and foot contacts.
@@ -150,6 +152,8 @@ Of the Academy's 690 first clearances, 71 extended to a second. [Replay the fail
 **Registered experiment.** [The feedback comparison](https://github.com/waseem-m/the-impossible-olympics/blob/52ce66362c3c951fe74d9b9aac0b938ce90c55ce/extras/choices/PROTOCOL.md) pairs twelve rivals across the original policy, additional PPO, direct optimization of the same alternatives and several kinds of feedback. The 192 evaluation policies and calibration choices were frozen before generating the independent test races. Keep this comparison separate from any future training of the runner against an adversary.
 
 **Two opponents.** The first rival failed on Switch. After deliberately giving a student access to Switch practice, can it learn this new opponent without forgetting Relay? The [pilot](https://github.com/waseem-m/the-impossible-olympics/blob/bf7c6b6d0caa2b23a8d25c40aee5327d42fce008/extras/choices/SECOND.md) justified a [fresh test](https://github.com/waseem-m/the-impossible-olympics/blob/bf7c6b6d0caa2b23a8d25c40aee5327d42fce008/extras/choices/BOTH.md) of new-only practice, prior-policy distillation and mixed practice. Only the original study tests transfer to Switch before the student sees that opponent.
+
+**Decision after the exam.** [The registered result](https://github.com/waseem-m/the-impossible-olympics/blob/99ebd2b4b6393c9213b2bdd5d8b73d9782f87204/extras/choices/README.md) cleared all three thresholds. The rival taught on Switch while preserving its own past Relay probabilities cut 14.36 m from Switch against a loss of 0.10 m on Relay. It gained 4.61 m over Switch-only practice averaged across runners. Mixed practice was competitive. This is consolidation on known opponents. Stop before open-ended self-play. The [runner's response](https://github.com/waseem-m/the-impossible-olympics/pull/13) gained 1.34 m over a fixed delay with an interval spanning zero. Keep the latter comparison in the supplement.
 
 ## 7. Scientific review and presentation
 
