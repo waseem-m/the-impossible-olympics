@@ -10,7 +10,7 @@ import re
 import subprocess
 from urllib.parse import quote
 
-from theatre.catalogue import PROGRAM
+from theatre.catalogue import PROGRAM, TALK
 
 HERE = Path(__file__).parent
 EXTRAS = HERE.parent
@@ -81,12 +81,13 @@ def mapping(pairs,legal):
     return out
 
 
-def page(home,sources,overrides):
+def page(home,sources,overrides,talk=False):
     films = []
-    for story in PROGRAM:
+    selected = {s.film:s for s in PROGRAM}
+    for story in ([selected[k] for k in TALK] if talk else PROGRAM):
         source = sources.get(story.folder,EXTRAS/story.folder)
         movie = overrides.get(story.film,source/"films"/(story.film+".mp4"))
-        if not movie.exists() and story.folder not in sources:
+        if not talk and not movie.exists() and story.folder not in sources:
             continue
         if movie.stem!=story.film or movie.suffix!=".mp4" or not movie.is_file():
             raise ValueError("Wrong clip "+str(movie))
@@ -121,10 +122,10 @@ def page(home,sources,overrides):
     return site,names
 
 
-def run(output,places,clips,verify):
+def run(output,places,clips,verify,talk=False):
     roots = mapping(places,{v.folder for v in PROGRAM})
     overrides = mapping(clips,{v.film for v in PROGRAM})
-    site,names = page(output.parent,roots,overrides)
+    site,names = page(output.parent,roots,overrides,talk)
     if verify:
         if site!=output.read_text():
             raise ValueError("Generated page differs from the audited local inputs")
@@ -141,5 +142,6 @@ if __name__=="__main__":
     p.add_argument("--source",action="append",default=[],metavar="SECTION=DIR")
     p.add_argument("--film",action="append",default=[],metavar="TITLE=MP4")
     p.add_argument("--verify",action="store_true")
+    p.add_argument("--talk",action="store_true",help="Require the three presentation films only")
     z = p.parse_args()
-    run(z.dest,z.source,z.film,z.verify)
+    run(z.dest,z.source,z.film,z.verify,z.talk)

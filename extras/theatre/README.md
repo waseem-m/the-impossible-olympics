@@ -2,6 +2,20 @@
 
 This offline film room pairs a show-of-hands question with each verified short film. Use it locally from a checkout. It keeps one class prediction per clip in page memory. Reload to clear it. The questions, frames and results are fixed, and a vote cannot change a run. For live intervention with real physics see [Arena](../arena_runtime/).
 
+## Three films for a 15-minute talk
+
+The `--talk` cut requires the selected graduate from [stride-cues](https://github.com/waseem-m/the-impossible-olympics/tree/stride-cues/extras/cues), the recovery comparison from [athlete-teacher](https://github.com/waseem-m/the-impossible-olympics/tree/athlete-teacher/extras/teacher) and the timing experiment from [alternative-decisions](https://github.com/waseem-m/the-impossible-olympics/tree/alternative-decisions/extras/choices). The example uses sibling worktrees. In a combined checkout omit the source options. The optional live challenge is linked when installed.
+
+```bash
+./run -m theatre.build results/theatre/Talk.html --talk \
+  --source cues=../../stride-cues/extras/cues \
+  --source teacher=../../athlete-teacher/extras/teacher \
+  --source choices=../../alternative-decisions/extras/choices \
+  --source rival=../../rival-dev/extras/rival
+```
+
+Open with **The invisible hurdle**. Ask for a prediction, reveal the four counterfactuals and use the cohort to put the unusual graduate in context. Explain the decision problem, PPO and equal practice budgets. Play **The comeback** and distinguish recovery from a new personal best. Invite one opponent timing choice, then play **The rival rewinds**. End with the sampling reversal. Save the remaining films for discussion.
+
 ## Start
 
 Run from `extras` with Python 3.10 or later, FFmpeg and ffprobe on the executable path. These commands need no training archive, GPU, browser account or running service. Use a new output filename each time.

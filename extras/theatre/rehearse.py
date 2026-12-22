@@ -15,7 +15,7 @@ CHECKS = r"""
  try{
   await document.fonts.ready;
   must(requested("#missing-film")===0,"unknown bookmark");
-  must(current===1 && films[current].film==="Graduation_Day","direct link");
+  must(current===1 && films[current].film===location.hash.slice(1),"direct link");
   for(const [index,film] of films.entries()){
    buttons[index].click();
    must(requested("#"+film.film)===index && location.hash==="#"+film.film,"bookmark "+index);
@@ -59,6 +59,7 @@ def run(path,width,height,browser=None):
     if not browser:
         raise RuntimeError("Use --browser to supply a Chromium executable")
     content = path.read_text()
+    bookmark = "#Graduation_Day" if '"film":"Graduation_Day"' in content else "#The_Comeback"
     if content.count("</body>")!=1:
         raise ValueError("Unknown film room template")
     with TemporaryDirectory() as profile,NamedTemporaryFile(
@@ -69,7 +70,7 @@ def run(path,width,height,browser=None):
             "--disable-background-networking","--disable-component-update","--disable-default-apps",
             "--disable-sync","--no-default-browser-check","--disable-gpu","--disable-dev-shm-usage",
             "--user-data-dir="+profile,"--window-size="+str(width)+","+str(height),
-            "--virtual-time-budget=18000","--dump-dom",Path(page.name).resolve().as_uri()+"#Graduation_Day"],
+            "--virtual-time-budget=18000","--dump-dom",Path(page.name).resolve().as_uri()+bookmark],
             capture_output=True,text=True,timeout=150)
         test = re.search(r"<p>THEATRE (PASS|FAILED) ([^<>]+)</p>",task.stdout)
         if task.returncode or test is None or test[1]!="PASS":

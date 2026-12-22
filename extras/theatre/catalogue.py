@@ -44,6 +44,22 @@ PROGRAM = (
           "and 281 without either. These are matched arrivals after a legal opening. "
           "Reaching that marker does not certify a legal race.",
           "BOTTLENECK.md","15 seeds • 596 eligible starts"),
+    Story("The puzzle","cues","The_Invisible_Hurdle","The invisible hurdle","Selected graduate",317,
+          "Can a hurdler be better off seeing obstacles on an empty track?",
+          ("Yes, with either clock","Only on the longer clock","No"),0,
+          "With the original clock 24 of 24 reached 16 m, up from zero.",
+          "This same graduate finished 74 of 96 obstacle races. We changed its inputs on empty ground. "
+          "Changing the clock alone yielded no rescues. A full flat pass required staying up for all eight seconds, "
+          "which 16 of 24 managed with the short clock and the cues. This graduate was chosen after seeing its results.",
+          "CASE.md","Coach 4101 • development only"),
+    Story("Self-teaching","teacher","The_Comeback","The comeback","First paired example",462,
+          "After a slump, can a hurdler learn from a past version of itself?",
+          ("Extra PPO wins","Copying wins","No difference"),1,
+          "Copying finished 659 of 768. More PPO finished 484.",
+          "Each student got 32,768 decisions. Copy asked the old policy for actions on the student's own states. "
+          "Combining reward and proximal distillation also worked, with 661 finishes. All eight practice seeds "
+          "came from the same specialist history. Recovery is different from setting a new record.",
+          "REMATCH_RESULT.md","One athlete • eight new practice seeds"),
     Story("Self-teaching","clinic","Three_Ages_of_Spring","Three ages of Spring","Start fixed in advance",507,
           "Which version finished the most races out of 144?",
           ("Academy budget","Classroom pick","Last update"),1,
@@ -83,6 +99,9 @@ PROGRAM = (
           "Three gains and three reversals, with 18 ties.",
           "The student could inspect alternative outcomes in practice. On the track it only sees the current runner "
           "and the time. Two chosen races show both directions. A separate test compares feedback with more PPO "
-          "and with direct use of exactly the same outcome information.",
-          "PROTOCOL.md","One parent and student • 24 illustrations"),
+          "and with direct use of exactly the same outcome information. On 1,024 new Relay starts, deterministic "
+          "feedback rivals cut 1.39 m beyond their parents. Sampling reversed the sign.",
+          "RESULTS.md","One parent and student • 24 illustrations"),
 )
+
+TALK = ("The_Invisible_Hurdle","The_Comeback","The_Rival_Rewinds")
