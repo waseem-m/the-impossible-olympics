@@ -1,0 +1,21 @@
+{
+  "sources": {
+    "program": "c6317594fa49505c11e476760e5c9eb3e933fb744dab7f37666e79e4926bbc28",
+    "exam": "0dd155c00a860e7997df4d4db870b76931651374a85e4c8407c629dafd91f155",
+    "fit": "da1ae40c9480b6d114caf2dfc0d93d8be240c0857ff80e14093ad80222c9f64b",
+    "body": "0dab625dc16f38f65eba8a43ab88a9401c52f5b7084481a589f756919f06ff10",
+    "design": "806920dbb637bf1b40256a41c940231c1767e7bf3cd2fa49a25a2ffd2c32f7b0",
+    "archive": "ce393272e06b363db3183969a65a3786448cbd3bad2be9f336bdb452c3a0ca3c",
+    "pilot": "38b73a0c103290f8cf18e58dd8e52038b48f1b9d2ec506c2224b8de19d506270",
+    "origin": "13ee30157cb7a321bf65e6ff2ead75a84a77f991d85d6599502f88b574a9bd36"
+  },
+  "n": 768,
+  "mode": "collect",
+  "quick": false,
+  "cpu": 570.272512042,
+  "seconds": 2842.759064410002,
+  "commands": 675429,
+  "checks": {
+    "attempts.csv": "d8d0ecea25a515b2e22b30419385846ad44fdc550057bdc2b8b43546841ed43c"
+  }
+}
