@@ -27,6 +27,14 @@ def receipt(root, component):
     return doc
 
 
+def foresight(table):
+    """The deadline stands for a runner that fell before its next observation."""
+    legal = np.column_stack((table.active, np.ones(len(table.keys), dtype=bool)))
+    idx = np.where(legal, table.costs, np.inf).argmin(axis=1)
+    np.testing.assert_array_equal(table.costs[np.arange(len(idx)),idx], table.costs.min(axis=1))
+    return idx
+
+
 def round_robin(weights, table, runner, fixed):
     """Return both deterministic indices and the integrated stochastic distance per fit."""
     rows = {}
@@ -49,7 +57,7 @@ def round_robin(weights, table, runner, fixed):
         elif method=="clock-pair":
             pool[rule] = fixed_rule(fixed[runner])
         elif method=="foresight":
-            pool[rule] = fixed_rule(table.costs.argmin(axis=1))
+            pool[rule] = fixed_rule(foresight(table))
         else:
             pool[rule] = rows[rule]
     return pool

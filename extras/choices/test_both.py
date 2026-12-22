@@ -51,6 +51,12 @@ class Both(TestCase):
         self.assertEqual(sens["mean_m"],-1.)
         self.assertEqual(sens["primary"],0)
 
+    def test_no_announcement_after_fall(self):
+        costs = np.array([[3., 4., 2., 2.], [1., 2., 3., 4.]])
+        active = np.array([[True, True, False], [True]*3])
+        table = b.c.Races(np.arange(2),costs,active,np.zeros((2,3,7)))
+        np.testing.assert_array_equal(bs.foresight(table),[3, 0])
+
     def test_design(self):
         self.assertEqual(len(list(b.menu())),1344)
         for keys in (b.c.PRACTICE,b.c.SCHOOL,*b.repeated.KEYS.values(),b.track.SPLIT["challenge"]):
@@ -71,4 +77,4 @@ class Both(TestCase):
             for sig in second.SIGNALS:
                 reference = "parent" if runner=="leg" else "new"
                 np.testing.assert_array_equal(scores[sig, "routed"][0], scores[sig, reference][0])
-                np.testing.assert_array_equal(scores[sig, "foresight"][0][0], table.costs.argmin(axis=1))
+                np.testing.assert_array_equal(scores[sig, "foresight"][0][0], bs.foresight(table))
