@@ -1,0 +1,9 @@
+visitor,denominator,masked,starts,legal,one,two,all_three,fell,contact,later_loss,later_gain,sensitive
+Spring,12,none,96,91,96,96,91,2,5,0,0,0
+Spring,12,range_preview,96,51,96,80,51,34,29,42,2,0
+Spring,12,landing,96,67,96,89,67,19,26,26,2,0
+Spring,12,range_preview+landing,96,14,96,41,14,53,80,78,1,0
+Spring,20,none,96,21,96,91,22,67,57,72,2,0
+Leap,12,none,96,7,96,20,7,76,62,0,0,0
+Leap,12,phase+landing,96,21,96,56,21,47,58,6,20,0
+Leap,20,none,96,5,96,11,5,79,70,6,4,0

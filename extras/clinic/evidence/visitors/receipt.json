@@ -1,0 +1,11 @@
+{
+  "code": "e455f5af404c78091a6c58cdbc8c27e17d06e7d72574281a7f75578047eecf69",
+  "quick": false,
+  "rows": 768,
+  "policies": {
+    "Stride": "5c33878ac5e09ecdd176842fe82ba3265a9aa53ed38832e1205cf1b8fd7f5c0f",
+    "Leap": "97441c5f9508dc7ee5feb30b5eeaede73e86d95c1e8f0ceb1bf62c2ca7b28578",
+    "Spring": "259953799288d071003443c492b8a3e014895904f965f0588273a4073c047d97"
+  },
+  "data": "0426bb8c2b33b9f910da419d8a102de7a689a9ba24faeedb8a67cfaaea578133"
+}
