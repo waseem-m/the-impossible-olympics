@@ -1,0 +1,27 @@
+{
+  "cast": {
+    "leg": {
+      "key": 374002,
+      "rule": "threshold",
+      "difference": 23.944596183439756,
+      "won": 9,
+      "lost": 1,
+      "tied": 2,
+      "total": 12,
+      "mean": 15.004384624337339
+    },
+    "all": {
+      "key": 374002,
+      "rule": "threshold",
+      "difference": -31.970006556059232,
+      "won": 3,
+      "lost": 9,
+      "tied": 0,
+      "total": 12,
+      "mean": -19.563051011800116
+    }
+  },
+  "source": "552b9e1a506ef69521be55a7bed07870f810533bef477687cf852a12c2508de5",
+  "program": "b595dc4733ee6f986eb74ca62b86b503eb4900472497ed97b4b470af06fed8ee",
+  "examples": "2f0a2b768da0fb1fee111ee197d43c70c4d37e54c90970e7874d9b87606ad629"
+}

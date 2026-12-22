@@ -1,0 +1,179 @@
+{
+  "name": "The_Timing_Trap",
+  "frames": 2340,
+  "fps": 50,
+  "sha256": "fbde77d0c30ffad3933b98c6b7fd4e7483759e212de36d4914eb4876b311fcf5",
+  "beats": [
+    [
+      0,
+      "intro"
+    ],
+    [
+      205,
+      "go"
+    ],
+    [
+      423,
+      "tick"
+    ],
+    [
+      463,
+      "tick"
+    ],
+    [
+      523,
+      2
+    ],
+    [
+      563,
+      2
+    ],
+    [
+      677,
+      3
+    ],
+    [
+      1217,
+      "go"
+    ],
+    [
+      1287,
+      "tick"
+    ],
+    [
+      1387,
+      2
+    ],
+    [
+      1518,
+      3
+    ],
+    [
+      1661,
+      "tick"
+    ],
+    [
+      1711,
+      2
+    ],
+    [
+      1854,
+      3
+    ],
+    [
+      2055,
+      "end"
+    ]
+  ],
+  "data": {
+    "rules": {
+      "cast": {
+        "leg": {
+          "key": 374002,
+          "rule": "threshold",
+          "difference": 23.944596183439756,
+          "won": 9,
+          "lost": 1,
+          "tied": 2,
+          "total": 12,
+          "mean": 15.004384624337339
+        },
+        "all": {
+          "key": 374002,
+          "rule": "threshold",
+          "difference": -31.970006556059232,
+          "won": 3,
+          "lost": 9,
+          "tied": 0,
+          "total": 12,
+          "mean": -19.563051011800116
+        }
+      },
+      "source": "552b9e1a506ef69521be55a7bed07870f810533bef477687cf852a12c2508de5",
+      "program": "b595dc4733ee6f986eb74ca62b86b503eb4900472497ed97b4b470af06fed8ee",
+      "examples": "2f0a2b768da0fb1fee111ee197d43c70c4d37e54c90970e7874d9b87606ad629"
+    },
+    "showcase": [
+      [
+        {
+          "runner": "leg",
+          "key": "374002",
+          "method": "clock",
+          "actor": "f8f39aa8db6f58b4cd59efee9341132fe2f1c131c17f98f182424bdd8955e876",
+          "index": "16",
+          "announcement": "7.4",
+          "metres": "53.802083867890055",
+          "survived": "1",
+          "steps": "2500",
+          "weak": "875",
+          "recovery": "6.429953947406247",
+          "trace": "eb096fa65767bba00ca6b7d52babffc50f574981a11fa1e86e81ff4e93b0d6b3",
+          "poses": "efd7ce266367e107af16907bc256915e2d31a33e40deff05c08908d494695d73"
+        },
+        {
+          "runner": "leg",
+          "key": "374002",
+          "method": "PPO",
+          "actor": "f8f39aa8db6f58b4cd59efee9341132fe2f1c131c17f98f182424bdd8955e876",
+          "index": "14",
+          "announcement": "6.6",
+          "metres": "29.857487684450298",
+          "survived": "0",
+          "steps": "1321",
+          "weak": "246",
+          "recovery": "0.0",
+          "trace": "929d5516c02c173e99811b55cb93804d4b8649134a2a9974c9b2c748588e1059",
+          "poses": "bf83b2a5b9b7f3aa7c4837c654105c977dd3eec2e3a5a500ad1c449ddc491c9a"
+        }
+      ],
+      [
+        {
+          "runner": "all",
+          "key": "374002",
+          "method": "clock",
+          "actor": "f8f39aa8db6f58b4cd59efee9341132fe2f1c131c17f98f182424bdd8955e876",
+          "index": "1",
+          "announcement": "1.4",
+          "metres": "11.174744795407754",
+          "survived": "0",
+          "steps": "614",
+          "weak": "189",
+          "recovery": "0.0",
+          "trace": "29d764f78b8d63610bfc83815ff3153b773097a8de0c459dfd3cd2101de76058",
+          "poses": "10190a80d2035a017fcaa89791eb57c568ab1951e46d867a3605bd6d6aa38625"
+        },
+        {
+          "runner": "all",
+          "key": "374002",
+          "method": "PPO",
+          "actor": "f8f39aa8db6f58b4cd59efee9341132fe2f1c131c17f98f182424bdd8955e876",
+          "index": "20",
+          "announcement": "9.0",
+          "metres": "43.14475135146699",
+          "survived": "0",
+          "steps": "2091",
+          "weak": "716",
+          "recovery": "0.0",
+          "trace": "51d96d45a8787003b693b113f78f0eee4d338d99079005177b8a2aa451b11eea",
+          "poses": "747ff5695f0e869ee5ea72d8d0408d3791b733ae528e5524785433be08a04dae"
+        }
+      ]
+    ]
+  },
+  "video": [
+    "h264_nvenc",
+    "-preset",
+    "p6",
+    "-tune",
+    "hq",
+    "-rc",
+    "vbr",
+    "-cq",
+    "17",
+    "-b:v",
+    "0",
+    "-pix_fmt",
+    "yuv420p"
+  ],
+  "seconds": 190.937
+}
