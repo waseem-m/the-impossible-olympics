@@ -4,6 +4,8 @@
 
 **22 December update.** Memory Coach and Learning from Alternative Decisions are now active milestones, with the existing timing rival study between them. The original proposals and feasibility judgments below explain the choices. The individual protocols govern the experiments. The original Academy and Arena stay intact.
 
+**Expanded study.** See [the embodied RL review](https://github.com/waseem-m/the-impossible-olympics/blob/7ed5ee0fa57ff4ef0e5171b02c134ef35ddae7ae/extras/teacher/LITERATURE.md), [bibliography](https://github.com/waseem-m/the-impossible-olympics/blob/7ed5ee0fa57ff4ef0e5171b02c134ef35ddae7ae/extras/teacher/references.csv) and [prioritized experiments](https://github.com/waseem-m/the-impossible-olympics/blob/7ed5ee0fa57ff4ef0e5171b02c134ef35ddae7ae/extras/teacher/ROADMAP.md). The retention test is [here](extras/memory/PROTOCOL.md). The [timing feedback protocol](https://github.com/waseem-m/the-impossible-olympics/blob/52ce66362c3c951fe74d9b9aac0b938ce90c55ce/extras/choices/PROTOCOL.md) spells out which choices the teacher can see, which choices the student can see and how to distinguish privilege from a benefit of self-teaching. The proposals below predate those protocols.
+
 **Where in The Impossible Olympics do we already possess valuable information that our agents are currently throwing away?**
 
 That is where I would look for genuine self-distillation opportunities.

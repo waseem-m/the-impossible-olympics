@@ -9,9 +9,9 @@ How do the rewards, practice conditions and information we give an athlete chang
 | 1 | Competitive hurdles | Development study complete | Can a faster but less reliable jumper win more races? |
 | 2 | The Olympic Academy | [Development study complete](extras/output/pdf/Academy_Study.pdf) · 16 paired seeds | Can athletes learn a difficult event without forgetting earlier skills? |
 | 3 | Live Interactive Arena | [Live on main](https://github.com/waseem-m/the-impossible-olympics/pull/8) · classroom rehearsal | How do trained policies respond when the audience builds a new race and changes it in progress? |
-| 4 | [Memory Coach](extras/memory/) | Active · first experiment | Can a saved balance policy protect an old skill without sacrificing the race? |
-| 5 | Adversarial opponents | Second · extend the timing pilot | Can a rival learn when a runner is vulnerable? |
-| 6 | Learning from Alternative Decisions | Third · after locking the rival comparison | Can feedback about all the other timings improve a rival at first sight? |
+| 4 | [Memory Coach](extras/memory/) | Active · 16 new paired seeds | Can a saved balance policy protect an old skill without sacrificing the race? |
+| 5 | Adversarial opponents | Active · comparison locked | Can a rival learn when a runner is vulnerable? |
+| 6 | Learning from Alternative Decisions | Active · actors frozen | Can feedback about all the other timings improve a rival at first sight? |
 | 7 | Scientific review and presentation | Rehearse by 30 December | Which claims can we defend and demonstrate in 15 minutes? |
 | 8 | Additional Olympic sports | Post-course, events open | Which new decisions should athletes learn? |
 
@@ -93,9 +93,21 @@ One Gaussian PPO controller learns six continuous joint commands. The body and n
 
 **Decision.** Test retention and hurdle outcomes separately. A retained skill can coexist with worse new learning. Show a common start before and after training, the number of independently trained students and uncertainty across them. See the [study directory](extras/memory/) and [research background](SELF_DISTILLATION.md).
 
+**What to compare.** The [five-arm retention study](extras/memory/PROTOCOL.md) has its own locked analysis. The [race extension](extras/memory/EXTENSION.md) adds Direct and Progressive PPO at 12,582,912 decisions each, paired starts and learning curves. [More practice](extras/memory/LONGER.md) compares longer preparation with extra race experience. Each is a distinct question and has its own success criteria.
+
 ### In parallel with retention · Hurdle acquisition
 
 Of the Academy's 690 first clearances, 71 extended to a second. [Replay the failures](extras/memory/BOTTLENECK.md) from identical starts with a physical obstacle, a visible collision-free obstacle and empty ground. Cross actual and indicated heights. Use the failures to motivate small training pilots. Expand promising interventions against unchanged, budget-matched controls and measure legal 24 m finishes on fresh development starts. Keep the original physics and referee. An athlete can remember how to stand without having learned to jump repeatedly.
+
+**First tests.** [Extending practice](https://github.com/waseem-m/the-impossible-olympics/blob/2a7b81d1e3768faa0b8215f725b155a1a52fd6fa/extras/clinic/DURATION.md) threefold after graduation yielded at most 1/48 legal finishes per strategy on two parents. [Asking another athlete](https://github.com/waseem-m/the-impossible-olympics/blob/2a7b81d1e3768faa0b8215f725b155a1a52fd6fa/extras/clinic/APPRENTICE.md) for actions on the student's own states gave 41/48 with original inputs, versus 28/48 with demonstrations. This is assisted acquisition. [Twelve further students](https://github.com/waseem-m/the-impossible-olympics/blob/2a7b81d1e3768faa0b8215f725b155a1a52fd6fa/extras/clinic/TRANSFER.md) test repeatability, with teacher costs separate.
+
+### What can athletes teach themselves?
+
+[Review the evidence](https://github.com/waseem-m/the-impossible-olympics/blob/7ed5ee0fa57ff4ef0e5171b02c134ef35ddae7ae/extras/teacher/LITERATURE.md) across 65 primary sources. The [experimental roadmap](https://github.com/waseem-m/the-impossible-olympics/blob/7ed5ee0fa57ff4ef0e5171b02c134ef35ddae7ae/extras/teacher/ROADMAP.md) distinguishes four goals. Retain an acquired skill. Acquire a missing one. Improve past a previous best. Combine skills into a single actor. For each goal compare with a cheaper way to use the same information.
+
+* [Archive and self-imitation](https://github.com/waseem-m/the-impossible-olympics/blob/7ed5ee0fa57ff4ef0e5171b02c134ef35ddae7ae/extras/teacher/HIGHLIGHTS.md) ask whether legal segments can teach a complete jump sequence. Keep free rollback as a control.
+* [Conditional output](https://github.com/waseem-m/the-impossible-olympics/blob/7ed5ee0fa57ff4ef0e5171b02c134ef35ddae7ae/extras/teacher/STILL.md) asks whether command cues can separate incompatible movements at low memory cost. [Joint competence](https://github.com/waseem-m/the-impossible-olympics/blob/7ed5ee0fa57ff4ef0e5171b02c134ef35ddae7ae/extras/teacher/DUAL.md) tests balance and hurdles from reset.
+* [Two ages of Spring](https://github.com/waseem-m/the-impossible-olympics/blob/7ed5ee0fa57ff4ef0e5171b02c134ef35ddae7ae/extras/teacher/SPRINT.md) test recovery and improvement with PPO, policy copying, a KL anchor and Proximal Policy Distillation. [Learning from alternative paths](https://github.com/waseem-m/the-impossible-olympics/blob/7ed5ee0fa57ff4ef0e5171b02c134ef35ddae7ae/extras/teacher/CLOSING.md) tests whether a student can beat an earlier champion and a simple two-policy handoff.
 
 ## 5. Adversarial opponents
 
@@ -107,7 +119,7 @@ Of the Academy's 690 first clearances, 71 extended to a second. [Replay the fail
 
 **Decision.** Does state-dependent timing outperform a clock? A successful rival demonstrates vulnerability. Improving robustness would require retraining athletes and evaluating fresh opponents. Keep self-play and alternating updates as separate research ideas.
 
-[Scope and rival proposal](https://github.com/waseem-m/the-impossible-olympics/pull/2)
+[Scope and rival proposal](https://github.com/waseem-m/the-impossible-olympics/pull/2) · [Frozen comparison](https://github.com/waseem-m/the-impossible-olympics/blob/6f1ac930f2158639f1b2705e87b4c25b598dac3f/extras/rival/PROTOCOL.md) · [Play the timing challenge](https://github.com/waseem-m/the-impossible-olympics/blob/6f1ac930f2158639f1b2705e87b4c25b598dac3f/extras/rival/SHOW.md)
 
 ## 6. Learning from Alternative Decisions
 
@@ -116,6 +128,8 @@ Of the Academy's 690 first clearances, 71 extended to a second. [Replay the fail
 **Test.** Freeze ordinary PPO and the simple controls first. Compare hard and soft advice, a time-only student, and joint learning. Keep the same ordinary sensors. Account for every alternative simulation and training update. Test the proposed teacher, the student's first-attempt performance, state matching, transfer and remaining gap to hindsight. Use fresh development comparisons after the previous study. A privileged teacher may exploit details a student cannot observe.
 
 **Decision.** Show both distance and preference for particular timings. Require a gain over a clock and reassigned timings before crediting physical cues. Preserve failed variants and keep the simulator table separate from the original championship.
+
+**Registered experiment.** [The feedback comparison](https://github.com/waseem-m/the-impossible-olympics/blob/52ce66362c3c951fe74d9b9aac0b938ce90c55ce/extras/choices/PROTOCOL.md) pairs twelve rivals across the original policy, additional PPO, direct optimization of the same alternatives and several kinds of feedback. The 192 evaluation policies and calibration choices were frozen before generating the independent test races. Keep this comparison separate from any future training of the runner against an adversary.
 
 ## 7. Scientific review and presentation
 
@@ -137,7 +151,7 @@ Of the Academy's 690 first clearances, 71 extended to a second. [Replay the fail
 
 ## Other research options
 
-The [original discussion](SELF_DISTILLATION.md) also considers a feedback coach, repeated attempts, delayed or missing sensors, a multi-sport policy and targeted practice. These remain possible future investigations. The three current experiments stand on their own.
+The [original discussion](SELF_DISTILLATION.md) also considers a feedback coach, repeated attempts, delayed or missing sensors, a multi-sport policy and targeted practice. These remain possible future investigations. The pre-presentation investigations above stand on their own.
 
 ## Decision history
 
@@ -160,3 +174,5 @@ Keep milestone descriptions current. Append a dated entry when a priority, hypot
 | 2026-12-22 | Academy results | Retain the negative curriculum result, the balance loss and the controlled restarts. Prepare both offline screenings and live classroom modes. Keep the rival investigation separate for the next work session. |
 | 2026-12-22 | New research order | Promote Memory Coach after 13 severe balance losses in 16 Academy students. Follow with the frozen-runner timing rival, then Learning from Alternative Decisions. Separate the course PPO study from both research extensions. Keep the earlier Academy, all championship evidence and both Arena players intact. |
 | 2026-12-22 | Hurdle acquisition | Extend the failure audit to actual improvement trials. Preserve the original Academy as a baseline. Study acquisition separately from retention and keep both timing milestones. |
+| 2026-12-22 | Matched comparisons | Add Direct, Progressive and a separate doubled-duration study. Preserve the original five-arm study and its interpretation. |
+| 2026-12-22 | The athlete as its own teacher | Extend the review to robotics, locomotion and games. Prioritize acquisition and improvement in small experiments alongside the locked memory, timing and alternative-outcome comparisons. Keep previous work, branch boundaries and classroom deadlines. |
