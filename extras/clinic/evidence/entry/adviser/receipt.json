@@ -1,0 +1,79 @@
+{
+  "kind": "adviser",
+  "sources": {
+    "method": "3a0904d007b4a1dbecb602956485571a531b48b98d42f16fff81885c76effe13",
+    "rules": "e1ee39ce2157aa43890e48f14e23d354a861ba4861ac8f5fefea95da67501005",
+    "learning": "8b74e03c9a895802e8dd07d1d19774d3c4d78e69e397c732c3d7e761a44da5c7",
+    "teacher": {
+      "adviser": "75bfe0afd5aedd3536f79621bef3a715a2ed5a099eb82b1399ca7b31b5da3bbb",
+      "sensor": "13ad8b34b707b5723244286cd46718b4d4c412100b5f1ebef90761376ec42c94",
+      "map": "41c88169ec2e36cd8da4fc86e8ca58ef6f33e12c4a80c3d40e0b715f078ed17e",
+      "xml": "ac13373c7ac9003a5311c4704b314ed11149b3dd7600bbc02770487300f9ad2d"
+    },
+    "from_archive": "70048f3ff49a496217f9f78080df706d3e23db25dfbea0a15b08f254c55a4e69",
+    "initial": "93f6563b1c573ff73725816c227dafde1335f24db314e86c599b0207300f2e2c",
+    "reference": "0eacb561157cf1050a1d3929aea68ff078eedd1199d7bf901b934896f05d7ec7",
+    "scoring": {
+      "exam.py": "800e404a5a54ed6301a36ff8478343ebd7b1da3b9f2b402e2bc3e4c96c7e6d11",
+      "examine.py": "b06b4a32d8fd6e0ad85ed5172b60423ad5224c56773804a043b7dd5696ef979a",
+      "umpire.py": "f26d881d5a6c41ba7c97802eecd434212b1954a3367d40e5c81f8454554c1a6a"
+    }
+  },
+  "first": {
+    "arm": "query-original",
+    "parent": 3301,
+    "source": "academy",
+    "method": "query",
+    "mode": "original",
+    "marks": [
+      0,
+      4
+    ],
+    "inputs": 477,
+    "proof": {
+      "arm": "academy",
+      "seed": 3301,
+      "unit": 128,
+      "decisions": 12582912,
+      "source_sha256": "b067fc269d2adc8c787b3f014dc8da04b8c85356b6c93e330b4e0914bdf0b78b",
+      "mean_sha256": "1576caa41780a959bbe9f26bef3ddfae88b0e862c517e90e65e139d6bad282e0"
+    },
+    "teacher": "259953799288d071003443c492b8a3e014895904f965f0588273a4073c047d97",
+    "hashes": {
+      "adviser": "75bfe0afd5aedd3536f79621bef3a715a2ed5a099eb82b1399ca7b31b5da3bbb",
+      "sensor": "13ad8b34b707b5723244286cd46718b4d4c412100b5f1ebef90761376ec42c94",
+      "map": "41c88169ec2e36cd8da4fc86e8ca58ef6f33e12c4a80c3d40e0b715f078ed17e",
+      "xml": "ac13373c7ac9003a5311c4704b314ed11149b3dd7600bbc02770487300f9ad2d"
+    },
+    "torch": "2.11.0+cu130",
+    "numpy": "2.3.1",
+    "mujoco": "3.12.0",
+    "wrapper": "8b74e03c9a895802e8dd07d1d19774d3c4d78e69e397c732c3d7e761a44da5c7",
+    "design": "e1ee39ce2157aa43890e48f14e23d354a861ba4861ac8f5fefea95da67501005",
+    "steps": 32768,
+    "queries": 32768,
+    "optimizer": 896,
+    "cpu": 27.858166064000002,
+    "seconds": 91.23929829400004,
+    "setup": "13d9fa99f5f7473045e69f29bf9554337ff8fbe211ba2fe98a7aaba458bdfc07",
+    "log": "1d72e4cf9321aec5e58970e512e9130fb3689cd1f7fc112abb56a55cd60b396b",
+    "snapshots": {
+      "0": "a40fcef7237bbc36f841586715db4f456660389b3488cb5d64b4b912f3b8397c",
+      "4": "50577985b2805c908b81967dab871e26c40d51d82494a9de3ac27bfe18e03a84"
+    }
+  },
+  "cpu": 240.99092817299987,
+  "elapsed": 585.9326801709976,
+  "new": 480,
+  "reused": 240,
+  "files": {
+    "area.csv": "b9a4af405799e052f3af4a816aa90be81d1e256e524417b8793d77cd301f3088",
+    "comparisons.csv": "ba39716f015eb7f90344417577336a5f2ada437e6557d8ab9bdeda829ef88a12",
+    "learned.npz": "d2e928be92cd84cb954a3844104918e9ba0f0e43c347f675a24075d9b6b688c4",
+    "ledger.csv": "95bfa3dea96cee145b99c4322f322043e12229cb63adafee6633cefd7fc304c4",
+    "means.csv": "3e6b82ba6e9c65276c0d948e2f04862b8eb23efc6f7c1dd1718953de8e10b117",
+    "starts.csv.gz": "b39b021e35d696b1cfa2ef16229def7ae42c27d19be86b90b2a9397ad7294751",
+    "students.csv": "2ea8d8f452d5203d3a443c99ef814faae90335719407da3159383d1f6f9c0034",
+    "summary.csv": "73fcda5013ed0e4f4124b8ec0e83d4b6325727efdda63d541465599a1c15b47c"
+  }
+}
