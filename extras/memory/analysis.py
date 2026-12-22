@@ -29,7 +29,7 @@ def restart_keys(seeds=SEEDS):
                 yield (s, a, slot, "race"), RESTART
 
 
-def parse(row, expected, is_restart):
+def parse(row, expected, is_restart, names=restart.CAST):
     s, a, u, t, k = expected
     assert (int(row["seed"]), row["arm"], int(row["slot" if is_restart else "unit"]),
             row["skill"], int(row["key"])) == expected
@@ -55,7 +55,7 @@ def parse(row, expected, is_restart):
     sweep = row.get("sweep", "")
     assert bool(sweep) == (t == "race" and u == 128 and valid)
     assert not row.get("audit")
-    custom = dict(seed=s, arm=restart.CAST.index(a), unit=u, skill=SKILLS.index(t), key=k,
+    custom = dict(seed=s, arm=names.index(a), unit=u, skill=SKILLS.index(t), key=k,
                   status=STATUS.index(row["status"]), sweep=SAFETY.index(sweep))
     values = []
     for col in TYPE.names:

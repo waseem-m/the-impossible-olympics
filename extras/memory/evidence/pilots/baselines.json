@@ -1,0 +1,26 @@
+[
+  {
+    "arm": "direct",
+    "seed": 4003,
+    "steps": 425984,
+    "paired_fits": 2,
+    "optimizer": 11648,
+    "first": "a95e4ddb012f658c9affafc2b2733b34de098d218c6d7d34830f14e9553b39e6",
+    "last": "3199e5111919288920448f358c5459ea406724998632310cf1b9577f74404011",
+    "draws": "77a6ad221481467e78d422765ccb86badcd607de09111375f0910b17192b0526",
+    "padded_cpu": 240.07,
+    "stock_cpu": 235.032
+  },
+  {
+    "arm": "progressive",
+    "seed": 4003,
+    "steps": 425984,
+    "paired_fits": 2,
+    "optimizer": 11648,
+    "first": "a95e4ddb012f658c9affafc2b2733b34de098d218c6d7d34830f14e9553b39e6",
+    "last": "856ef9732a0f5d7f9abad7a139d6e23bd8bf84722d2f79d84fbacfab30c797be",
+    "draws": "77a6ad221481467e78d422765ccb86badcd607de09111375f0910b17192b0526",
+    "padded_cpu": 236.206,
+    "stock_cpu": 237.003
+  }
+]
