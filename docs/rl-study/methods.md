@@ -37,7 +37,7 @@ PPO clipping limits the incentive for some changes. It never promises that the a
 | No vertical | Replace vertical practice with more moving jumps. | Dose substitution. Reveals a trade-off, little final race benefit. |
 | Late | Save one stand unit until very near graduation. | Targeted rehearsal using fresh decisions. Tests whether recency alone suffices. |
 | Mean-only restart | Keep the motor mapping, renew critic, optimizer and spread. | Initialization transfer. Helps separate reusable behaviour from optimizer history. |
-| Longer careers | Double all lessons or give the extra units to full racing. | Budget allocation. Initial small cohort only. |
+| Longer careers | Double all lessons or give the extra units to full racing. | Budget allocation. Four allocated seed blocks. |
 | Student follows demonstrations | Fit an actor to recorded actions of a specialist. | Behaviour cloning. Addresses sparse contact with successful later states. |
 | Student asks Spring | Let the learner visit its own states and ask what the specialist would do. | Interactive imitation related to DAgger. Reduces the mismatch between demonstration and deployment states. |
 | Preview | Add obstacle information to the assisted student and compare at fixed label budget. | Sensor intervention. The richer actor can use extra inputs in the exam. The ordinary student demonstrates transfer without them. |
@@ -63,6 +63,9 @@ Use three questions. **Whose experience is it? Which predictions are matched? Ho
 | Rival memory | Frozen Relay rival targets while student trains on Switch | Preserve earlier predictions on old observations | Cache and fitting. No opponent ID required. | Policy self-distillation for retention |
 | Alternative decisions | Current rival snapshot improved using simulated timing outcomes, refreshed every eight updates | Reach-weighted cross-entropy to improved probabilities | Privileged outcome table during fitting only | Feedback-based policy improvement with self-distillation. Outcomes contain extra information. |
 | Notebook | Same idea restricted to choices recorded during parent training | Ignore hidden alternatives, compare known calls with waiting | No new outcome labels. Old records still cost storage and fitting. | Offline feedback-based self-teaching |
+| Physics Coach or Copy | Informed Switch labels the student's current body in the real law | Gaussian forward KL with or without PPO | Four hypothetical motor responses computed on every decision, including at deployment | Privileged motor self-distillation |
+| Physics Label | The simulator names the current law during practice | PPO plus squared error on the three mixing coefficients | Same motor inputs during the race as the other learners | Supervised auxiliary task |
+| Parameter tether | Use Early Spring's stored weights to bias Late's continuation | Quadratic weight penalty plus PPO | Historical weights, no action targets required | Parameter regularization |
 
 **The plain-language distinction.** Rewind to a stronger model and use it directly, and you have checkpoint selection. Start training there, and you have fine-tuning. Ask that model for an answer and fit a different policy to the answer, and you have distillation. If it is an unrelated teacher such as Spring advising an Academy student, the transfer is external. Storing old inputs is replay. Matching prior outputs on those inputs adds distillation. Repeating the lesson live is rehearsal. Continual learning describes the goal of preserving ability across changes.
 
@@ -80,6 +83,18 @@ The actual loss is **mean matching**, despite earlier descriptions as KL. A mean
 
 Spring can be asked for an action even on a state where the current runner is failing. The loss can train corrective behaviour, but the old teacher may have no good answer there. The rival can instead simulate **all** 21 possible call times under a fixed runner. A learned teacher can incorporate outcomes that its original preferences missed. The equal-information direct optimizer tests whether turning outcomes into a distribution helps beyond obtaining those outcomes.
 
+### Learning to feel a change in physics
+
+Imagine driving on ice after the dashboard goes dark. You can compare your last few steering commands with what the car actually did. Switch has a similar clue in its joint and body velocities. Before the first affected movement, two worlds can still be indistinguishable. No one can reliably infer a freshly randomized switch from identical inputs.
+
+We keep Switch's motor network intact. At each decision it predicts one response for each possible law, always for the **same current body**. A small trainable network uses 128 milliseconds of recent motion and commands to combine those responses. It starts by relying on the Earth response. During practice the old Switch with its gauge on can identify the appropriate response. At test time the student must choose without that privilege. The four candidate responses remain available, so the price includes running the old network.
+
+Compare four ways of learning those coefficients. Ordinary PPO receives reward. Coach adds the discrepancy between the student's motor distribution and its informed earlier self's distribution. Copy learns only that discrepancy. Label gives PPO the actual law as a training target. All classifiers or teachers lose access to the current law as an input to the racing policy. The weights can be negative, so they represent signed corrections. [Equations](reference.md#switch-without-the-gauge) · [Experiment](experiments.md#the-blind-medley).
+
+### Four ways to continue a struggling specialist
+
+Taking smaller PPO steps tests whether further updates erase a useful solution. Pulling parameters toward Early tests a weight-level alternative to imitating its output. Restoring Late's value network tests whether discarding the critic was costly. Restoring Adam too tests a broader historical recipe that includes a different objective. Pair the first three with the same controlled practice. Keep historical resumption separate. Rollback simply reuses Early and costs no new practice. [Design and fairness](common.md).
+
 ### How the literature connects
 
 * Rusu and colleagues describe compressing policies by matching their outputs. Ross and colleagues explain why letting the learner visit states and collecting expert labels there can address drift from demonstrations. Our clinic combines these ideas with continuous motor targets.
@@ -87,6 +102,6 @@ Spring can be asked for an action even on a state where the current runner is fa
 * Spigler's PPD motivates training with a reward signal and an explicit distribution target on student states. The ordinary KL and copy-only controls ask which pieces were necessary here.
 * Hübotter and colleagues motivate using richer feedback during training. The rival's probability tilt is mathematically closer to relative-entropy policy improvement as in Abdolmaleki and colleagues. It uses a numerical counterfactual table. See [the derivation and references](https://github.com/waseem-m/the-impossible-olympics/blob/99ebd2b4b6393c9213b2bdd5d8b73d9782f87204/extras/choices/RESULTS.md).
 
-These are related to policy distillation, learning without forgetting, interactive imitation and feedback-conditioned teaching. The project did not reproduce a language-model SDPO algorithm end to end. It transformed simulator outcomes into decisions with a known control objective. The proposed better-informed version of the same physical athlete remains distinct from external Spring supervision. See [research background](reading.md), [equations](reference.md) and [open directions](roadmap.md).
+These extensions connect policy distillation, continual learning, interactive imitation and feedback-conditioned teaching to concrete control problems. The rival learns from simulated alternatives and the runner learns from its own privileged policy. Neither implements a language-model SDPO training pipeline. See [research background](reading.md), [equations](reference.md) and [open directions](roadmap.md).
 
 [Next · Experimental questions](experiments.md)

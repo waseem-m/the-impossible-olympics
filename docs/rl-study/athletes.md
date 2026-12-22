@@ -6,10 +6,11 @@ Start with **who actually practised**. Two networks can be trained independently
 
 | Looking for | Go to |
 |---|---|
-| A named competitor, its precise parent, budget and result | [Exhibition roster and two inheritance trees](roster.md) |
+| A named competitor, its parent, budget and result | [Exhibition roster and inheritance trees](roster.md) |
 | A path like `physics8/branch/1920` or `finish/usual/128` | [All 342 specialist runs](ledger.md). Search for the first two fields, then choose the update. |
 | An original Academy student | [112 final scores by seed and strategy](curves.md#all-112-graduation-scores) and [training receipts](../../extras/academy/evidence/confirm-ledger.csv) |
-| A new student with seed 41xx | [Frozen interim register](interim.md), including identical names at two budgets |
+| A student with seed 41xx | [Full cohort and duration](curves.md#fresh-students) · [earlier snapshot](interim.md) |
+| A student adapting to unseen switches, or a control in the audit | [New lineages](roster.md#new-lineages) · [common examination](common.md) |
 | An extra experiment or a diagnostic policy | [Question index](index.md) and [source register](catalog.md) |
 
 ## Master register by training family
@@ -31,9 +32,11 @@ PPO is the default only where indicated. Budgets are simulator decisions per fit
 | Direct, Progressive, Academy, Mixed, Refreshers, No vertical, Running first | Walker 24 m | Seven PPO schedules × 3301–3316. Paired initialization. No specialist parent. | 12,582,912 | 0.46–6.51% final legal. Completed. |
 | Restart students | Walker 24 m or stand | Race restarts use unit 64. Stand restarts use graduates. Fresh controls reset everything. | 1,572,864 extra for race, 262,144 for stand | [Transfer tests](experiments.md). Diagnostic. |
 | Memory weight pilots | Walker Academy | 4001–4002, balance memory weights 0, 0.3, 3, 30 | Partial schedules | Chose 30 before new study. |
-| Plain, Coach, Recent, Review, Late | Walker Academy | New 4101–4116 paired PPO students, self-teacher only for Coach and Recent | 12,582,912 | Retention study ongoing. Direct and Progressive extension separate. |
-| Direct, Progressive, Plain, Extended, Coach, Extended-Coach | Walker long training | Four planned blocks, same initializations within block | 25,165,824 | [Two scored blocks](interim.md). Same 24 m exam. |
-| Spring Early / Late | Walker specialist | `cadence/long/1280` and `/1792` | 13,893,632 and 15,990,784 cumulative | 137 and 75 of 144 common standard races. |
+| Plain, Coach, Recent, Review, Late | Walker Academy | 4101–4116 paired students. Frozen or recent teachers only in the matching arms. | 12,582,912 | 80 graduates. Coach retained 384/384 stands. |
+| Direct and Progressive | Walker 24 m | 4101–4116, same initializations as the five curricula | 12,582,912 | 32 graduates. Separate paired comparison against Coach. |
+| Direct, Progressive, Plain, Extended, Coach, Extended-Coach | Walker long training | 4101–4104, from initialization on a retimed schedule | 25,165,824 | All 24 scored. [Long careers](curves.md#twice-the-budget). |
+| Actor restarts | Walker 24 m | Each short arm at unit 64 plus Fresh, with new critic and optimizer | 1,572,864 extra | 128 diagnostic fits. |
+| Spring matched, Early, Late | Walker specialist | `cadence/long/960`, `/1280`, `/1792` | 12,582,912 · 13,893,632 · 15,990,784 | 11, 137, 75 of 144 historical starts. New panels are separate. |
 | Spring pupils | Walker 24 m | Academy 3305–3316, corresponding Direct or fresh. External imitation. | Prior 0 or 12,582,912 + 262,144 and teacher | 427, 429, 453 of 576 respectively on ordinary student queries. |
 | Conditional students | Assisted Walker | Own recovery outputs added to externally taught racer | Assisted parent plus supervised fit | 424/576 races retained while standing returned. |
 | Historical students | Walker 24 m | Successful snippets or queries from own earlier policies | Archived practice plus fits | Four-career screen weak. |
@@ -43,6 +46,12 @@ PPO is the default only where indicated. Budgets are simulator decisions per fit
 | Feedback, extra PPO, direct, Notebook | Timing attack | Descend from those 12 PPO fits. Different use of outcome tables. | Parent plus [additional costs](results.md#timing-and-defence) | Improvement conditional on deterministic deployment. |
 | New-only, memory strengths, mixed | Two-opponent rival | Learn Switch after Relay, varying old targets | Cache plus fits | Retention and acquisition in one policy. |
 | Response selector | Warning defence | Learn when to notify Relay. Eight fits share data. | Six alternatives per practice case | 39.41 m, no reliable gain over fixed delay. |
+| Dark, Informed, Announced | Flat Switch | Same 19,857,408-decision teacher with sensors removed, current only, or warnings | No extra training | Three views of one policy. |
+| Physics PPO, Coach, Copy, Label | Blind Medley | 9511–9512 paired, one Switch parent | 65,536 or 131,072 additional | Two schedules with the same seed numbers. Both pilot gates closed. |
+| Specialist continuation controls | Late Spring | Cautious, parameter tether, critic restored, historical restart. Eight practices each. | 32,768 additional | Trained. Final controls outside this cutoff. |
+| Fixed-career replications | Walker specialist | Six fresh roots 6201–6206, same six-stage strategy | 15,990,784 per original career | None met the earlier competence screen. |
+| Recovery replications | Specialist and selected Coach histories | Own teacher. Four matched practice seeds per arm per history, four arms. | 32,768 additional | 96 specialist and 64 Academy-family fits. Exam pending at cutoff. |
+| Observation pilot | Walker 24 m | 5201–5202, Direct or sequential with neutral or active sensor extension | 1,048,576 | Eight fits. No legal finish. |
 
 ## Which student is “Academy”?
 
@@ -71,6 +80,10 @@ flowchart TD
  S --> E["Direct and Progressive extension"]
  O["Original Academy graduate"] --> Q["Assisted graduate"]
  F["Spring Early"] -. expert labels .-> Q
+ S --> X["Fresh long careers · first four initializations"]
+ X --> Y["More race time or stretched preparation"]
+ S --> Z["Unit 64 motor means only"]
+ Z --> K["Restart with new critic and optimizer"]
  Q --> H["Conditional recovery head"]
  U["Earlier recovery self"] -. own labels .-> H
 ```

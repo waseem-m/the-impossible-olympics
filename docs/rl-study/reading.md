@@ -4,6 +4,14 @@
 
 The project’s existing literature inventory. Inclusion indicates background reading, not implementation. Source year follows the inventory, including preprints. See [the evidence review](https://github.com/waseem-m/the-impossible-olympics/blob/e457c87c577d5c03bb50250a811eb1dededa167c/extras/teacher/LITERATURE.md) for how the investigators used them.
 
+## How the new experiments use these ideas
+
+* [PPO](https://arxiv.org/abs/1707.06347) supplies the common policy-gradient baseline. Observations, actions, rewards, value estimation, Gaussian exploration and partial observability connect to the course. The [project source boundary](../../METHODOLOGY.md) includes both Haifa semesters and ACML. Research extensions below are attributed separately. Simulation, graphics and storage are engineering choices.
+* [Rapid Motor Adaptation](https://arxiv.org/abs/2107.04034) motivates looking back at the runner's movements. Our [Blind Medley](experiments.md#the-blind-medley) combines four hypotheses from a single frozen controller. Its student is trained on actions from an informed version of itself using [policy distillation](https://arxiv.org/abs/1511.06295). Queries at visited states connect to [interactive imitation](https://proceedings.mlr.press/v15/ross11a.html). We have no growing aggregation buffer in this experiment.
+* The [PPD](https://spigler.net/giacomo/files/spigler_tmlr25.pdf) arm uses a particular ratio-weighted penalty in PPO. Its nearest alternatives here are a fixed forward KL and copying alone. [Methods](methods.md) explains their different gradients. The [audit](common.md) measures performance under this implementation, without asserting a general ranking of the source papers.
+
+## Literature inventory
+
 | First author | Year | Source | Work |
 |---|---|---|---|
 | John Schulman | 2017 | arXiv | [Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347) |

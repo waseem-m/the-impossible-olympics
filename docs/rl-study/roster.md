@@ -79,7 +79,8 @@ flowchart TD
  T --> R["reserve/again/384"]
  R --> Q["stride/rapid/512"]
  Q --> H["horizon/fast/128"]
- H --> E["Spring Early · cadence/long/1280"]
+ H --> M["Spring matched · cadence/long/960"]
+ M --> E["Spring Early · cadence/long/1280"]
  H --> H2["horizon/fast/256"]
  H2 --> L["Leap · allowance/room0/1280"]
  E --> D["Spring Late · cadence/long/1792"]
@@ -90,3 +91,22 @@ flowchart TD
 ```
 
 Spring and Leap share early training. Neither starts at Stride. The ordinary running specialists have a different ancestry through Walker and physics2/balance/1920. The Academy starts independently. The arrow to the expert students transfers actions only.
+
+## New lineages
+
+All ages charge inherited decisions. The six historical Spring stages end on the inherited path at updates 2,048, 1,024, 384, 512, 128 and 1,792. Their cumulative decision counts are 4,194,304 → 6,291,456 → 7,077,888 → 8,126,464 → 8,650,752 → 15,990,784. [Checkpoint hashes](https://github.com/waseem-m/the-impossible-olympics/blob/9108db59085b5407d877f5e2c3de13b19bac43ea/extras/standard/evidence/records/ancestry.csv) include the parent used by each stage. The budget-matched actor came from an exact reconstruction of the last stage. Each independent career 6201–6206 used its own initialization and inherited only from **its own** earlier stages.
+
+```mermaid
+flowchart LR
+ S["Switch · balance/steady/896"] --> D["Dark · zero law readings"]
+ S --> P["Informed · current readings"]
+ S --> A["Announced · current and warning"]
+ S --> B["Frozen motor responses to four possible laws"]
+ B --> C["PPO / Coach / Copy / Label"]
+ P -. commands during practice .-> C
+ C --> V["No gauge · one mandatory last policy per fit"]
+```
+
+Switch inherits Walker, then physics2/balance/1920 → physics4/moon/768 → physics5/mix/896 → physics6/steady/768 → physics7/all/1024 → physics8/branch/1920 → balance/steady/896. Starting with Walker's 3,080,192 decisions, the seven later updates cost 2,048 decisions per round. The resulting parent cost 19,857,408. Each pilot starts from this same parent. The two final ages including that cost are 19,922,944 and 19,988,480. Only Coach and Copy receive the motor prediction as a target. [Practice and deployment](https://github.com/waseem-m/the-impossible-olympics/blob/a108fe4ae27ebea5d4d42d7ccc7f1f69d414ce1b/extras/surprise/PLAN.md).
+
+The 342 fits in the [specialist dictionary](ledger.md) are a fixed historical inventory. The [new register](athletes.md) and [benchmark](common.md) keep independent histories, practice seeds, controller variants and examination roles distinct.

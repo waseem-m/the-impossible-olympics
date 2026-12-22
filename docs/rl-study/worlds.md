@@ -18,6 +18,9 @@ flowchart TD
  G --> I["Replay earlier predictions"]
  H --> J["Can a rival learn from unchosen outcomes?"]
  I --> J
+ B --> K["Remove the live physics gauge"]
+ I --> K
+ K --> L["Can a runner read the change from its own motion?"]
 ```
 
 This is a map of the questions. Some studies ran concurrently. The early work established locomotion, controlled changes in physics and comparisons of learning algorithms. The specialist period added new bodies, tasks and measurement problems. The Academy replaced selected demonstrations with matched training schedules. The subsequent work separates acquisition, retention, recovery and improvement. The rival changes the role of the learner from motor control to timing.
@@ -35,6 +38,7 @@ A **body** determines joints and dynamics. A **sport** determines the scoring pr
 | Walker2d, Academy | 64 numbers describing body, clock, command, offset and local obstacles. Six commands at 125 Hz. No future pushes, global course map or examiner label. | Version 2 lesson rewards below. | Station, track or obstacle exam. Any fall ends the attempt. Scoring uses recorded motion independent of shaped return. |
 | Timing rival | Observes a one-hot time, torso height, tilt, forward and vertical speed, angular velocity and two foot-load flags. Two choices, wait or announce. | Zero until termination, then negative runner distance divided by 20. | One warning. Lower runner distance wins. The rival neither controls the joints nor chooses fault strength. |
 | Warning response | Separate selector on available runner state at the warning. Six choices of delay, including immediate and complete withholding during the warning. | Learn a choice from simulated consequences to maximize distance. | Same physical disturbance. Only the time the frozen runner receives the warning changes. |
+| Switch after losing the gauge | Body motion and time, plus 16 transitions with the runner's requested actions. No actual or future law. Six commands every 8 ms. | Native locomotion reward and, in the teacher arms, a separate target for the motor policy. | 20 s or fall. Report endurance and displacement separately. Include Earth, single disturbances and an unannounced medley. |
 
 ### What the specialist variants add
 
