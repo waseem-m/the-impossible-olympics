@@ -1,0 +1,249 @@
+{
+  "code": {
+    "second.py": "918edce0794606afd81fa41b99084131b8b491b66ce1ce695e423d57745f1a6a",
+    "SECOND.md": "4fbbb264657bb670613c0412e2de0ed77bd9c3141451d093ab585191a210750d",
+    "core.py": "0444ada234a907f241fcf8db0296e3284c2d4d630545002896e82b6e1de39c79",
+    "access.py": "bb2b771e6e530d481fd031a09ee0b78b9712f2cb9dd22232ed736f654c83160c",
+    "refine.py": "3f7ced9509cadede1d83bed35c4174a978fc0491cd84b90a99158dd8ad805400",
+    "recheck.py": "35ed5442a534bf5571a664067a1226473dea970c8037a71e0ea8b4eb6e8fb301",
+    "outcomes.py": "0f6a97ff7fd8613d265a3bcde0bcfcf9d818bfccee3a017fda08e12febda90b0",
+    "receipt.json": "400d4e3b63cc7eddf08d420a4ecb6635963d90abf4c057f000696ff33368ca10",
+    "selection.json": "fc754c075219507015701cc176670d704ab06af91abe1696f63586f5922bc702"
+  },
+  "seeds": [
+    7101,
+    7102,
+    7103,
+    7104
+  ],
+  "entries": [
+    [
+      "reached",
+      "new",
+      7101
+    ],
+    [
+      "reached",
+      "new",
+      7102
+    ],
+    [
+      "reached",
+      "new",
+      7103
+    ],
+    [
+      "reached",
+      "new",
+      7104
+    ],
+    [
+      "reached",
+      "memory03",
+      7101
+    ],
+    [
+      "reached",
+      "memory03",
+      7102
+    ],
+    [
+      "reached",
+      "memory03",
+      7103
+    ],
+    [
+      "reached",
+      "memory03",
+      7104
+    ],
+    [
+      "reached",
+      "memory3",
+      7101
+    ],
+    [
+      "reached",
+      "memory3",
+      7102
+    ],
+    [
+      "reached",
+      "memory3",
+      7103
+    ],
+    [
+      "reached",
+      "memory3",
+      7104
+    ],
+    [
+      "reached",
+      "memory30",
+      7101
+    ],
+    [
+      "reached",
+      "memory30",
+      7102
+    ],
+    [
+      "reached",
+      "memory30",
+      7103
+    ],
+    [
+      "reached",
+      "memory30",
+      7104
+    ],
+    [
+      "reached",
+      "mixed",
+      7101
+    ],
+    [
+      "reached",
+      "mixed",
+      7102
+    ],
+    [
+      "reached",
+      "mixed",
+      7103
+    ],
+    [
+      "reached",
+      "mixed",
+      7104
+    ],
+    [
+      "exact",
+      "new",
+      7101
+    ],
+    [
+      "exact",
+      "new",
+      7102
+    ],
+    [
+      "exact",
+      "new",
+      7103
+    ],
+    [
+      "exact",
+      "new",
+      7104
+    ],
+    [
+      "exact",
+      "memory03",
+      7101
+    ],
+    [
+      "exact",
+      "memory03",
+      7102
+    ],
+    [
+      "exact",
+      "memory03",
+      7103
+    ],
+    [
+      "exact",
+      "memory03",
+      7104
+    ],
+    [
+      "exact",
+      "memory3",
+      7101
+    ],
+    [
+      "exact",
+      "memory3",
+      7102
+    ],
+    [
+      "exact",
+      "memory3",
+      7103
+    ],
+    [
+      "exact",
+      "memory3",
+      7104
+    ],
+    [
+      "exact",
+      "memory30",
+      7101
+    ],
+    [
+      "exact",
+      "memory30",
+      7102
+    ],
+    [
+      "exact",
+      "memory30",
+      7103
+    ],
+    [
+      "exact",
+      "memory30",
+      7104
+    ],
+    [
+      "exact",
+      "mixed",
+      7101
+    ],
+    [
+      "exact",
+      "mixed",
+      7102
+    ],
+    [
+      "exact",
+      "mixed",
+      7103
+    ],
+    [
+      "exact",
+      "mixed",
+      7104
+    ]
+  ],
+  "marks": [
+    0,
+    16,
+    64,
+    128,
+    256
+  ],
+  "quick": false,
+  "engine": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "steps": 256,
+  "optimizer_seconds": 17.170311928002775,
+  "seconds": 20.422870220998448,
+  "cpu": 7.597980562,
+  "inputs_each": 983040,
+  "cells_per_table": 4032,
+  "extra_labels": {
+    "new": 0,
+    "memory03": 0,
+    "memory3": 0,
+    "memory30": 0,
+    "mixed": 4032
+  },
+  "files": {
+    "actors.npz": "514bd9e6ce610c79210c66401e813110ba7ff0f90ff254ad1f3456a3ef1bbf9e",
+    "screen.csv": "a31374413a3f574ceeef1173df7f744605f2eef717ae465c4ae595368eeebe69",
+    "learning.csv": "96ed1ed657c26bb08817458aed7d3fd413ded149ae764ee946b60d2945ea120c",
+    "decision.csv": "60e3d082ea2f15bee6536f01729e263ff3011a924a668f4c18cc3a102ab35460"
+  }
+}
