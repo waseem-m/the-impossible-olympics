@@ -1,0 +1,88 @@
+{
+  "plain": {
+    "marks": {
+      "0": "b28669a8ab7bd1af6f489d461e98e12d6363e843bb3c59c69c47c70cd3605dbb",
+      "6": "d169803508c251e4c81377e32e9934ebea3b45101576898b57cbef0b4b8371a8",
+      "9": "9a95c4a58a2250ce345f8a882b4e94c8a1d583cb80141446579673c418dcbf56",
+      "12": "e3bdc87c052363a899bb58548c4bbc8390ca5ecadf2339aedbd034a875871edf",
+      "24": "9cd06b2d402bb7f4ca87910d97d792c6bb88b8130b0b991d305a6f6ec2ed8be6",
+      "25": "855789e73f93c57ab8f379a48ed657299a868a0774c7cea158c1ad2639a2f5b5"
+    },
+    "steps": 819200,
+    "optimizer": 22400,
+    "counts": {
+      "stand": 393216,
+      "recover": 425984,
+      "up": 0,
+      "run": 0,
+      "stride": 0,
+      "low": 0,
+      "medium": 0,
+      "race": 0
+    },
+    "cpu": 420.244
+  },
+  "extended": {
+    "marks": {
+      "0": "b28669a8ab7bd1af6f489d461e98e12d6363e843bb3c59c69c47c70cd3605dbb",
+      "9": "9a95c4a58a2250ce345f8a882b4e94c8a1d583cb80141446579673c418dcbf56",
+      "12": "e3bdc87c052363a899bb58548c4bbc8390ca5ecadf2339aedbd034a875871edf",
+      "24": "cd33b892dd0b47ff431c2d4b453d247aa851d79034f53259be3467f27f9bebef",
+      "25": "1fa8af0f8a6af2ece2b5acc457382680e911d77c71a863d1c05d898da3e30161"
+    },
+    "steps": 819200,
+    "optimizer": 22400,
+    "counts": {
+      "stand": 786432,
+      "recover": 32768,
+      "up": 0,
+      "run": 0,
+      "stride": 0,
+      "low": 0,
+      "medium": 0,
+      "race": 0
+    },
+    "cpu": 436.243
+  },
+  "extended-coach": {
+    "marks": {
+      "0": "b28669a8ab7bd1af6f489d461e98e12d6363e843bb3c59c69c47c70cd3605dbb",
+      "9": "9a95c4a58a2250ce345f8a882b4e94c8a1d583cb80141446579673c418dcbf56",
+      "12": "e3bdc87c052363a899bb58548c4bbc8390ca5ecadf2339aedbd034a875871edf",
+      "24": "cd33b892dd0b47ff431c2d4b453d247aa851d79034f53259be3467f27f9bebef",
+      "25": "eba256e631ea74c502caa5c06c8e0724d4b0de3eedb9b289e56e5cfba66d08ae"
+    },
+    "steps": 819200,
+    "optimizer": 22400,
+    "counts": {
+      "stand": 786432,
+      "recover": 32768,
+      "up": 0,
+      "run": 0,
+      "stride": 0,
+      "low": 0,
+      "medium": 0,
+      "race": 0
+    },
+    "cpu": 428.421
+  },
+  "stock": {
+    "marks": {
+      "0": "b28669a8ab7bd1af6f489d461e98e12d6363e843bb3c59c69c47c70cd3605dbb",
+      "25": "1fa8af0f8a6af2ece2b5acc457382680e911d77c71a863d1c05d898da3e30161"
+    },
+    "steps": 819200,
+    "optimizer": 22400,
+    "counts": {
+      "stand": 786432,
+      "recover": 32768,
+      "up": 0,
+      "run": 0,
+      "stride": 0,
+      "low": 0,
+      "medium": 0,
+      "race": 0
+    },
+    "cpu": 413.227
+  }
+}
