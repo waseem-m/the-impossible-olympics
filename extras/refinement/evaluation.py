@@ -38,11 +38,11 @@ def records(names):
 
 def earth_trial(act, record, key, event="earth"):
     e=Lane("biped")
-    sensor, _=reader(record,e,20,running=True)
-    physics=None
+    sensor=physics=None
     def command(_):
-        nonlocal physics
-        if physics is None:
+        nonlocal physics,sensor
+        if sensor is None:
+            sensor,_=reader(record,e,20,running=True)
             physics=geometry_hash(e)
         return act(sensor())
     try:
