@@ -4,6 +4,10 @@ This audit asks which existing athletes run and hurdle well when they share the 
 
 [Protocol and reproduction](PROTOCOL.md) · [Checkpoint inventory](evidence/entrants.csv) · [Screening results](evidence/screen-leaderboard.csv) · [Leaderboards](LEADERBOARDS.md) · [Confirmed training recipes](evidence/confirmed-recipes.csv)
 
+## Cat scoring follow-up
+
+The main running leaderboard uses raw displacement. Under the original Cat rule the clock continues through tumbles and inverted movement. For a deployment decision where falling matters, consult the [contact-based fall-aware pilot](CAT-FALLS.md) alongside the raw leaderboard. It found 69 support-defined falls in 576 selected running trials, all on Moon or Moon-to-ice. The six-event ordering stayed the same in this sample. The [reproducibility manifest](PROVENANCE.md) links the checkpoint files, configurations, code revisions and original receipts.
+
 ## Benchmark scope
 
 The common screen covered **1,364 eligible checkpoint and deployment combinations** across 65,472 scheduled races. All scored after adapter validation. Screen each actor on the same 12 starts in two running and two hurdle tests. The 56-checkpoint confirmation includes top screen candidates, named specialists, and all matched Tier 1 core running seeds. It uses a separate set of 96 starts in nine running and four hurdle tests. It tests both bodies separately and keeps failures in the denominators.

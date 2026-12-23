@@ -16,12 +16,12 @@ ENTRIES = (2, 13, 17, 49, 50, 51, 52, 329)
 EVENTS = ("earth", "moon", "ice", "leg", "to_ice", "moon_ice")
 HURDLERS = (2, 329)
 PANELS = ("ordinary", "both")
-PRIMARY_IMPULSE_FRACTION = .10
+PRIMARY_LOAD_FRACTION = .10
 MIN_JUMP_S = .08
 DURATIONS = (.05, .10, .20)
 FORCES = (.05, .10, .20)
-STATES = ("foot_supported", "other_limb_support", "flight", "trunk_support", "inverted_support")
-FOOT, LIMB, FLY, TRUNK, INVERTED = range(len(STATES))
+STATES = ("foot_supported", "other_limb_support", "flight", "trunk_support", "inverted_support", "light_trunk_contact")
+FOOT, LIMB, FLY, TRUNK, INVERTED, LIGHT_CONTACT = range(len(STATES))
 EPS = 1e-6
 
 
@@ -57,6 +57,7 @@ def states(samples, fraction):
     _, _, pitch, foot, limb, trunk = np.asarray(samples).T
     inverted = np.cos(pitch) < 0
     labels = np.full(len(pitch), FLY)
+    labels[trunk > EPS] = LIGHT_CONTACT
     labels[foot+limb > EPS] = LIMB
     labels[foot > EPS] = FOOT
     labels[trunk >= fraction] = TRUNK
@@ -76,11 +77,11 @@ def fall(labels, ticks):
 def summarize(samples, dt, origin):
     q = np.asarray(samples)
     assert len(q) and np.isfinite(q).all()
-    labels = states(q, PRIMARY_IMPULSE_FRACTION)
+    labels = states(q, PRIMARY_LOAD_FRACTION)
     sensitivity = {}
     for force in FORCES:
         for dwell in DURATIONS:
-            if force != PRIMARY_IMPULSE_FRACTION and dwell != .10:
+            if force != PRIMARY_LOAD_FRACTION and dwell != .10:
                 continue
             start, confirmed = fall(states(q, force), round(dwell/dt))
             sensitivity[f"{force:.2f}/{dwell:.2f}"] = dict(
@@ -195,7 +196,7 @@ def run(audit, output, workers):
     output.mkdir(exist_ok=False)
     code=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
     put(output/"design.json",dict(revision=code,keys=keys,entrants=ENTRIES,events=EVENTS,panels=PANELS,
-                                 hurdles=HURDLERS,gravity_normal_load_fraction=PRIMARY_IMPULSE_FRACTION,
+                                 hurdles=HURDLERS,gravity_normal_load_fraction=PRIMARY_LOAD_FRACTION,
                                  dwell_s=.10,existing_receipts=inputs,
                                  signal_columns=["x_before","x_after","pitch_before","foot","limb","trunk"]))
     with ProcessPoolExecutor(workers) as pool:

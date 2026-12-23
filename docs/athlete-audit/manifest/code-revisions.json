@@ -1,0 +1,29 @@
+{
+  "cat_pilot_execution": "0f0fa5dd6e470516d283b76ad4856975b7ef65d0",
+  "core_base": "c812f175a3d34113a4bb166fe411909ce070935c",
+  "engine": {
+    "030306c632398c01f5565952ecf6a97fc1289797": {
+      "extras/athlete_audit/benchmark.py": "0dee69f37eeb7af807860feba005aca6cd5eed6af377880c14ebef2468d991aa",
+      "extras/athlete_audit/recipes.py": "7269f49796f30be2409da3ccac24d3ed6ffd6b6b05767a7f4c8e13677f2c9f10",
+      "extras/athlete_audit/report.py": "291a1b66b4cb883dd0ed2593ed1376ca1fb52625e55ca8630d9cff752d043e44"
+    },
+    "0f0fa5dd6e470516d283b76ad4856975b7ef65d0": {
+      "extras/athlete_audit/cat_falls.py": "0fdb0142d263436f57d90da2e0bfa0f31488c8f2bbb205850a5d4595706cef00"
+    },
+    "c812f175a3d34113a4bb166fe411909ce070935c": {
+      "extras/live/actors.py": "bfe0a4c481e33df4262b3ec628fc602d8c1a9558ef486448c39a948b8523da44",
+      "extras/running.py": "41c88169ec2e36cd8da4fc86e8ca58ef6f33e12c4a80c3d40e0b715f078ed17e",
+      "extras/sprint80/race.py": "2417a6251cb768940195b2b409b43c9c6ca7a44e9b1ac45dae30152beb0e6328",
+      "extras/tier1/lane.py": "5f5149257ee86fdb590a7ece1838bfdb718d7397ee0f4e06c77b50072d030e47",
+      "extras/tier1/obstacles.py": "92c6e1d12bfeac06335243d5e7277b553be3e5d5bd9d787c027202faabcb3f67",
+      "extras/tier1/sprint.py": "b76135e7aaa81cd3e323c68e9cc0bd848d5450887919fe1119078c71bf6ef737",
+      "extras/vendor/gymnasium/envs/mujoco/assets/half_cheetah.xml": "11797a5d69e8ac955e89ca6fdd3a0087f1c990094fda401ac51420de1b6c5494"
+    },
+    "d88c18324900411b2103e0b5f9a76d2f3e8eb507": {
+      "extras/athlete_audit/benchmark.py": "a838cba6dc3e4d4611893a392bfcb3aeac86887782600ec38fde8f2735f682ad",
+      "extras/athlete_audit/history.py": "0086eca53120fd94e47cf2cf68f5c27bceaef0f2e7bf4f83f63648c2e9bc9ec0"
+    }
+  },
+  "first_published_audit": "d88c18324900411b2103e0b5f9a76d2f3e8eb507",
+  "verified_audit_release": "030306c632398c01f5565952ecf6a97fc1289797"
+}
