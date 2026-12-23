@@ -1,0 +1,238 @@
+"""Build compact overnight evidence from immutable training and evaluation receipts."""
+import argparse
+import csv
+from itertools import chain
+from pathlib import Path
+import shutil
+from statistics import fmean
+
+from archive_store import artifacts
+from tier1.common import read, save, sha, write_csv
+
+FIT_NAMES=("a","gae","leap","rate","reuse","clip","anchor","switch","joint-target",
+           "hurdle-access-v4","cat-v3","position","cat","cat-v2","hurdle-access",
+           "hurdle-access-v2","hurdle-access-v3")
+POOL_NAMES=("a","gae","leap","rate","reuse","clip","anchor")
+
+
+def csvs(path):
+    with path.open(newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def get_age(dir, p):
+    return int(dir.name.removeprefix("age-")) if dir.name.startswith("age-") else int(p.stem)
+
+
+def fit_checkpoints(path):
+    for checkpoint in sorted(path.iterdir()):
+        if checkpoint.name.startswith("age-") and (checkpoint/"complete.json").is_file():
+            meta=read(checkpoint/"complete.json")
+            desired=meta.get("policy",meta.get("checkpoint",meta.get("sha256")))
+            p=checkpoint/"policy.pt"
+            r=checkpoint/("resume.pt" if (checkpoint/"resume.pt").is_file() else "recovery.pt")
+            assert p.is_file() and desired==sha(p),str(p)
+            yield get_age(checkpoint,p),p,desired,(meta.get("resume") or meta.get("state_sha256")),r
+        elif checkpoint.suffix==".pt" and checkpoint.stem.isdigit():
+            r=checkpoint.with_name(checkpoint.stem+"-recovery.pt")
+            receipt=r.with_suffix(".json")
+            data=read(receipt) if receipt.is_file() else {}
+            digest=sha(checkpoint)
+            assert not data or data["weights"]==digest
+            yield get_age(path,checkpoint),checkpoint,digest,data.get("sha256"),r
+
+
+def worker_rows(name,root):
+    for path in sorted(root.iterdir()):
+        if not path.is_dir():
+            continue
+        complete,d=path/"done.json",{}
+        if complete.is_file():
+            d=read(complete)
+        check=list(fit_checkpoints(path))
+        if not check and not (path/"origin.json").is_file():
+            continue
+        registration=next((p for p in (path/"origin.json",path/"config.json") if p.is_file()),None)
+        res=path/"resume-validation.json"
+        r=read(res) if res.is_file() else {}
+        yield dict(study=name,job=path.name,done=complete.is_file(),registered=d.get("complete",None),
+                   age=d.get("age",max((x[0] for x in check),default=None)),
+                   train_commands=d.get("new_commands",d.get("commands",
+                                   3000*d["age"] if name in ("switch","joint-target") and d else None)),
+                   verification_commands=d.get("verification_commands",0),
+                   prefix_replay_commands=d.get("replay_cost",0),teacher_rows=d.get("teacher_rows",0),
+                   worker_seconds=d.get("seconds"),optimizer_seconds=d.get("optimizer_seconds",d.get("optimizer_s")),
+                   verification_seconds=d.get("verification_seconds",r.get("seconds")),
+                   registration_sha256=sha(registration) if registration else None,
+                   receipt_sha256=sha(complete) if complete.is_file() else None,
+                   verification_sha256=sha(res) if res.is_file() else None,
+                   train_path=str(path),exposure=d.get("exposure",d.get("targets")))
+
+
+def csv_manifest(name,path,dev,out):
+    src=read(path/"registration.json") if (path/"registration.json").is_file() else {}
+    artifacts=[]
+    for filename in ("summary.csv","panels.csv","development.csv","independent.csv","dev.csv","test.csv"):
+        p=path/filename
+        if p.is_file():
+            target=f"{name}-{filename}"
+            shutil.copyfile(p,out/target)
+            artifacts.append(dict(export=target,sha256=sha(p)))
+    if (path/"selection.json").is_file():
+        p=path/"selection.json"
+        selected=[dict(name=r["name"],age=r["age"],sha256=r["sha256"]) for r in read(p)]
+        save(out/f"{name}-selected.json",selected)
+    if dev:
+        raw=[p for p in sorted(path.glob("*.json")) if p.name in
+             {"dev.json","test.json","development.json","independent.json"}]
+        receipts=[dict(path=str(p),sha256=sha(p)) for p in raw]
+    else:
+        receipts=[]
+    extra={}
+    for filename in ("preflight-registration.json","preflight.json","calibration.json","bank.json","sealed-tests.json","complete.json"):
+        p=path/filename
+        if p.is_file():
+            extra[filename]=sha(p)
+    keys={k:src[k] for k in ("kind","code","started","development","independent","age","ages","common")
+          if k in src}
+    return dict(path=str(path),descriptors=keys,receipt_files=extra,raw=receipts,exports=artifacts,
+                registration_sha256=sha(path/"registration.json") if (path/"registration.json").is_file() else None)
+
+
+def paired_tables(out):
+    results=[]
+    for kind in POOL_NAMES:
+        path=out/f"{kind}-summary.csv"
+        if not path.is_file():
+            continue
+        rows=csvs(path)
+        group={(r["name"],r["age"]):r for r in rows if r["split"]=="independent"}
+        reference=lambda x: None
+        if kind=="a":
+            reference=lambda x: x.replace("cell2","cell0").replace("cell3","cell1") if "cell2" in x or "cell3" in x else None
+        elif kind=="gae":
+            reference=lambda x: "fixed-"+x if not x.startswith("fixed-") else None
+        elif kind=="leap":
+            reference=lambda x: x.replace("low-","native-seed-") if x.startswith("low-") else None
+        elif kind=="anchor":
+            reference=lambda x: "mean-0.0-"+x.rsplit("-",1)[-1] if x.startswith(("mean-0.1","mean-0.3")) else None
+        elif kind=="rate":
+            reference=lambda x: "rate-0.0001-0-"+x.rsplit("-",1)[-1] if x.startswith("rate-") and not x.startswith("rate-0.0001-0") else None
+        elif kind=="reuse":
+            reference=lambda x: "batch-150-epochs-10-"+x.rsplit("-",1)[-1] if x.startswith("batch-") and not x.startswith("batch-150-epochs-10") else None
+        elif kind=="clip":
+            reference=lambda x: x.replace("ratio-0.15","ratio-0.2") if x.startswith("ratio-0.15") else None
+        for (_,age),row in group.items():
+            control=reference(row["name"])
+            if not control or "last" not in row["role"]:
+                continue
+            match=group.get((control,age))
+            if match is None or "last" not in match["role"]:
+                continue
+            assert row["n"]==match["n"]
+            results.append(dict(study=kind,arm=row["name"],control=control,age=age,n=row["n"],
+                  finishes=row["finishes"],control_finishes=match["finishes"],
+                  finish_delta=int(row["finishes"])-int(match["finishes"]),
+                  metres_delta=round(float(row["distance"])-float(match["distance"]),3),
+                  conditional_seconds_delta=(round(float(row["seconds"])-float(match["seconds"]),4)
+                                             if row["seconds"] and match["seconds"] else None),
+                  checkpoint=row["checkpoint"],control_checkpoint=match["checkpoint"]))
+    if results:
+        write_csv(out/"fixed-matched-pairs.csv",results)
+
+
+def curves(out):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    panels=[]
+    for kind in POOL_NAMES:
+        file=out/f"{kind}-summary.csv"
+        if not file.is_file():
+            continue
+        rows=csvs(file)
+        groups={}
+        for r in rows:
+            if r["split"]=="development" and r["age"]:
+                label,_,seed=r["name"].rpartition("-")
+                if kind=="gae":
+                    label, _, arm=r["name"].rpartition("-")
+                    label=("fixed" if label.startswith("fixed-") else "reheat")+"/"+arm
+                groups.setdefault(label,{}).setdefault(int(r["age"]),[]).append(
+                    100*int(r["finishes"])/int(r["n"]) if kind=="gae" else float(r["distance"]))
+        panels.append((kind,groups))
+    if not panels:
+        return
+    fig, grid=plt.subplots((len(panels)+1)//2,2,figsize=(11,3.3*((len(panels)+1)//2)),layout="constrained",squeeze=False)
+    for (name,curves),ax in zip(panels,grid.flat):
+        for label,curve in sorted(curves.items()):
+            ages=sorted(curve)
+            vals=[fmean(curve[a]) for a in ages]
+            ax.plot(ages,vals,marker=".",label=label.removeprefix("rate-").removeprefix("batch-"))
+        ax.set(title=dict(a="A · discount × trace",gae="B · hurdle rate schedule",leap="Leap · lower rate",
+                          rate="PPO · rate and normalization",reuse="PPO · batch and passes",
+                          clip="PPO · clipping",anchor="Leap · frozen mean anchor")[name],
+               xlabel="PPO update",ylabel="Legal finishes (%)" if name=="gae" else "Earth distance (m)")
+        ax.legend(fontsize=7,ncol=2)
+        ax.grid(True,alpha=.25)
+    for ax in list(grid.flat)[len(panels):]:
+        ax.set_axis_off()
+    fig.savefig(out/"development.png",dpi=150)
+    plt.close(fig)
+
+
+def total_commands(out,name):
+    p=out/f"{name}-summary.csv"
+    if p.is_file():
+        return sum(int(x["commands"]) for x in csvs(p))
+    # Other scorers put each event/panel on one row, with no repeated pooled view in a total.
+    return sum(int(x["commands"]) for f in ("development","independent","dev","test")
+               for p in [out/f"{name}-{f}.csv"] if p.is_file() for x in csvs(p) if x.get("panel")!="pooled")
+
+
+def run(out):
+    out.mkdir(parents=True,exist_ok=False)
+    base=artifacts()
+    roots={name:base/f"overnight-{name}" for name in FIT_NAMES if (base/f"overnight-{name}").is_dir()}
+    soups={name:base/f"overnight-eval-{name}" for name in POOL_NAMES if (base/f"overnight-eval-{name}").is_dir()}
+    # Evaluation and fit use distinct directories for archived PPO forks.
+    info={}
+    for n,p in roots.items():
+        info[n]=dict(fit=csv_manifest(n,p,n not in POOL_NAMES,out))
+        if n in soups:
+            info[n]["evaluation"]=csv_manifest(n,soups[n],True,out)
+    workers=list(chain.from_iterable(worker_rows(n,p) for n,p in roots.items()))
+    if workers:
+        write_csv(out/"workers.csv",workers)
+    checkpoint_index=[]
+    for row in workers:
+        for age,path,digest,recovery,rpath in fit_checkpoints(Path(row["train_path"])):
+            checkpoint_index.append(dict(study=row["study"],job=row["job"],age=age,path=str(path),sha256=digest,
+                                         recovery_sha256=recovery,recovery_path=str(rpath) if recovery else None))
+    if checkpoint_index:
+        write_csv(out/"checkpoints.csv",checkpoint_index)
+    costs=[]
+    for n,p in roots.items():
+        fs=read(p/"complete.json") if (p/"complete.json").is_file() else {}
+        es=read(soups[n]/"complete.json") if n in soups and (soups[n]/"complete.json").is_file() else {}
+        ws=[r for r in workers if r["study"]==n]
+        costs.append(dict(study=n,completed_workers=sum(r["done"] for r in ws),counted_workers=len(ws),
+                          new_commands=sum(r["train_commands"] or 0 for r in ws),
+                          verification_commands=sum(r["verification_commands"] for r in ws),
+                          scorer_commands=total_commands(out,n),prefix_replay_commands=sum(r["prefix_replay_commands"] for r in ws),
+                          teacher_rows=sum(r["teacher_rows"] for r in ws),
+                          worker_seconds=round(sum(r["worker_seconds"] or 0 for r in ws),2),
+                          workflow_wall_seconds=fs.get("seconds"),separate_scoring_wall_seconds=es.get("seconds")))
+    if costs:
+        write_csv(out/"costs.csv",costs)
+    paired_tables(out)
+    curves(out)
+    save(out/"provenance.json",info)
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser()
+    p.add_argument("out",type=Path)
+    a=p.parse_args()
+    run(a.out)
