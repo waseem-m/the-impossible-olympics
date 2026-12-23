@@ -64,8 +64,11 @@ def collect(key, rec, cfg):
                 choice = "landing"
             if choice is None:
                 continue
-            replay(clone,key,panel,commands)
+            clone.begin(key,ordinary("biped",key,panel))
             assert clone.initial==donor.initial and geometry_hash(clone.e)==physics
+            for u in commands:
+                clone.advance(u)
+            assert not clone.e.stop
             np.testing.assert_array_equal(state(clone.e),state(donor.e))
             orig = Track("biped",cfg)
             replay(orig,key,panel,commands)
@@ -260,7 +263,7 @@ def score(job):
 
 
 def run(workers,cutoff):
-    out=artifacts("overnight-hurdle-access-v3",expected=1<<30)
+    out=artifacts("overnight-hurdle-access-v4",expected=1<<30)
     out.mkdir()
     began=monotonic()
     registry=records(DONORS)
