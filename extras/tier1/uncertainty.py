@@ -1,11 +1,13 @@
 """Paired rankings with training histories and reset keys crossed, events nested."""
 import math
+from functools import lru_cache
 import numpy as np
 
 DRAWS = 12000
 SEED = 1234523
 
 
+@lru_cache(maxsize=6)
 def samples(nr, nk, draws=DRAWS):
     rng = np.random.default_rng(SEED)
     weights = []
@@ -15,6 +17,7 @@ def samples(nr, nk, draws=DRAWS):
         idx = rng.integers(size, size=(draws, size))
         table = np.zeros((draws, size), dtype=float)
         np.add.at(table, (np.arange(draws)[:, None], idx), 1./size)
+        table.setflags(write=False)
         weights.append(table)
     return weights
 

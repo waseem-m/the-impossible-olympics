@@ -1,0 +1,58 @@
+{
+  "0-early": [
+    "parents/sd1/0.pt",
+    "4a886b4bc35603551e7326cb5b6be3a890206b8d1999b3830b08f3b777148287"
+  ],
+  "0-late": [
+    "parents/sd1/1152.pt",
+    "284bea327c2b3bfd148192bb751c43f051e691d50bf54a70603ad3f31612b102"
+  ],
+  "75201-copy": [
+    "entrants/cat-sd1/75201-copy.pt",
+    "29d63225e4ff1c3f8032416407dadd4478c1e7e3fcdb97483e0ce99e84bed86f"
+  ],
+  "75201-kl": [
+    "entrants/cat-sd1/75201-kl.pt",
+    "b5869c490678e956890f3659225caa3193ef2c95a03b53c6058404061e8756c1"
+  ],
+  "75201-ppo": [
+    "entrants/cat-sd1/75201-ppo.pt",
+    "d091ed05cb1e55b0f96d76c6ec29ccf2a14afa66a0f6428041f238ae58d3e165"
+  ],
+  "75202-copy": [
+    "entrants/cat-sd1/75202-copy.pt",
+    "c1640744f74146802b9496b13f548902d77ff1010d0e717b51d0d1b436a759a5"
+  ],
+  "75202-kl": [
+    "entrants/cat-sd1/75202-kl.pt",
+    "3616a880d980f8d9be13421888eb7a42c8cba84b76de6332ea44b0bb928c73c7"
+  ],
+  "75202-ppo": [
+    "entrants/cat-sd1/75202-ppo.pt",
+    "2a5ff70b59095fb99074a6cc7d668f533f615646bd5d8c8c42ec9b205c87cf02"
+  ],
+  "75203-copy": [
+    "entrants/cat-sd1/75203-copy.pt",
+    "e2ca5a3d3bab398b35e17b8c5f048a475df48a48ed242557b6b7440eea96adef"
+  ],
+  "75203-kl": [
+    "entrants/cat-sd1/75203-kl.pt",
+    "ceb58ade99a01a6cc97335a8326f6524131025be706a1f60648d3e09bed76419"
+  ],
+  "75203-ppo": [
+    "entrants/cat-sd1/75203-ppo.pt",
+    "ce211400ceb9b97f44c075c841ff56611729941b03e15b0bf2152114de322e7c"
+  ],
+  "75204-copy": [
+    "entrants/cat-sd1/75204-copy.pt",
+    "a84455297be0293b81afabf734158cb71db95f8db1e2c572a83effa07e9aaee5"
+  ],
+  "75204-kl": [
+    "entrants/cat-sd1/75204-kl.pt",
+    "384ff8c2488027c78a757581a9b635aff074e60a7f3cfb897721f4d01ee1067b"
+  ],
+  "75204-ppo": [
+    "entrants/cat-sd1/75204-ppo.pt",
+    "9a08c4b9da9c2bc07c4444f1fc6c5f00ab599825a86733de02509a0498a1e97c"
+  ]
+}
