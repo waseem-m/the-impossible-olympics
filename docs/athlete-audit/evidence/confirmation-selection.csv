@@ -1,0 +1,57 @@
+id,body,name,selected_by
+0,cat,Blitz,fixed comparison
+1,cat,Gauge,cat familiar; fixed comparison
+2,cat,Vault,fixed comparison
+3,biped,Stride,fixed comparison
+4,biped,Leap,fixed comparison
+5,biped,Spring,fixed comparison
+6,biped,Stride,fixed comparison
+7,biped,Tempo,fixed comparison
+8,biped,Switch,biped Medley; fixed comparison
+9,biped,Orbit,fixed comparison
+10,biped,Glide,fixed comparison
+11,biped,Relay,fixed comparison
+12,biped,Flux,biped Medley; fixed comparison
+13,cat,Historical Atlas,fixed comparison
+14,cat,Historical Jolt,fixed comparison
+15,cat,Cat earth-101 T1,fixed comparison
+16,cat,Cat earth-67112 T1,cat Earth; fixed comparison
+17,cat,Cat earth-67129 T1,cat Earth; fixed comparison
+19,biped,biped-living 74111-ordinary,biped familiar
+27,biped,biped-running 86201-T1,fixed comparison
+28,biped,biped-running 86201-T5,fixed comparison
+29,biped,biped-running 86201-T6,fixed comparison
+30,biped,biped-running 86202-T1,fixed comparison
+31,biped,biped-running 86202-T5,fixed comparison
+32,biped,biped-running 86202-T6,fixed comparison
+33,biped,biped-running 86203-T1,fixed comparison
+34,biped,biped-running 86203-T5,fixed comparison
+35,biped,biped-running 86203-T6,fixed comparison
+45,cat,cat-running 101-T5,fixed comparison
+46,cat,cat-running 101-T6,fixed comparison
+49,cat,cat-running 67112-T5,fixed comparison
+50,cat,cat-running 67112-T6,fixed comparison
+51,cat,cat-running 67112-T8,cat Medley
+52,cat,cat-running 67112-random,cat Medley
+53,cat,cat-running 67129-T5,fixed comparison
+54,cat,cat-running 67129-T6,fixed comparison
+66,cat,cat-sd1 75204-copy,cat combined shift
+69,cat,Cat SD1 early,fixed comparison
+70,cat,Cat SD1 late,fixed comparison
+86,biped,allowance/room0/1664,fixed comparison
+103,biped,balance/steady/1920,biped Medley
+158,cat,finish/seven/1024,cat familiar
+159,cat,finish/usual/1024,cat familiar
+171,cat,flying/free/1152,cat combined shift
+179,biped,horizon/wide/1536,biped combined shift
+181,biped,horizon/wideShort/1536,biped combined shift
+186,biped,length/usual0/4096,biped Earth
+193,cat,matchedcat/flat0/1280,cat Earth
+329,cat,sprint/pace/896,cat combined shift
+372,biped,horizon/fast/256,fixed comparison
+830,biped,controls.historical.86428@1,biped combined shift
+1053,biped,memory.progressive.4114@384,biped Earth
+1091,biped,rematch.late-anchor.86426@1,biped familiar
+1119,biped,rematch.late-anchor.86430@1,biped familiar
+1262,biped,archive.ppo.41023@1,biped Earth
+1319,cat,12.8s earth101,cat Medley

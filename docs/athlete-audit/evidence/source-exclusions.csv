@@ -1,0 +1,82 @@
+entrant,reason,source
+Point,swimmer morphology,Root
+Centre,swimmer morphology,COM
+Surge,swimmer morphology,swim2/lane2/640
+adaptive2/double/1536,nonstandard action interface or cadence,adaptive2/double/1536
+bound/sync/2048,nonstandard action interface or cadence,bound/sync/2048
+bound/common/2048,nonstandard action interface or cadence,bound/common/2048
+bound/track/1536,nonstandard action interface or cadence,bound/track/1536
+endure/two/1664,nonstandard action interface or cadence,endure/two/1664
+swim1/more/640,other sport or action interface,pool
+swim1/velocity/640,other sport or action interface,pool
+swim1/root/640,other sport or action interface,pool
+swim1/scale/640,other sport or action interface,pool
+swim1/heading/640,other sport or action interface,pool
+swim1/lane/640,other sport or action interface,pool
+swim2/driftFree0/640,other sport or action interface,pool
+swim2/root1/640,other sport or action interface,pool
+swim2/velocity1/640,other sport or action interface,pool
+swim2/lane1/640,other sport or action interface,pool
+swim2/driftFree1/640,other sport or action interface,pool
+swim2/root2/640,other sport or action interface,pool
+swim2/velocity2/640,other sport or action interface,pool
+swim2/lane2/640,other sport or action interface,pool
+swim2/driftFree2/640,other sport or action interface,pool
+swim2/root3/640,other sport or action interface,pool
+swim2/velocity3/640,other sport or action interface,pool
+swim2/lane3/640,other sport or action interface,pool
+swim2/driftFree3/640,other sport or action interface,pool
+swim2/root4/640,other sport or action interface,pool
+swim2/velocity4/640,other sport or action interface,pool
+swim2/lane4/640,other sport or action interface,pool
+swim2/driftFree4/640,other sport or action interface,pool
+swim3/root0/640,other sport or action interface,pool
+swim3/velocity0/640,other sport or action interface,pool
+swim3/root1/640,other sport or action interface,pool
+swim3/velocity1/640,other sport or action interface,pool
+swim3/root2/640,other sport or action interface,pool
+swim3/velocity2/640,other sport or action interface,pool
+swim3/root3/640,other sport or action interface,pool
+swim3/velocity3/640,other sport or action interface,pool
+swim3/root4/640,other sport or action interface,pool
+swim3/velocity4/640,other sport or action interface,pool
+cadence/long/960,checkpoint unavailable,cadence/long/960
+opening.early.0,composite/unregistered controller,program:early:0
+opening.half.0,composite/unregistered controller,program:half:0
+opening.early-688.0,composite/unregistered controller,program:early-688:0
+opening.copy-x2.0,composite/unregistered controller,program:copy-x2:0
+opening.weights-x2.0,composite/unregistered controller,program:weights-x2:0
+opening.motors-x2.0,composite/unregistered controller,program:motors-x2:0
+opening.blend-late.0,composite/unregistered controller,program:blend-late:0
+opening.kick.0,composite/unregistered controller,program:kick:0
+opening.learn-500.0,composite/unregistered controller,program:learn-500:0
+opening.copy-500.0,composite/unregistered controller,program:copy-500:0
+opening.blend-500.0,composite/unregistered controller,program:blend-500:0
+opening.kick.1,composite/unregistered controller,program:kick:1
+opening.learn-500.1,composite/unregistered controller,program:learn-500:1
+opening.copy-500.1,composite/unregistered controller,program:copy-500:1
+opening.blend-500.1,composite/unregistered controller,program:blend-500:1
+opening.kick.2,composite/unregistered controller,program:kick:2
+opening.learn-500.2,composite/unregistered controller,program:learn-500:2
+opening.copy-500.2,composite/unregistered controller,program:copy-500:2
+opening.blend-500.2,composite/unregistered controller,program:blend-500:2
+opening.kick.3,composite/unregistered controller,program:kick:3
+opening.learn-500.3,composite/unregistered controller,program:learn-500:3
+opening.copy-500.3,composite/unregistered controller,program:copy-500:3
+opening.blend-500.3,composite/unregistered controller,program:blend-500:3
+opening.kick.4,composite/unregistered controller,program:kick:4
+opening.learn-500.4,composite/unregistered controller,program:learn-500:4
+opening.copy-500.4,composite/unregistered controller,program:copy-500:4
+opening.blend-500.4,composite/unregistered controller,program:blend-500:4
+opening.kick.5,composite/unregistered controller,program:kick:5
+opening.learn-500.5,composite/unregistered controller,program:learn-500:5
+opening.copy-500.5,composite/unregistered controller,program:copy-500:5
+opening.blend-500.5,composite/unregistered controller,program:blend-500:5
+opening.kick.6,composite/unregistered controller,program:kick:6
+opening.learn-500.6,composite/unregistered controller,program:learn-500:6
+opening.copy-500.6,composite/unregistered controller,program:copy-500:6
+opening.blend-500.6,composite/unregistered controller,program:blend-500:6
+opening.kick.7,composite/unregistered controller,program:kick:7
+opening.learn-500.7,composite/unregistered controller,program:learn-500:7
+opening.copy-500.7,composite/unregistered controller,program:copy-500:7
+opening.blend-500.7,composite/unregistered controller,program:blend-500:7

@@ -4,7 +4,7 @@ This is a new development benchmark for existing checkpoints. It uses frozen det
 
 ## Entrants and selection
 
-The registration enumerates the named historical roster, released Tier 1 motor policies and parent references, available final snapshots in the 342-run historical ledger, and the standardized Biped audit's published deployment ages and last ages. Historical supplemental checkpoints cover the original running releases, the raw Biped pilots, and the available ages from Leap's branch and close relatives. Record aliases, exact tensor-file fingerprints, deployment recipes, original ages and explicit exclusions. Pool policies, learned selectors, composite policies without a direct motor output, and checkpoints with incompatible action cadence or unavailable bytes are outside this comparison. Packed Biped audit weights are stored in a directory named bank. These files contain policy coefficients.
+The registration enumerates the named historical roster, released Tier 1 motor policies and parent references, available final snapshots in the 342-run historical ledger, and the standardized Biped audit's published deployment ages and last ages. Historical supplemental checkpoints cover the original running releases, the raw Biped pilots, and the available ages from Leap's branch and close relatives. Record aliases, exact tensor-file fingerprints, deployment recipes, original ages and explicit exclusions. The 300 distinct archived endpoints in the screen agree with the prior immutable checkpoint and configuration hashes. Pool policies, learned selectors, composite policies without a direct motor output, and checkpoints with incompatible action cadence or unavailable bytes are outside this comparison. Packed Biped audit weights are stored in a directory named bank. These files contain policy coefficients.
 
 Select the confirmation shortlist by the top three distinct file hashes per body for each screening metric (Earth distance, Moon-to-ice distance, familiar hurdle qualification, and qualification with both heights and spacing shifted). For running break exact ties by the order in the frozen registration. After observing saturated hurdle screening counts, the audit used legal finish time and consecutive clears to break ties in hurdle qualification, then the registration order. This amendment was made before testing any screen-selected checkpoint on the confirmation keys. Also include the original named running and hurdle comparison actors, the Cat recovery anchors, and all three seeds of the matched Tier 1 T1, T5 and T6 comparisons. Generalizing checkpoints can be missed by the small screen. The shortlist defines which actors qualify for the wider test.
 
@@ -34,9 +34,10 @@ The no-warning comparison is primary. The Leap diagnostic separately gives selec
 
 ## Reproduction
 
-Use the project's existing Python 3.12 and MuJoCo environment. Run from `extras/` with the original sibling research archives in place. Pass an empty absolute output directory on local or shared storage. Files already written are preserved. The summary tables can be read without the archived checkpoints.
+Use the project's existing Python 3.12 and MuJoCo environment. Run from `extras/` with the original sibling research archives in place. Pass an empty absolute output directory on local or shared storage. Files already written are preserved. Set OLYMPICS_PYTHON to your existing project interpreter if its workspace path differs. The summary tables can be read without the archived checkpoints.
 
 ```sh
+export OLYMPICS_PYTHON="$PWD/../../.venv/bin/python"
 ./run -m athlete_audit.benchmark "$output" lock
 ./run -m unittest athlete_audit.test_benchmark -v
 ./run -m athlete_audit.benchmark "$output" smoke
@@ -46,6 +47,12 @@ Use the project's existing Python 3.12 and MuJoCo environment. Run from `extras/
 ./run -m athlete_audit.benchmark "$output" confirm --workers 8
 ./run -m athlete_audit.leap "$output" --workers 4
 ./run -m athlete_audit.ancestry "$output"
+./run -m athlete_audit.report "$output" screen --export "$output/tables"
+./run -m athlete_audit.report "$output" confirm --export "$output/tables"
+./run -m athlete_audit.leaders "$output" "$output/LEADERBOARDS.md"
+./run -m athlete_audit.recipes "$output" "$output/tables/confirmed-recipes.csv" --horizon-proof "$output/tables/horizon-pair.json"
+./run -m athlete_audit.diagnostics "$output" "$output/tables"
+./run -m athlete_audit.plot "$output/tables/leap-diagnostic.csv" "$output/tables/leap-diagnostics.png"
 ```
 
 The broad Clinic adapter repair can be run on the same development keys with `./run -m athlete_audit.benchmark "$output" repair`. It is unnecessary when running the current adapter implementation from the beginning. The early anchor pass can run before broad screening concludes. It precomputes the fixed Tier 1 core rows on the same confirmation keys and stores them in the same output directory. Do not run that pass and the full confirmation concurrently. The main procedure works without a separate anchor pass. The one-time supplemental adapter correction was recorded with `athlete_audit.history --repair`. A fresh run uses the corrected adapters directly.

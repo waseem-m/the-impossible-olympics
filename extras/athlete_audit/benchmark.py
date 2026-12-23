@@ -2,7 +2,7 @@
 import argparse
 from collections import Counter
 import csv
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from functools import lru_cache
 import hashlib
 import json
@@ -55,7 +55,7 @@ def register():
         if not path.is_file():
             exclusions.append([name, "checkpoint unavailable", source])
             return
-        if recipe.get("link", 1) not in (None, 1) or recipe.get("hold", 1) != 1:
+        if recipe.get("link") is not None or recipe.get("hold", 1) != 1:
             exclusions.append([name, "nonstandard action interface or cadence", source])
             return
         records.append(dict(name=name, body=body, path=str(path.relative_to(ROOT)),
@@ -97,6 +97,7 @@ def register():
         if known:
             include("Cat SD1 "+role,"cat",known,"legacy",sd1,role,"tier1-reference",h["lifetime"])
 
+    archive_audit={r["trial"]:r for r in csv_rows(TIER/"evidence/prior_fits.csv")}
     for row in csv_rows(EXTRAS/"results/ledger/cost.csv"):
         task = row["task"]
         source = row["source"]
@@ -108,7 +109,9 @@ def register():
         if not receipt.is_file() or not p.is_file():
             exclusions.append([source,"missing configuration or endpoint",task])
             continue
-        assert sha(p) == row["final_sha256"], source
+        audit=archive_audit[row["trial"]]
+        assert sha(p) == row["final_sha256"] == audit["final"], source
+        assert sha(receipt)==audit["config"], source
         cfg = read(receipt)["cfg"]
         include(source,"cat" if task=="cat" else "biped",p,"legacy",cfg,source,
                 "historical-endpoint",int(row["ancestry_decisions"]))
@@ -409,7 +412,9 @@ def run(folder,mode,workers):
             jobs.append((i,r,keys,events,courses,{}))
     print(mode,"jobs",len(jobs),flush=True)
     with ProcessPoolExecutor(workers) as pool:
-        for count,(i,result) in enumerate(pool.map(guarded,jobs,chunksize=1),1):
+        done = as_completed(pool.submit(guarded, job) for job in jobs)
+        for count, future in enumerate(done, 1):
+            i,result=future.result()
             if "error" in result:
                 print(i,data["records"][i]["name"],result["error"].splitlines()[-1],flush=True)
             put(out/f"{i:04}.json",result)

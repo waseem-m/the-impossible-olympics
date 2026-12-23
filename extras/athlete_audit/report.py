@@ -53,7 +53,7 @@ def receipt(folder, mode, allow_partial=False):
         for row in v["rows"]:
             ea,k=row["event"],row["key"]
             f=(r["body"],row["sport"],ea,k)
-            identity=(row["start"],row["physics"],tuple(row.get("plan",())))
+            identity=(row["start"],row["physics"],row.get("onset"),tuple(row.get("plan",())))
             assert fingerprints.setdefault(f,identity)==identity,f
             assert k not in data.setdefault(ea,{}),(i,ea,k)
             data[ea][k]=row
@@ -88,11 +88,11 @@ def anchors(records, *, core_only=False):
              "allowance/room0/1664","Cat SD1 early","Cat SD1 late"}
     all_entries=set()
     for i,r in enumerate(records):
-        if not core_only and {r["name"],*(u["name"] for u in r["aliases"])} & names:
+        if not core_only and {r["name"],*(u["name"] for u in r.get("aliases", ()))} & names:
             all_entries.add(i)
     # Fixed comparison representatives do not depend on screen performance.
     for i,r in enumerate(records):
-        labels={r["name"],*(u["name"] for u in r["aliases"])}
+        labels={r["name"],*(u["name"] for u in r.get("aliases", ()))}
         fixed={"Cat "+f"earth-{seed} T1" for seed in (101,67112,67129)}
         fixed|={f"{body}-running {seed}-{arm}" for body, seeds in
                  (("cat",(101,67112,67129)),("biped",(86201,86202,86203)))
@@ -157,7 +157,7 @@ def registry(folder, target):
                 continue   # Supplement alias resolved against the main intake.
             writer.writerow((i,r["name"],r["body"],r["group"],r["source"],r["checksum"],
                              r["view"],r["schema"],r["lifetime"],
-                             "; ".join(x["name"] for x in r["aliases"]),
+                             "; ".join(x["name"] for x in r.get("aliases", ())),
                              "scored" if i in results else "runtime rejection"))
     with (target/"source-exclusions.csv").open("x",newline="") as f:
         writer=csv.writer(f)
@@ -171,15 +171,16 @@ def write_exports(folder, target, mode):
     print("Excluded at runtime",len(errors),dict(Counter(errors.values())))
     target.mkdir(exist_ok=True)
     common=["id","name","body","group","source","checkpoint_sha256","decisions","aliases"]
-    flags=["sport","event","key","start","physics","trace","commands","time","metres","survive","credited",
+    flags=["sport","event","key","start","physics","trace","commands","time","metres","survive","credited","inverted",
            "reached","restored","response","recovery","legal","prefix","fall","hit","timeout","reason"]
     with (target/(mode+"-leaderboard.csv")).open("x",newline="") as f:
         summary=csv.writer(f)
-        summary.writerow(common+["event","starts","metres","survival","legal","mean_prefix","legal_time","mean_exposure","mean_recovery_m"])
+        summary.writerow(common+["event","starts","metres","survival","legal","mean_prefix","legal_time","reached_change_fraction","mean_recovery_m",
+                                 "mean_upright_credited_m","mean_inverted_s","falls","contact_failures","timeouts"])
         for i,events in results.items():
             r=records[i]
             front=[i, r["name"],r["body"],r["group"],r["source"],r["checksum"],r["lifetime"],
-                   "; ".join(x["name"] for x in r["aliases"])]
+                   "; ".join(x["name"] for x in r.get("aliases", ()))]
             aggregates = {}
             if mode=="confirm":
                 for label,names in (("changing-five",OUTCOMES[4:]),("all-running",OUTCOMES),
@@ -197,8 +198,16 @@ def write_exports(folder, target, mode):
                         fmean(o["recovery"] for o in obs) if ev in OUTCOMES[4:] else ""]
                        if running else ["",sum(o["legal"] for o in obs),fmean(o["prefix"] for o in obs),
                                         fmean(times) if times else "", "", ""])
-                summary.writerow(front+[ev,len(obs)]+vals)
-    with (target/(mode+"-trials.csv.gz")).open("xb") as out:
+                if running:
+                    extras=[fmean(o["credited"] for o in obs),fmean(o["inverted"] for o in obs),
+                            sum(1-o["survive"] for o in obs),"",""]
+                else:
+                    extras=["","",sum(o["fall"] for o in obs),sum(o["hit"] for o in obs),
+                            sum(o["timeout"] for o in obs)]
+                summary.writerow(front+[ev,len(obs)]+vals+extras)
+    trial_dir=folder/"score-exports"
+    trial_dir.mkdir(exist_ok=True)
+    with (trial_dir/(mode+"-trials.csv.gz")).open("xb") as out:
         with gzip.GzipFile(fileobj=out,mode="wb",mtime=0,filename="") as zipped:
             with io.TextIOWrapper(zipped,newline="") as f:
                 csv.writer(f).writerow(["id","body"]+flags)

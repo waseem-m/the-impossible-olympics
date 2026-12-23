@@ -38,6 +38,23 @@ class MatchedBench(unittest.TestCase):
             finally:
                 e.close()
 
+    def test_clinic_reads_academy_and_visitor_features_from_same_state(self):
+        e=Lane("biped")
+        key=DISCOVERY[2]
+        tape,_,_=schedule("biped",key,"moon")
+        e.reset(options={"key":key,"tape":tape})
+        try:
+            initial=geometry_hash(e)
+            rec=dict(body="biped",schema="standard",view="clinic:full",recipe=card("spring")["cfg"])
+            see,_=reader(rec,e,20,running=True)
+            x=see()
+            base,_=reader(dict(rec,view="academy"),e,20,running=True)
+            np.testing.assert_array_equal(x[:64],base())
+            self.assertEqual(x.shape,(477,))
+            self.assertEqual(geometry_hash(e),initial)
+        finally:
+            e.close()
+
     def test_hurdle_reader_does_not_change_model_or_state(self):
         for body, name in (("biped","spring"),("cat","vault")):
             t=Track(body,card(name)["cfg"])
