@@ -1,0 +1,80 @@
+[Report home](README.md) · [Methods](methods.md) · [Athletes](athletes.md) · [Study index](index.md) · [Roadmap](roadmap.md)
+
+# 3 · Meet the athletes
+
+Start with **who actually practised**. Two networks can be trained independently under the same recipe. Two generations of Spring can behave quite differently yet represent the same training history. A name can also describe a team or a method. Use this register to find the right record.
+
+| Looking for | Go to |
+|---|---|
+| A named competitor, its precise parent, budget and result | [Exhibition roster and two inheritance trees](roster.md) |
+| A path like `physics8/branch/1920` or `finish/usual/128` | [All 342 specialist runs](ledger.md). Search for the first two fields, then choose the update. |
+| An original Academy student | [112 final scores by seed and strategy](curves.md#all-112-graduation-scores) and [training receipts](../../extras/academy/evidence/confirm-ledger.csv) |
+| A new student with seed 41xx | [Frozen interim register](interim.md), including identical names at two budgets |
+| An extra experiment or a diagnostic policy | [Question index](index.md) and [source register](catalog.md) |
+
+## Master register by training family
+
+PPO is the default only where indicated. Budgets are simulator decisions per fit unless marked otherwise. The last column identifies the population and status. A score followed by “selected” describes one checkpoint.
+
+| Name / identifier | Body and task | How related and trained | Budget | Performance and use |
+|---|---|---|---|---|
+| MC, Baseline, TD, PPO | Cat running | Fresh matched algorithm arms, five seeds each | 786,432 | 9.06, 7.88, 0.55, 40.68 m respectively. Completed benchmark. |
+| Blitz / Home, Atlas / World Tour, Jolt / Chaos | Cat sprint | Earth, fixed-world and switching PPO. Eight original seed blocks, first seed 40011, stride 16. | 1,572,864 | 56.44, 48.81, 46.57 m on surprise score. Original controlled series. |
+| Atlas and Jolt repetitions | Cat motor change | Independent fresh fits of the same rules | Same original budget | 16 new pairs did not reproduce the motor benefit. |
+| Blitz, Atlas, Jolt in long events | Cat, 20 s | Separate longer exhibition versions. Match by file and duration. | 4,915,200 | Historical lanes and ancestors. Do not assign the championship means to these files. |
+| Walker / Stride, Tempo, Switch, Orbit, Glide, Relay, Flux | Walker running | PPO with gait or event-specific descendants | 3.08–20.12 million cumulative | [All five fields](roster.md#the-20-second-biped-fields). Switch and Relay later frozen as opponents. |
+| Root / Point, COM / Centre, Surge | Swimmer | Root, body or body plus lane reward PPO | 1,048,576 each for first two, 1,310,720 for Surge | 0.82, 5.95, 7.04 m, selected. Separate reward replications. |
+| Gauge, Vault, Leap, Spring | Cat pair, then Walker pair | Multistage specialist PPO. Siblings within each body. | See [exact budgets](roster.md) | 70, 68, 0, 27 percent all seven high bars. Historical. |
+| Seven, Usual, Pace, Repeat, Varied | Cat obstacles | Frozen specialist comparisons, some used in Win reward | 11.34–13.43 million | [Qualifying rates](roster.md#ancestors-and-rival-pool). |
+| Safe, Fast, Win | Cat 80 m | From Vault with height inputs neutralized, PPO seeds 701–708 | 12,386,304 + 65,536 | About 87% legal across seven families. Completed. |
+| Lesson pilots | Walker single skills | Two PPO fits per drill used to test learnability | 1,572,864 each. Receipts in [Academy](../../extras/academy/PILOT_RESULTS.md) | Standing reliable, obstacles 0/48. Superseded for inference. |
+| Direct, Progressive, Academy, Mixed, Refreshers, No vertical, Running first | Walker 24 m | Seven PPO schedules × 3301–3316. Paired initialization. No specialist parent. | 12,582,912 | 0.46–6.51% final legal. Completed. |
+| Restart students | Walker 24 m or stand | Race restarts use unit 64. Stand restarts use graduates. Fresh controls reset everything. | 1,572,864 extra for race, 262,144 for stand | [Transfer tests](experiments.md). Diagnostic. |
+| Memory weight pilots | Walker Academy | 4001–4002, balance memory weights 0, 0.3, 3, 30 | Partial schedules | Chose 30 before new study. |
+| Plain, Coach, Recent, Review, Late | Walker Academy | New 4101–4116 paired PPO students, self-teacher only for Coach and Recent | 12,582,912 | Retention study ongoing. Direct and Progressive extension separate. |
+| Direct, Progressive, Plain, Extended, Coach, Extended-Coach | Walker long training | Four planned blocks, same initializations within block | 25,165,824 | [Two scored blocks](interim.md). Same 24 m exam. |
+| Spring Early / Late | Walker specialist | `cadence/long/1280` and `/1792` | 13,893,632 and 15,990,784 cumulative | 137 and 75 of 144 common standard races. |
+| Spring pupils | Walker 24 m | Academy 3305–3316, corresponding Direct or fresh. External imitation. | Prior 0 or 12,582,912 + 262,144 and teacher | 427, 429, 453 of 576 respectively on ordinary student queries. |
+| Conditional students | Assisted Walker | Own recovery outputs added to externally taught racer | Assisted parent plus supervised fit | 424/576 races retained while standing returned. |
+| Historical students | Walker 24 m | Successful snippets or queries from own earlier policies | Archived practice plus fits | Four-career screen weak. |
+| Early or Late + PPO, Copy, KL, PPD | Walker rematch | Eight follow-up seeds 86426–86433 per method on one original lineage | Parent + 32,768 | 63.0–88.2% pooled. [Full table](results.md#two-ages-of-spring). |
+| Handoff, readout, Kick, Half, Blend | Walker finish | Switch policies, fit a head, amplify it or mix actions | Early and Late plus branch-specific fitting | Speed–reliability study closed. [Controls](experiments.md#can-we-improve-the-finish). |
+| Clock and state rival | Timing attack | PPO policies against frozen Relay. State parents 7101–7112. | 163,840 decision budget per state fit | Lower metres better. Transfers poorly to Switch. |
+| Feedback, extra PPO, direct, Notebook | Timing attack | Descend from those 12 PPO fits. Different use of outcome tables. | Parent plus [additional costs](results.md#timing-and-defence) | Improvement conditional on deterministic deployment. |
+| New-only, memory strengths, mixed | Two-opponent rival | Learn Switch after Relay, varying old targets | Cache plus fits | Retention and acquisition in one policy. |
+| Response selector | Warning defence | Learn when to notify Relay. Eight fits share data. | Six alternatives per practice case | 39.41 m, no reliable gain over fixed delay. |
+
+## Which student is “Academy”?
+
+| Public name | Run ID | What differs |
+|---|---|---|
+| Direct | direct | Full race throughout |
+| Progressive | ramp, later progressive | Increase height in stages |
+| Sequential Academy | academy, later plain | Lessons in blocks, then full race |
+| Mixed | mix | Shuffle same doses, finish with four race units |
+| Refreshers | revisit, later review | Interleave last quarter of preparation with racing |
+| No vertical | no-up | Replace eight vertical units with marker jumps |
+| Running first | run-first | Learn running before station work |
+| Memory Coach | coach | Academy plus frozen balance actions |
+| Recent | recent | Same saved states with moving targets |
+| Late | late | Move fourth stand unit to unit 124 |
+| Doubled preparation | extended, extended-coach | Double lessons, then 128 race units |
+
+```mermaid
+flowchart TD
+ S["Same starting weights within a new seed"] --> P["Plain"]
+ S --> B["Coach at end of balance"]
+ B --> C["Coach at graduation"]
+ B -. frozen mean targets .-> C
+ S --> R["Recent, updated targets"]
+ S --> T["Review and Late, lesson changes"]
+ S --> E["Direct and Progressive extension"]
+ O["Original Academy graduate"] --> Q["Assisted graduate"]
+ F["Spring Early"] -. expert labels .-> Q
+ Q --> H["Conditional recovery head"]
+ U["Earlier recovery self"] -. own labels .-> H
+```
+
+The two parts use different seed families. The conditional student has **both** outside expertise and knowledge from its own history. A checkpoint whose input is masked, a fixed timer, a time shuffle and an oracle that knows all outcomes are interventions or references. Counting them as fresh athletes inflates the sample size.
+
+[Next · Methods](methods.md)
