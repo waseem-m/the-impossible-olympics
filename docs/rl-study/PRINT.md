@@ -20,4 +20,4 @@ pdfinfo "$out/report.pdf"
 
 The two legacy plots in figures, algorithms.png and cohorts.png, were extracted from page 21 of the 68-page v1.0 PDF. To verify that path, substitute `--previous "$legacy_pdf"` for `--charts figures` in another new directory. The other charts are local. The build checks the two film hashes and uses separate temporary files. It refuses to replace outputs. A different TeX engine or font package can affect pagination. Compare the content, links, text bounding boxes and page proofs before distributing.
 
-Version 1.1 stays available with its original 85 pages. Its SHA-256 is `44445f760245ece5923ce8a9015ed1e03898ddaa83c848f82e5cc78fe99abc49`. The v1.1 medley gain is 5.72 m computed from unrounded paired data. Subtracting rounded scores would yield 5.73 m.
+The released 98-page PDF has SHA-256 `0422cf50e74cd41a3d1201e983985243cee1df9136d5a9ac8b4d9cfc0d84a41c`. Version 1.1 stays available with its original 85 pages. Its SHA-256 is `44445f760245ece5923ce8a9015ed1e03898ddaa83c848f82e5cc78fe99abc49`. The v1.1 medley gain is 5.72 m computed from unrounded paired data. Subtracting rounded scores would yield 5.73 m.

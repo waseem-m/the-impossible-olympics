@@ -2,7 +2,7 @@
 
 **The Impossible Olympics** · University of Haifa · 31 December 2026 · 09:45–09:55 Israel time
 
-Open the HTML files from the local checkout in a browser with H.264 support. Internet access is unnecessary. The two research questions carry equal weight. In running, change gravity, traction or power during a race. In hurdles, change obstacle heights and gaps on otherwise ordinary Earth. The same PPO ideas can produce very different kinds of failure.
+Open the [classroom home page](START_HERE.html) from the local checkout in a browser with H.264 support. Internet access is unnecessary. The two research questions carry equal weight. In running, change gravity, traction or power during a race. In hurdles, change obstacle heights and gaps on otherwise ordinary Earth. The same PPO ideas can produce very different kinds of failure.
 
 | What to open | What to do |
 |---|---|
@@ -55,9 +55,20 @@ The [short paper](paper.txt) uses Arial from a licensed local installation and R
 
 ```sh
 python3 docs/tier1/course.py --regular "$arial" --bold "$arial_bold" --output "$out/paper.pdf"
-python3 extras/tier1/handin.py "$out/RobustRL.zip" --revision HEAD --report docs/tier1/Report.pdf
+python3 extras/tier1/handin.py "$out/RobustRL.zip" --revision bdd4ecea9adb8d47ae020e087a6ee8620692354f --report docs/tier1/Report.pdf
 unzip -q "$out/RobustRL.zip" -d "$out/inspect"
 (cd "$out/inspect/RobustRL" && sha256sum --quiet -c SHA256SUMS)
 ```
 
 Use the top-level README inside the archive to check the results without GitHub access. Each speaker should be able to explain observation, reward, exploration, evaluation and at least one limitation in both sports. Speaking roles are independent of authorship. Report the team's actual contributions when required.
+
+## Copy the show to another computer
+
+Use the same ZIP as above, a new output directory, Python 3.12 and Pandoc. The archive includes local evidence tables, versioned course and reading PDFs, the older film examples, offline exercise data, the gradeable ZIP and a SHA-256 manifest. Decompress the entire archive before opening START_HERE.html. External repository links in the reading material require access.
+
+```sh
+python3 docs/tier1/pack.py "$out/show" --grading "$out/RobustRL.zip" --archive "$out/Show.zip"
+(cd "$out/show" && sha256sum --quiet -c SHA256SUMS)
+```
+
+By default the package has the repository screening copies. With access to the original eight full HD masters and their JSON receipts, add `--masters "$master_folder"`. The writer checks the master hashes against the released film receipts. The source commit of the course ZIP is fixed even when only the presentation changes. Preserve that Git revision when cloning a shallow copy.

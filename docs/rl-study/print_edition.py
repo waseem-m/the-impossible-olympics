@@ -17,9 +17,9 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 
 ROOT = Path(__file__).resolve().parent
-REV = "06dc918b849a1e55ed4a4ce4f8a9390b9d70cd2f"
+REV = "bdd4ecea9adb8d47ae020e087a6ee8620692354f"
 REPO = "https://github.com/waseem-m/the-impossible-olympics/blob/"
-CHAPTERS = """README worlds athletes methods experiments results common conclusions roadmap
+CHAPTERS = """README worlds athletes methods experiments results common recovery running-test hurdle-test conclusions roadmap
 interim cue-panel roster ledger reference reading index catalog curves versions maintenance""".split()
 NAVY, TEAL = "#112F47", "#00786F"
 INK, GOLD, PALE = "#091D34", "#FFC44C", "#EEF5F6"
@@ -50,23 +50,23 @@ def cover():
         c.setLineWidth(7)
         c.line(41 + 12 * i, h - 64, 50 + 12 * i, h - 43)
     text(96, h - 58, "UNIVERSITY OF HAIFA     /     REINFORCEMENT LEARNING", 10, "bold", GOLD)
-    text(37, h - 151, "The Impossible", 58, "heavy")
-    text(37, h - 207, "Olympics", 58, "heavy")
-    text(40, h - 250, "How training changes what an artificial athlete can do", 19, "regular")
-    c.drawImage("frame.jpg", 0, h - 291 - w * 9 / 16, w, w * 9 / 16)
-    text(40, 189, "THE BLIND MEDLEY     /     5.20 s", 10, "heavy", GOLD)
-    text(
-        40,
-        165,
-        "One runner, three versions. Can the student keep going without a physics sensor?",
-        12,
-    )
+    text(37, h - 137, "The Impossible Olympics", 43, "heavy")
+    text(39, h - 184, "Robust reinforcement learning", 27, "regular")
+    for tag, y, heading, lines in [
+        ("cat-medley", 398, "01    /    RUNNING", ("Changing the laws", "of motion")),
+        ("biped-field", 163, "02    /    HURDLES", ("Changing heights", "and spacing")),
+    ]:
+        width = 354
+        c.drawImage(tag+".jpg", w-width, y, width, width*9/16)
+        text(40, y+144, heading, 12, "heavy", GOLD)
+        text(40, y+109, lines[0], 18, "bold")
+        text(40, y+85, lines[1], 18, "bold")
     c.setLineWidth(0.7)
     c.setStrokeColor(HexColor("#426075"))
-    c.line(40, 133, w - 40, 133)
-    text(40, 98, "The Olympians", 16, "bold")
-    text(40, 70, "Research report    /    Version 1.1", 12)
-    text(40, 50, "Evidence through 23 December 2026, 01:14:40 Jerusalem", 10, "regular", "#B6D5E6")
+    c.line(40, 131, w - 40, 131)
+    text(40, 96, "The Olympians", 16, "bold")
+    text(40, 68, "Research report    /    Version 1.2", 12)
+    text(40, 47, "Evidence through 23 December 2026, 05:04:20 Jerusalem", 10, "regular", "#B6D5E6")
     c.save()
 
 
@@ -216,14 +216,14 @@ HEAD = r"""
 \usepackage{fontspec,amsmath,amssymb,longtable,booktabs,array,calc,graphicx,fancyhdr,titlesec,parskip,needspace}
 \usepackage{xcolor,colortbl,eso-pic}
 \definecolor{navy}{HTML}{132F48}\definecolor{teal}{HTML}{00786F}\definecolor{pale}{HTML}{EEF5F6}
-\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={The Impossible Olympics | RL Research Report 1.1},pdfauthor={The Olympians}]{hyperref}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={The Impossible Olympics | RL Research Report 1.2},pdfauthor={The Olympians}]{hyperref}
 \setmainfont{Lato}\setmonofont[Scale=.82]{DejaVu Sans Mono}
 \newcommand{\tightlist}{\setlength{\itemsep}{2pt}}
 \setcounter{secnumdepth}{-1}\setcounter{tocdepth}{1}
 \titleformat{\section}{\color{navy}\huge\bfseries}{}{0pt}{}
 \titleformat{\subsection}{\color{teal}\Large\bfseries}{}{0pt}{}
 \titleformat{\subsubsection}{\color{navy}\large\bfseries}{}{0pt}{}
-\pagestyle{fancy}\fancyhf{}\lhead{\color{teal}\small\bfseries THE IMPOSSIBLE OLYMPICS}\rhead{\small REINFORCEMENT LEARNING   /   1.1}
+\pagestyle{fancy}\fancyhf{}\lhead{\color{teal}\small\bfseries THE IMPOSSIBLE OLYMPICS}\rhead{\small ROBUST REINFORCEMENT LEARNING   /   1.2}
 \lfoot{\small University of Haifa  ·  The Olympians}\rfoot{\bfseries\thepage}
 \setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}
 \setlength{\emergencystretch}{1em}
@@ -232,9 +232,15 @@ HEAD = r"""
 \thispagestyle{empty}
 \AddToShipoutPictureBG*{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{cover.pdf}}}
 \null\clearpage
-\tableofcontents
+{\small\setlength{\parskip}{.8pt}\tableofcontents}
 """
 WIDTHS = {
+    ("recovery", 7): [.28,.12,.12,.12,.12,.12,.12],
+    ("hurdle-test", 7): [.13,.13,.14,.14,.14,.17,.15],
+    ("hurdle-test", 6): [.24,.14,.14,.14,.14,.20],
+    ("running-test", 7): [.20,.13,.13,.13,.13,.13,.15],
+    ("running-test", 5): [.30,.175,.175,.175,.175],
+    ("running-test", 4): [.29,.20,.20,.31],
     ("roster", 7): [0.09, 0.204, 0.074, 0.125, 0.204, 0.111, 0.192],
     ("ledger", 7): [0.215, 0.07, 0.197, 0.098, 0.109, 0.105, 0.206],
     ("reading", 4): [0.205, 0.065, 0.108, 0.622],
@@ -376,28 +382,13 @@ def build(opts, folder):
     else:
         for name in ("algorithms.png", "cohorts.png"):
             shutil.copy(opts.charts / name, name)
-    fingerprint = hashlib.sha256(opts.film.read_bytes()).hexdigest()
-    if fingerprint != "5583eb8515713501cb78e514e591421b93bdded43d12dd96660cf27d6380f9f4":
-        raise ValueError("Use the published 720p50 film at a108fe4")
-    subprocess.run(
-        [
-            "ffmpeg",
-            "-v",
-            "error",
-            "-threads",
-            "1",
-            "-ss",
-            "9",
-            "-i",
-            opts.film,
-            "-frames:v",
-            "1",
-            "-q:v",
-            "2",
-            "frame.jpg",
-        ],
-        check=True,
-    )
+    films = ROOT.parents[1] / "extras/tier1/films"
+    for name, stamp in (("cat-medley", "9.4"), ("biped-field", "7.46")):
+        source = films / (name+".mp4")
+        if hashlib.sha256(source.read_bytes()).hexdigest() != json.loads(source.with_suffix(".json").read_text())["sha256"]:
+            raise ValueError("Unexpected film revision for "+name)
+        subprocess.run(["ffmpeg","-v","error","-threads","1","-ss",stamp,"-i",source,
+                        "-frames:v","1","-q:v","2","-threads","1",name+".jpg"], check=True)
     fonts()
     cover()
     Path("book.tex").write_text(HEAD + "".join(map(chapter_body, CHAPTERS)) + r"\end{document}")
@@ -442,7 +433,6 @@ def main():
     sources.add_argument(
         "--charts", type=Path, help="Folder with the published algorithms.png and cohorts.png"
     )
-    parser.add_argument("--film", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--work", type=Path, help="Keep intermediate files in a new directory")
     opts = parser.parse_args()
