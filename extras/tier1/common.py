@@ -64,7 +64,7 @@ def versions():
     import mujoco
     import stable_baselines3 as sb
     import gymnasium
-    return dict(python=platform.python_version(), numpy=np.__version__, torch=torch.__version__,
+    return dict(python=platform.python_version(), numpy=np.__version__, torch=str(torch.__version__),
                 gymnasium=gymnasium.__version__, mujoco=mujoco.__version__, sb3=sb.__version__)
 
 
