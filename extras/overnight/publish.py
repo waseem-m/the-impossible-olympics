@@ -9,7 +9,7 @@ from statistics import fmean
 from archive_store import artifacts
 from tier1.common import read, save, sha, write_csv
 
-FIT_NAMES=("a","gae","leap","rate","rate-long","reuse","clip","anchor","switch","joint-target",
+FIT_NAMES=("a","gae","leap","rate","rate-long","reuse","clip","anchor","switch","switch-stress","joint-target",
            "hurdle-access-v4","cat-v3","cat-timing","pace","hardware","finalists","position","cat","cat-v2","hurdle-access",
            "hurdle-access-v2","hurdle-access-v3")
 POOL_NAMES=("a","gae","leap","rate","rate-long","reuse","clip","anchor")
