@@ -79,8 +79,8 @@ class FallAwareLane(Lane):
         return obs, reward, end or self.fallen, truncated, info
 
 
-def calibrate(record):
-    act=contestant(record)
+def calibrate(record, *, weak=False):
+    act = (lambda obs: np.full(6,.85,dtype="f")) if weak else contestant(record)
     saved=[]
     for key in CALIBRATION:
         for event in ("earth","moon","moon_ice"):
@@ -113,7 +113,8 @@ def calibrate(record):
                                  failures=env.confirmations,start=start,trace=trace))
                 env.close()
             saved.append(dict(key=key,event=event,offline=audit,online=rows))
-    assert any(r["offline"]["primary"]["onset_s"] is not None for r in saved), "calibration needs inverted or trunk support"
+    if weak:
+        assert any(r["offline"]["primary"]["onset_s"] is not None for r in saved), "negative control must load trunk or inverted support"
     return saved
 
 
@@ -208,7 +209,7 @@ def score(job):
 
 
 def main(workers,cutoff):
-    out=artifacts("overnight-cat",expected=1<<29)
+    out=artifacts("overnight-cat-v2",expected=1<<29)
     out.mkdir()
     began=monotonic()
     parents=records(PARENTS)
@@ -219,7 +220,8 @@ def main(workers,cutoff):
          cal=list(CALIBRATION),dev=list(DEV),independent=list(TEST),events=EVENTS,
          decision="fixed matched endpoint; each seed starts from a separate historical T6 career",
          started=stamp(),code=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()))
-    save(out/"preflight.json",calibrate(parents[PARENTS[0]]))
+    save(out/"preflight.json",dict(competent=calibrate(parents[PARENTS[0]]),
+                                    constant_command_negative_control=calibrate(parents[PARENTS[0]],weak=True)))
     with ProcessPoolExecutor(workers) as pool:
         fit_results=list(pool.map(fit,jobs))
         ages=[a for a in AGES if all((out/n/f"age-{a:03}/complete.json").is_file() for _,n,*_ in jobs)]
