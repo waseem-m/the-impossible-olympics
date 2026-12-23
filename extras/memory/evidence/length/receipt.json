@@ -1,0 +1,16 @@
+{
+  "seeds": [
+    4101,
+    4102,
+    4103,
+    4104
+  ],
+  "code": "29b5ae5fac257bd875a62653778c168c55bd97551acb6d901436d11cf390bb69",
+  "allocation": "685a56db47f3b2a3ca012fcaf502ee7cc00a929f70223ca22eadd2fd33a452e2",
+  "files": {
+    "audits.json": "19d35152a4554ba1ce8e0962d6e6b78c9ab0fd4af36f819ceb27089f295be5ba",
+    "exams.csv.gz": "430695f2acfa0ab438328ca5897579df301cd02c3cfed3646d35d6d0fa0f061f",
+    "parity.json": "3c6c1675918a3c9c0e3f973d4f358771cbc02e6ead329f7b7076f7a9644bcc11",
+    "practice.csv.gz": "5ae46c29dee17b19b1d8b7522fbde7a8dc12cc631dd454f0abdefbfb978af85c"
+  }
+}

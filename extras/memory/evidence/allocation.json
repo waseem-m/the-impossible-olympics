@@ -1,0 +1,336 @@
+{
+  "begin_utc": "2026-12-22 01:00",
+  "end_utc": "2026-12-22 03:00",
+  "timings": [
+    {
+      "study": "study",
+      "fit": "coach-4101",
+      "anchor": 9,
+      "before": 168,
+      "through": 274,
+      "completed": 106
+    },
+    {
+      "study": "study",
+      "fit": "coach-4102",
+      "anchor": 9,
+      "before": 163,
+      "through": 264,
+      "completed": 101
+    },
+    {
+      "study": "study",
+      "fit": "coach-4109",
+      "anchor": 9,
+      "before": 151,
+      "through": 254,
+      "completed": 103
+    },
+    {
+      "study": "study",
+      "fit": "coach-4110",
+      "anchor": 9,
+      "before": 152,
+      "through": 255,
+      "completed": 103
+    },
+    {
+      "study": "study",
+      "fit": "late-4101",
+      "anchor": 9,
+      "before": 165,
+      "through": 269,
+      "completed": 104
+    },
+    {
+      "study": "study",
+      "fit": "late-4102",
+      "anchor": 9,
+      "before": 167,
+      "through": 272,
+      "completed": 105
+    },
+    {
+      "study": "study",
+      "fit": "late-4109",
+      "anchor": 9,
+      "before": 154,
+      "through": 260,
+      "completed": 106
+    },
+    {
+      "study": "study",
+      "fit": "late-4110",
+      "anchor": 9,
+      "before": 152,
+      "through": 256,
+      "completed": 104
+    },
+    {
+      "study": "study",
+      "fit": "plain-4101",
+      "anchor": 9,
+      "before": 165,
+      "through": 272,
+      "completed": 107
+    },
+    {
+      "study": "study",
+      "fit": "plain-4102",
+      "anchor": 9,
+      "before": 165,
+      "through": 269,
+      "completed": 104
+    },
+    {
+      "study": "study",
+      "fit": "plain-4109",
+      "anchor": 9,
+      "before": 155,
+      "through": 265,
+      "completed": 110
+    },
+    {
+      "study": "study",
+      "fit": "plain-4110",
+      "anchor": 9,
+      "before": 152,
+      "through": 260,
+      "completed": 108
+    },
+    {
+      "study": "study",
+      "fit": "recent-4101",
+      "anchor": 9,
+      "before": 164,
+      "through": 268,
+      "completed": 104
+    },
+    {
+      "study": "study",
+      "fit": "recent-4102",
+      "anchor": 9,
+      "before": 162,
+      "through": 264,
+      "completed": 102
+    },
+    {
+      "study": "study",
+      "fit": "recent-4109",
+      "anchor": 9,
+      "before": 146,
+      "through": 247,
+      "completed": 101
+    },
+    {
+      "study": "study",
+      "fit": "recent-4110",
+      "anchor": 9,
+      "before": 148,
+      "through": 257,
+      "completed": 109
+    },
+    {
+      "study": "study",
+      "fit": "review-4101",
+      "anchor": 9,
+      "before": 160,
+      "through": 269,
+      "completed": 109
+    },
+    {
+      "study": "study",
+      "fit": "review-4102",
+      "anchor": 9,
+      "before": 161,
+      "through": 264,
+      "completed": 103
+    },
+    {
+      "study": "study",
+      "fit": "review-4109",
+      "anchor": 9,
+      "before": 148,
+      "through": 256,
+      "completed": 108
+    },
+    {
+      "study": "study",
+      "fit": "review-4110",
+      "anchor": 9,
+      "before": 149,
+      "through": 257,
+      "completed": 108
+    },
+    {
+      "study": "field",
+      "fit": "direct-4101",
+      "anchor": 9,
+      "before": 78,
+      "through": 183,
+      "completed": 105
+    },
+    {
+      "study": "field",
+      "fit": "direct-4102",
+      "anchor": 9,
+      "before": 81,
+      "through": 188,
+      "completed": 107
+    },
+    {
+      "study": "field",
+      "fit": "direct-4103",
+      "anchor": 9,
+      "before": 79,
+      "through": 182,
+      "completed": 103
+    },
+    {
+      "study": "field",
+      "fit": "direct-4104",
+      "anchor": 9,
+      "before": 77,
+      "through": 182,
+      "completed": 105
+    },
+    {
+      "study": "field",
+      "fit": "progressive-4101",
+      "anchor": 9,
+      "before": 81,
+      "through": 182,
+      "completed": 101
+    },
+    {
+      "study": "field",
+      "fit": "progressive-4102",
+      "anchor": 9,
+      "before": 80,
+      "through": 184,
+      "completed": 104
+    },
+    {
+      "study": "field",
+      "fit": "progressive-4103",
+      "anchor": 9,
+      "before": 80,
+      "through": 184,
+      "completed": 104
+    },
+    {
+      "study": "field",
+      "fit": "progressive-4104",
+      "anchor": 9,
+      "before": 75,
+      "through": 179,
+      "completed": 104
+    },
+    {
+      "study": "long",
+      "fit": "coach-4101",
+      "anchor": 6,
+      "before": 30,
+      "through": 147,
+      "completed": 117
+    },
+    {
+      "study": "long",
+      "fit": "coach-4102",
+      "anchor": 6,
+      "before": 30,
+      "through": 146,
+      "completed": 116
+    },
+    {
+      "study": "long",
+      "fit": "direct-4101",
+      "anchor": 9,
+      "before": 27,
+      "through": 130,
+      "completed": 103
+    },
+    {
+      "study": "long",
+      "fit": "direct-4102",
+      "anchor": 9,
+      "before": 27,
+      "through": 128,
+      "completed": 101
+    },
+    {
+      "study": "long",
+      "fit": "extended-4101",
+      "anchor": 9,
+      "before": 29,
+      "through": 149,
+      "completed": 120
+    },
+    {
+      "study": "long",
+      "fit": "extended-4102",
+      "anchor": 9,
+      "before": 28,
+      "through": 143,
+      "completed": 115
+    },
+    {
+      "study": "long",
+      "fit": "extended-coach-4101",
+      "anchor": 9,
+      "before": 30,
+      "through": 156,
+      "completed": 126
+    },
+    {
+      "study": "long",
+      "fit": "extended-coach-4102",
+      "anchor": 9,
+      "before": 32,
+      "through": 147,
+      "completed": 115
+    },
+    {
+      "study": "long",
+      "fit": "plain-4101",
+      "anchor": 6,
+      "before": 30,
+      "through": 154,
+      "completed": 124
+    },
+    {
+      "study": "long",
+      "fit": "plain-4102",
+      "anchor": 6,
+      "before": 30,
+      "through": 152,
+      "completed": 122
+    },
+    {
+      "study": "long",
+      "fit": "progressive-4101",
+      "anchor": 9,
+      "before": 26,
+      "through": 130,
+      "completed": 104
+    },
+    {
+      "study": "long",
+      "fit": "progressive-4102",
+      "anchor": 9,
+      "before": 26,
+      "through": 128,
+      "completed": 102
+    }
+  ],
+  "slots": 4303,
+  "slots_per_second": 0.5976388888888889,
+  "bytes_free": 53339058176,
+  "extra": false,
+  "seeds": [
+    4101,
+    4102,
+    4103,
+    4104
+  ]
+}

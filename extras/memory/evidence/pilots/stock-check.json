@@ -1,0 +1,22 @@
+[
+  {
+    "seed": 4001,
+    "decisions": 1966080,
+    "sb3": "2.9.2",
+    "seconds": 577.62,
+    "cpu": 576.603,
+    "final": "ddc15d6289435d9cd7fe9124d243dcc32b0bdb8af89770354091780619a5ac92",
+    "matched_cpu": 508.955,
+    "matched_seconds": 509.218
+  },
+  {
+    "seed": 4002,
+    "decisions": 1966080,
+    "sb3": "2.9.2",
+    "seconds": 645.506,
+    "cpu": 642.291,
+    "final": "5272b535e9cfbd45521d9014c59d7d340805e9c17ec7c7542d55e997a0ff8101",
+    "matched_cpu": 506.969,
+    "matched_seconds": 507.436
+  }
+]

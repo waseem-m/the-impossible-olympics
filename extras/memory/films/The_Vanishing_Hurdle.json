@@ -1,0 +1,358 @@
+{
+  "name": "The_Vanishing_Hurdle",
+  "frames": 2166,
+  "fps": 50,
+  "sha256": "007e20fd5ee233060a57dbb62f4255f4d1d80ead33ed4907cff2dd5e8e1514ca",
+  "beats": [
+    [
+      0,
+      "intro"
+    ],
+    [
+      203,
+      "go"
+    ],
+    [
+      410,
+      "tick"
+    ],
+    [
+      512,
+      1
+    ],
+    [
+      618,
+      2
+    ],
+    [
+      856,
+      "go"
+    ],
+    [
+      1072,
+      "tick"
+    ],
+    [
+      1174,
+      1
+    ],
+    [
+      1386,
+      "go"
+    ],
+    [
+      1581,
+      "tick"
+    ],
+    [
+      1683,
+      1
+    ],
+    [
+      1806,
+      "end"
+    ]
+  ],
+  "data": {
+    "examples": [
+      {
+        "student": {
+          "arm": "academy",
+          "seed": 3301,
+          "unit": 128,
+          "decisions": 12582912,
+          "source_sha256": "b067fc269d2adc8c787b3f014dc8da04b8c85356b6c93e330b4e0914bdf0b78b",
+          "mean_sha256": "1576caa41780a959bbe9f26bef3ddfae88b0e862c517e90e65e139d6bad282e0"
+        },
+        "key": 330036,
+        "stops": [
+          3391,
+          3235,
+          3107
+        ],
+        "cue": 2068,
+        "trials": [
+          {
+            "key": 330036,
+            "mode": "solid",
+            "h1": 12,
+            "h2": 22,
+            "reading": 22,
+            "cue": 2068,
+            "legal_at_cue": 1,
+            "arrive": 0,
+            "arrival": -1,
+            "fall": 3391,
+            "stop": 3391,
+            "metres": 11.77031,
+            "prefix": 1,
+            "finish": 0,
+            "second_hit": 2632,
+            "second_cross": -1,
+            "first_land": 1552,
+            "first_check": 1652,
+            "failure": "collision",
+            "diagnostic_tick": 2632,
+            "cue_height": 1.4989311280055313,
+            "cue_tilt": -0.24918368455851492,
+            "cue_speed": 3.432102693446644,
+            "trace": "5655f2a734e40f9f9d425056f38498db2685dbca7b93eb8b45cfe9e20f5be69e"
+          },
+          {
+            "key": 330036,
+            "mode": "projected",
+            "h1": 12,
+            "h2": 0,
+            "reading": 22,
+            "cue": 2068,
+            "legal_at_cue": 1,
+            "arrive": 1,
+            "arrival": 3235,
+            "fall": 4686,
+            "stop": 4686,
+            "metres": 18.65335,
+            "prefix": -1,
+            "finish": -1,
+            "second_hit": -1,
+            "second_cross": 2762,
+            "first_land": 1552,
+            "first_check": 1652,
+            "failure": "",
+            "diagnostic_tick": "",
+            "cue_height": 1.4989311280055313,
+            "cue_tilt": -0.24918368455851492,
+            "cue_speed": 3.432102693446644,
+            "trace": "54cc1238affbc19ae84907ba800c813931f18d70ee177b57f07fca75cbd2ae5f"
+          },
+          {
+            "key": 330036,
+            "mode": "empty",
+            "h1": 12,
+            "h2": 0,
+            "reading": 0,
+            "cue": 2068,
+            "legal_at_cue": 1,
+            "arrive": 1,
+            "arrival": 3107,
+            "fall": 3857,
+            "stop": 3857,
+            "metres": 18.39198,
+            "prefix": -1,
+            "finish": -1,
+            "second_hit": -1,
+            "second_cross": 2735,
+            "first_land": 1552,
+            "first_check": 1652,
+            "failure": "",
+            "diagnostic_tick": "",
+            "cue_height": 1.4989311280055313,
+            "cue_tilt": -0.24918368455851492,
+            "cue_speed": 3.432102693446644,
+            "trace": "3529a4d7f4bc9d851f3a13f6da57c627c0e69d24b6ed5117264416a73d9d6004"
+          }
+        ]
+      },
+      {
+        "student": {
+          "arm": "academy",
+          "seed": 3301,
+          "unit": 128,
+          "decisions": 12582912,
+          "source_sha256": "b067fc269d2adc8c787b3f014dc8da04b8c85356b6c93e330b4e0914bdf0b78b",
+          "mean_sha256": "1576caa41780a959bbe9f26bef3ddfae88b0e862c517e90e65e139d6bad282e0"
+        },
+        "key": 330019,
+        "stops": [
+          2738,
+          2738,
+          3165
+        ],
+        "cue": 2156,
+        "trials": [
+          {
+            "key": 330019,
+            "mode": "solid",
+            "h1": 12,
+            "h2": 32,
+            "reading": 32,
+            "cue": 2156,
+            "legal_at_cue": 1,
+            "arrive": 0,
+            "arrival": -1,
+            "fall": 2738,
+            "stop": 2738,
+            "metres": 12.63037,
+            "prefix": 1,
+            "finish": 0,
+            "second_hit": -1,
+            "second_cross": -1,
+            "first_land": 1572,
+            "first_check": 1672,
+            "failure": "before_crossing",
+            "diagnostic_tick": 2738,
+            "cue_height": 1.5027270590990116,
+            "cue_tilt": 0.026060024899911112,
+            "cue_speed": 2.861181390899102,
+            "trace": "875709399dd213c63ae336541c85bd7fe3f2b1ea0073833f1252673ac7ab7171"
+          },
+          {
+            "key": 330019,
+            "mode": "projected",
+            "h1": 12,
+            "h2": 0,
+            "reading": 32,
+            "cue": 2156,
+            "legal_at_cue": 1,
+            "arrive": 0,
+            "arrival": -1,
+            "fall": 2738,
+            "stop": 2738,
+            "metres": 12.63037,
+            "prefix": -1,
+            "finish": -1,
+            "second_hit": -1,
+            "second_cross": -1,
+            "first_land": 1572,
+            "first_check": 1672,
+            "failure": "",
+            "diagnostic_tick": "",
+            "cue_height": 1.5027270590990116,
+            "cue_tilt": 0.026060024899911112,
+            "cue_speed": 2.861181390899102,
+            "trace": "875709399dd213c63ae336541c85bd7fe3f2b1ea0073833f1252673ac7ab7171"
+          },
+          {
+            "key": 330019,
+            "mode": "empty",
+            "h1": 12,
+            "h2": 0,
+            "reading": 0,
+            "cue": 2156,
+            "legal_at_cue": 1,
+            "arrive": 1,
+            "arrival": 3165,
+            "fall": -1,
+            "stop": 4869,
+            "metres": 24.00428,
+            "prefix": -1,
+            "finish": -1,
+            "second_hit": -1,
+            "second_cross": 2826,
+            "first_land": 1572,
+            "first_check": 1672,
+            "failure": "",
+            "diagnostic_tick": "",
+            "cue_height": 1.5027270590990116,
+            "cue_tilt": 0.026060024899911112,
+            "cue_speed": 2.861181390899102,
+            "trace": "7e20f9a92323a9cdd1bf88accd0d4c687d626a72068dfa6782da6d8995afd409"
+          }
+        ]
+      },
+      {
+        "student": {
+          "arm": "academy",
+          "seed": 3301,
+          "unit": 128,
+          "decisions": 12582912,
+          "source_sha256": "b067fc269d2adc8c787b3f014dc8da04b8c85356b6c93e330b4e0914bdf0b78b",
+          "mean_sha256": "1576caa41780a959bbe9f26bef3ddfae88b0e862c517e90e65e139d6bad282e0"
+        },
+        "key": 330042,
+        "stops": [
+          2062,
+          2062,
+          2068
+        ],
+        "cue": 1948,
+        "trials": [
+          {
+            "key": 330042,
+            "mode": "solid",
+            "h1": 12,
+            "h2": 22,
+            "reading": 22,
+            "cue": 1948,
+            "legal_at_cue": 1,
+            "arrive": 0,
+            "arrival": -1,
+            "fall": 2062,
+            "stop": 2062,
+            "metres": 10.09105,
+            "prefix": 1,
+            "finish": 0,
+            "second_hit": -1,
+            "second_cross": -1,
+            "first_land": 1524,
+            "first_check": 1624,
+            "failure": "before_crossing",
+            "diagnostic_tick": 2062,
+            "cue_height": 1.2457884480004038,
+            "cue_tilt": -0.30726928112130725,
+            "cue_speed": 3.381905610774766,
+            "trace": "4db0be3075d91ba140e5d0bfe87a405089140f93e4fa5f3d0c0824178f524813"
+          },
+          {
+            "key": 330042,
+            "mode": "projected",
+            "h1": 12,
+            "h2": 0,
+            "reading": 22,
+            "cue": 1948,
+            "legal_at_cue": 1,
+            "arrive": 0,
+            "arrival": -1,
+            "fall": 2062,
+            "stop": 2062,
+            "metres": 10.09105,
+            "prefix": -1,
+            "finish": -1,
+            "second_hit": -1,
+            "second_cross": -1,
+            "first_land": 1524,
+            "first_check": 1624,
+            "failure": "",
+            "diagnostic_tick": "",
+            "cue_height": 1.2457884480004038,
+            "cue_tilt": -0.30726928112130725,
+            "cue_speed": 3.381905610774766,
+            "trace": "4db0be3075d91ba140e5d0bfe87a405089140f93e4fa5f3d0c0824178f524813"
+          },
+          {
+            "key": 330042,
+            "mode": "empty",
+            "h1": 12,
+            "h2": 0,
+            "reading": 0,
+            "cue": 1948,
+            "legal_at_cue": 1,
+            "arrive": 0,
+            "arrival": -1,
+            "fall": 2068,
+            "stop": 2068,
+            "metres": 10.13736,
+            "prefix": -1,
+            "finish": -1,
+            "second_hit": -1,
+            "second_cross": -1,
+            "first_land": 1524,
+            "first_check": 1624,
+            "failure": "",
+            "diagnostic_tick": "",
+            "cue_height": 1.2457884480004038,
+            "cue_tilt": -0.30726928112130725,
+            "cue_speed": 3.381905610774766,
+            "trace": "17754c86ea152e8fcf7ced52b361cce66b8d13b324788e758f8bc484a2240304"
+          }
+        ]
+      }
+    ],
+    "selection": "outcome-selected illustrations",
+    "arrival_counts": [
+      135,
+      227,
+      281
+    ],
+    "data": "7b3c9409c6ff47a793e2c8240ee493199084c60c0a632808d07ebccf825b0340"
+  }
+}

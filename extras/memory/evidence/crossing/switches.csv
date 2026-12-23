@@ -1,0 +1,9 @@
+arm,group,variant,both,gained,lost,neither
+academy,all,empty,176,250,20,1090
+academy,all,projected,189,153,7,1187
+academy,first_secure,empty,121,160,14,301
+academy,first_secure,projected,131,96,4,365
+direct,all,empty,577,326,44,589
+direct,all,projected,608,165,13,750
+direct,first_secure,empty,515,270,38,207
+direct,first_secure,projected,543,141,10,336

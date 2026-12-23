@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -eu
+here="$(cd "$(dirname "$0")" && pwd)"
+args=()
+path=0
+for arg in "$@"; do
+    if [[ $path == 1 ]]; then
+        args+=("$(realpath -m -- "$arg")")
+        path=0
+    else
+        case "$arg" in
+            --folder|--verify) path=1 ;;
+            --folder=*|--verify=*) arg="${arg%%=*}=$(realpath -m -- "${arg#*=}")" ;;
+        esac
+        args+=("$arg")
+    fi
+done
+export CUDA_VISIBLE_DEVICES=""
+export SDL_RENDER_DRIVER="${SDL_RENDER_DRIVER:-software}"
+exec "$here/../live/run" -m memory.recall "${args[@]}"

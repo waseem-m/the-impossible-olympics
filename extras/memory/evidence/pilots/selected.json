@@ -1,0 +1,31 @@
+{
+  "scores": {
+    "plain": {
+      "stand": 2,
+      "recover": 0,
+      "run": 23
+    },
+    "light": {
+      "stand": 48,
+      "recover": 17,
+      "run": 23
+    },
+    "medium": {
+      "stand": 48,
+      "recover": 9,
+      "run": 21
+    },
+    "heavy": {
+      "stand": 48,
+      "recover": 9,
+      "run": 41
+    }
+  },
+  "eligible": [
+    "light",
+    "medium",
+    "heavy"
+  ],
+  "choice": "heavy",
+  "weight": 30.0
+}
