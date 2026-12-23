@@ -120,8 +120,8 @@ class CorrectionLane(Lane):
     last_disturbance=-10_000
 
 
-def trial(record,name,key,event,act=None,arm="baseline",measure=False):
-    env=CorrectionLane(record,name,arm=arm,measure=measure)
+def trial(record,name,key,event,act=None,arm="baseline",measure=False,*,factory=CorrectionLane):
+    env=factory(record,name,arm=arm,measure=measure)
     if act is None:
         def act(_):
             return np.zeros(6,dtype="f")
@@ -155,14 +155,14 @@ class TimeLimit(Exception):
     pass
 
 
-def fit(job):
+def fit(job, *, factory=CorrectionLane, ages=AGE, rate=.00003):
     spec,path,cutoff=job
     seed,variant,name,record,scales=(spec[k] for k in ("seed","variant","parent","record","scales"))
     path.mkdir()
     save(path/"origin.json",spec)
     begin=monotonic()
     updates=[]
-    vec=DummyVecEnv([lambda i=i: CorrectionLane(record,name,seed,i,arm=variant,
+    vec=DummyVecEnv([lambda i=i: factory(record,name,seed,i,arm=variant,
                                  measure=name==EARTH_PARENT,scales=scales) for i in range(6)])
     class ResidualPPO(PPO):
         def train(self):
@@ -172,7 +172,7 @@ def fit(job):
                            scale=float(self.policy.log_std.exp().mean().detach()),
                            approx_kl=float(self.logger.name_to_value["train/approx_kl"])))
             stop=time()>=cutoff and age%5==0
-            if age in AGE or stop:
+            if age in ages or stop:
                 persist(self,age)
             if stop:
                 raise TimeLimit
@@ -190,7 +190,7 @@ def fit(job):
              opened=sum(e.opened for e in vec.envs)))
         print(stamp(),path.name,age,monotonic()-begin,flush=True)
     try:
-        model=ResidualPPO("MlpPolicy",vec,learning_rate=.00003,**settings("biped",seed),
+        model=ResidualPPO("MlpPolicy",vec,learning_rate=rate,**settings("biped",seed),
               policy_kwargs=dict(net_arch=dict(pi=[32,32],vf=[32,32]),activation_fn=torch.nn.Tanh,
                                  log_std_init=float(np.log(.08)),optimizer_kwargs=dict(eps=1e-5)))
         with torch.no_grad():
@@ -199,7 +199,7 @@ def fit(job):
         model.audit,model.origin={},spec
         persist(model,0)
         try:
-            model.learn(900000,log_interval=None)
+            model.learn(3000*max(ages),log_interval=None)
         except TimeLimit:
             pass
         info=dict(**spec,age=model.num_timesteps//3000,seconds=monotonic()-begin)
