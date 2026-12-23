@@ -1,6 +1,7 @@
 """Controlled Cat continuation with substep-based upright credit and subsequent resets."""
 import argparse
 from concurrent.futures import ProcessPoolExecutor
+from functools import lru_cache
 from hashlib import sha256
 from math import cos
 from statistics import fmean
@@ -19,8 +20,8 @@ from athlete_audit.benchmark import ROOT, contestant
 from athlete_audit.cat_falls import FloorReader, PRIMARY_LOAD_FRACTION, running, states, TRUNK, INVERTED
 from refinement.evaluation import check_physics, records
 from refinement.hurdles import packet
-from tier1.common import of_state, safe_write, save, sha, stamp, write_csv
-from tier1.lane import Lane, schedule
+from tier1.common import GRID, of_state, safe_write, save, sha, stamp, write_csv
+from tier1.lane import Lane, rng, schedule
 from tier1.train import settings
 
 PARENTS = ("cat-running 67112-T6", "cat-running 67129-T6")
@@ -34,14 +35,36 @@ AGES = (0, 128, 256, 512, 768)
 STRIDE = 2400
 
 
+@lru_cache(maxsize=18)
+def earlier_tape(body,seed,window):
+    """Change just the onset draw in the same paired T6 school."""
+    from tier1.common import HZ
+    hz=HZ[body]
+    start=rng(seed,window,0).permutation([0,0,0,1,2,3])
+    tape=np.tile(start,(20*hz,1)).astype(np.int8)
+    other=rng(seed,window,21).permutation(np.flatnonzero(start))
+    times=rng(seed,window,22).choice(GRID[:3],3)
+    for i,j,a in zip(np.flatnonzero(start==0),other,times):
+        tape[a*hz:(a+7)*hz,i]=start[j]
+        tape[a*hz:(a+7)*hz,j]=0
+    tape.setflags(write=False)
+    return tape
+
+
 class FallAwareLane(Lane):
-    def __init__(self, arm, seed_id=0, lane=0):
+    def __init__(self, arm, seed_id=0, lane=0, *, timing="school"):
         super().__init__("cat", "T6", seed_id, lane)
         self.rule = arm
+        self.timing = timing
         self.reader = FloorReader(self.model)
         self.required = round(.10/self.model.opt.timestep)
         self.reward_suppressed = 0.
         self.confirmations = 0
+
+    def _new_window(self):
+        super()._new_window()
+        if self.timing == "early":
+            self.tape = earlier_tape(self.body,self.seed_id,self.window)[:,self.lane]
 
     def reset(self, **kw):
         self.streak = 0
@@ -123,16 +146,17 @@ class Cutoff(Exception):
 
 
 def fit(job):
-    out,name,record,seed,arm,cutoff=job
+    out,name,record,seed,arm,cutoff=job[:6]
+    timing=job[6] if len(job)>6 else "school"
     path=out/name
     path.mkdir()
-    origin=dict(parent=record,seed=seed,arm=arm)
+    origin=dict(parent=record,seed=seed,arm=arm,timing=timing)
     save(path/"origin.json",origin)
     begin=monotonic()
     cpu=0.
     history=[]
     exposure=np.zeros(4,np.int64)
-    vec=DummyVecEnv([lambda i=i: FallAwareLane(arm,seed,i) for i in range(6)])
+    vec=DummyVecEnv([lambda i=i: FallAwareLane(arm,seed,i,timing=timing) for i in range(6)])
 
     class Student(PPO):
         def train(self):
