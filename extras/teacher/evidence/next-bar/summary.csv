@@ -1,0 +1,7 @@
+arm,kind,starts,count,commands,paths,attempts_won,one,two,three,legal,sensitive,advance
+academy,archive,24,216,131345,216,0,18,5,0,0,0,0
+academy,search,24,768,665082,768,5,18,9,2,2,0,0
+academy,random,24,768,513628,463,0,18,8,0,0,0,0
+revisit,archive,24,216,117259,216,0,5,0,0,0,0,0
+revisit,search,24,48,46317,48,0,5,0,0,0,0,0
+revisit,random,24,48,33953,39,0,5,0,0,0,0,0

@@ -1,0 +1,5 @@
+# The comeback
+
+**Classroom replay selected after the [replication](REMATCH_RESULT.md).** Take the first listed practice seed, 86426, and the first listed exam reset, 437004, on both courses. Preserve those choices. Include all three relevant controllers trained from Late with extra PPO, copying or PPD. The two heats use the identical fitted controls. The separate PPO + ordinary KL comparison belongs on the full scorecard too.
+
+Start the audience with a vote. Which method can finish legally on both tracks? PPO touches a standard obstacle, PPD touches a shifted obstacle and Copy finishes both. A pair of close-ups shows each first touch next to Copy, measured against the solid collision geometry at the same instant. Use native 2 ms ticks in the slow replay and overlay the measured nearest distance. The sampled capsule and obstacle geometry determine the touch. No hand edits. Show the complete 768-result score for each training condition at the end. Never choose a more spectacular key or present this one as the statistical result.

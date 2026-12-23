@@ -1,0 +1,22 @@
+{
+  "n": 6336,
+  "steps": 5596882,
+  "cpu": 4624.858886781985,
+  "quick": false,
+  "seconds": 7884.5549393149995,
+  "versions": {
+    "grade": "59f1abd76adf71e4e666d0639490722f1fce46dd73a27ad4cb0c6561aef23026",
+    "exam": "0dab625dc16f38f65eba8a43ab88a9401c52f5b7084481a589f756919f06ff10",
+    "fit": "4d1b1cdc587b0c6e9aa45ef248df70e1b59de75b01a4432b1bd1f43072e9bbdc",
+    "paired": "1c5883cf54d18d58d003496796b24c7158ebb5d74f6ce6f43d460ef57870f184",
+    "analysis": "16978dbdfa549f270f29534a92d9df246a8b36c2ae9407d3eb87400da1c75f38",
+    "design": "03218c09cef7619817d8000fbdf09193104f296681108b16d0b564f278ec12e1"
+  },
+  "files": {
+    "attempts.csv.gz": "3ab5cfe023a57afdf3d9ac92d3a635a916f36c658c488e67ce7e145ce155fbe3",
+    "by_seed.csv": "11e106ddf3b6d7cf54b613362a2f4c50f7127ea7ca23e2af56c19622fc0b3618",
+    "comparisons.csv": "37826cb18965e6cde67d2f826de9503b3037d4d0a2752fdb67396d3debaa0848",
+    "primary.csv": "f25dc956366c1e06854776774e8444ad31c77c804d9f0444bdf80dd0d6986a4e",
+    "summary.csv": "c28d7f984862778f90f9d3b7c4ae235f627e6476397c129dbc82ea829613e435"
+  }
+}

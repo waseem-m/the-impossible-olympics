@@ -1,0 +1,16 @@
+{
+  "n": 624,
+  "steps": 556869,
+  "cpu": 476.89428153799986,
+  "seconds": 1100.1007605880004,
+  "source": "0dd155c00a860e7997df4d4db870b76931651374a85e4c8407c629dafd91f155",
+  "parent": "38b73a0c103290f8cf18e58dd8e52038b48f1b9d2ec506c2224b8de19d506270",
+  "quick": false,
+  "engine": "0dab625dc16f38f65eba8a43ab88a9401c52f5b7084481a589f756919f06ff10",
+  "files": {
+    "candidates.csv": "1f1eaf207727a7c7505cf147465869a1ae16850f6ab78ea50b32e0b2814f9474",
+    "comparisons.csv": "fac3985e0ed5632c14408a7faf73686e39024f8e5c4ba7a6c5da62f382bfde59",
+    "exam.csv": "d90e136b502dd54c4ac254bd35d62e72841c818a91da5ff7a793c8126b6eaebd",
+    "summary.csv": "3197cd322c38f47a24e405500fbb3cb92c371be95948f8902f5ea26e6fb48b8a"
+  }
+}

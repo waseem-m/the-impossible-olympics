@@ -1,0 +1,31 @@
+{
+  "sources": {
+    "code": "7f3d037c638189532d234bfdbf04c3e45b9b391ff7bdb578010feb4e8bee9b2a",
+    "pilot": "43f602da41d970e04bfd36ec5ece45aceaeaa9adc73fa5c09a55fc0bff8246c6",
+    "source": {
+      "code": "feb951b3f3204f893f083e61e28dfb9decb6c5085c1ead02171edf33e59bda9b",
+      "rules": "8b5bb927c727efc8303a25e5b2497962f587a7825302929e878de2885858ebbd",
+      "race": "0dab625dc16f38f65eba8a43ab88a9401c52f5b7084481a589f756919f06ff10",
+      "audit": "6aa7a4bdf4bd515190a9182e9fb7f9f42c53d15066f94b2a6d55548e18982206",
+      "actors": "fea8ad5bad67a243ae385ffda6e22c3f67428dfde6cfddeb02f26c96c04758fe"
+    }
+  },
+  "selection": {
+    "checkpoint": "0",
+    "fixed": "parameters",
+    "exchange": "650-to-parameters",
+    "gain": 0,
+    "fit": false
+  },
+  "workers": 2,
+  "quick": false,
+  "cpu": 235.25465656299997,
+  "elapsed": 616.0396318759995,
+  "steps": 282412,
+  "files": {
+    "exam.csv": "a12ce74d6423129cc7f7bf6a77779010afb772241a454bf1ce38585d8a9dc77c",
+    "followup.csv": "b7efa92caef10c88306a090ab65aaa6764b9f917446f823a19990cb9c3159278",
+    "paired.csv": "b9e1effb47cb4bc7027bb0d64601db766584d82d4bb47d2a29f74c2dd9d4e6f6",
+    "summary.csv": "b903902ca477f5a14fe01143e2ace8df897343b4c8065a8bfd12a2e3c6cd326b"
+  }
+}

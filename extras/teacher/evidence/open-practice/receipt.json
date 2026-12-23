@@ -1,0 +1,17 @@
+{
+  "code": {
+    "script": "c87df5704e5bad0aff96418bf82a798b536cb4ec16b39470279c8e0039adec7a",
+    "plan": "797c90873e1e4aa277a413a0fdaad2c42b46c7107196f4ff5f20e96a9133afa2",
+    "teacher": "0dab625dc16f38f65eba8a43ab88a9401c52f5b7084481a589f756919f06ff10",
+    "features": "ce393272e06b363db3183969a65a3786448cbd3bad2be9f336bdb452c3a0ca3c",
+    "ancestry": "a517a8cccef14d6d7e96664156644c4300ba52be3695eacfe5cfde100772b8b5",
+    "objective": "9d3052e9bbdb521d27e960f9065a2e5f53023f6bac6a0bbf46fb976f1b069c94",
+    "signature": "9519a7e6b892f6347c68ea29a5fdcf06f6d68a71b485c27ebccd0243c9b769f1"
+  },
+  "rows": 384,
+  "commands": 352580,
+  "cpu": 306.9701627630001,
+  "elapsed": 721.5826423460021,
+  "observations": "eba295cd10b62085b4fced96a764a0c67658537619384d333281d4c740f0473b",
+  "choice": "6876cfd7391cd3eddc31c17a2d0104f56ee285d8a29378bfbc2830294ee1a8fb"
+}

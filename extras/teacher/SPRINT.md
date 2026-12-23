@@ -1,0 +1,30 @@
+# Can a former champion beat its own record?
+
+**Stage D · locked feasibility screen · 22 December 2026.** The poorly performing Academy graduates and the [older specialist](https://github.com/waseem-m/the-impossible-olympics/blob/hurdle-clinic/extras/clinic/BUDGET.md) have different problems. Only one of four archive students gave many complete attempts worth imitating. The specialist Spring finished 137/144 development races at update 1,280 of its last training phase. Another 2,097,152 commands later, at update 1,792, it finished 75/144. These old scores motivated this case study. They are excluded from teaching and grading. The earlier actor is the already selected classroom policy. No cross-athlete teacher.
+
+## What can two ages do without learning?
+
+Use **Early** (1,280) and **Late** (1,792). Both have 413 observations, two 64-unit tanh layers, six diagonal Gaussian commands, the same physical body and the same 12 s clock at deployment. Compare their deterministic clipped means on 24 fresh **training** resets 107000000–107000023 on each of the two Academy courses. Require the existing native 2 ms examiner, solid obstacles, controlled landings, 24 m in 12 s, no touches. Record the same metrics and starting poses for everyone. The harder course moves the first two bars and adds 3 cm. Use all six height permutations four times each.
+
+As a cheap check for complementary skills, try constant linear mixtures of their **executed motor commands** with Late weights 0.25, 0.5, 0.75. Also try giving one the first 2, 4 or 5.5 seconds and then handing over to the other, in both directions. Handoffs use only the clock in observation 17, which saturates after 6 s. Maintain the exact solver state and verify identical prefixes. Do not inject positions or jump labels. Retain actual generated student states, demonstration actions and outcomes for later experiments. Charge every simulated branch. Summarize the unimplementable oracle that picks the fastest legal attempt after seeing all eleven outcomes. Its edge bounds the headroom in this library. A static combination or selecting an age alone is an important control and costs no gradient steps.
+
+## Can on-policy feedback improve the student?
+
+Use two separate starting points. From **Late**, try to recover lost performance. From **Early**, test improvement under fresh practice. For each starting point compare four actors using the same new RNG, initial policy including exploration spread, freshly initialized value function, fresh optimizer, equal budget and starting conditions. Early is the frozen guide. The guide sees only the student's current training observations. Early learning from Early tests an anchor at the beginning of the new phase. Comparisons across starting points include their different prior training costs.
+
+| Arm | Actor objective to minimize |
+|---|---|
+| PPO | Standard negative clipped PPO surrogate |
+| Copy | Forward KL from Early to the student, summed over six independent Gaussians |
+| Anchor | PPO plus 0.5 × forward KL |
+| PPD | PPO plus 0.5 × forward KL × max(importance ratio, 1 − 0.16) |
+
+The ratio in the last row remains differentiable. KL uses the **raw laws before clipping**. Each motor still delivers the original clipped command. Use [Spigler, TMLR 2025, Eq. 2](https://spigler.net/giacomo/files/spigler_tmlr25.pdf) as an external extension. This is an adaptation with a historical teacher and a particular finite budget. We do not reproduce the paper's benchmark results. All four arms compute the same KL, model evaluations, on-policy batch gradients and value loss. No reusing old actions for PPO. The Copy actor receives no reward gradient. Its independent critic still consumes the same amount of data. Zero terms match overhead. Bound the joint gradient norm. Keep an independent implementation check against the vendored PPO.
+
+Use eight lanes and 256 steps per rollout, 16 rollouts (32,768 training actions per fit), six epochs, batch 512 and Adam learning rate 0.00002 with epsilon 0.00001. Retain Spring's discount 0.998, GAE factor 0.995, clip 0.16, value coefficient 0.5, entropy coefficient 0, gradient cap 0.5. Normalize advantages per minibatch to make the distillation weight interpretable across a fresh critic's scales. Train on **standard** Academy races with the same observable sensor map and the Academy version 2 reward. Preserve the natural stop or 12 s limit, regardless of contact. Seed 86421. Use separate simulator starts generated from the training stream. No reset at rollout boundaries.
+
+Test all final actors and both unchanged baselines on 24 development starts **433002–433025** per course, independently from the training screen. One pair of weights and a single optimization seed justify a feasibility decision only. Report unassisted legal passes, mean consecutive legal bars, conditional finish time, contacts, falls and head-to-head wins against Early with double failures separate. A legal finish beats an invalid one. Two legal finishes are ordered by native stop tick. Contrast recovery relative to Late with improvement beyond simply restoring Early. A fast survivor on a collapsing team does not prove improvement. Preserve loss, KL, saturation and rollout costs. Keep the seven matched Academy and Memory Coach comparisons entirely separate.
+
+## Follow-up rule
+
+If the archive offers faster legal trajectories or fills failures of Early, test whether a single student can recover the gains on new starts. Compare learning to the best cheap deployable alternative, unchanged actors and own replay without privileged selection. If the on-policy pilot improves clean finishes or paired wins without materially worse reliability, replicate with new optimizer seeds against continued PPO and the better starting actor. Require fresh keys for a follow-up. The source is one lineage even with many optimizer seeds. Outside this study retain the independent [timing adversary](https://github.com/waseem-m/the-impossible-olympics/tree/timing-rival) and [alternative decisions](https://github.com/waseem-m/the-impossible-olympics/tree/alternative-decisions) milestones.

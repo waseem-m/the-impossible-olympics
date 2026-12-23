@@ -1,0 +1,20 @@
+{
+  "practice": "16dd3bce4605ba64714461ded055f7061fecac596d9e9b3787fa698ee9e7c4c6",
+  "grade": "0d7488e4d929ee554620bae0eea4916733d62e72141adac681428d304610c1dc",
+  "batch": false,
+  "rules": "7a77afb72291f2c3cd0914810742906104b6987a8e52577dc382e32d581e6cf7",
+  "native": "561b0d51fe238ff0725c0df7d342acbbf8a57c6e3b954c1d60b3b8dbf56ab77f",
+  "bootstrap": "1c5883cf54d18d58d003496796b24c7158ebb5d74f6ce6f43d460ef57870f184",
+  "per_start": 10944,
+  "reported": 14976,
+  "commands_through_stop": 5230639,
+  "parallel_check_commands": 99448,
+  "cpu": 2159.919461127003,
+  "seconds": 5004.499195332002,
+  "files": {
+    "comparisons.csv": "30d8742429f2ca65d43879f93b198d6d4cefcba7fee684f724aeab296b91940e",
+    "scores.csv.gz": "42bdc0c772c64f6c6379f2da9a27dcf2d6ce93d526d5ce1e8f48235aacdb4d63",
+    "students.csv": "2834bb9a095341b0d8426b1afaacc169f3e263222175a1f9c43e74b4aa47f394",
+    "summary.csv": "d76f4b634b7062196850f0edca87bb761a4f157dcd9d5b0e1fa1f797fe7ddc37"
+  }
+}

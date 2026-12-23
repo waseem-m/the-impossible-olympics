@@ -1,0 +1,33 @@
+{
+  "code": {
+    "script": "e8feac23dc3d50f89a3435bc72c58d78872e184f6b7c1f669d5d6e68710967b5",
+    "training": {
+      "script": "c87df5704e5bad0aff96418bf82a798b536cb4ec16b39470279c8e0039adec7a",
+      "plan": "797c90873e1e4aa277a413a0fdaad2c42b46c7107196f4ff5f20e96a9133afa2",
+      "teacher": "0dab625dc16f38f65eba8a43ab88a9401c52f5b7084481a589f756919f06ff10",
+      "features": "ce393272e06b363db3183969a65a3786448cbd3bad2be9f336bdb452c3a0ca3c",
+      "ancestry": "a517a8cccef14d6d7e96664156644c4300ba52be3695eacfe5cfde100772b8b5",
+      "objective": "9d3052e9bbdb521d27e960f9065a2e5f53023f6bac6a0bbf46fb976f1b069c94",
+      "signature": "9519a7e6b892f6347c68ea29a5fdcf06f6d68a71b485c27ebccd0243c9b769f1"
+    },
+    "analysis": "16978dbdfa549f270f29534a92d9df246a8b36c2ae9407d3eb87400da1c75f38",
+    "original": "3b66cc584c1749e0e95dd012b0706d88713ef0bb993ebda980fc4992a77e4e18",
+    "stride": "92215ce5680feb9e60b9640bf974779e637b2a09db07828650efcf31c97dec84",
+    "fit": "587d6ffdb28ed4712e5a86f71b5b129ea00a68f3004f2c6cc611a78ac0d8bbca"
+  },
+  "pilot": true,
+  "selected": null,
+  "quick": false,
+  "n": 816,
+  "steps": 728455,
+  "workers": 2,
+  "cpu": 640.9763594379999,
+  "elapsed": 1666.1913867399999,
+  "files": {
+    "attempts.csv.gz": "db03ac02176752a2bfefcfbe70ac966260e2beb35fb1ea5fc8700520d02d7eb7",
+    "by_seed.csv": "ad8840917186f4176fba7be85cbed5237b1d5f1c4c47dd41a71edf7d49d1b03a",
+    "choice.csv": "6876cfd7391cd3eddc31c17a2d0104f56ee285d8a29378bfbc2830294ee1a8fb",
+    "comparisons.csv": "9ee4eb3b955474fae1a883243dd7401b37b8d8d1a45319c2aad944ca954f413b",
+    "summary.csv": "900d5ee583a7207f505aa03eadda1afa6c418ef22dbabd318160fdbd8958d44a"
+  }
+}

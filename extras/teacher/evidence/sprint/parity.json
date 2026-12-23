@@ -1,0 +1,211 @@
+{
+  "proofs": [
+    {
+      "seed": 86421,
+      "init": "late",
+      "method": "ppo",
+      "stock": false,
+      "guide": "2d1dbe838c68e8afcc54fd68a516940d71ba514896c06025432cc375afa90cee",
+      "before": {
+        "actor": "063388238bf1e422ce6d7d8c562e47bf83c1147efe23218897ad0af17af46c90",
+        "critic": "721e472ce0d738d449975aba117607d1c125de1bd088b413b2afbb64c412da80",
+        "optimizer_steps": 0
+      },
+      "after": {
+        "actor": "965e3b1eb85c790b39a8cc4ce31a662e8dc6ad74abe3315d0ad34cf9cf7f99b1",
+        "critic": "708c8fd3358832008376da8789e43fd01e01d521f91f78121e4b6a00cc8905de",
+        "optimizer_steps": 48
+      },
+      "rng": "f99e5456cda6735d38c3db7ba8a904b40a762b9489010027341e775fa19ab6ca",
+      "setup": {
+        "n_steps": 256,
+        "batch_size": 512,
+        "n_epochs": 6,
+        "gamma": 0.998,
+        "learning_rate": 2e-05,
+        "gae_lambda": 0.995,
+        "clip_range": 0.16,
+        "ent_coef": 0.0,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "normalize_advantage": true,
+        "use_sde": false,
+        "target_kl": null,
+        "clip_range_vf": null,
+        "device": "cpu"
+      },
+      "coeff": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "torch": "2.11.0+cu130",
+      "numpy": "2.3.1",
+      "sb3": "2.9.2",
+      "mujoco": "3.12.0",
+      "sources": {
+        "guide": "ce393272e06b363db3183969a65a3786448cbd3bad2be9f336bdb452c3a0ca3c",
+        "source": "0d99d0fdf44c0ddf4d98c84890be98cdc9ec2b35d10c10d62e253962f2414a34",
+        "rules": "d9d0bde66373788eb9b19f6133c801b5c08b0911d9eb40833512ee53e8291863",
+        "race": "0dab625dc16f38f65eba8a43ab88a9401c52f5b7084481a589f756919f06ff10",
+        "body": "ac13373c7ac9003a5311c4704b314ed11149b3dd7600bbc02770487300f9ad2d",
+        "reader": "13ad8b34b707b5723244286cd46718b4d4c412100b5f1ebef90761376ec42c94",
+        "vendor": "623622a6edaaf64e07be8eb51ee7512577be06051ce8563e0862568322e767bb"
+      },
+      "steps": 4096,
+      "guides": 24576,
+      "starts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "log": "f3fb9cd102d44b137f1cc20fa3efb5876ebb9642438870348289ab1d47aa73d2",
+      "actor": "c2f2b93eff6880074765900fb727bbae8b192806b1c1b24e855b43b48c9deb41",
+      "cpu": 4.1004745719999995,
+      "seconds": 4.9507707670018135
+    },
+    {
+      "seed": 86421,
+      "init": "late",
+      "method": "ppo",
+      "stock": true,
+      "guide": "2d1dbe838c68e8afcc54fd68a516940d71ba514896c06025432cc375afa90cee",
+      "before": {
+        "actor": "063388238bf1e422ce6d7d8c562e47bf83c1147efe23218897ad0af17af46c90",
+        "critic": "721e472ce0d738d449975aba117607d1c125de1bd088b413b2afbb64c412da80",
+        "optimizer_steps": 0
+      },
+      "after": {
+        "actor": "965e3b1eb85c790b39a8cc4ce31a662e8dc6ad74abe3315d0ad34cf9cf7f99b1",
+        "critic": "708c8fd3358832008376da8789e43fd01e01d521f91f78121e4b6a00cc8905de",
+        "optimizer_steps": 48
+      },
+      "rng": "f99e5456cda6735d38c3db7ba8a904b40a762b9489010027341e775fa19ab6ca",
+      "setup": {
+        "n_steps": 256,
+        "batch_size": 512,
+        "n_epochs": 6,
+        "gamma": 0.998,
+        "learning_rate": 2e-05,
+        "gae_lambda": 0.995,
+        "clip_range": 0.16,
+        "ent_coef": 0.0,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "normalize_advantage": true,
+        "use_sde": false,
+        "target_kl": null,
+        "clip_range_vf": null,
+        "device": "cpu"
+      },
+      "coeff": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "torch": "2.11.0+cu130",
+      "numpy": "2.3.1",
+      "sb3": "2.9.2",
+      "mujoco": "3.12.0",
+      "sources": {
+        "guide": "ce393272e06b363db3183969a65a3786448cbd3bad2be9f336bdb452c3a0ca3c",
+        "source": "0d99d0fdf44c0ddf4d98c84890be98cdc9ec2b35d10c10d62e253962f2414a34",
+        "rules": "d9d0bde66373788eb9b19f6133c801b5c08b0911d9eb40833512ee53e8291863",
+        "race": "0dab625dc16f38f65eba8a43ab88a9401c52f5b7084481a589f756919f06ff10",
+        "body": "ac13373c7ac9003a5311c4704b314ed11149b3dd7600bbc02770487300f9ad2d",
+        "reader": "13ad8b34b707b5723244286cd46718b4d4c412100b5f1ebef90761376ec42c94",
+        "vendor": "623622a6edaaf64e07be8eb51ee7512577be06051ce8563e0862568322e767bb"
+      },
+      "steps": 4096,
+      "guides": 0,
+      "starts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "log": null,
+      "actor": "c2f2b93eff6880074765900fb727bbae8b192806b1c1b24e855b43b48c9deb41",
+      "cpu": 2.793418076,
+      "seconds": 3.1443271759999334
+    }
+  ],
+  "zero": {
+    "seed": 86421,
+    "init": "early",
+    "method": "copy",
+    "stock": false,
+    "guide": "2d1dbe838c68e8afcc54fd68a516940d71ba514896c06025432cc375afa90cee",
+    "before": {
+      "actor": "2d1dbe838c68e8afcc54fd68a516940d71ba514896c06025432cc375afa90cee",
+      "critic": "721e472ce0d738d449975aba117607d1c125de1bd088b413b2afbb64c412da80",
+      "optimizer_steps": 0
+    },
+    "after": {
+      "actor": "2d1dbe838c68e8afcc54fd68a516940d71ba514896c06025432cc375afa90cee",
+      "critic": "98f94b95529f1b6c4e0637d03a962558f71bdd9b3585853e03a39c9e50bcde78",
+      "optimizer_steps": 48
+    },
+    "rng": "f99e5456cda6735d38c3db7ba8a904b40a762b9489010027341e775fa19ab6ca",
+    "setup": {
+      "n_steps": 256,
+      "batch_size": 512,
+      "n_epochs": 6,
+      "gamma": 0.998,
+      "learning_rate": 2e-05,
+      "gae_lambda": 0.995,
+      "clip_range": 0.16,
+      "ent_coef": 0.0,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "normalize_advantage": true,
+      "use_sde": false,
+      "target_kl": null,
+      "clip_range_vf": null,
+      "device": "cpu"
+    },
+    "coeff": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "torch": "2.11.0+cu130",
+    "numpy": "2.3.1",
+    "sb3": "2.9.2",
+    "mujoco": "3.12.0",
+    "sources": {
+      "guide": "ce393272e06b363db3183969a65a3786448cbd3bad2be9f336bdb452c3a0ca3c",
+      "source": "0d99d0fdf44c0ddf4d98c84890be98cdc9ec2b35d10c10d62e253962f2414a34",
+      "rules": "d9d0bde66373788eb9b19f6133c801b5c08b0911d9eb40833512ee53e8291863",
+      "race": "0dab625dc16f38f65eba8a43ab88a9401c52f5b7084481a589f756919f06ff10",
+      "body": "ac13373c7ac9003a5311c4704b314ed11149b3dd7600bbc02770487300f9ad2d",
+      "reader": "13ad8b34b707b5723244286cd46718b4d4c412100b5f1ebef90761376ec42c94",
+      "vendor": "623622a6edaaf64e07be8eb51ee7512577be06051ce8563e0862568322e767bb"
+    },
+    "steps": 4096,
+    "guides": 24576,
+    "starts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "log": "59b6fab08b84b54afc421b6f9ac5339215a3e84b230ed7880628e68d6e3c0c16",
+    "actor": "1acd3f12e074fa783385bd4a53f641c6a176ef1d027d101cd76c7078274e0206",
+    "cpu": 3.5372436389999997,
+    "seconds": 3.595432312999037
+  }
+}

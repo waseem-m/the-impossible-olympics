@@ -1,0 +1,5 @@
+method,wins,losses,net,legal,eligible,choose
+gain-1.25,23,16,7,40,1,0
+gain-1.5,33,7,26,42,1,0
+gain-2,41,1,40,42,1,1
+gain-3,39,3,36,39,0,0

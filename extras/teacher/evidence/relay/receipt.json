@@ -1,0 +1,22 @@
+{
+  "archive": "ce393272e06b363db3183969a65a3786448cbd3bad2be9f336bdb452c3a0ca3c",
+  "source": "0dab625dc16f38f65eba8a43ab88a9401c52f5b7084481a589f756919f06ff10",
+  "engine": {
+    "clinic/visitors.py": "e455f5af404c78091a6c58cdbc8c27e17d06e7d72574281a7f75578047eecf69",
+    "academy/environment.py": "f5aca84975c2a17cd387f94ee5c972fd67f945c6fc829324e2265a8b558fca15",
+    "academy/exam.py": "800e404a5a54ed6301a36ff8478343ebd7b1da3b9f2b402e2bc3e4c96c7e6d11",
+    "academy/umpire.py": "f26d881d5a6c41ba7c97802eecd434212b1954a3367d40e5c81f8454554c1a6a",
+    "academy/examine.py": "b06b4a32d8fd6e0ad85ed5172b60423ad5224c56773804a043b7dd5696ef979a",
+    "live/actors.py": "bfe0a4c481e33df4262b3ec628fc602d8c1a9558ef486448c39a948b8523da44",
+    "running.py": "41c88169ec2e36cd8da4fc86e8ca58ef6f33e12c4a80c3d40e0b715f078ed17e"
+  },
+  "rules": "d9d0bde66373788eb9b19f6133c801b5c08b0911d9eb40833512ee53e8291863",
+  "n": 528,
+  "steps": 465295,
+  "additional_reference": 856,
+  "training": "13ee30157cb7a321bf65e6ff2ead75a84a77f991d85d6599502f88b574a9bd36",
+  "seconds": 1042.1518482559986,
+  "cpu": 402.70266464800005,
+  "workers": 2,
+  "quick": false
+}

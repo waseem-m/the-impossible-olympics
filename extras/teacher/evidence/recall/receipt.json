@@ -1,0 +1,13 @@
+{
+  "quick": false,
+  "seconds": 1431.5972741350015,
+  "source": "561b0d51fe238ff0725c0df7d342acbbf8a57c6e3b954c1d60b3b8dbf56ab77f",
+  "trials": 6272,
+  "distinct": 4400,
+  "files": {
+    "lineages.json": "ace457a79d3e27293474befe8e13ea3ff401dccbabbb230fff271e0149b37c9a",
+    "scores.csv": "066512fef53e5db6f1d632418589a13c18bf70c6f6ea6d3773cf66fe0fd9e170",
+    "starts.csv": "39ef137223a9cc22321bda7c907f277f990ebcad58cfb75d0c0b24961d025f02",
+    "training.csv": "f794890409b9648cba298076e70df9309f9a677b3ba40b73d9dcfa9d18029ddb"
+  }
+}

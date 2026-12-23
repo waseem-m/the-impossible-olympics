@@ -1,0 +1,111 @@
+{
+  "source": "9f1e6aac21536f5188160e065afbc016f217ff1bc67b90024002fd98415fb6ba",
+  "versions": {
+    "program": "c6317594fa49505c11e476760e5c9eb3e933fb744dab7f37666e79e4926bbc28",
+    "exam": "0dd155c00a860e7997df4d4db870b76931651374a85e4c8407c629dafd91f155",
+    "fit": "da1ae40c9480b6d114caf2dfc0d93d8be240c0857ff80e14093ad80222c9f64b",
+    "body": "0dab625dc16f38f65eba8a43ab88a9401c52f5b7084481a589f756919f06ff10",
+    "design": "806920dbb637bf1b40256a41c940231c1767e7bf3cd2fa49a25a2ffd2c32f7b0",
+    "archive": "ce393272e06b363db3183969a65a3786448cbd3bad2be9f336bdb452c3a0ca3c",
+    "pilot": "38b73a0c103290f8cf18e58dd8e52038b48f1b9d2ec506c2224b8de19d506270",
+    "origin": "13ee30157cb7a321bf65e6ff2ead75a84a77f991d85d6599502f88b574a9bd36"
+  },
+  "quick": false,
+  "parity": {
+    "used": 41856,
+    "schedule": "192f362480e5d05a83da9284394f3166707b0fcd11e8b255c4f3ef6456df7258",
+    "expected": "d9d83d3b6ca81b814a318c4eb8c15c8fa7871b2cebb19e4e5643fa0818cbe027",
+    "rebuilt": "9b6c139c18cfdd530478374033e61d12db2b54c51bdcedc5339ebeb1e22fd023",
+    "equal": false,
+    "max_abs": 8.195638656616211e-08
+  },
+  "rate": 0.0002,
+  "device": "cuda",
+  "actor": "598fbaa902e25f76c5603d9e8e13983fdd64192c1f6796314c24460d98eb9d7e",
+  "curve": "784a3915550bfd8145f3f85a3d33ed75d6f32216ae8bd7dea3d3caef810d660d",
+  "torch": "2.11.0+cu130",
+  "hardware": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "runner": "4b834431c0c55f6d509e59836eee916a56eba0f83c72d41103fc1f5376156a31",
+  "decisions": 337127,
+  "records": "1c4c12513fdf5512d5961f861ecbfcbe15e0d4564dfe238c6162d7b033f9a4cb",
+  "fits": [
+    {
+      "group": 0,
+      "seed": 86700,
+      "collected": 42430,
+      "calls": 262144,
+      "active": 57706,
+      "schedule": "1baa6a79347b0d61085e3b0b5c5e702457dd5f1102c9b9c0681fabb2cfab43e1",
+      "weights": "4618ec3fea864eac59ec76d9faf5ff3713da7e38151d4a8e3e9dc558e8730261"
+    },
+    {
+      "group": 1,
+      "seed": 86701,
+      "collected": 42243,
+      "calls": 262144,
+      "active": 56558,
+      "schedule": "608ae163840e84d5b0e77b406236d841f90d7186c999f2c17aa105aac7f81070",
+      "weights": "e96f5a525364e082200b1610deab8e3aede4d79f40861128543212666ba02685"
+    },
+    {
+      "group": 2,
+      "seed": 86702,
+      "collected": 42502,
+      "calls": 262144,
+      "active": 57822,
+      "schedule": "43b26da0380156345f89ac339ff99373f102c266ac0ced3cc9a019da8e5ced4e",
+      "weights": "1364d3099e7b0a8a55e8fced4350debb567dca424982a688a87814ce045828c1"
+    },
+    {
+      "group": 3,
+      "seed": 86703,
+      "collected": 42389,
+      "calls": 262144,
+      "active": 57166,
+      "schedule": "44f7eb6564b82c905d90c14a6a28d97e03d6c95445064ead900f7e20a6b1c21c",
+      "weights": "35eac9a294d164ed22c8d655d7237c01669d86774ac5970e050cc2cff422adeb"
+    },
+    {
+      "group": 4,
+      "seed": 86704,
+      "collected": 41983,
+      "calls": 262144,
+      "active": 55193,
+      "schedule": "addb78a09074332cf5895074abd616b9174f335085901fd88a5249ffc065adc1",
+      "weights": "f80cc2451166e6c7bd8446867e78dbea0113f6fabadb7678d3021d0402b803d9"
+    },
+    {
+      "group": 5,
+      "seed": 86705,
+      "collected": 42254,
+      "calls": 262144,
+      "active": 55896,
+      "schedule": "59d84bf7cb8f7d7012ce5a36f50f9ae39679a9a99df8c10032c916147ff1c790",
+      "weights": "fc23e88ad8eb9b241d2f39503c68b5dacf11b9884e2d8d9c2b7988a236066d2e"
+    },
+    {
+      "group": 6,
+      "seed": 86706,
+      "collected": 41226,
+      "calls": 262144,
+      "active": 51863,
+      "schedule": "64c90016ad840f2ec10be67038bb1047dd7ed8e8ee66e1b8a81ae2d8bbe3cc82",
+      "weights": "d4ac22413de90321ead4c4d112ff1131d2a7c2d9c2cfd9ae438832767f38798b"
+    },
+    {
+      "group": 7,
+      "seed": 86707,
+      "collected": 42100,
+      "calls": 262144,
+      "active": 56029,
+      "schedule": "bf4a9388c80b5eeb117b1130579a0229ed5fb359e01d01f9cf1dd9ab087de83b",
+      "weights": "ba57f0673877e7796a14086c30d6a1ff07fc5e0a3835cd4ae5b42357897b992c"
+    }
+  ],
+  "updates": 1024,
+  "size": 256,
+  "cpu": 15.851733624000001,
+  "seconds": 52.09695011299846,
+  "training": 6.91016915399814,
+  "peak_bytes": 607424000
+}

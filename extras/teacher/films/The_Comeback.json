@@ -1,0 +1,283 @@
+{
+  "name": "The_Comeback",
+  "frames": 2109,
+  "fps": 50,
+  "sha256": "cf8f224236ca551c2723738fb575a8a46c4b187ca45f49c4fca82184df33cf73",
+  "beats": [
+    [
+      0,
+      "intro"
+    ],
+    [
+      267,
+      "tick"
+    ],
+    [
+      308,
+      "go"
+    ],
+    [
+      598,
+      3
+    ],
+    [
+      737,
+      "intro"
+    ],
+    [
+      902,
+      3
+    ],
+    [
+      1042,
+      "tick"
+    ],
+    [
+      1083,
+      "go"
+    ],
+    [
+      1320,
+      3
+    ],
+    [
+      1518,
+      "intro"
+    ],
+    [
+      1683,
+      3
+    ],
+    [
+      1777,
+      "end"
+    ]
+  ],
+  "data": {
+    "program": "59168ca769e8467cd6bf7d50d3f05b2cbbd4811953316e2e642ec3353ecdc614",
+    "rules": "b93c86789cf259e2a85e6f59c1bd371156607748106e9e0a04abff782c9e5a5d",
+    "exam": "73309293aaa6d6cf61bc4a1a640dc15599f178bdeba89b041d856c0ea74b8579",
+    "summary": "c28d7f984862778f90f9d3b7c4ae235f627e6476397c129dbc82ea829613e435",
+    "actors": "4d1b1cdc587b0c6e9aa45ef248df70e1b59de75b01a4432b1bd1f43072e9bbdc",
+    "seed": 86426,
+    "start": 437004,
+    "records": [
+      {
+        "course": "race",
+        "rows": [
+          {
+            "method": "late-ppo",
+            "key": 437004,
+            "skill": "race",
+            "success": 0,
+            "status": "contact",
+            "stop": 3019,
+            "finish": null,
+            "metres": 21.39814,
+            "fall": 3019,
+            "hit": 2892,
+            "rest": 0,
+            "jumps": 2,
+            "prefix": 2,
+            "peak": 0.67757,
+            "apex": 1.37808,
+            "off": 1264,
+            "land": 1515,
+            "supports": 11,
+            "leads": 0,
+            "late": 0,
+            "exposed": 0,
+            "steps": 755,
+            "sweep": "",
+            "mm": "",
+            "trace": "26e959ce2ca987bee4c46d991ef550d59c3097a92f705a49fd0fac2cb6b2fccd",
+            "actions": "f56b0a180f911f279a638f7bb9fe9df200c513a4c17cc900c20c7135dae64db4"
+          },
+          {
+            "method": "late-copy",
+            "key": 437004,
+            "skill": "race",
+            "success": 1,
+            "status": "pass",
+            "stop": 3497,
+            "finish": 3497,
+            "metres": 24.00233,
+            "fall": -1,
+            "hit": -1,
+            "rest": 0,
+            "jumps": 3,
+            "prefix": 3,
+            "peak": 0.64476,
+            "apex": 1.26691,
+            "off": 1272,
+            "land": 1473,
+            "supports": 13,
+            "leads": 0,
+            "late": 0,
+            "exposed": 0,
+            "steps": 875,
+            "sweep": "separated",
+            "mm": 70.67976,
+            "trace": "3e7b19b828e17d19692887245b3a0ebf3b8393d1b83f01ec9410e14baf159855",
+            "actions": "362b49a967d61d0aeb7402eaf3cb876829db1cad571a91dd8b5882e5048f6517"
+          },
+          {
+            "method": "late-ppd",
+            "key": 437004,
+            "skill": "race",
+            "success": 1,
+            "status": "pass",
+            "stop": 3437,
+            "finish": 3437,
+            "metres": 24.00274,
+            "fall": -1,
+            "hit": -1,
+            "rest": 0,
+            "jumps": 3,
+            "prefix": 3,
+            "peak": 0.67588,
+            "apex": 1.33071,
+            "off": 1271,
+            "land": 1504,
+            "supports": 13,
+            "leads": 0,
+            "late": 0,
+            "exposed": 0,
+            "steps": 860,
+            "sweep": "separated",
+            "mm": 302.99439,
+            "trace": "8d7514c49599c5e64ca8210e773e114a6b36efd153beccde4df642e7c47dfc83",
+            "actions": "99178f6a5a19ee6a348ae71c5442c60557d20db31548ff938d2b3540b46d1f00"
+          }
+        ],
+        "first_touch": {
+          "tick": 2892,
+          "bar": 2,
+          "part": 6,
+          "position": 20.0,
+          "height": 0.32,
+          "gaps": [
+            -0.002715598918472145,
+            0.8170543480163128
+          ]
+        }
+      },
+      {
+        "course": "tour",
+        "rows": [
+          {
+            "method": "late-ppo",
+            "key": 437004,
+            "skill": "tour",
+            "success": 1,
+            "status": "pass",
+            "stop": 3476,
+            "finish": 3476,
+            "metres": 24.00101,
+            "fall": -1,
+            "hit": -1,
+            "rest": 0,
+            "jumps": 3,
+            "prefix": 3,
+            "peak": 0.77061,
+            "apex": 1.50421,
+            "off": 1280,
+            "land": 1579,
+            "supports": 12,
+            "leads": 0,
+            "late": 0,
+            "exposed": 0,
+            "steps": 869,
+            "sweep": "separated",
+            "mm": 238.37972,
+            "trace": "a0069f2bb9beae652d1f9fbee69fefa2e2b97cabc9f90bce46a829c8901212ef",
+            "actions": "05b4a48cf9d41c30ea8490aa1c24751a1884ac019d059f6cfa2873043c245822"
+          },
+          {
+            "method": "late-copy",
+            "key": 437004,
+            "skill": "tour",
+            "success": 1,
+            "status": "pass",
+            "stop": 3551,
+            "finish": 3551,
+            "metres": 24.00262,
+            "fall": -1,
+            "hit": -1,
+            "rest": 0,
+            "jumps": 3,
+            "prefix": 3,
+            "peak": 0.69549,
+            "apex": 1.45836,
+            "off": 1292,
+            "land": 1573,
+            "supports": 14,
+            "leads": 0,
+            "late": 0,
+            "exposed": 0,
+            "steps": 888,
+            "sweep": "separated",
+            "mm": 260.80002,
+            "trace": "9018e91a9e59e00c3267cf8a8a4cda45eebf6eb69da67cc42b83c6c81bc9703a",
+            "actions": "c41fd8c3945b7b85b96657eaa4f1aae8d4685405ce0b03c1d1e99a62df33bbb0"
+          },
+          {
+            "method": "late-ppd",
+            "key": 437004,
+            "skill": "tour",
+            "success": 0,
+            "status": "contact",
+            "stop": 3297,
+            "finish": null,
+            "metres": 20.36342,
+            "fall": 3297,
+            "hit": 2364,
+            "rest": 0,
+            "jumps": 1,
+            "prefix": 1,
+            "peak": 0.67604,
+            "apex": 1.44513,
+            "off": 1297,
+            "land": 1571,
+            "supports": 13,
+            "leads": 0,
+            "late": 0,
+            "exposed": 0,
+            "steps": 825,
+            "sweep": "",
+            "mm": "",
+            "trace": "b84d2dcf0d0dc7486ae0e32c08609dd94ce7636c48cce1bdb103bebbc3c0b654",
+            "actions": "7843f0859793cf0df6e32093321be108fd4c44aa7849d32461bccd8fddfe8040"
+          }
+        ],
+        "first_touch": {
+          "tick": 2364,
+          "bar": 1,
+          "part": 6,
+          "position": 13.5,
+          "height": 0.25,
+          "gaps": [
+            -0.0032475585096388287,
+            0.4082593610362349
+          ]
+        }
+      }
+    ]
+  },
+  "video": [
+    "h264_nvenc",
+    "-preset",
+    "p6",
+    "-tune",
+    "hq",
+    "-rc",
+    "vbr",
+    "-cq",
+    "17",
+    "-b:v",
+    "0",
+    "-pix_fmt",
+    "yuv420p"
+  ],
+  "seconds": 275.916
+}
