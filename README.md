@@ -21,13 +21,13 @@ The five classic running events are **Earth Dash**, **Moon Bounce**, **Butter Tr
 
 ## What we tested and found
 
-The athletes learn continuous motor control with **PPO**. We compare training schedules on matched starts and budgets, test opponents that choose when or how to intervene, and ask whether a later policy can recover a skill by learning from its earlier self. [Methods and controls](docs/rl-study/methods.md)
+The athletes learn continuous motor control with **PPO**. The **Olympic Academy** tests **curriculum learning** by comparing staged skill practice with direct hurdle practice. We also train rivals to choose interventions and test **self-distillation**, where a policy learns from an earlier version of itself. [Olympic Academy](extras/academy/README.md) · [Methods and controls](docs/rl-study/methods.md)
 
 | Experiment | Tier 1 result |
 | --- | --- |
 | **Running under changing laws** | The Earth-only Cats led the five changing events at **103.76 m** on average. With a weak motor for the full race they averaged **0.47 m**, versus **60.00 m** after varied practice with one law per race. The Bipeds fell too early to qualify for the timing-rival comparison. [Running results](docs/rl-study/running-test.md) |
 | **Hurdle height and spacing** | Moving the middle bar by 50 cm cut Spring’s legal finishes from **92/96 to 69/96**. Vault finished **62/96** before and after the height change, but **46 individual verdicts flipped**. [Hurdle results](docs/rl-study/hurdle-test.md) |
-| **Learning from an earlier self** | In one selected Cat career, continued PPO finished **61/384**, PPO with advice from the earlier policy **273/384**, and copying **291/384**. Earlier policies helped recover an established skill. [Recovery results and controls](docs/rl-study/recovery.md) |
+| **Cat self-distillation** | In one selected Cat career on familiar courses, continued PPO finished **61/384**, PPO with earlier-policy advice **273/384**, and copying **291/384**. Rolling back to the frozen earlier policy gave **75/96** with no further training. Neither learned method established an advantage over rollback. [Cat recovery results and controls](docs/rl-study/hurdle-test.md#can-the-cat-learn-from-its-previous-self) |
 | **Practising against learned rivals** | The matched comparisons were inconclusive about whether rival practice improves ordinary race performance. [Timing rivals](docs/rl-study/running-test.md#can-a-rival-teach-better-timing) · [Living Hurdles](docs/rl-study/hurdle-test.md#living-hurdles) |
 
 ## Watch or run
