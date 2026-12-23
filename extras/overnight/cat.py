@@ -108,7 +108,7 @@ def calibrate(record, *, weak=False):
                 if rule=="credit":
                     np.testing.assert_allclose(env.reward_suppressed,expected,atol=1e-9,rtol=0)
                 if rule=="credit-fall" and onset is not None:
-                    assert env.fallen and 0 <= env.t/env.hz-onset <= 1/env.hz
+                    assert env.fallen and -1e-10 <= env.t/env.hz-onset <= 1/env.hz+1e-10, (key,event,env.t,onset,env.fallen)
                 rows.append(dict(rule=rule,commands=env.t,suppressed=env.reward_suppressed,
                                  failures=env.confirmations,start=start,trace=trace))
                 env.close()
@@ -209,7 +209,7 @@ def score(job):
 
 
 def main(workers,cutoff):
-    out=artifacts("overnight-cat-v2",expected=1<<29)
+    out=artifacts("overnight-cat-v3",expected=1<<29)
     out.mkdir()
     began=monotonic()
     parents=records(PARENTS)

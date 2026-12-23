@@ -11,17 +11,18 @@ import torch
 from stable_baselines3 import PPO
 from stable_baselines3.common.vec_env import DummyVecEnv
 
-from archive_store import artifacts
+from archive_store import artifacts, workspace
 from approach_states import state
 from athlete_audit.benchmark import ROOT, contestant, geometry_hash
 from refinement.evaluation import check_physics, records, summarize
-from tier1.common import of_state, safe_write, save, sha, stamp, write_csv
+from tier1.common import read, of_state, safe_write, save, sha, stamp, write_csv
 from tier1.obstacles import BARS, PANEL, Track, ordinary
 from tier1_improvement.hurdle_gae import judge
 
 SEEDS = (193611, 193612)
 ARMS = ("whole", "mixed", "competence")
 PARENT = "reserve/again/384"
+ARCHIVE = workspace()/"extras/results"
 DONORS = ("Spring", "horizon/wide/1536")
 AGES = (0, 128, 384, 768, 1536)
 BANK = range(98561000, 98561072)
@@ -258,11 +259,14 @@ def score(job):
 
 
 def run(workers,cutoff):
-    out=artifacts("overnight-hurdle-access",expected=1<<30)
+    out=artifacts("overnight-hurdle-access-v2",expected=1<<30)
     out.mkdir()
     began=monotonic()
-    registry=records((PARENT,*DONORS))
-    parent=registry[PARENT]
+    registry=records(DONORS)
+    archive_parent=ARCHIVE/(PARENT+".pt")
+    provenance=read(archive_parent.parent/"config.json")
+    parent=registry[PARENT]=dict(name=PARENT, path=str(archive_parent), recipe=provenance["cfg"],
+                                 schema="legacy",body="biped",view="",checksum=sha(archive_parent))
     specs=[dict(seed=s,arm=a,parent=parent) for s in SEEDS for a in ARMS]
     save(out/"registration.json",dict(code=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
         bank=list(BANK),development=list(DEV),independent=list(TEST),ages=AGES,jobs=specs,panels=PANEL,
