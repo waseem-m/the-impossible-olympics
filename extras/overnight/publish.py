@@ -9,10 +9,10 @@ from statistics import fmean
 from archive_store import artifacts
 from tier1.common import read, save, sha, write_csv
 
-FIT_NAMES=("a","gae","leap","rate","reuse","clip","anchor","switch","joint-target",
-           "hurdle-access-v4","cat-v3","position","cat","cat-v2","hurdle-access",
+FIT_NAMES=("a","gae","leap","rate","rate-long","reuse","clip","anchor","switch","joint-target",
+           "hurdle-access-v4","cat-v3","finalists","position","cat","cat-v2","hurdle-access",
            "hurdle-access-v2","hurdle-access-v3")
-POOL_NAMES=("a","gae","leap","rate","reuse","clip","anchor")
+POOL_NAMES=("a","gae","leap","rate","rate-long","reuse","clip","anchor")
 
 
 def csvs(path):
@@ -99,7 +99,7 @@ def csv_manifest(name,path,dev,out):
                 registration_sha256=sha(path/"registration.json") if (path/"registration.json").is_file() else None)
 
 
-def paired_tables(out):
+def paired_tables(out,fit_regs):
     results=[]
     for kind in POOL_NAMES:
         path=out/f"{kind}-summary.csv"
@@ -116,6 +116,10 @@ def paired_tables(out):
             reference=lambda x: x.replace("low-","native-seed-") if x.startswith("low-") else None
         elif kind=="anchor":
             reference=lambda x: "mean-0.0-"+x.rsplit("-",1)[-1] if x.startswith(("mean-0.1","mean-0.3")) else None
+        elif kind=="rate-long":
+            reg=read(Path(fit_regs[kind]))
+            pair={p["treatment"]:p["control"] for p in reg["selected"]["pairs"]}
+            reference=pair.get
         elif kind=="rate":
             reference=lambda x: "rate-0.0001-0-"+x.rsplit("-",1)[-1] if x.startswith("rate-") and not x.startswith("rate-0.0001-0") else None
         elif kind=="reuse":
@@ -172,7 +176,8 @@ def curves(out):
             ax.plot(ages,vals,marker=".",label=label.removeprefix("rate-").removeprefix("batch-"))
         ax.set(title=dict(a="A · discount × trace",gae="B · hurdle rate schedule",leap="Leap · lower rate",
                           rate="PPO · rate and normalization",reuse="PPO · batch and passes",
-                          clip="PPO · clipping",anchor="Leap · frozen mean anchor")[name],
+                          clip="PPO · clipping",anchor="Leap · frozen mean anchor",
+                          **{"rate-long":"PPO · selected long contrast"})[name],
                xlabel="PPO update",ylabel="Legal finishes (%)" if name=="gae" else "Earth distance (m)")
         ax.legend(fontsize=7,ncol=2)
         ax.grid(True,alpha=.25)
@@ -226,7 +231,7 @@ def run(out):
                           workflow_wall_seconds=fs.get("seconds"),separate_scoring_wall_seconds=es.get("seconds")))
     if costs:
         write_csv(out/"costs.csv",costs)
-    paired_tables(out)
+    paired_tables(out,{n:str(p/"registration.json") for n,p in roots.items()})
     curves(out)
     save(out/"provenance.json",info)
 
