@@ -1,0 +1,32 @@
+{
+  "actors": 779,
+  "completed_stages": [
+    "carry",
+    "common",
+    "comparison-grid",
+    "comparison-index",
+    "independent",
+    "legacy-repeat",
+    "legacy-screen",
+    "main-exam",
+    "parity",
+    "primary-grid",
+    "recover-adam",
+    "repeat-grid",
+    "repeat-index",
+    "replicate-fit",
+    "replicate-screen",
+    "roster"
+  ],
+  "curves": "c23b4ecb440f8e5edb55c995b79d45b70046d44cdd44dc3420fee6edf0b14881",
+  "final_rows": 224352,
+  "inventory": "5b3808a935b8469398cb0dbc33c7f0bbe84385ee7ceba189bf139a2fe2773340",
+  "main_exam": "95b5c616dab71d7de5a1a2fafc0dd05dc3e90a348b74788173d42b1784c495a9",
+  "main_validation": "2f5f6e8d765b732eff69cfce3b254bcd4b32cd3f2ca7e7513caf2e52aefd1eb8",
+  "namespace": "70be101928c8ef3a9c1dac328a2269214f63a89bb48486d159931b7ceb9ee0bf",
+  "opportunities": 751,
+  "person_roles": 1689,
+  "roles": "5bb219a6c387780f35b3a55cc02e84bb562da824ba18637669a07fc87ac04740",
+  "validation_rows": 105624,
+  "verified_utc": "2026-12-22T23:14:40+00:00"
+}

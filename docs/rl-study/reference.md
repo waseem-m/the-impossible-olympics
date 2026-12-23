@@ -69,6 +69,23 @@ The [specialist defaults](../../extras/practice.py) are 16 streams, 2,048 decisi
 
 These PPO configurations use value weight and gradient norm cap 0.5. One ordinary Academy student has 384 slots, 6,144 rollouts and 344,064 optimizer steps. Every 2,048 decisions per stream the Academy can cut a continuing episode with a value bootstrap. There are 192 rollouts in the initial four-unit balance lesson. Historical specialists vary by run. For exact settings use [core checks](../../finals/core/train.py), [algorithm selection](../../finals/design/COMPARISON_CHOICE.md), [Academy protocol](../../extras/academy/PROTOCOL.md), [Memory training](https://github.com/waseem-m/the-impossible-olympics/blob/c2eb8025cce0fa7b0f276519dfaa183010637913/extras/memory/train.py), [rival](https://github.com/waseem-m/the-impossible-olympics/blob/4d40da1552f8ee99976be9ea8ee2032a421149f2/extras/rival/PROTOCOL.md) and the [specialist ledger](ledger.md).
 
+### Switch without the gauge
+
+Feed the frozen runner the same body four times under four possible sensor readings, without a warning. This gives six-dimensional raw means $m_0,m_1,m_2,m_3$ for Earth, Moon, ice and weak drive. A trainable policy outputs $w_i=1.25\tanh(z_i)$ with zero-initialized last layer. Before clipping commands, combine them as
+
+$$
+\mu=m_0+\sum_{i=1}^{3} w_i(m_i-m_0),\qquad
+\pi=\mathcal N(\mu,\operatorname{diag}(\sigma^2)).
+$$
+
+The common spread $\sigma$ stays frozen. Zero coefficients recover Dark. A coefficient of one with both others zero recovers the corresponding hypothetical response. For the true law $k$, the informed teacher's mean is $m_k$. The forward KL reduces to $\frac12\sum_j[(m_{k,j}-\mu_j)/\sigma_j]^2$ for each decision. All target calculations use the student's actual state.
+
+PPO minimizes its ordinary clipped actor loss. Coach adds 0.02 times the average KL, Copy uses only the scaled KL, and Label adds $\sum_i(w_i-\mathbf{1}[k=i])^2$ to PPO. The Label target is all zero on Earth. At test time the student's inputs exclude $k$, motor delivery and future announcements. Its four candidate means are computed in a fixed order.
+
+Each transition has 26 body and clock entries, six requested commands and 11 scaled and clipped differences. A shared 43 → 48 → 32 tanh encoder processes each of 16 transitions. Join its latest output and its means over four and 16 steps to the current 26 entries. A hidden layer of 48 predicts three coefficients. A separate network predicts value. One step is 8 ms, so the window covers 128 ms. Clear it at reset.
+
+Eight streams × 256 decisions, six epochs, batches of 256, discount 0.9965, GAE 0.984, PPO clip 0.16, standardized advantages, Adam 0.001, gradient cap 0.5. Scale native reward by 0.01. Both pilot schedules used 32 rounds per 65,536 decisions. The balanced schedule continued to 64 rounds. [Actor and critic](https://github.com/waseem-m/the-impossible-olympics/blob/a108fe4ae27ebea5d4d42d7ccc7f1f69d414ce1b/extras/surprise/learner.py) · [Technology and course boundary](https://github.com/waseem-m/the-impossible-olympics/blob/a108fe4ae27ebea5d4d42d7ccc7f1f69d414ce1b/extras/surprise/PLAN.md#method-boundary).
+
 ## Interpretation and glossary
 
 | Term | Meaning here |

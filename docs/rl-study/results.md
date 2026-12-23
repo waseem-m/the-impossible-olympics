@@ -16,6 +16,8 @@ Use the **unit of replication** to decide what a number supports. A new reset te
 | Seven high hurdles, 100 starts | Gauge 70/100 among featured cats, Spring 27/100 among featured bipeds | All seven verified. The Academy uses other rules. |
 | Cat 80 m, truthful sensors | Fast 86.98% legal. Fast and Win both 28.29% head-to-head. | Means over eight continuations × seven families × 100 starts. |
 | Academy original 24 m | Direct 6.51% | Highest arm mean, 16 seeds. See effect intervals below. |
+| Academy follow-up, standard 24 m | Progressive 297, Direct 276, Coach 239 legal finishes out of 1,536 | Both registered Coach contrasts are inconclusive. |
+| Blind Medley, student without a physics sensor | 17/32 survived with self-teaching and 0/32 with PPO | Two practice seeds from one parent. The distance result depends on the event. |
 | Assisted acquisition | Student queries with preview 495/576 | Includes outside advice and a different observation configuration. |
 | Spring rematch | Late + ordinary KL 677/768 across two courses | Highest observed rate within one lineage. No general ranking of algorithms. |
 | Attack / defence | Reactive rival against Relay 37.74 m. Separate defence study 39.41 m for learned response. | Different panels and opposite objectives. |
@@ -87,6 +89,8 @@ Each continuation used 32,768 new commands and 196,608 teacher-row evaluations i
 * Early + PPD won 413, lost 308 and tied 47 versus Early. Its signed margin +0.137 had interval [−0.048, +0.306]. The result supports a recovery claim more strongly than a claim of defeating the earlier champion.
 * Ordinary KL had the highest observed pooled reliability. PPD's special weighting did not establish an advantage. The late policies recover standard competence while keeping more hard-course ability than Early.
 
+The [independent count](https://github.com/waseem-m/the-impossible-olympics/blob/9108db59085b5407d877f5e2c3de13b19bac43ea/extras/standard/HISTORY.md) found 484 finishes for Late + PPO, 659 for Copy, 661 for PPD and 677 for ordinary KL out of 768 each. Of PPD's **177 net additional finishes** over PPO, 161 were on the standard course and 16 on the shifted one. The 91% is a split of net contrasts. It does not label 91% of individual transitions as recoveries. PPD edged Copy by just two pooled finishes. The entire comparison shares one original training history.
+
 ## Assisted acquisition
 
 **External teacher.** Each query student used 262,144 new decisions, plus the student's initial career and access to a 13,893,632-decision specialist. Spring is shared across students. A fresh query student pays 262,144 on its side. A graduate pays 12,845,056 on its side. Neither accounting removes the expert.
@@ -101,21 +105,33 @@ Every count is out of 576, 12 histories × 48 starts. Average is normalized trap
 
 ## Memory Coach at the cutoff
 
-**Preliminary, fixed final checkpoints only.** Each count in the first three outcome columns uses eight paired students (4101–4104 and 4109–4112). The last column uses only the four seeds also scored for both extra baselines, 4101–4104. All methods cost 12,582,912 decisions each. [Per-seed record](interim.md).
+**Completed, 16 paired training seeds.** Five strategies learned to stand first. Every one of those 80 students met the initial criterion. All seven strategies got the same number of decisions and updates per athlete. We took the last policy regardless of success. These are the original Memory Coach examinations. A [new set of starts](common.md) answers a separate question.
 
-| Arm | Stand /192 | Run /192 | Race /768 | Same four, race /384 |
-|---|---:|---:|---:|---:|
-| Plain | 44 | 28 | 3 | 0 |
-| Coach | 192 | 49 | 174 | 102 |
-| Recent | 98 | 79 | 5 | 0 |
-| Review | 0 | 80 | 13 | 13 |
-| Late | 4 | 32 | 4 | 4 |
-| Direct | pending full block | pending | pending | 57 |
-| Progressive | pending full block | pending | pending | 10 |
+| Strategy | Stand /384 | Push /384 | Run /384 | Race /1,536 | Altered /768 | Race area | Sustained /16 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Plain | 90 | 20 | 72 | 8 | 1 | 0.08% | 0 |
+| Coach | 384 | 147 | 160 | 239 | 31 | 5.79% | 4 |
+| Recent | 195 | 55 | 187 | 46 | 18 | 1.05% | 1 |
+| Review | 3 | 7 | 146 | 65 | 0 | 0.74% | 0 |
+| Late | 9 | 26 | 111 | 71 | 5 | 1.97% | 1 |
+| Direct | 0 | 0 | 191 | 276 | 33 | 7.14% | 3 |
+| Progressive | 0 | 0 | 199 | 297 | 30 | 11.91% | 5 |
 
-Coach scored 22.66% overall in these eight, with 128 of its 174 successes coming from 4101 and 4111. In the four matched blocks it scored 26.56% versus Direct 14.84%, but each strategy led twice. **No completed seven-way ranking yet.** Starts 411000–411095 differ from Spring's panels. Pooling all available arms without matching seeds would confound the comparison.
+**Retention.** Severe losses required ≥18/24 early passes, a decline of ≥12 and ≤6 at graduation. Plain had 12 losses, Recent 8, Review and Late 16 each, Coach zero. Direct and Progressive never studied standing. Their low scores cannot establish forgetting. Coach gained 76.56 percentage points over Plain in standing and 49.22 over Recent. The respective 98.75% intervals resampling both seeds and starts were [48.70, 100.00] and [18.49, 79.95]. All four [primary tests](https://github.com/waseem-m/the-impossible-olympics/blob/3d662155909ea06754a31420622571ce1397fd9e/extras/memory/evidence/study/summary/primary.csv) passed the Holm correction. The protected skill was specific. The same Coach graduates scored zero on the vertical jump.
 
-At **25,165,824 decisions** each, the first two scored seeds gave Coach with 192 race units 97/192, doubled-preparation Coach 6/192, Direct 3, Progressive 5, Plain 2 and doubled-preparation Plain 0. The total for Coach hides opposite trajectories. From 128 to 256 units, 4101 went from 74 to 37 and 4102 from 27 to 60 successes on their respective finals. Treat these as separate schedules with different learning-rate histories. The longer allocation cannot yet settle whether time helps.
+![How the five curricula retained standing and responded to a running command](figures/commands.png)
+
+**Acquisition.** Coach added 15.04 points over Plain on hurdles (descriptive paired 95% interval [2.89, 27.18], 12 seed wins, one loss and three ties). That is a [secondary contrast](https://github.com/waseem-m/the-impossible-olympics/blob/3d662155909ea06754a31420622571ce1397fd9e/extras/memory/evidence/races/summary/secondary.csv). Comparing to the same curriculum isolates the memory objective. Comparing to another use of those training decisions raises a harder question.
+
+**What would a coach buy?** At the same total budget the [two primary race comparisons](https://github.com/waseem-m/the-impossible-olympics/blob/3d662155909ea06754a31420622571ce1397fd9e/extras/memory/evidence/races/summary/contrasts.csv) were inconclusive. Coach minus Direct was −2.41 points (97.5% paired interval [−22.93, 18.11]). Coach minus Progressive was −3.78 [−24.57, 17.02]. Both adjusted p values were 1. The earlier four-block 102 versus 57 lead over Direct disappeared. Both meaningful benefits and harms remain plausible. Coach won 186 head-to-head starts against Direct, lost 272 and both failed on 1,078. No method cleared 5% on altered courses.
+
+![Individual paired differences for each standing comparison and both primary race contrasts](figures/paired.png)
+
+The dots show one difference per training seed. The horizontal bars show the prespecified paired Student intervals. Their endpoints can exceed 100 points because the statistical approximation is unbounded. The standing intervals in the text use a separate resampling check.
+
+**Sample efficiency.** The last two columns summarize the 24-key learning checks. Area is the time average of legal success. Sustained means reaching six passes at two successive checks. Progressive led on area, yet only five seeds reached that threshold. Copying Coach's halfway actor into new PPO gave 1.95% by the end of a short restart, against 1.56% from scratch. The complete student, a useful initial actor and an efficient recipe are different things.
+
+**Time.** At 25,165,824 decisions the four allocated Coach careers with extra race time finished 101/384, versus 10/384 for stretched preparation and 102/384 for the same four short careers. The extra-time result is mixed even within students. See [individual outcomes, both clocks, transfers and doubled schedules](curves.md#fresh-students) and [the complete registered study](https://github.com/waseem-m/the-impossible-olympics/blob/3d662155909ea06754a31420622571ce1397fd9e/extras/memory/RESULTS.md).
 
 ## Timing and defence
 
@@ -145,8 +161,35 @@ The original state PPO budget was 80 × 2,048 decision slots. Extra PPO gets ano
 
 Memory 3 met all three predeclared thresholds. Adjusted lower bounds were +10.63 m on Switch versus the parent, −0.61 m on Relay versus the parent and +2.47 m in average reduction versus Switch-only. Moderate memory keeps much of Relay skill and acquires Switch skill. Strong memory restricts adaptation. Mixed practice has access to old scores. The routed pair has privileged identity. Neither is a cost-identical replacement. [Full study](https://github.com/waseem-m/the-impossible-olympics/blob/99ebd2b4b6393c9213b2bdd5d8b73d9782f87204/extras/choices/README.md).
 
+## The Blind Medley
+
+What if the biped loses its physics gauge? Each cell below gives **mean metres and number of 20-second survivors**. Each frozen row had 16 starts per event. Each trainee row had the same 16 twice, once per practice seed. The last column pools the four changes equally. [Setup](experiments.md#the-blind-medley) · [Verified scores](https://github.com/waseem-m/the-impossible-olympics/blob/a108fe4ae27ebea5d4d42d7ccc7f1f69d414ce1b/extras/surprise/evidence/rotation/summary.csv) · [Film](https://github.com/waseem-m/the-impossible-olympics/blob/a108fe4ae27ebea5d4d42d7ccc7f1f69d414ce1b/extras/surprise/films/The_Blind_Medley.mp4).
+
+| Policy | Earth | Moon | Ice | Weak leg | Medley | All changes |
+|---|---:|---:|---:|---:|---:|---:|
+| Dark | 62.25 · 16 | 42.88 · 10 | 41.64 · 9 | 14.81 · 0 | 26.57 · 0 | 31.47 · 19/64 |
+| Informed | 62.25 · 16 | 51.36 · 14 | 46.16 · 13 | 27.14 · 5 | 41.73 · 11 | 41.60 · 43/64 |
+| PPO | 61.34 · 32 | 41.61 · 21 | 38.08 · 14 | 14.67 · 0 | 26.48 · 0 | 30.21 · 35/128 |
+| Physics Coach | 51.92 · 32 | 38.47 · 23 | 33.81 · 19 | 11.98 · 0 | 32.21 · 17 | 29.11 · 59/128 |
+| Copy | 52.62 · 27 | 43.70 · 24 | 38.49 · 18 | 14.91 · 1 | 30.88 · 6 | 31.99 · 49/128 |
+| Label | 56.06 · 32 | 40.61 · 21 | 29.35 · 12 | 12.77 · 0 | 32.25 · 13 | 28.75 · 46/128 |
+
+**Where the story works.** On Moon → ice the self-taught student survived eight and nine starts across its two practices. PPO survived zero in both. The student also went 5.72 m farther on average. On the five keys where both frozen policies fell, it survived six of ten opportunities. The Label control reached almost the same distance with 13 survivors. Access to privileged targets in general could explain some of the benefit.
+
+**Where it breaks.** On all changes Coach lost 1.10 m to PPO. It remained upright on Earth but gave up 10.33 m against Dark. Copy gained 1.78 m over PPO, with opposite signs across practices. Only one trained attempt in 128 survived the weakened motor. Neither self-teaching method cleared the predefined distance and retention thresholds.
+
+**Watch the approach.** Both Coach and PPO were upright in 91/128 cases two seconds into the disturbance. At restoration the count was 61 versus 41. Two seconds later it was 59 versus 35. Mean progress in those last two seconds was 2.14 versus 1.29 m, measured as position two seconds after restoration minus position at restoration, holding fallen runners fixed. But Coach already covered 5.13 m versus 6.35 m in the two seconds **before** onset. The advantage could include slower preparation. A valid controller swap here would also need the preceding command and sensor history. [Paired contrasts](https://github.com/waseem-m/the-impossible-olympics/blob/a108fe4ae27ebea5d4d42d7ccc7f1f69d414ce1b/extras/surprise/evidence/rotation/contrasts.csv).
+
+## A fairer examination
+
+On fresh, shared courses we can change the ranking just by changing how a policy is chosen. Read [the independent examination](common.md) before comparing the selected Spring with graduating students or treating hundreds of repeated starts as hundreds of training seeds.
+
 ## Cost boundaries
 
 The original [audit](../../finals/README.md) counts 297 segments, 404,422,656 decisions and 69.6 summed worker hours. The [specialist ledger](ledger.md) counts 342 extensions, 1,106,313,216 new decisions and about 247.21 worker hours. [Academy costs](curves.md#final-profiles) cover graduation fits separately. Adding cumulative checkpoint totals would count shared ancestors many times. Evaluation keys, teacher labels, optimizer passes, physics steps, decisions and elapsed hours are different resources.
+
+The new Memory programme used 2,214,592,512 decisions across 112 short, 24 long and 128 restart fits, roughly 391 summed worker CPU hours. Interrupted work adds at least 15,695,872 decisions. Tests and screens are separate. The [same 56 minibatches](https://github.com/waseem-m/the-impossible-olympics/blob/3d662155909ea06754a31420622571ce1397fd9e/extras/memory/evidence/pilots/overhead.json) took 203.891 ms without the auxiliary path, 254.545 ms with a zero-weight path and 255.302 ms with Coach (medians). The 25.2% cost refers to the optimizer comparison with the first setting. The zero-weight control paid nearly all of it.
+
+The two physics pilots added 524,288 and 1,048,576 decisions to one shared parent. Balanced practice alone consumed 510 summed CPU seconds, 215 on optimization. The fresh evaluation needed another 623 seconds. Every deployed learner computes four responses per step. [Receipts](https://github.com/waseem-m/the-impossible-olympics/blob/a108fe4ae27ebea5d4d42d7ccc7f1f69d414ce1b/extras/surprise/README.md#costs-and-verification) · [Audit budgets and selection](common.md).
 
 [Next · Lessons and presentation](conclusions.md)
