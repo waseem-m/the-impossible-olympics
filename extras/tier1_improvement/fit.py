@@ -80,7 +80,7 @@ def store_resume(path, model, age):
     return sha(path)
 
 
-def model_for(seed, gamma, lam, method, record=None, resume_at=0):
+def model_for(seed, gamma, lam, method, record=None, resume_at=0, *, learner=Learner):
     first = resume_at // 5
     if record:
         parent_path = ROOT/record["path"]
@@ -94,7 +94,7 @@ def model_for(seed, gamma, lam, method, record=None, resume_at=0):
     kwargs = settings("biped", seed)
     kwargs.update(gamma=gamma, gae_lambda=lam)
     lr, log_std = (.00006, math.log(.30)) if record else (.0001, -.5)
-    model = Learner("MlpPolicy", env, learning_rate=lr, **kwargs, policy_kwargs=dict(
+    model = learner("MlpPolicy", env, learning_rate=lr, **kwargs, policy_kwargs=dict(
         net_arch=dict(pi=pi, vf=pi), activation_fn=torch.nn.Tanh, log_std_init=log_std,
         optimizer_kwargs=dict(eps=1e-5)))
     p = model.policy

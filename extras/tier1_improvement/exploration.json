@@ -1,0 +1,11 @@
+{
+  "source": "Experiment C warm fits on main at 6235edb4ee6eaea2e1f7e8eb92aad92736628a4b",
+  "seeds": [190461, 190462],
+  "ages": [0, 75, 150, 300],
+  "change": "Replace only the initial trainable six-element log_std tensor with Leap's archived values. Do not freeze or reschedule the standard deviations.",
+  "comparison": "Reuse both completed C warm controls and frozen Leap on exactly the C Earth starts. Deterministic bounded actor means under the unchanged 20 s race judge.",
+  "gate": "Always evaluate both at 225k and 450k. Permit 900k only if both seeds at 450k are within 5 percentage points of frozen Leap's finishing rate and each has at least 95 percent of frozen Leap's mean distance. At 12 starts and a 12/12 parent this requires 12/12 in each seed.",
+  "improvement": "At the designated stopping checkpoint, both seeds retain the frozen finish rate to within 5 percentage points and reach at least 105 percent of frozen Leap's mean distance. Earlier ages are shown separately.",
+  "maximum_training_decisions": 1800000,
+  "stop": "Review only. No hyperparameter changes, unrelated fits, confirmation or Tier 2."
+}
