@@ -119,6 +119,15 @@ class Movie:
         r.advance(t.end)
         self.art = Director(r)
         self.data = freeze(r)
+        if t.game=="schools" and t.body=="biped":
+            # Report actual exposure on these five races. The registered result
+            # still includes every scheduled start, including pre-change falls.
+            scores=unpack(HOME/"scores","biped-running")["records"]
+            panel=[q for rec in scores if rec["arm"] in ("T1","T5","T6")
+                   and rec["kind"]=="final" for q in rec["rows"] if q["onset"]>=0
+                   and q["event"] in ("to_moon","to_ice","to_leg","moon_ice","ice_moon")]
+            assert len(panel)==4320
+            self.data["coverage"]=[sum(r[k] for r in panel) for k in ("reached","restored","survive")]+[len(panel)]
         self.focus, ms = highlight(r)
         self.back = max(0, min(r.end-1600, ms-1060))
         self.go = 165
@@ -138,6 +147,8 @@ class Movie:
         self.stills = [33, self.go+min(128, (self.bell-self.go)//2),
                        self.go+min(430, (self.bell-self.go)*2//3),
                        self.bell+60, self.slow+(self.board-self.slow)*2//3, self.board+125]
+        if self.name == "biped-medley":
+            self.stills[2]=self.go+845
 
     def stats(self, i):
         t = self.t
@@ -159,6 +170,59 @@ class Movie:
         lower(im, FINAL[t.game], "Full comparison", gold)
         return im
 
+    def fall_timeline(self, ms):
+        """Show a stopped Biped heat without making an inactive lane appear to respond."""
+        t=self.t
+        pack=self.race.lanes
+        im=backdrop(0)
+        strip(im,t,"RACE",ms)
+        fill(im,0,130,1920,864,HUSH)
+        title(im,"Why did the distances stop changing?",65,225,59,white,face="BlackItalic")
+        title(im,"All three runners fell. The score keeps their last position through 20 seconds.",67,303,36,COLD)
+        lane=pack[0]
+        timeline=lane.tape
+        # One prescribed schedule, one horizontal scale. The bars end at actual
+        # physical stopping times. Later planned law changes have no effect.
+        assert all(np.array_equal(z.tape,timeline) for z in pack)
+        edge=[0,*[(k+1)*lane.period for k in np.flatnonzero(np.diff(timeline))],t.end]
+        pos=lambda x: 402+round(1400*x/t.end)
+        for a,b in zip(edge,edge[1:]):
+            w=int(timeline[a//lane.period])
+            fill(im,pos(a),382,pos(b)-pos(a)-2,65,[STEEL,(105,63,97),(140,99,9),navy][w])
+            title(im,("Earth","Moon","Ice","Weak leg")[w],(pos(a)+pos(b))//2,425,30,white,.5)
+        for sec in (0,5,10,15,20):
+            x=pos(1000*sec)
+            title(im,f"{sec} s",x,497,28,COLD,.5)
+            cv.line(im,(x,520),(x,906),STEEL,2)
+        title(im,"Scheduled law",62,425,32,gold)
+        for i,z in enumerate(pack):
+            y=584+125*i
+            stop=z.stop*z.dt
+            assert stop<=ms
+            end=pos(stop)
+            title(im,name(t,z.file.name),62,y+12,39,colors[i],width=309)
+            fill(im,402,y-14,end-402,28,colors[i])
+            cv.circle(im,(end,y),23,colors[i],-1,cv.LINE_AA)
+            x=min(end+51,1360)
+            title(im,f"Fall at {stop/1000:.3f} s",x,y-8,31,white)
+            title(im,f"{z.pos(stop):.2f} metres",x,y+34,28,COLD)
+        cursor=pos(ms)
+        cv.line(im,(cursor,367),(cursor,383),gold,6,cv.LINE_AA)
+        cv.line(im,(cursor,449),(cursor,463),gold,6,cv.LINE_AA)
+        cv.line(im,(402,921),(cursor,921),gold,5,cv.LINE_AA)
+        title(im,"Elapsed time",1805,964,28,gold,1.)
+        if ms >= edge[-2] and max(a.stop*a.dt for a in pack)<10000:
+            reached, restored, survived, total = self.data["coverage"]
+            fill(im,1260,520,587,372,navy)
+            title(im,"ALL FIVE CHANGING EVENTS",1290,579,29,MINT)
+            title(im,f"{total:,} Biped trials",1290,656,54,white)
+            for i,(value,word) in enumerate(((reached,"felt the change"),(restored,"ran after restoration"),
+                                              (survived,"reached the finish"))):
+                title(im,str(value),1370,718+57*i,38,gold,1.)
+                title(im,word,1398,718+57*i,31,white)
+        lower(im,"A runner must still be upright at a change for that law to affect it.","Time to the fall",gold)
+        return im
+
     def frame(self, i):
         t, race = self.t, self.race
         if i < self.go:
@@ -170,6 +234,9 @@ class Movie:
             return im
         if i < self.bell:
             ms = (i-self.go)*20
+            if (t.game=="schools" and t.body=="biped" and
+                    ms >= max(z.stop*z.dt for z in race.lanes)+1600):
+                return self.fall_timeline(ms)
             line, subject = self.comment(ms)
             return self.art.frame(ms, "RACE", caption=(line, subject))
         if i < self.slow:
