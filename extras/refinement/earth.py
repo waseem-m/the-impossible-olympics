@@ -31,10 +31,15 @@ class FullLearner(Learner):
 
 
 def fit(job):
-    kind, name, out, cutoff = job
-    origin = ARCHIVE/f"earth-extension-{kind.lower()}-v1"/name
-    start = 750 if kind=="A" else 225
-    boundary, *ages = GRID[kind]
+    kind, name, out, cutoff = job[:4]
+    if len(job)==4:
+        origin = ARCHIVE/f"earth-extension-{kind.lower()}-v1"/name
+        start = 750 if kind=="A" else 225
+        boundary, *ages = GRID[kind]
+        alternate_rate = None
+    else:
+        origin,start,grid,alternate_rate=job[4:]
+        boundary,*ages=grid
     before, source = archive_state(origin,start)
     target, target_hash = archive_state(origin,boundary)
     spec = before["origin"]
@@ -62,7 +67,9 @@ def fit(job):
         print(stamp(),name,"resume exact",monotonic()-started,flush=True)
         m.cutoff = cutoff
         if kind=="A":
-            m.lr_schedule = lambda progress: rate("biped","T1",progress)
+            m.lr_schedule = lambda _: rate("biped","T1",1.-m.num_timesteps/9_000_000)
+        elif alternate_rate is not None:
+            m.lr_schedule = lambda _: alternate_rate
         if time() < cutoff:
             try:
                 m.learn((ages[-1]-boundary)*3000,log_interval=None,reset_num_timesteps=False)
