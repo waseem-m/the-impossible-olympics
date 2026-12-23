@@ -1,0 +1,20 @@
+{
+  "tiny": false,
+  "mode": {
+    "state": 0.001,
+    "clock": 0.001
+  },
+  "best": {
+    "leg": 16,
+    "all": 1
+  },
+  "training": "90b730ab7ce5e1c960da47fb039bbf0356d947be8012be4e9c4516c5feb78d37",
+  "clocks": "33ec3a3e2a91c14a4a35a4cc52dc5f76378056e8f455c7944fd870ac06085b3e",
+  "protocol": "70233c357a2ca96f12fff88ce27af28c7e191a239137fe1d183e45eb8a35646d",
+  "code": "70463780d1507258d520cfbc5bfafacd9887264959e6a45dab27532b6f0613ed",
+  "sources": {
+    "all-practice.npz": "2370b8d01a418b636c07c19eb0f34023c63db52457142a6c3d7820c8ddadb525",
+    "leg-practice.npz": "3219f0d4120d2d0c3bdddce355d00c1c33ddb9fa19466a93e1a7d2bfcbcf3394",
+    "leg-school.npz": "8d62e563c97c110e005b1f8e6fd282f6711ee5c8a622874c61655285dc3c366e"
+  }
+}

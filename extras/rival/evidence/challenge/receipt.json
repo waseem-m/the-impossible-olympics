@@ -1,0 +1,25 @@
+{
+  "fixed": "400d4e3b63cc7eddf08d420a4ecb6635963d90abf4c057f000696ff33368ca10",
+  "sources": {
+    "PROTOCOL.md": "70233c357a2ca96f12fff88ce27af28c7e191a239137fe1d183e45eb8a35646d",
+    "track.py": "a1cf3549b2749b78febf19921b98babf9e154ec21f094ca629aa37490952d178",
+    "game.py": "490ed23d21b0939e3611a533208f7c412842a1a47115ed896b3c239335a87ee0",
+    "collect.py": "dfa3d79b08696f01911c2b5bbddfdc04099506167c691a8059c22cf2d852ec70",
+    "evaluate.py": "70463780d1507258d520cfbc5bfafacd9887264959e6a45dab27532b6f0613ed",
+    "running.py": "41c88169ec2e36cd8da4fc86e8ca58ef6f33e12c4a80c3d40e0b715f078ed17e",
+    "walk.py": "3553195d0bfe4d266d963bf7d0698e0cb4ee2147b7bd1b6a71d47fef22566c3e",
+    "practice.py": "50394e8ffeebc99a02c7fa3b84e520e2cb2fcaff21b5e50b309097f2d94adab4",
+    "actors.py": "bfe0a4c481e33df4262b3ec628fc602d8c1a9558ef486448c39a948b8523da44"
+  },
+  "on_track": "260e1b975c950952ace6184802cf83b11dfa7e6691305afc11c34952fff256ee",
+  "files": {
+    "all-challenge.npz": "b89186727fa08c6925d7d22e87bee96f045377a8964ee9930f243eca3425eb7e",
+    "benefit.csv": "c3aed61e690db7315fd6cf371df69ded27248a5152a752b2017db0a2718324eb",
+    "frequencies.csv": "b9a6df781170cdc8e957a30e2342e67d2f9a1ce799c375702a05820dfb3b1cbb",
+    "leg-challenge.npz": "7b0f127c59a059324ac0b008ece72f17c51f51e1fe7b83a5106aafb63769cb94",
+    "online.csv": "12b9470e6675e9c3863c4abc68a4458dd4279400013d266da88b7f2396024152",
+    "seeds.csv": "24bd7cf9f7da96970f8af35825909ebbcd028e4cccd4db47a5a970d6eb846cb0",
+    "summary.csv": "e99ae29c456fbcd4fd69f752d07e7a5494e40a8bbff2ece7fe3b8ea5b0fba55f",
+    "timing.csv": "f62a83e8b7452443b4f659bd4b0363d1a36f6c967d3f2f679c70d234e5db6830"
+  }
+}

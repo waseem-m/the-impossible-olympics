@@ -1,0 +1,12 @@
+{
+  "driver": "dummy",
+  "receipt": "duel-20261222T034309-081872Z.json",
+  "presented": 945,
+  "seconds": 19.95450547300061,
+  "process": 13.51096743,
+  "simulated": 19.98,
+  "median_ms": 20.263890999558498,
+  "p95_ms": 30.841045598754118,
+  "gaps_over_40ms": 2,
+  "sent_at": 4.54
+}
