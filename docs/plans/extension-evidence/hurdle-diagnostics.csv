@@ -1,0 +1,11 @@
+name,panel,n,legal,mean_prefix,hit,falls,mean_metres,positive_clean_without_jump,delayed_credit_without_jump,revoked_credit_without_jump,phases,outcomes
+Spring,ordinary,8,8,3.0,0,0,24.00326287419891,0,0,0,,pass=8
+Spring,height,8,7,2.875,0,1,23.422219310065223,0,0,0,failed before complete passage=1,fall=1; pass=7
+Spring,spacing,8,5,2.25,3,2,21.636126239047787,0,0,0,approach/contact=3,contact=3; pass=5
+Spring,both,8,4,2.125,4,2,21.687104695899418,0,0,0,approach/contact=3; flight/contact=1,contact=4; pass=4
+Spring,all,32,24,2.5625,7,5,22.687178279802833,0,0,0,approach/contact=6; failed before complete passage=1; flight/contact=1,contact=7; fall=1; pass=24
+horizon/wide/1536,ordinary,8,8,3.0,0,0,24.005136002772705,0,0,0,,pass=8
+horizon/wide/1536,height,8,8,3.0,0,0,24.005419539752182,0,0,0,,pass=8
+horizon/wide/1536,spacing,8,8,3.0,0,0,24.004269181911038,0,0,0,,pass=8
+horizon/wide/1536,both,8,8,3.0,0,0,24.003640632463185,0,0,0,,pass=8
+horizon/wide/1536,all,32,32,3.0,0,0,24.00461633922478,0,0,0,,pass=32

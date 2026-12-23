@@ -182,7 +182,7 @@ def world_inputs(cfg):
     return tuple(sorted(columns))
 
 
-def train(job,*,archive=OUT,first_only=False,stop_after=None,checkpoints=()):
+def train(job,*,archive=OUT,first_only=False,stop_after=None,checkpoints=(),checkpoint_hook=None):
     name,cfg=job
     if first_only and archive.resolve()==OUT.resolve():
         raise ValueError("Use a scratch directory to reproduce one rollout")
@@ -235,6 +235,8 @@ def train(job,*,archive=OUT,first_only=False,stop_after=None,checkpoints=()):
             if i in checkpoints or i%interval==0 or i==limit:
                 path=folder/f"{i}.pt"
                 torch.save(self.policy.state_dict(),path)
+                if checkpoint_hook is not None:
+                    checkpoint_hook(i,self,folder)
             if i%interval==0 or i==limit:
                 rows=list(small_check(path,cfg))
                 nonlocal checks

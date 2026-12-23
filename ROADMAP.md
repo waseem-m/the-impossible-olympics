@@ -14,6 +14,19 @@
 
 The Biped timing rival and associated motor refinement were gated because no policy qualified. The Cat rewind was conditional on the Biped feasibility result and was withheld. These are closed Tier 1 decisions. [Evidence register and gates](docs/rl-study/versions.md)
 
+## Tier 1 follow-up studies
+
+The frozen-athlete audit and matched extensions are separate development studies after the Tier 1 cutoff. The original stopping decisions and held-out evidence remain in the Tier 1 archive. Use the [approved continuation](docs/plans/tier1-training-improvements.md#approved-continuation-after-prs-2831) for the three extensions and frozen diagnosis, the [results and learning curves](docs/plans/extension-results.md) for the completed follow-ups, and the [reassessment](docs/plans/athlete-improvement-reassessment.md#proposed-order-and-decision-gates) for the later intervention choices.
+
+| Question | Evidence and next decision |
+| --- | --- |
+| Does credit assignment change what the Biped can learn? | Finish the matched discount contrast on Earth and the full GAE curves in hurdles. Use final legal finishes, curve area, and failure modes before considering another optimizer or reward comparison. |
+| Can a strong gait be improved safely? | Use the controlled Leap noise test to price and judge future home-condition speed refinement. The original action-bound study (D) and reassessment ranks 2 and 4 address overlapping stability mechanisms. Choose one controlled next intervention after reviewing the measured failure signals. |
+| Can an athlete learn under changing laws without losing its gait? | Freeze Switch, Flux, and Leap as comparators. Use rank-0 same-state diagnostics before deciding between frozen-actor correction (rank 1) and exposure-matched full-policy adaptation (C2). Causal sensor history and hidden-law estimation (F and rank 5) address information access and remain separately gated. |
+| Can hurdle practice improve transfer, clearance, and speed? | Use the same independent legal judge for the budget extension and frozen diagnosis. Curriculum and an optional preservation loss (E) address scheduling. Legal hurdle shaping (rank 3) addresses the objective. Isolate these choices in separate comparisons if approved. |
+
+Judge future budgets by measured wall time, opportunity cost, matched designs, and likely scientific or athletic benefit. Completion of the current follow-ups ends this authorization.
+
 ## Presentation preparation
 
 **31 December 2026, 09:45–09:55 Israel time.** Use the [offline theatre](docs/tier1/OPEN.html) and [speaker notes](docs/tier1/REHEARSE.html) for the talk. Keep the [live Arena](extras/tier1/COURSE.md) available for questions.

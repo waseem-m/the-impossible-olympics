@@ -4,17 +4,17 @@ from collections import Counter
 from pathlib import Path
 from statistics import fmean, median
 
+from matplotlib.ticker import MaxNLocator
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
 from tier1.common import read, save, sha, write_csv
-from tier1_improvement.hurdle_gae import DESIGN, END, root
+from tier1_improvement.hurdle_gae import DESIGN, root
 
 ARMS = ("wide", "wideShort")
 PANELS = DESIGN["panels"]
-AGES = DESIGN["ages"]
 SEEDS = DESIGN["training_seeds"]
 REASONS = ("legal", "contact", "landing_fall", "other_fall", "timeout", "missed_clearance")
 
@@ -56,7 +56,7 @@ def race_outcomes(left,right):
                 median_time_delta=median(times) if times else None)
 
 
-def plot(curve,pairs,path):
+def plot(curve,pairs,path,ages):
     fig,axes=plt.subplots(1,2,figsize=(11,4.35),layout="constrained")
     colors={"wide":"#087974","wideShort":"#a24d22"}
     labels={"wide":"Wide · λ .995","wideShort":"WideShort · λ .950"}
@@ -64,13 +64,18 @@ def plot(curve,pairs,path):
         series=[]
         for seed in SEEDS:
             data=[r for r in curve if (r["arm"],r["seed"],r["panel"])==(arm,seed,"all")]
-            assert [r["age"] for r in data] == AGES
+            assert [r["age"] for r in data] == ages
             values=[100*r["finish_rate"] for r in data]
             series.append(values)
-            axes[0].plot(AGES,values,color=colors[arm],alpha=.25)
-        axes[0].plot(AGES,np.mean(series,axis=0),color=colors[arm],lw=2.2,marker="o",label=labels[arm])
+            axes[0].plot(ages,values,color=colors[arm],alpha=.25)
+        axes[0].plot(ages,np.mean(series,axis=0),color=colors[arm],lw=2.2,marker="o",label=labels[arm])
     axes[0].set(title="Legal finishes over training",xlabel="PPO updates",
-                ylabel="Legal finishes (%)",xticks=AGES,ylim=(-2,102))
+                ylabel="Legal finishes (%)",ylim=(-2,102))
+    if len(ages) <= 6:
+        axes[0].set_xticks(ages)
+    else:
+        axes[0].xaxis.set_major_locator(MaxNLocator(integer=True,nbins=7))
+        axes[0].axvline(384,color="#737b86",linestyle=":",label="Original reporting gate")
     axes[0].legend(loc="best", fontsize=8)
     panels=("all",*PANELS)
     for i, seed in enumerate((*SEEDS,"all")):
@@ -91,6 +96,8 @@ def plot(curve,pairs,path):
 
 def publish(source,destination):
     registration=read(source/"registration.json")
+    ages=registration["ages"]
+    end=ages[-1]
     fits=read(source/"fits.json")
     scoring=read(source/"scoring.json")
     out=destination
@@ -101,8 +108,8 @@ def publish(source,destination):
         seed,arm = fit["seed"],fit["arm"]
         path = source/"fits"/fit["job"]
         assert sha(path/"config.json")==fit["config"] and sha(path/"progress.csv")==fit["progress"]
-        assert len({fit["checkpoints"][str(age)] for age in AGES})==len(AGES)
-        for age in AGES:
+        assert len({fit["checkpoints"][str(age)] for age in ages})==len(ages)
+        for age in ages:
             filename = f'{fit["job"]}-a{age:03}'
             p = source/"evaluation"/f"{filename}.json"
             receipt = read(p)
@@ -114,7 +121,7 @@ def publish(source,destination):
                               progress=fit["progress"]))
     curve = [dict(seed=seed,arm=arm,age=age,decisions=age*DESIGN["rollout_commands"],
                   panel=panel,**score_metrics(courses(by_run[seed,arm,age],panel)))
-             for seed in SEEDS for arm in ARMS for age in AGES for panel in ("all",*PANELS)]
+             for seed in SEEDS for arm in ARMS for age in ages for panel in ("all",*PANELS)]
     areas = []
     for seed in SEEDS:
         for arm in ARMS:
@@ -122,12 +129,12 @@ def publish(source,destination):
                 sequence = [r["finish_rate"] for r in curve
                             if (r["seed"],r["arm"],r["panel"]) == (seed,arm,panel)]
                 areas.append(dict(seed=seed,arm=arm,panel=panel,
-                                  normalized_auc=float(np.trapezoid(sequence,AGES)/END)))
+                                  normalized_auc=float(np.trapezoid(sequence,ages)/end)))
     pairs = []
     for seed in (*SEEDS,"all"):
         for panel in ("all",*PANELS):
             blocks = SEEDS if seed == "all" else [seed]
-            groups = [[r for block in blocks for r in courses(by_run[block,arm,END],panel)] for arm in ARMS]
+            groups = [[r for block in blocks for r in courses(by_run[block,arm,end],panel)] for arm in ARMS]
             pairs.append(dict(seed=seed,panel=panel,**race_outcomes(*groups)))
     frozen = []
     for name,ref in registration["references"].items():
@@ -155,7 +162,7 @@ def publish(source,destination):
                                  worker_seconds=sum(r["wall"] for r in fits),evaluation_commands=scoring["commands"],
                                  evaluation_races=scoring["races"],
                                  receipt_hashes={k:sha(source/k) for k in ("registration.json","fits.json","scoring.json")}))
-    plot(curve,pairs,out/"learning-curves.png")
+    plot(curve,pairs,out/"learning-curves.png",ages)
 
 
 if __name__=="__main__":

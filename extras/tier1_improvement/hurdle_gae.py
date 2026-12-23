@@ -62,22 +62,25 @@ def archived_inputs(probes):
     return configurations, references
 
 
-def fit(job):
+def fit(job, *, ages=None, checkpoint_hook=None):
+    ages = DESIGN["ages"] if ages is None else ages
+    end = ages[-1]
     name, seed, arm, config, folder = job
     original = config["cfg"]
     recipe = dict(original, seed=seed, init=str(workspace()/"extras"/original["init"]))
     assert recipe["lam"] == DESIGN["lambda"][arm] and recipe["gamma"] == .998
-    train((name,recipe), archive=folder, stop_after=END, checkpoints=DESIGN["ages"][1:])
+    train((name,recipe), archive=folder, stop_after=end, checkpoints=ages[1:],
+          checkpoint_hook=checkpoint_hook)
     result = folder/name
     receipt = read(result/"done.json")
     live = read(result/"config.json")
     assert live["args"] == dict(config["args"], seed=seed)
     assert live["net"] == config["net"] and live["optimizer"] == config["optimizer"]
     assert live["parent"] == config["parent"] and live["torch"] == config["torch"]
-    assert live["executed_steps"] == receipt["steps"] == END*DESIGN["rollout_commands"]
-    assert receipt["final"] == sha(result/f"{END}.pt")
+    assert live["executed_steps"] == receipt["steps"] == end*DESIGN["rollout_commands"]
+    assert receipt["final"] == sha(result/f"{end}.pt")
     progress = rows(result/"progress.csv")
-    assert len(progress) == END
+    assert len(progress) == end
     for i,row in enumerate(progress,1):
         assert int(row["round"]) == i and int(row["steps"]) == i*DESIGN["rollout_commands"]
         expected = original["floor"] + (1-i/original["rounds"])*(original["lr"]-original["floor"])
@@ -85,13 +88,14 @@ def fit(job):
         assert int(row["earth"]) == int(row["steps"])
         assert sum(int(row[k]) for k in ("moon","ice","leg")) == 0
     return dict(job=name, seed=seed, arm=arm, **receipt, init=of_state(torch.load(result/"0.pt",weights_only=True)),
-                config=sha(result/"config.json"), checkpoints={str(a):sha(result/f"{a}.pt") for a in DESIGN["ages"]},
+                config=sha(result/"config.json"), checkpoints={str(a):sha(result/f"{a}.pt") for a in ages},
                 first=read(result/"first.json"), progress=sha(result/"progress.csv"))
 
 
-def train_batch(out, jobs, workers):
+def train_batch(out, jobs, workers, *, ages=None, checkpoint_hook=None):
+    ages = DESIGN["ages"] if ages is None else ages
     with ProcessPoolExecutor(workers) as pool:
-        pending = [pool.submit(fit, job) for job in jobs]
+        pending = [pool.submit(fit, job, ages=ages, checkpoint_hook=checkpoint_hook) for job in jobs]
         fits = []
         for current in as_completed(pending):
             receipt = current.result()
@@ -105,7 +109,7 @@ def train_batch(out, jobs, workers):
         assert a["first"]["advantages"] != b["first"]["advantages"]
         assert a["first"]["returns"] != b["first"]["returns"]
     assert len({r["init"] for r in fits}) == len(DESIGN["training_seeds"])
-    assert sum(r["steps"] for r in fits) == DESIGN["maximum_fitting_commands"]
+    assert sum(r["steps"] for r in fits) == len(jobs)*ages[-1]*DESIGN["rollout_commands"]
     save(out/"fits.json", fits)
 
 
@@ -159,7 +163,7 @@ def evaluate(out, workers):
     for fit in fits:
         folder = out/"fits"/fit["job"]
         cfg = read(folder/"config.json")["cfg"]
-        for age in DESIGN["ages"]:
+        for age in registration["ages"]:
             jobs.append((f'{fit["job"]}-a{age:03}',folder/f"{age}.pt",
                          cfg,fit["checkpoints"][str(age)],target))
     for name,x in registration["references"].items():
