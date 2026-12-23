@@ -1,0 +1,64 @@
+{
+  "eval": {
+    "decisions": 133267,
+    "sums": {
+      "runs.csv": "11c0997ed5b1b5af50d3b46fb74f0593fb893d5241b6dbb123a6fc04da5e3429"
+    },
+    "wall": 29.215181959007168,
+    "worker_cpu": 28.65400459
+  },
+  "fit": null,
+  "paired": {},
+  "spec": [
+    "rotation",
+    "dark",
+    0,
+    64,
+    [
+      9503000,
+      9503001,
+      9503002,
+      9503003,
+      9503004,
+      9503005,
+      9503006,
+      9503007,
+      9503008,
+      9503009,
+      9503010,
+      9503011,
+      9503012,
+      9503013,
+      9503014,
+      9503015
+    ],
+    [
+      "earth",
+      "moon",
+      "ice",
+      "leg",
+      "mix"
+    ]
+  ],
+  "stamp": {
+    "addendum": "eaa6a78ef8144ce116dad279521c5027066c2f4c36a768aa300c948b5717bd19",
+    "code": "b852f9c895d582bdabe64c1164bfb5fab6914d95824efeb7dc9e2360d121d78f"
+  },
+  "version": {
+    "files": {
+      "live/actors.py": "bfe0a4c481e33df4262b3ec628fc602d8c1a9558ef486448c39a948b8523da44",
+      "live/models/walker2d.xml": "ac13373c7ac9003a5311c4704b314ed11149b3dd7600bbc02770487300f9ad2d",
+      "live/pilots.py": "5daba4967ebe7aac1939194b6719043603bfba87171e434f5f4317a9b34815db",
+      "live/specialists/dd20970a6ab80f4e39591a7d2693b7fa4170dd7ed835562dd322610c557990a1.pt": "dd20970a6ab80f4e39591a7d2693b7fa4170dd7ed835562dd322610c557990a1",
+      "live/specialists/roster.json": "ca23fa684ac3a312aabdc0ee3c1e4cf81e5327fa2fc2ef0a23c84ccaae854f00",
+      "running.py": "41c88169ec2e36cd8da4fc86e8ca58ef6f33e12c4a80c3d40e0b715f078ed17e",
+      "surprise/course.py": "74456bcba5a127abf33c7e24c614ba18044bdbcf647eb96b77cbdae8bc36cd8c"
+    },
+    "learner": "412f85b96f1e2b8f44023734d21d95244d8a2ce6589345d66ebc23a9d993ace4",
+    "mujoco": "3.12.0",
+    "numpy": "2.3.1",
+    "pilot": "c0d5abc96559ac8331d918eab57d3270f6ac1ee1724241a671416caa35c6544d",
+    "protocol": "f594f7d523d4830aec8994f5bedc5be2d8e890ec879768eec00ddf0e575298e4",
+    "torch": "2.11.0+cu130"
+  }
+}

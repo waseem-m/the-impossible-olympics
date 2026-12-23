@@ -1,0 +1,82 @@
+{
+  "eval": {
+    "decisions": 75456,
+    "sums": {
+      "behaviour.csv": "df2678c22dc4d2fb6d06b65a901f8e08e31b34aaf706cb87aab98bc19482636e",
+      "runs.csv": "d060891b569c9a686ec9b529bb9b7cced615eee0935e52e8aa0a614d9c2d5281"
+    },
+    "wall": 41.416472853990854,
+    "worker_cpu": 40.27789726099999
+  },
+  "fit": {
+    "arm": "label",
+    "decisions": 65536,
+    "files": {
+      "live/actors.py": "bfe0a4c481e33df4262b3ec628fc602d8c1a9558ef486448c39a948b8523da44",
+      "live/models/walker2d.xml": "ac13373c7ac9003a5311c4704b314ed11149b3dd7600bbc02770487300f9ad2d",
+      "live/pilots.py": "5daba4967ebe7aac1939194b6719043603bfba87171e434f5f4317a9b34815db",
+      "live/specialists/dd20970a6ab80f4e39591a7d2693b7fa4170dd7ed835562dd322610c557990a1.pt": "dd20970a6ab80f4e39591a7d2693b7fa4170dd7ed835562dd322610c557990a1",
+      "live/specialists/roster.json": "ca23fa684ac3a312aabdc0ee3c1e4cf81e5327fa2fc2ef0a23c84ccaae854f00",
+      "running.py": "41c88169ec2e36cd8da4fc86e8ca58ef6f33e12c4a80c3d40e0b715f078ed17e",
+      "surprise/course.py": "74456bcba5a127abf33c7e24c614ba18044bdbcf647eb96b77cbdae8bc36cd8c"
+    },
+    "final": "a850f15fd6c412ab0987c6a2a1961c1e0c4557ed423f05778a94abad7d1e551e",
+    "first": "c119767422f2b99ab15fd831bcf73726e4651cdd1de8ffae932c209b43f5a2ff",
+    "halfway": "d8ed0563e41d2fe098c2d4b7c9d16610a9b3d11c21679e981eccf491a8abd392",
+    "init": "72642d167a92af3cf5608d3fce19d6f5eb4661a1ed5418cf7f0f1d0bb63f79b3",
+    "learner": "412f85b96f1e2b8f44023734d21d95244d8a2ce6589345d66ebc23a9d993ace4",
+    "mujoco": "3.12.0",
+    "numpy": "2.3.1",
+    "parameters": 9731,
+    "pilot": "c0d5abc96559ac8331d918eab57d3270f6ac1ee1724241a671416caa35c6544d",
+    "protocol": "f594f7d523d4830aec8994f5bedc5be2d8e890ec879768eec00ddf0e575298e4",
+    "seed": 9511,
+    "simulation_cpu": 15.930381987999965,
+    "torch": "2.11.0+cu130",
+    "train": "6b02fd5a4e9f26d8d04481810476450056ca60143b532e3cb5cbe0bd313c6eef",
+    "update_cpu": 11.708173633000001,
+    "updates": 1536,
+    "wall": 28.312209328010795,
+    "worker_cpu": 27.684850222999998
+  },
+  "spec": [
+    "pilot",
+    "label",
+    9511,
+    32,
+    [
+      9502000,
+      9502001,
+      9502002,
+      9502003,
+      9502004,
+      9502005,
+      9502006,
+      9502007
+    ],
+    [
+      "earth",
+      "moon",
+      "ice",
+      "leg",
+      "mix"
+    ]
+  ],
+  "version": {
+    "files": {
+      "live/actors.py": "bfe0a4c481e33df4262b3ec628fc602d8c1a9558ef486448c39a948b8523da44",
+      "live/models/walker2d.xml": "ac13373c7ac9003a5311c4704b314ed11149b3dd7600bbc02770487300f9ad2d",
+      "live/pilots.py": "5daba4967ebe7aac1939194b6719043603bfba87171e434f5f4317a9b34815db",
+      "live/specialists/dd20970a6ab80f4e39591a7d2693b7fa4170dd7ed835562dd322610c557990a1.pt": "dd20970a6ab80f4e39591a7d2693b7fa4170dd7ed835562dd322610c557990a1",
+      "live/specialists/roster.json": "ca23fa684ac3a312aabdc0ee3c1e4cf81e5327fa2fc2ef0a23c84ccaae854f00",
+      "running.py": "41c88169ec2e36cd8da4fc86e8ca58ef6f33e12c4a80c3d40e0b715f078ed17e",
+      "surprise/course.py": "74456bcba5a127abf33c7e24c614ba18044bdbcf647eb96b77cbdae8bc36cd8c"
+    },
+    "learner": "412f85b96f1e2b8f44023734d21d95244d8a2ce6589345d66ebc23a9d993ace4",
+    "mujoco": "3.12.0",
+    "numpy": "2.3.1",
+    "pilot": "c0d5abc96559ac8331d918eab57d3270f6ac1ee1724241a671416caa35c6544d",
+    "protocol": "f594f7d523d4830aec8994f5bedc5be2d8e890ec879768eec00ddf0e575298e4",
+    "torch": "2.11.0+cu130"
+  }
+}
