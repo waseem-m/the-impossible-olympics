@@ -1,0 +1,57 @@
+id,checkpoint,group,body,inputs,action_width,view,training_task,parent,cumulative_decisions,learning_rate,rate_floor,discount,gae,ppo_epochs,training_warning,clock_floor,height_reference,fixed_reference,range_preview,landing,phase,train_reward_parameters
+0,Blitz,exhibition,cat,21,6,,cat,,,,,,,,,,,,,,,
+1,Gauge,exhibition,cat,73,6,,cat,results/finish/usual/128.pt,13959168,0.00042,3.7e-05,0.99,0.95,6,,,0.4,True,,,,bonus=12; hit=5; through=23; finish_bonus=0; factor=0.22; precision_weight=0.95; economy=27
+2,Vault,exhibition,cat,73,6,,cat,results/finish/usual/128.pt,12386304,0.00042,3.7e-05,0.99,0.95,6,,,0.4,True,,,,bonus=12; hit=5; through=23; finish_bonus=0; factor=0.22; precision_weight=0.95; economy=27
+3,Stride,exhibition,biped,18,6,,walk,,,,,,,,,,,,,,,
+4,Leap,exhibition,biped,539,6,,walk,results/horizon/fast/256.pt,11796480,0.000103,9e-06,0.997,0.993,5,,0.5,0.4,True,,True,True,bonus=1440; beyond=840; hit=575; fall=455; survival=3; upright=1.4; through=1280; factor=0.009; precision_weight=0.88; balance=0.8; economy=2430
+5,Spring,exhibition,biped,413,6,,walk,results/horizon/fast/128.pt,13893632,2.7e-05,3.3e-06,0.998,0.995,6,,0.5,,,9.2,True,True,bonus=1575; beyond=645; hit=425; fall=470; survival=4.25; upright=1.4; pace=10.2; target_speed=4.14; through=1180; finish_bonus=1925; factor=0.005; precision_weight=0.08; balance=1.1
+6,Stride,exhibition,biped,18,6,,physics,,,,,,,,,,,,,,,
+7,Tempo,exhibition,biped,29,6,,physics,results/physics2/balance/1920.pt,9895936,9e-05,1.2e-05,0.992,0.965,7,True,,,,,,,fall=15; survival=4; upright=3; factor=0.15
+8,Switch,exhibition,biped,147,6,,physics,results/physics8/branch/1920.pt,19857408,3.1e-05,2e-06,0.9965,0.984,6,True,,,,,,,fall=65; survival=4.5; upright=2.25; pace=0; target_speed=3.25; factor=0.14
+9,Orbit,exhibition,biped,93,6,,physics,results/physics6/moon/768.pt,11468800,1.7e-05,2e-06,0.9965,0.984,6,True,,,,,,,fall=65; survival=4.5; upright=2.25; pace=2.85; target_speed=3.25; factor=0.14
+10,Glide,exhibition,biped,93,6,,physics,results/physics4/ice/896.pt,11206656,2.3e-05,2e-06,0.9965,0.984,6,True,,,,,,,fall=65; survival=4.5; upright=2.25; pace=2.85; target_speed=3.25; factor=0.14
+11,Relay,exhibition,biped,83,6,,physics,results/physics8/open/2048.pt,20119552,1.45e-05,2e-06,0.995,0.98,5,True,,,,,,,fall=80; survival=4.5; upright=2.9; pace=1.85; target_speed=3.3; factor=0.14
+12,Flux,exhibition,biped,83,6,,physics,results/physics8/medley/128.pt,15400960,8.5e-06,1.2e-06,0.996,0.986,6,True,,,,,,,fall=100; survival=5.5; upright=2.9; pace=4.6; target_speed=3.35; factor=0.14
+13,Historical Atlas,legacy-running,cat,21,6,,,,4915200,,,,,,,,,,,,,
+14,Historical Jolt,legacy-running,cat,21,6,,,,4915200,,,,,,,,,,,,,
+15,Cat earth-101 T1,tier1-running,cat,21,6,,running T1,,4915200,0.0003,3e-05,1,0.95,10,,,,,,,,
+16,Cat earth-67112 T1,tier1-running,cat,21,6,,running T1,,4915200,0.0003,3e-05,1,0.95,10,,,,,,,,
+17,Cat earth-67129 T1,tier1-running,cat,21,6,,running T1,,4915200,0.0003,3e-05,1,0.95,10,,,,,,,,
+19,biped-living 74111-ordinary,tier1,biped,413,6,,walk,results/horizon/fast/128.pt,13991936,2.7e-05,3.3e-06,0.998,0.995,6,,0.5,,,9.2,True,True,bonus=1575; beyond=645; hit=425; fall=470; survival=4.25; upright=1.4; pace=10.2; target_speed=4.14; through=1180; finish_bonus=1925; factor=0.005; precision_weight=0.08; balance=1.1
+27,biped-running 86201-T1,tier1,biped,21,6,,running T1,,9000000,0.0001,1e-05,0.99,0.95,10,,,,,,,,
+28,biped-running 86201-T5,tier1,biped,21,6,,running T5,,9000000,0.0001,1e-05,0.99,0.95,10,,,,,,,,
+29,biped-running 86201-T6,tier1,biped,21,6,,running T6,,9000000,0.0001,1e-05,0.99,0.95,10,,,,,,,,
+30,biped-running 86202-T1,tier1,biped,21,6,,running T1,,9000000,0.0001,1e-05,0.99,0.95,10,,,,,,,,
+31,biped-running 86202-T5,tier1,biped,21,6,,running T5,,9000000,0.0001,1e-05,0.99,0.95,10,,,,,,,,
+32,biped-running 86202-T6,tier1,biped,21,6,,running T6,,9000000,0.0001,1e-05,0.99,0.95,10,,,,,,,,
+33,biped-running 86203-T1,tier1,biped,21,6,,running T1,,9000000,0.0001,1e-05,0.99,0.95,10,,,,,,,,
+34,biped-running 86203-T5,tier1,biped,21,6,,running T5,,9000000,0.0001,1e-05,0.99,0.95,10,,,,,,,,
+35,biped-running 86203-T6,tier1,biped,21,6,,running T6,,9000000,0.0001,1e-05,0.99,0.95,10,,,,,,,,
+45,cat-running 101-T5,tier1,cat,21,6,,running T5,,4915200,0.0003,3e-05,1,0.95,10,,,,,,,,
+46,cat-running 101-T6,tier1,cat,21,6,,running T6,,4915200,0.0003,3e-05,1,0.95,10,,,,,,,,
+49,cat-running 67112-T5,tier1,cat,21,6,,running T5,,4915200,0.0003,3e-05,1,0.95,10,,,,,,,,
+50,cat-running 67112-T6,tier1,cat,21,6,,running T6,,4915200,0.0003,3e-05,1,0.95,10,,,,,,,,
+51,cat-running 67112-T8,tier1,cat,21,6,,running T8,,5875200,3e-05,3e-05,1,0.95,10,,,,,,,,
+52,cat-running 67112-random,tier1,cat,21,6,,running random,,5875200,3e-05,3e-05,1,0.95,10,,,,,,,,
+53,cat-running 67129-T5,tier1,cat,21,6,,running T5,,4915200,0.0003,3e-05,1,0.95,10,,,,,,,,
+54,cat-running 67129-T6,tier1,cat,21,6,,running T6,,4915200,0.0003,3e-05,1,0.95,10,,,,,,,,
+66,cat-sd1 75204-copy,tier1,cat,73,6,,cat,results/finish/usual/128.pt,13991936,0.00042,3.7e-05,0.99,0.95,6,,,0.4,True,,,,bonus=12; hit=5; through=23; finish_bonus=0; factor=0.22; precision_weight=0.95; economy=27
+69,Cat SD1 early,tier1-reference,cat,73,6,,cat,results/finish/usual/128.pt,11599872,0.00042,3.7e-05,0.99,0.95,6,,,0.4,True,,,,bonus=12; hit=5; through=23; finish_bonus=0; factor=0.22; precision_weight=0.95; economy=27
+70,Cat SD1 late,tier1-reference,cat,73,6,,cat,results/finish/usual/128.pt,13959168,0.00042,3.7e-05,0.99,0.95,6,,,0.4,True,,,,bonus=12; hit=5; through=23; finish_bonus=0; factor=0.22; precision_weight=0.95; economy=27
+86,allowance/room0/1664,historical-endpoint,biped,539,6,,walk,results/horizon/fast/256.pt,12582912,0.000103,9e-06,0.997,0.993,5,,0.5,0.4,True,,True,True,bonus=1440; beyond=840; hit=575; fall=455; survival=3; upright=1.4; through=1280; factor=0.009; precision_weight=0.88; balance=0.8; economy=2430
+103,balance/steady/1920,historical-endpoint,biped,147,6,,physics,results/physics8/branch/1920.pt,21954560,3.1e-05,2e-06,0.9965,0.984,6,True,,,,,,,fall=65; survival=4.5; upright=2.25; pace=0; target_speed=3.25; factor=0.14
+158,finish/seven/1024,historical-endpoint,cat,36,6,,cat,results/sprint/pace/768.pt,13434880,2.2e-05,3e-06,0.99,0.95,6,,,,,,,,bonus=10; hit=6; finish_bonus=42; factor=0.3; economy=0
+159,finish/usual/1024,historical-endpoint,cat,36,6,,cat,results/sprint/pace/768.pt,13434880,2.2e-05,3e-06,0.99,0.95,6,,,,,,,,bonus=10; hit=6; finish_bonus=0; factor=0.3; economy=0
+171,flying/free/1152,historical-endpoint,cat,73,6,,cat,results/finish/usual/128.pt,13959168,2.7e-05,3.5e-06,0.99,0.95,6,,,0.4,False,,,,bonus=20; hit=5; through=23; finish_bonus=0; factor=0.22; precision_weight=0.95; economy=17
+179,horizon/wide/1536,historical-endpoint,biped,413,6,,walk,results/reserve/again/384.pt,13369344,6e-05,9e-06,0.998,0.995,7,,,,False,,True,True,bonus=1360; beyond=825; hit=460; fall=520; survival=4.2; upright=1.4; pace=5.5; target_speed=4.1; through=1375; finish_bonus=1090; factor=0.005; precision_weight=0.04; balance=0.8; economy=190
+181,horizon/wideShort/1536,historical-endpoint,biped,413,6,,walk,results/reserve/again/384.pt,13369344,6e-05,9e-06,0.998,0.95,7,,,,False,,True,True,bonus=1360; beyond=825; hit=460; fall=520; survival=4.2; upright=1.4; pace=5.5; target_speed=4.1; through=1375; finish_bonus=1090; factor=0.005; precision_weight=0.04; balance=0.8; economy=190
+186,length/usual0/4096,historical-endpoint,biped,413,6,,walk,results/clock/steady/384.pt,25427968,2.8e-05,,0.9987,0.996,6,,0.5,,,,True,True,bonus=1650; beyond=820; hit=480; fall=625; survival=5.25; upright=1.4; pace=10; target_speed=4.19; through=1290; finish_bonus=2570; factor=0.0038; precision_weight=0.2; balance=1.1
+193,matchedcat/flat0/1280,historical-endpoint,cat,36,6,,cat,Blitz,7536640,0.00035,,0.99,0.95,,,,,,,,,bonus=16; hit=2
+329,sprint/pace/896,historical-endpoint,cat,36,6,,cat,results/recover/stop/1088.pt,11599872,3.5e-05,3.5e-06,0.99,0.95,6,,,,,,,,bonus=10; hit=6; factor=0.3; economy=0
+372,horizon/fast/256,lineage-checkpoint,biped,269,6,,walk,results/stride/rapid/512.pt,9175040,3.5e-05,5e-06,0.998,0.995,6,,,,,,True,True,bonus=1150; beyond=645; hit=325; fall=470; survival=4.25; upright=1.4; pace=4.9; target_speed=4.09; through=810; finish_bonus=950; factor=0.005; precision_weight=0.08; balance=1.1
+830,controls.historical.86428@1,standardized,biped,413,6,spring:cadence/long,walk,results/horizon/fast/128.pt,16023552,2.7e-05,3.3e-06,0.998,0.995,6,,0.5,,,9.2,True,True,bonus=1575; beyond=645; hit=425; fall=470; survival=4.25; upright=1.4; pace=10.2; target_speed=4.14; through=1180; finish_bonus=1925; factor=0.005; precision_weight=0.08; balance=1.1
+1053,memory.progressive.4114@384,standardized,biped,64,6,academy,,,12582912,,,,,,,,,,,,,
+1091,rematch.late-anchor.86426@1,standardized,biped,413,6,spring:cadence/long,walk,results/horizon/fast/128.pt,16023552,2.7e-05,3.3e-06,0.998,0.995,6,,0.5,,,9.2,True,True,bonus=1575; beyond=645; hit=425; fall=470; survival=4.25; upright=1.4; pace=10.2; target_speed=4.14; through=1180; finish_bonus=1925; factor=0.005; precision_weight=0.08; balance=1.1
+1119,rematch.late-anchor.86430@1,standardized,biped,413,6,spring:cadence/long,walk,results/horizon/fast/128.pt,16023552,2.7e-05,3.3e-06,0.998,0.995,6,,0.5,,,9.2,True,True,bonus=1575; beyond=645; hit=425; fall=470; survival=4.25; upright=1.4; pace=10.2; target_speed=4.14; through=1180; finish_bonus=1925; factor=0.005; precision_weight=0.08; balance=1.1
+1262,archive.ppo.41023@1,standardized,biped,64,6,academy,,,12615680,,,,,,,,,,,,,
+1319,12.8s earth101,supplement,cat,21,6,,,,,,,,,,,,,,,,,

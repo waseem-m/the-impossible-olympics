@@ -1,0 +1,22 @@
+{
+  "checkpoints": [
+    "horizon/wide/1536",
+    "horizon/wideShort/1536"
+  ],
+  "config_difference": {
+    "lam": [
+      0.995,
+      0.95
+    ]
+  },
+  "configuration_sha256": [
+    "634d38427e319f6a5941aed6f9a6a837af26edc7321352ee0ca1b0f7edf82d9f",
+    "2bcb7d8121010dadaeeb1edc3f994279c10496e695537c6121fd61e943f421fc"
+  ],
+  "exact_initial_weights": true,
+  "gamma": 0.998,
+  "initial_tensor_count": 13,
+  "parent": "results/reserve/again/384.pt",
+  "rounds": 1536,
+  "seed": 13001
+}

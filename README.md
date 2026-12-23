@@ -44,6 +44,8 @@ Use **B** to switch body, the **arrow keys** to choose a race, and **Space** to 
 
 ## Find the evidence
 
+- [Frozen-athlete performance audit](docs/athlete-audit/README.md) is a later development benchmark of existing checkpoints. Its common leaderboard and Cat fall-aware pilot are separate from the locked Tier 1 studies.
+
 - [Results and protocols](docs/rl-study/index.md) · [Tier 1 per-seed scores](extras/tier1/evidence/tables/scores.csv) · [Reproduction and checks](extras/tier1/COURSE.md)
 - [Earlier championships, specialist films, and Olympic Academy](docs/ARCHIVE.md) · [Course methodology](METHODOLOGY.md)
 - [Contributing](AGENTS.md) · [Simulation and artwork credits](finals/CREDITS.md) · [Extension credits](extras/CREDITS.md)
