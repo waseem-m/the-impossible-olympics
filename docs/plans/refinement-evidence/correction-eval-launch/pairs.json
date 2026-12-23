@@ -1,0 +1,155 @@
+[
+  {
+    "against": "memory.progressive.4114@384",
+    "candidate": 95,
+    "candidate_work_per_m": 272.72819102763117,
+    "distance_ci": [
+      -6.746693111886185,
+      2.9975309109466295
+    ],
+    "distance_delta": -2.4409746526986082,
+    "event": "earth",
+    "joint_finishes": 85,
+    "n": 96,
+    "name": "190801-launch",
+    "ref": 86,
+    "reference_work_per_m": 489.3010457509025,
+    "wins": 10
+  },
+  {
+    "against": "190801-baseline",
+    "candidate": 95,
+    "candidate_work_per_m": 272.76083005049367,
+    "distance_ci": [
+      -0.25665373974211547,
+      2.721400269200672
+    ],
+    "distance_delta": 1.0952625546463277,
+    "event": "earth",
+    "joint_finishes": 93,
+    "n": 96,
+    "name": "190801-launch",
+    "ref": 94,
+    "reference_work_per_m": 270.90159043768034,
+    "wins": 86
+  },
+  {
+    "against": "memory.progressive.4114@384",
+    "candidate": 93,
+    "candidate_work_per_m": 271.9162369114491,
+    "distance_ci": [
+      -7.318835738739514,
+      2.713981774663108
+    ],
+    "distance_delta": -2.8964478550483927,
+    "event": "earth",
+    "joint_finishes": 83,
+    "n": 96,
+    "name": "190802-launch",
+    "ref": 86,
+    "reference_work_per_m": 489.45021827070696,
+    "wins": 10
+  },
+  {
+    "against": "190802-baseline",
+    "candidate": 93,
+    "candidate_work_per_m": 271.8335548633113,
+    "distance_ci": [
+      -1.8151548335478935,
+      0.9597582544174957
+    ],
+    "distance_delta": -0.2758875912540189,
+    "event": "earth",
+    "joint_finishes": 93,
+    "n": 96,
+    "name": "190802-launch",
+    "ref": 96,
+    "reference_work_per_m": 277.5686481488907,
+    "wins": 90
+  },
+  {
+    "against": "memory.progressive.4114@384",
+    "candidate": 94,
+    "candidate_work_per_m": 273.36684510258584,
+    "distance_ci": [
+      -7.254713381619231,
+      2.718881381429086
+    ],
+    "distance_delta": -2.813604238277261,
+    "event": "earth",
+    "joint_finishes": 84,
+    "n": 96,
+    "name": "190803-launch",
+    "ref": 86,
+    "reference_work_per_m": 489.351815231154,
+    "wins": 10
+  },
+  {
+    "against": "190803-baseline",
+    "candidate": 94,
+    "candidate_work_per_m": 273.2131268911209,
+    "distance_ci": [
+      0.3228777796824943,
+      6.107691737602146
+    ],
+    "distance_delta": 3.0324223653066507,
+    "event": "earth",
+    "joint_finishes": 76,
+    "n": 96,
+    "name": "190803-launch",
+    "ref": 77,
+    "reference_work_per_m": 263.2043772495975,
+    "wins": 18
+  },
+  {
+    "against": "memory.progressive.4114@384",
+    "candidate": 94,
+    "candidate_work_per_m": 270.82430503815107,
+    "distance_ci": [
+      -7.904622035139904,
+      2.048180442556056
+    ],
+    "distance_delta": -3.5362372073449357,
+    "event": "earth",
+    "joint_finishes": 84,
+    "n": 96,
+    "name": "190801-baseline",
+    "ref": 86,
+    "reference_work_per_m": 489.40686735758686,
+    "wins": 10
+  },
+  {
+    "against": "memory.progressive.4114@384",
+    "candidate": 96,
+    "candidate_work_per_m": 277.6265593382985,
+    "distance_ci": [
+      -6.728949495056936,
+      2.841484708921372
+    ],
+    "distance_delta": -2.6205602637943737,
+    "event": "earth",
+    "joint_finishes": 86,
+    "n": 96,
+    "name": "190802-baseline",
+    "ref": 86,
+    "reference_work_per_m": 489.40322563301504,
+    "wins": 10
+  },
+  {
+    "against": "memory.progressive.4114@384",
+    "candidate": 77,
+    "candidate_work_per_m": 263.3606009680751,
+    "distance_ci": [
+      -11.466281498060514,
+      0.6211382808383308
+    ],
+    "distance_delta": -5.846026603583911,
+    "event": "earth",
+    "joint_finishes": 68,
+    "n": 96,
+    "name": "190803-baseline",
+    "ref": 86,
+    "reference_work_per_m": 489.09660908064006,
+    "wins": 9
+  }
+]

@@ -1,0 +1,155 @@
+[
+  {
+    "against": "length/usual0/4096",
+    "candidate": 95,
+    "candidate_work_per_m": 270.8292631711077,
+    "distance_ci": [
+      -2.074869776306663,
+      1.353404011832169
+    ],
+    "distance_delta": -0.4416724238515273,
+    "event": "earth",
+    "joint_finishes": 92,
+    "n": 96,
+    "name": "190801-baseline",
+    "ref": 93,
+    "reference_work_per_m": 271.980151573324,
+    "wins": 4
+  },
+  {
+    "against": "length/usual0/4096",
+    "candidate": 96,
+    "candidate_work_per_m": 278.53825855036985,
+    "distance_ci": [
+      -2.187977147252606,
+      0.5577080450843436
+    ],
+    "distance_delta": -0.9730692437833661,
+    "event": "earth",
+    "joint_finishes": 93,
+    "n": 96,
+    "name": "190801-economy",
+    "ref": 93,
+    "reference_work_per_m": 271.9627920990118,
+    "wins": 3
+  },
+  {
+    "against": "190801-baseline",
+    "candidate": 96,
+    "candidate_work_per_m": 278.5313797514875,
+    "distance_ci": [
+      -1.1087729578883116,
+      0.49274373179191094
+    ],
+    "distance_delta": -0.5313968199318387,
+    "event": "earth",
+    "joint_finishes": 95,
+    "n": 96,
+    "name": "190801-economy",
+    "ref": 95,
+    "reference_work_per_m": 270.86264800445235,
+    "wins": 8
+  },
+  {
+    "against": "length/usual0/4096",
+    "candidate": 95,
+    "candidate_work_per_m": 277.08739699469163,
+    "distance_ci": [
+      -1.5069338594380015,
+      1.588583558739685
+    ],
+    "distance_delta": -0.1387220085074358,
+    "event": "earth",
+    "joint_finishes": 92,
+    "n": 96,
+    "name": "190802-baseline",
+    "ref": 93,
+    "reference_work_per_m": 271.928108695342,
+    "wins": 6
+  },
+  {
+    "against": "length/usual0/4096",
+    "candidate": 95,
+    "candidate_work_per_m": 275.3987131314239,
+    "distance_ci": [
+      -0.7884397520681482,
+      2.482717047595173
+    ],
+    "distance_delta": 0.8405502981829409,
+    "event": "earth",
+    "joint_finishes": 92,
+    "n": 96,
+    "name": "190802-economy",
+    "ref": 93,
+    "reference_work_per_m": 271.9700791466733,
+    "wins": 53
+  },
+  {
+    "against": "190802-baseline",
+    "candidate": 95,
+    "candidate_work_per_m": 275.3567509952027,
+    "distance_ci": [
+      -0.35024253938845396,
+      2.206802936107557
+    ],
+    "distance_delta": 0.979272306690377,
+    "event": "earth",
+    "joint_finishes": 94,
+    "n": 96,
+    "name": "190802-economy",
+    "ref": 95,
+    "reference_work_per_m": 277.15552003151834,
+    "wins": 89
+  },
+  {
+    "against": "length/usual0/4096",
+    "candidate": 74,
+    "candidate_work_per_m": 262.8173900722162,
+    "distance_ci": [
+      -10.217258816290876,
+      -2.274436285347193
+    ],
+    "distance_delta": -6.248684625379646,
+    "event": "earth",
+    "joint_finishes": 71,
+    "n": 96,
+    "name": "190803-baseline",
+    "ref": 93,
+    "reference_work_per_m": 272.12457764912926,
+    "wins": 74
+  },
+  {
+    "against": "length/usual0/4096",
+    "candidate": 90,
+    "candidate_work_per_m": 279.63451989989323,
+    "distance_ci": [
+      -4.697038173548923,
+      1.4536165665653764
+    ],
+    "distance_delta": -1.4443475813062765,
+    "event": "earth",
+    "joint_finishes": 87,
+    "n": 96,
+    "name": "190803-economy",
+    "ref": 93,
+    "reference_work_per_m": 271.9676660182484,
+    "wins": 82
+  },
+  {
+    "against": "190803-baseline",
+    "candidate": 90,
+    "candidate_work_per_m": 279.7994374392661,
+    "distance_ci": [
+      -0.0028441655127359284,
+      9.10372229984221
+    ],
+    "distance_delta": 4.804337044073369,
+    "event": "earth",
+    "joint_finishes": 69,
+    "n": 96,
+    "name": "190803-economy",
+    "ref": 74,
+    "reference_work_per_m": 262.9215299418697,
+    "wins": 27
+  }
+]

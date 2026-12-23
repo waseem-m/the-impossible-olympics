@@ -1,6 +1,6 @@
 """Build compact review evidence from the independently scored receipts."""
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 from shutil import copyfile
 from statistics import fmean
@@ -68,6 +68,52 @@ def costs(raw,spec):
                         repeated_commands=sum(w["repeated_commands"] for w in workers),
                         summed_worker_seconds=sum(w["worker_seconds"] for w in workers),
                         fit_receipt=sha(complete),evaluation_receipt=sha(ev_path) if ev_path.is_file() else None)
+
+
+def hurdle_extras(scoring,dest):
+    end={}
+    for x in read(scoring/"independent.json"):
+        i=x["item"]
+        if i["age"] is not None:
+            end[i["name"]]=max(end.get(i["name"],0),i["age"])
+    chosen={x["item"]["name"]:x["rows"] for x in read(scoring/"independent.json")
+            if x["item"]["age"] is not None and x["item"]["age"]==end[x["item"]["name"]]}
+    seed_blocks=sorted({n.split("-")[0] for n in chosen})
+    results=[]
+    for panel in ("all","ordinary","height","spacing","both"):
+        for seed in (*seed_blocks,"all"):
+            blocks=seed_blocks if seed=="all" else [seed]
+            pairs=Counter()
+            for s in blocks:
+                w,z=([r for r in chosen[f"{s}-{arm}"] if panel=="all" or r["panel"]==panel]
+                     for arm in ("wide","wideShort"))
+                for a,b in zip(w,z,strict=True):
+                    assert (a["key"],a["panel"],a["start"],a["physics"])==(b["key"],b["panel"],b["start"],b["physics"])
+                    pairs["wide_legal"]+=a["legal"]
+                    pairs["short_legal"]+=b["legal"]
+                    if a["legal"] and (not b["legal"] or a["stop"]<b["stop"]):
+                        pairs["wide_win"]+=1
+                    elif b["legal"] and (not a["legal"] or b["stop"]<a["stop"]):
+                        pairs["short_win"]+=1
+                    else:
+                        pairs["tie" if a["legal"] and b["legal"] else "no_winner"]+=1
+            results.append(dict(panel=panel,seed=seed,**{k:pairs[k] for k in
+                            ("wide_legal","short_legal","wide_win","short_win","tie","no_winner")}))
+    write_csv(dest/"paired-last.csv",results)
+
+    areas=[]
+    groups=defaultdict(list)
+    for r in rows(scoring/"stitched.csv"):
+        groups[r["name"]].append((int(r["age"]),int(r["finishes"])/int(r["n"])))
+    for n,series in sorted(groups.items()):
+        for cutoff in (0,1536):
+            data=sorted((a,y) for a,y in series if a>=cutoff)
+            if len(data)<2:
+                continue
+            integral=sum(.5*(y+v)*(b-a) for (a,y),(b,v) in zip(data,data[1:]))
+            areas.append(dict(name=n,from_age=data[0][0],to_age=data[-1][0],
+                              normalized_auc=integral/(data[-1][0]-data[0][0])))
+    write_csv(dest/"areas.csv",areas)
 
 
 def plot_curves(available, out):
@@ -168,6 +214,8 @@ def run(raw,out):
                     save(dest/filename,value)
                 else:
                     copyfile(original,dest/filename)
+        if name=="B":
+            hurdle_extras(scoring,dest)
         receipts[ev]={f.name:sha(f) for f in sorted(scoring.glob("*.json"))}
         available.append((name,scoring))
         endpoints.append((name,rows(scoring/"summary.csv")))

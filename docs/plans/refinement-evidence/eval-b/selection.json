@@ -1,0 +1,32 @@
+{
+  "190501-wide": {
+    "common_last": 3072,
+    "selected_age": 1792,
+    "sha256": "5de849077f3f174f9f16ec83542d080f0148a2e39d33358cfaa31ebd939b8b3e"
+  },
+  "190501-wideShort": {
+    "common_last": 3072,
+    "selected_age": 3072,
+    "sha256": "f1fa5db282a471132fdc1f8e6adcd0dfaec286ee75ab84be77fded9d5111a7fe"
+  },
+  "190502-wide": {
+    "common_last": 3072,
+    "selected_age": 3072,
+    "sha256": "95a87b0a05463c631050463973e2e749b6d8002e15fffb38ad9dac3ff82be248"
+  },
+  "190502-wideShort": {
+    "common_last": 3072,
+    "selected_age": 3072,
+    "sha256": "6f8e109bfee8531850d55912d2a3c6ac64d92e077f9e3bcf22ad1f0f3354206c"
+  },
+  "190503-wide": {
+    "common_last": 3072,
+    "selected_age": 2816,
+    "sha256": "0bc31f442b3070badb1a883d779b6ee91ad214cebbf742720908d21a04773713"
+  },
+  "190503-wideShort": {
+    "common_last": 3072,
+    "selected_age": 2560,
+    "sha256": "44d3f6b17607748ef0e8179b478a979b9f46c3bc7deff5a7fa86622e75d0b1f6"
+  }
+}

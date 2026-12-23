@@ -25,7 +25,7 @@ The frozen-athlete audit and matched extensions are separate development studies
 | Can an athlete learn under changing laws without losing its gait? | Freeze Switch, Flux, and Leap as comparators. Use rank-0 same-state diagnostics before deciding between frozen-actor correction (rank 1) and exposure-matched full-policy adaptation (C2). Causal sensor history and hidden-law estimation (F and rank 5) address information access and remain separately gated. |
 | Can hurdle practice improve transfer, clearance, and speed? | Use the same independent legal judge for the budget extension and frozen diagnosis. Curriculum and an optional preservation loss (E) address scheduling. Legal hurdle shaping (rank 3) addresses the objective. Isolate these choices in separate comparisons if approved. |
 
-Judge future budgets by measured wall time, opportunity cost, matched designs, and likely scientific or athletic benefit. Completion of the current follow-ups ends this authorization.
+Judge future budgets by measured wall time, opportunity cost, matched designs, and likely scientific or athletic benefit. The [longer continuation and protected-controller results](docs/plans/athlete-refinement-session.md) report what held at longer budgets, the benefit of selecting intermediate checkpoints, and the context dependence of protected corrections. Further experiments await review.
 
 ## Presentation preparation
 
