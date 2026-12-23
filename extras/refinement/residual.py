@@ -13,7 +13,7 @@ from stable_baselines3.common.vec_env import DummyVecEnv
 
 from archive_store import artifacts
 from athlete_audit.benchmark import contestant, reader
-from tier1.common import safe_write, save, sha, stamp, store_state
+from tier1.common import read, safe_write, save, sha, stamp, store_state
 from tier1.lane import Lane, schedule
 from tier1.sprint import heat
 from tier1.train import settings, snapshot
@@ -27,6 +27,8 @@ DYNAMIC=("earth","to_moon","to_ice","to_leg")
 CALIBRATION=range(98474100,98474108)
 DEV=range(98474200,98474224)
 INDEPENDENT=range(98474300,98474396)
+LAUNCH_DEV=range(98475900,98475924)
+LAUNCH_INDEPENDENT=range(98476000,98476096)
 
 
 def combine(nominal, correction):
@@ -97,6 +99,8 @@ class CorrectionLane(Lane):
 
     def step(self, u):
         available=True
+        if self.variant=="launch":
+            available=self.t < 5*self.hz
         if self.variant=="gated":
             # Time since the actually observed intervention, never future tape values.
             available=self.w!=0 or self.t < self.last_disturbance+2*self.hz+1
@@ -209,12 +213,16 @@ def run(kind,workers,cutoff):
     start=monotonic()
     out=artifacts(f"three-hour-correction-{kind}",expected=1<<28)
     out.mkdir()
-    name=EARTH_PARENT if kind=="earth" else SWITCH_PARENT
+    name=SWITCH_PARENT if kind=="switch" else EARTH_PARENT
     record=records([name])[name]
     if kind=="earth":
         scales,calibration=calibrate(record,name)
         save(out/"calibration.json",dict(scales=scales,rows=calibration))
         variants=("baseline","economy")
+    elif kind=="launch":
+        prior=artifacts("three-hour-correction-earth")
+        scales=read(prior/"calibration.json")["scales"]
+        variants=("launch",)
     else:
         scales=None
         variants=("ungated","gated")
@@ -225,9 +233,11 @@ def run(kind,workers,cutoff):
                 assert r["trace"]==ref["trace"] and r["start"]==ref["start"],(k,event)
     specs=[dict(seed=s,variant=v,parent=name,record=record,scales=scales) for s in SEEDS for v in variants]
     save(out/"registration.json",dict(code=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
-         kind=kind,jobs=specs,ages=(0,*AGE),calibration=list(CALIBRATION),dev=list(DEV),independent=list(INDEPENDENT),
+         kind=kind,jobs=specs,ages=(0,*AGE),calibration=list(CALIBRATION),dev=list(LAUNCH_DEV if kind=="launch" else DEV),
+         independent=list(LAUNCH_INDEPENDENT if kind=="launch" else INDEPENDENT),
          limit_per_job=900000,cutoff=cutoff,purpose=("speed versus motor work and loaded slip" if kind=="earth"
-          else "matched correction gated to observed Moon/Ice and two seconds after restoration")))
+          else "first five seconds on Earth only, with identical existing ungated PPO control and reward"
+          if kind=="launch" else "matched correction gated to observed Moon/Ice and two seconds after restoration")))
     with ProcessPoolExecutor(workers) as pool:
         results=list(pool.map(fit,[(s,out/f'{s["seed"]}-{s["variant"]}',cutoff) for s in specs]))
     save(out/"complete.json",dict(results=results,seconds=monotonic()-start,finished=stamp()))
@@ -235,7 +245,7 @@ def run(kind,workers,cutoff):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    p.add_argument("kind",choices=("earth","switch"))
+    p.add_argument("kind",choices=("earth","switch","launch"))
     p.add_argument("--workers",type=int,default=3)
     p.add_argument("--cutoff",type=float,required=True)
     o=p.parse_args()

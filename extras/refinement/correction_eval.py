@@ -92,22 +92,29 @@ def run(kind,workers):
     out=artifacts("three-hour-correction-eval-"+kind)
     out.mkdir()
     config=read(source/"registration.json")
-    earth=kind=="earth"
+    earth=kind!="switch"
     events=("earth",) if earth else DYNAMIC
     training=list(items(source,config))
+    if kind=="launch":
+        prior=artifacts("three-hour-correction-earth")
+        original=read(prior/"registration.json")
+        original["jobs"]=[j for j in original["jobs"] if j["variant"]=="baseline"]
+        original_items=list(items(prior,original))
+        matched={i[1] for i in training}&{i[1] for i in original_items}
+        training=[i for i in [*training,*original_items] if i[1] in matched]
     end=max(i[1] for i in training)
     verify_events=events if earth else (*events,*SWITCH_STRESS)
-    verify_keys=INDEPENDENT if earth else range(INDEPENDENT.start,INDEPENDENT.start+48)
+    verify_keys=config["independent"] if earth else range(INDEPENDENT.start,INDEPENDENT.start+48)
     names=PROTOCOL["earth_references"] if earth else SWITCH_REFS
     latest=[i for i in training if i[1]==end]
     frozen=[(dict(name=n,parent=n,variant="frozen",record=r),None,None,r["checksum"])
             for n,r in records(names).items()]
     save(out/"registration.json",dict(last=end,ref=kind,events=verify_events,keys=list(verify_keys),
-            validation=list(DEV),primary="mandatory common final versus frozen and matched trained arm",
+            validation=config["dev"],primary="mandatory common final versus frozen and matched trained arm",
             checkpoints=[dict(name=i[0]["name"],age=i[1],sha256=i[3]) for i in latest],
             independent_sealed_at=stamp()))
     with ProcessPoolExecutor(workers) as pool:
-        dev=list(pool.map(score,[(*i,events,DEV,earth) for i in training]))
+        dev=list(pool.map(score,[(*i,events,config["dev"],earth) for i in training]))
         save(out/"validation.json",dev)
         independent=list(pool.map(score,[(*i,verify_events,verify_keys,earth) for i in [*latest,*frozen]]))
     save(out/"independent.json",independent)
@@ -140,7 +147,7 @@ def run(kind,workers):
 
 if __name__=="__main__":
     ap=argparse.ArgumentParser()
-    ap.add_argument("kind",choices=("earth","switch"))
+    ap.add_argument("kind",choices=("earth","switch","launch"))
     ap.add_argument("--workers",type=int,default=3)
     a=ap.parse_args()
     run(a.kind,a.workers)

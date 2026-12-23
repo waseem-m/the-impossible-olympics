@@ -17,6 +17,7 @@ STUDIES=(
     ("Leap","three-hour-earth-leap","three-hour-eval-leap",12_696_480),
     ("Earth correction","three-hour-correction-earth","three-hour-correction-eval-earth",25_427_968),
     ("Switch correction","three-hour-correction-switch","three-hour-correction-eval-switch",19_857_408),
+    ("Launch-only correction","three-hour-correction-launch","three-hour-correction-eval-launch",25_427_968),
 )
 PUBLISH=("summary.csv","stitched.csv","panels.csv","selection.json","pairs.json",
          "complete.json","registration.json")
