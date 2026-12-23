@@ -1,0 +1,28 @@
+{
+  "actor_hashes": {
+    "Leap": "97441c5f9508dc7ee5feb30b5eeaede73e86d95c1e8f0ceb1bf62c2ca7b28578",
+    "parent": "4e39595e306a42e278af0d322346d74a24fb632dbcfa9e0b86a04225b286b663",
+    "stage_final": "97d0d585f98f163732276cbb99aa2417fcb051edd33f85146b20cff96d57d04c",
+    "stage_initial": "ae042d69ba1598e05e77a02190c285de4da8e2a3fb1bfcf2ed9590613f5295af"
+  },
+  "calls": 30000,
+  "correction_change": 0.014823012053966522,
+  "equal_actions": {
+    "parent_floor": 30000,
+    "parent_native": 15012,
+    "stage_final": 30000
+  },
+  "frozen_channels": 269,
+  "frozen_matches": {
+    "Leap": true,
+    "parent": true,
+    "stage_final": true,
+    "stage_initial": true
+  },
+  "leap_channels": 539,
+  "max_abs_action_delta": {
+    "parent_floor": 0.0,
+    "parent_native": 0.2754976451396942,
+    "stage_final": 0.0
+  }
+}
