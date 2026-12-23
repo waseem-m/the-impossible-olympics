@@ -1,0 +1,920 @@
+[
+  {
+    "against": "Switch",
+    "candidate": 48,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      0.08355072005964963,
+      0.3470480907122362
+    ],
+    "distance_delta": 0.21321379771946805,
+    "event": "earth",
+    "joint_finishes": 48,
+    "n": 48,
+    "name": "190801-ungated",
+    "ref": 48,
+    "reference_work_per_m": 0.0,
+    "wins": 33
+  },
+  {
+    "against": "Switch",
+    "candidate": 41,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -1.8414148094889473,
+      3.6722972060208763
+    ],
+    "distance_delta": 0.8245709467988257,
+    "event": "to_moon",
+    "joint_finishes": 36,
+    "n": 48,
+    "name": "190801-ungated",
+    "ref": 42,
+    "reference_work_per_m": 0.0,
+    "wins": 24
+  },
+  {
+    "against": "Switch",
+    "candidate": 41,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -1.707795325309645,
+      7.2317266358338825
+    ],
+    "distance_delta": 2.852066984549957,
+    "event": "to_ice",
+    "joint_finishes": 29,
+    "n": 48,
+    "name": "190801-ungated",
+    "ref": 34,
+    "reference_work_per_m": 0.0,
+    "wins": 27
+  },
+  {
+    "against": "Switch",
+    "candidate": 4,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -9.043944932866392,
+      -1.1306125451861644
+    ],
+    "distance_delta": -5.0958150148963215,
+    "event": "to_leg",
+    "joint_finishes": 1,
+    "n": 48,
+    "name": "190801-ungated",
+    "ref": 13,
+    "reference_work_per_m": 0.0,
+    "wins": 3
+  },
+  {
+    "against": "Switch",
+    "candidate": 26,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -3.6007514472508513,
+      4.9778410843304695
+    ],
+    "distance_delta": 0.853708309363635,
+    "event": "moon_ice",
+    "joint_finishes": 12,
+    "n": 48,
+    "name": "190801-ungated",
+    "ref": 23,
+    "reference_work_per_m": 0.0,
+    "wins": 23
+  },
+  {
+    "against": "Switch",
+    "candidate": 38,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -1.8237115057020599,
+      6.524643180298902
+    ],
+    "distance_delta": 2.344941334677184,
+    "event": "ice_moon",
+    "joint_finishes": 26,
+    "n": 48,
+    "name": "190801-ungated",
+    "ref": 31,
+    "reference_work_per_m": 0.0,
+    "wins": 26
+  },
+  {
+    "against": "Switch",
+    "candidate": 48,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      0.0,
+      0.0
+    ],
+    "distance_delta": 0.0,
+    "event": "earth",
+    "joint_finishes": 48,
+    "n": 48,
+    "name": "190801-gated",
+    "ref": 48,
+    "reference_work_per_m": 0.0,
+    "wins": 0
+  },
+  {
+    "against": "Switch",
+    "candidate": 36,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -5.781655406005931,
+      -0.24570366515634573
+    ],
+    "distance_delta": -2.8344370123986553,
+    "event": "to_moon",
+    "joint_finishes": 34,
+    "n": 48,
+    "name": "190801-gated",
+    "ref": 42,
+    "reference_work_per_m": 0.0,
+    "wins": 16
+  },
+  {
+    "against": "Switch",
+    "candidate": 35,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -5.628382445677027,
+      3.38573961879657
+    ],
+    "distance_delta": -0.9263335012352744,
+    "event": "to_ice",
+    "joint_finishes": 27,
+    "n": 48,
+    "name": "190801-gated",
+    "ref": 34,
+    "reference_work_per_m": 0.0,
+    "wins": 23
+  },
+  {
+    "against": "Switch",
+    "candidate": 13,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -3.5043150636656653,
+      2.3856218111409127
+    ],
+    "distance_delta": -0.6860090154085458,
+    "event": "to_leg",
+    "joint_finishes": 9,
+    "n": 48,
+    "name": "190801-gated",
+    "ref": 13,
+    "reference_work_per_m": 0.0,
+    "wins": 8
+  },
+  {
+    "against": "Switch",
+    "candidate": 29,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -1.899956675648247,
+      6.151062049572779
+    ],
+    "distance_delta": 2.222470743858254,
+    "event": "moon_ice",
+    "joint_finishes": 15,
+    "n": 48,
+    "name": "190801-gated",
+    "ref": 23,
+    "reference_work_per_m": 0.0,
+    "wins": 22
+  },
+  {
+    "against": "Switch",
+    "candidate": 34,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -4.847800260176522,
+      3.8995481315821388
+    ],
+    "distance_delta": -0.23794345186723312,
+    "event": "ice_moon",
+    "joint_finishes": 25,
+    "n": 48,
+    "name": "190801-gated",
+    "ref": 31,
+    "reference_work_per_m": 0.0,
+    "wins": 22
+  },
+  {
+    "against": "190801-ungated",
+    "candidate": 48,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -0.3470480907122362,
+      -0.08355072005964966
+    ],
+    "distance_delta": -0.21321379771946805,
+    "event": "earth",
+    "joint_finishes": 48,
+    "n": 48,
+    "name": "190801-gated",
+    "ref": 48,
+    "reference_work_per_m": 0.0,
+    "wins": 15
+  },
+  {
+    "against": "190801-ungated",
+    "candidate": 36,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -7.128823290735989,
+      -0.655806749187888
+    ],
+    "distance_delta": -3.6590079591974813,
+    "event": "to_moon",
+    "joint_finishes": 31,
+    "n": 48,
+    "name": "190801-gated",
+    "ref": 41,
+    "reference_work_per_m": 0.0,
+    "wins": 16
+  },
+  {
+    "against": "190801-ungated",
+    "candidate": 35,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -7.320815643267803,
+      -0.3417269694049284
+    ],
+    "distance_delta": -3.7784004857852316,
+    "event": "to_ice",
+    "joint_finishes": 32,
+    "n": 48,
+    "name": "190801-gated",
+    "ref": 41,
+    "reference_work_per_m": 0.0,
+    "wins": 17
+  },
+  {
+    "against": "190801-ungated",
+    "candidate": 13,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      1.021340592387763,
+      8.090193363185556
+    ],
+    "distance_delta": 4.409805999487776,
+    "event": "to_leg",
+    "joint_finishes": 2,
+    "n": 48,
+    "name": "190801-gated",
+    "ref": 4,
+    "reference_work_per_m": 0.0,
+    "wins": 12
+  },
+  {
+    "against": "190801-ungated",
+    "candidate": 29,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -2.8541778126012542,
+      5.869937947274511
+    ],
+    "distance_delta": 1.3687624344946194,
+    "event": "moon_ice",
+    "joint_finishes": 16,
+    "n": 48,
+    "name": "190801-gated",
+    "ref": 26,
+    "reference_work_per_m": 0.0,
+    "wins": 20
+  },
+  {
+    "against": "190801-ungated",
+    "candidate": 34,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -6.255310615396442,
+      1.2073983604255005
+    ],
+    "distance_delta": -2.5828847865444176,
+    "event": "ice_moon",
+    "joint_finishes": 28,
+    "n": 48,
+    "name": "190801-gated",
+    "ref": 38,
+    "reference_work_per_m": 0.0,
+    "wins": 23
+  },
+  {
+    "against": "Switch",
+    "candidate": 48,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -0.1961640273994128,
+      0.07282887846106673
+    ],
+    "distance_delta": -0.059908304362468044,
+    "event": "earth",
+    "joint_finishes": 48,
+    "n": 48,
+    "name": "190802-ungated",
+    "ref": 48,
+    "reference_work_per_m": 0.0,
+    "wins": 20
+  },
+  {
+    "against": "Switch",
+    "candidate": 40,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -4.346532479296125,
+      2.6405536030703445
+    ],
+    "distance_delta": -0.7355799069142016,
+    "event": "to_moon",
+    "joint_finishes": 34,
+    "n": 48,
+    "name": "190802-ungated",
+    "ref": 42,
+    "reference_work_per_m": 0.0,
+    "wins": 25
+  },
+  {
+    "against": "Switch",
+    "candidate": 34,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -4.7852948536690665,
+      2.6324798229722215
+    ],
+    "distance_delta": -0.8150015940821428,
+    "event": "to_ice",
+    "joint_finishes": 27,
+    "n": 48,
+    "name": "190802-ungated",
+    "ref": 34,
+    "reference_work_per_m": 0.0,
+    "wins": 21
+  },
+  {
+    "against": "Switch",
+    "candidate": 9,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -8.17492273879567,
+      1.1098384050753334
+    ],
+    "distance_delta": -3.5506581652222344,
+    "event": "to_leg",
+    "joint_finishes": 2,
+    "n": 48,
+    "name": "190802-ungated",
+    "ref": 13,
+    "reference_work_per_m": 0.0,
+    "wins": 7
+  },
+  {
+    "against": "Switch",
+    "candidate": 24,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -4.858437753815155,
+      4.930601025428192
+    ],
+    "distance_delta": -0.04995029964646055,
+    "event": "moon_ice",
+    "joint_finishes": 12,
+    "n": 48,
+    "name": "190802-ungated",
+    "ref": 23,
+    "reference_work_per_m": 0.0,
+    "wins": 19
+  },
+  {
+    "against": "Switch",
+    "candidate": 36,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -2.2326590484317417,
+      5.258462084138815
+    ],
+    "distance_delta": 1.6355566207028185,
+    "event": "ice_moon",
+    "joint_finishes": 25,
+    "n": 48,
+    "name": "190802-ungated",
+    "ref": 31,
+    "reference_work_per_m": 0.0,
+    "wins": 26
+  },
+  {
+    "against": "Switch",
+    "candidate": 48,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      0.0,
+      0.0
+    ],
+    "distance_delta": 0.0,
+    "event": "earth",
+    "joint_finishes": 48,
+    "n": 48,
+    "name": "190802-gated",
+    "ref": 48,
+    "reference_work_per_m": 0.0,
+    "wins": 0
+  },
+  {
+    "against": "Switch",
+    "candidate": 37,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -4.644916290831235,
+      1.1819383857543533
+    ],
+    "distance_delta": -1.6716043954643645,
+    "event": "to_moon",
+    "joint_finishes": 32,
+    "n": 48,
+    "name": "190802-gated",
+    "ref": 42,
+    "reference_work_per_m": 0.0,
+    "wins": 24
+  },
+  {
+    "against": "Switch",
+    "candidate": 38,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -0.6274012594098165,
+      5.71794573565547
+    ],
+    "distance_delta": 2.477795404393452,
+    "event": "to_ice",
+    "joint_finishes": 30,
+    "n": 48,
+    "name": "190802-gated",
+    "ref": 34,
+    "reference_work_per_m": 0.0,
+    "wins": 31
+  },
+  {
+    "against": "Switch",
+    "candidate": 15,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -1.8269231895948774,
+      2.9776290110607673
+    ],
+    "distance_delta": 0.46722055024598586,
+    "event": "to_leg",
+    "joint_finishes": 10,
+    "n": 48,
+    "name": "190802-gated",
+    "ref": 13,
+    "reference_work_per_m": 0.0,
+    "wins": 9
+  },
+  {
+    "against": "Switch",
+    "candidate": 29,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -3.1383623973758303,
+      5.251098258084455
+    ],
+    "distance_delta": 1.1136872410384464,
+    "event": "moon_ice",
+    "joint_finishes": 16,
+    "n": 48,
+    "name": "190802-gated",
+    "ref": 23,
+    "reference_work_per_m": 0.0,
+    "wins": 22
+  },
+  {
+    "against": "Switch",
+    "candidate": 38,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      0.5208141936789555,
+      6.060611068551056
+    ],
+    "distance_delta": 3.2507587321425206,
+    "event": "ice_moon",
+    "joint_finishes": 29,
+    "n": 48,
+    "name": "190802-gated",
+    "ref": 31,
+    "reference_work_per_m": 0.0,
+    "wins": 26
+  },
+  {
+    "against": "190802-ungated",
+    "candidate": 48,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -0.07282887846106675,
+      0.19616402739941277
+    ],
+    "distance_delta": 0.059908304362468044,
+    "event": "earth",
+    "joint_finishes": 48,
+    "n": 48,
+    "name": "190802-gated",
+    "ref": 48,
+    "reference_work_per_m": 0.0,
+    "wins": 28
+  },
+  {
+    "against": "190802-ungated",
+    "candidate": 37,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -4.960755160016715,
+      3.0911481000423233
+    ],
+    "distance_delta": -0.9360244885501627,
+    "event": "to_moon",
+    "joint_finishes": 29,
+    "n": 48,
+    "name": "190802-gated",
+    "ref": 40,
+    "reference_work_per_m": 0.0,
+    "wins": 25
+  },
+  {
+    "against": "190802-ungated",
+    "candidate": 38,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -0.6496800887533303,
+      7.512866715873769
+    ],
+    "distance_delta": 3.2927969984755947,
+    "event": "to_ice",
+    "joint_finishes": 28,
+    "n": 48,
+    "name": "190802-gated",
+    "ref": 34,
+    "reference_work_per_m": 0.0,
+    "wins": 28
+  },
+  {
+    "against": "190802-ungated",
+    "candidate": 15,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -0.6335447458791813,
+      8.879895363208346
+    ],
+    "distance_delta": 4.01787871546822,
+    "event": "to_leg",
+    "joint_finishes": 2,
+    "n": 48,
+    "name": "190802-gated",
+    "ref": 9,
+    "reference_work_per_m": 0.0,
+    "wins": 13
+  },
+  {
+    "against": "190802-ungated",
+    "candidate": 29,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -2.3960174322813286,
+      4.683394058281038
+    ],
+    "distance_delta": 1.1636375406849069,
+    "event": "moon_ice",
+    "joint_finishes": 18,
+    "n": 48,
+    "name": "190802-gated",
+    "ref": 24,
+    "reference_work_per_m": 0.0,
+    "wins": 19
+  },
+  {
+    "against": "190802-ungated",
+    "candidate": 38,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -2.2288812541233805,
+      5.818285418620276
+    ],
+    "distance_delta": 1.6152021114397017,
+    "event": "ice_moon",
+    "joint_finishes": 29,
+    "n": 48,
+    "name": "190802-gated",
+    "ref": 36,
+    "reference_work_per_m": 0.0,
+    "wins": 25
+  },
+  {
+    "against": "Switch",
+    "candidate": 48,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -0.26590546385571345,
+      -0.011732176219285378
+    ],
+    "distance_delta": -0.13639100627758735,
+    "event": "earth",
+    "joint_finishes": 48,
+    "n": 48,
+    "name": "190803-ungated",
+    "ref": 48,
+    "reference_work_per_m": 0.0,
+    "wins": 17
+  },
+  {
+    "against": "Switch",
+    "candidate": 41,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -2.7888895790303674,
+      2.5460453476306015
+    ],
+    "distance_delta": -0.18873946097542227,
+    "event": "to_moon",
+    "joint_finishes": 37,
+    "n": 48,
+    "name": "190803-ungated",
+    "ref": 42,
+    "reference_work_per_m": 0.0,
+    "wins": 24
+  },
+  {
+    "against": "Switch",
+    "candidate": 33,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -5.353376225442292,
+      3.50871767285972
+    ],
+    "distance_delta": -0.8479351375165182,
+    "event": "to_ice",
+    "joint_finishes": 25,
+    "n": 48,
+    "name": "190803-ungated",
+    "ref": 34,
+    "reference_work_per_m": 0.0,
+    "wins": 25
+  },
+  {
+    "against": "Switch",
+    "candidate": 14,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -4.065560154729987,
+      5.06310240233735
+    ],
+    "distance_delta": 0.3779357062794937,
+    "event": "to_leg",
+    "joint_finishes": 3,
+    "n": 48,
+    "name": "190803-ungated",
+    "ref": 13,
+    "reference_work_per_m": 0.0,
+    "wins": 12
+  },
+  {
+    "against": "Switch",
+    "candidate": 32,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -1.0364298377295749,
+      7.493718252180277
+    ],
+    "distance_delta": 3.1496774261875355,
+    "event": "moon_ice",
+    "joint_finishes": 15,
+    "n": 48,
+    "name": "190803-ungated",
+    "ref": 23,
+    "reference_work_per_m": 0.0,
+    "wins": 24
+  },
+  {
+    "against": "Switch",
+    "candidate": 32,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -6.323747475666758,
+      3.1242401732011174
+    ],
+    "distance_delta": -1.3477586815124942,
+    "event": "ice_moon",
+    "joint_finishes": 21,
+    "n": 48,
+    "name": "190803-ungated",
+    "ref": 31,
+    "reference_work_per_m": 0.0,
+    "wins": 23
+  },
+  {
+    "against": "Switch",
+    "candidate": 48,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      0.0,
+      0.0
+    ],
+    "distance_delta": 0.0,
+    "event": "earth",
+    "joint_finishes": 48,
+    "n": 48,
+    "name": "190803-gated",
+    "ref": 48,
+    "reference_work_per_m": 0.0,
+    "wins": 0
+  },
+  {
+    "against": "Switch",
+    "candidate": 35,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -5.50553934526993,
+      -0.24642620064821386
+    ],
+    "distance_delta": -2.5724370355519963,
+    "event": "to_moon",
+    "joint_finishes": 34,
+    "n": 48,
+    "name": "190803-gated",
+    "ref": 42,
+    "reference_work_per_m": 0.0,
+    "wins": 21
+  },
+  {
+    "against": "Switch",
+    "candidate": 34,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -4.980237097734517,
+      3.21718727109229
+    ],
+    "distance_delta": -0.799158015663374,
+    "event": "to_ice",
+    "joint_finishes": 27,
+    "n": 48,
+    "name": "190803-gated",
+    "ref": 34,
+    "reference_work_per_m": 0.0,
+    "wins": 26
+  },
+  {
+    "against": "Switch",
+    "candidate": 13,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -3.271947446660282,
+      2.2314849977899636
+    ],
+    "distance_delta": -0.5543167831565188,
+    "event": "to_leg",
+    "joint_finishes": 10,
+    "n": 48,
+    "name": "190803-gated",
+    "ref": 13,
+    "reference_work_per_m": 0.0,
+    "wins": 9
+  },
+  {
+    "against": "Switch",
+    "candidate": 29,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -2.622539713616828,
+      5.289819396724242
+    ],
+    "distance_delta": 1.5173302570847038,
+    "event": "moon_ice",
+    "joint_finishes": 16,
+    "n": 48,
+    "name": "190803-gated",
+    "ref": 23,
+    "reference_work_per_m": 0.0,
+    "wins": 23
+  },
+  {
+    "against": "Switch",
+    "candidate": 35,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -4.284231127415507,
+      3.960295659114183
+    ],
+    "distance_delta": -0.018953316700756135,
+    "event": "ice_moon",
+    "joint_finishes": 26,
+    "n": 48,
+    "name": "190803-gated",
+    "ref": 31,
+    "reference_work_per_m": 0.0,
+    "wins": 21
+  },
+  {
+    "against": "190803-ungated",
+    "candidate": 48,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      0.011732176219285335,
+      0.26590546385571334
+    ],
+    "distance_delta": 0.13639100627758735,
+    "event": "earth",
+    "joint_finishes": 48,
+    "n": 48,
+    "name": "190803-gated",
+    "ref": 48,
+    "reference_work_per_m": 0.0,
+    "wins": 31
+  },
+  {
+    "against": "190803-ungated",
+    "candidate": 35,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -6.153010323516347,
+      1.2228404997557982
+    ],
+    "distance_delta": -2.3836975745765745,
+    "event": "to_moon",
+    "joint_finishes": 29,
+    "n": 48,
+    "name": "190803-gated",
+    "ref": 41,
+    "reference_work_per_m": 0.0,
+    "wins": 19
+  },
+  {
+    "against": "190803-ungated",
+    "candidate": 34,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -4.654386375741051,
+      4.955255644351946
+    ],
+    "distance_delta": 0.04877712185314328,
+    "event": "to_ice",
+    "joint_finishes": 23,
+    "n": 48,
+    "name": "190803-gated",
+    "ref": 33,
+    "reference_work_per_m": 0.0,
+    "wins": 20
+  },
+  {
+    "against": "190803-ungated",
+    "candidate": 13,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -6.114353052411712,
+      4.266083232771347
+    ],
+    "distance_delta": -0.9322524894360119,
+    "event": "to_leg",
+    "joint_finishes": 3,
+    "n": 48,
+    "name": "190803-gated",
+    "ref": 14,
+    "reference_work_per_m": 0.0,
+    "wins": 11
+  },
+  {
+    "against": "190803-ungated",
+    "candidate": 29,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -6.549230117027658,
+      3.0835984549448896
+    ],
+    "distance_delta": -1.6323471691028322,
+    "event": "moon_ice",
+    "joint_finishes": 19,
+    "n": 48,
+    "name": "190803-gated",
+    "ref": 32,
+    "reference_work_per_m": 0.0,
+    "wins": 20
+  },
+  {
+    "against": "190803-ungated",
+    "candidate": 35,
+    "candidate_work_per_m": 0.0,
+    "distance_ci": [
+      -3.5713593192993653,
+      6.467867786020827
+    ],
+    "distance_delta": 1.328805364811738,
+    "event": "ice_moon",
+    "joint_finishes": 23,
+    "n": 48,
+    "name": "190803-gated",
+    "ref": 32,
+    "reference_work_per_m": 0.0,
+    "wins": 24
+  }
+]

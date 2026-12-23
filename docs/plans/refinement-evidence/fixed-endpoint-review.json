@@ -1,0 +1,97 @@
+{
+  "checkpoints": [
+    {
+      "career": "190501-wide",
+      "extended": "c99870bab804e373ca42b64fa74d9902529b6b017bb72da820d27dc712ade787",
+      "prior": "0856a2ec32e07e6ca3d157bdb92c26cbdc8eb61cbcb52ee4ba743f4c51fcf6b8",
+      "reused_prior": false,
+      "study": "B"
+    },
+    {
+      "career": "190501-wideShort",
+      "extended": "f1fa5db282a471132fdc1f8e6adcd0dfaec286ee75ab84be77fded9d5111a7fe",
+      "prior": "1adc060ffa7a03c6aca1d81213f6213aa68db5f7f4043093745ba909ac3059d4",
+      "reused_prior": false,
+      "study": "B"
+    },
+    {
+      "career": "190502-wide",
+      "extended": "95a87b0a05463c631050463973e2e749b6d8002e15fffb38ad9dac3ff82be248",
+      "prior": "a2eec16e13ade1099202170dcd06d169d20ded02d05e4407f7a2c9910104565c",
+      "reused_prior": false,
+      "study": "B"
+    },
+    {
+      "career": "190502-wideShort",
+      "extended": "6f8e109bfee8531850d55912d2a3c6ac64d92e077f9e3bcf22ad1f0f3354206c",
+      "prior": "810615f580f5179b4bace13ab639a6c22f09976564fca6c19126308a71c62336",
+      "reused_prior": false,
+      "study": "B"
+    },
+    {
+      "career": "190503-wide",
+      "extended": "1a99492909e3448f19f5adbbe86c037845b5a56965abcf0c4523a1db6fa01dea",
+      "prior": "6b8b086392fecdffa60d21e648f94eb6a9f035442d3cbb6520e688438e687ac3",
+      "reused_prior": false,
+      "study": "B"
+    },
+    {
+      "career": "190503-wideShort",
+      "extended": "9315699c8fe45b050417f6e6d52699920c472f40a1b804c5783f3233e6615a83",
+      "prior": "b4667d8e85bff283397658e64befb19339fb64c5972350f706291c0ef9cfe8c9",
+      "reused_prior": false,
+      "study": "B"
+    },
+    {
+      "career": "A-cell0-190451",
+      "extended": "b7f16f4f940e57625ce5a70d4005371db9a0b93bb3896da7dd3b4a469977d545",
+      "prior": "7f714952a871ac283c20ef4cd0c1efc2e65e31013b4318d7f40b90ba0b9588eb",
+      "reused_prior": false,
+      "study": "A"
+    },
+    {
+      "career": "A-cell0-190452",
+      "extended": "398d73e34d8a6a6377932804649295ec7baec722205b0aef1619848a3bf28ee4",
+      "prior": "1a424ac5ca206ac28be6068365600ea9e7b6a3ef91447ded587df51a781f7580",
+      "reused_prior": true,
+      "study": "A"
+    },
+    {
+      "career": "A-cell1-190451",
+      "extended": "fda9e756ee5aff45ddd7fa320fc8f5e66a52df1096fe56ad629a74ccc2f78608",
+      "prior": "8fbb4cd69b4e67cb55fb7a5ed0f4b7564e95d38d14615ed52c1a0b77ed830acd",
+      "reused_prior": false,
+      "study": "A"
+    },
+    {
+      "career": "A-cell1-190452",
+      "extended": "00a4fa009dd5e609b829292d8f7fdc0559939311566555b4ce7f9e4e7cfd667c",
+      "prior": "8bb1abed169542213bfec4fca16277344b63b67ef8a1d130811f13a4b1563598",
+      "reused_prior": true,
+      "study": "A"
+    },
+    {
+      "career": "seed-190461",
+      "extended": "b8efd0d1b85bdb172c3bedfc13819ed194bee47b9d6e16b2e321b38c6a58158f",
+      "prior": "ee12f8724e3fb7e6b70f5ca559053e00222f3350e70138ae6f41f06a7ca7f781",
+      "reused_prior": false,
+      "study": "Leap"
+    },
+    {
+      "career": "seed-190462",
+      "extended": "f5dfc90229fb514fb3de4630d26901ca73294268115897b04991e2d276c996c3",
+      "prior": "b2b796ec8d661b91da68a93379a44de5135ceeba8f1beb2093c3ff182cea050d",
+      "reused_prior": false,
+      "study": "Leap"
+    }
+  ],
+  "code": "4f3a6a717ea40410c1da257fa6b7be09304d5c9f",
+  "new_commands": 606585,
+  "raw_sha256": "8c5ce018860f742d91fd1075ad5a21a1fe0cf3513c24c6a3cef3e763e27ae167",
+  "seconds": 24.554415966995293,
+  "sources": {
+    "A": "b53604302d5bda2bfe8dedadfd3ca0a1e8e871bc0eaf556fbe27e5799e5c7884",
+    "B": "466cadf0d5f2dc3784da0285b44c3f0750c06985e35df3032e3c71bdd84dc25a",
+    "Leap": "c9649235d976b77ceac8e05a022c8eb90f024c3f0c4a6d0667cd0582fcdf5a07"
+  }
+}

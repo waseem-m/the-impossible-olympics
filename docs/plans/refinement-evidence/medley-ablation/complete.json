@@ -1,0 +1,10 @@
+{
+  "commands": 1027506,
+  "finished": "2026-12-23T16:35:58+00:00",
+  "hashes": {
+    "raw.json": "94fba1c28cddb2ce556e44a25c42085b063eb8b22e6458b7ebfb529d3814262f",
+    "registration.json": "92698e2902d9a78887ee92113ad5ef6327628aabf0dcc93c3cea1b7e25c4d65d",
+    "summary.csv": "859904b7f717994d2342aef6b6a55cd54bf0ab8edd2053f17e67f3194893aa10"
+  },
+  "seconds": 77.01625766701181
+}

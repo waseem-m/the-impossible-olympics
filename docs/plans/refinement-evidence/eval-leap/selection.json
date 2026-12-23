@@ -1,0 +1,12 @@
+{
+  "seed-190461": {
+    "common_last": 1000,
+    "selected_age": 400,
+    "sha256": "c2ad535ae152742603920071cb2eaf82a38b3454ea8c68a6a5cafeb1cdde4842"
+  },
+  "seed-190462": {
+    "common_last": 1000,
+    "selected_age": 500,
+    "sha256": "a8a9c532d1832be1ab0d517110d02e7897c6390100db8ccc3b21717078dd1712"
+  }
+}

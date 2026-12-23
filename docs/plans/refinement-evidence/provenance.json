@@ -1,0 +1,1968 @@
+{
+  "A": {
+    "careers": {
+      "A-cell0-190451": {
+        "exact_replay": {
+          "decisions": 750000,
+          "exact": true,
+          "receipt_sha256": "d816caea6a85b6a59ef0f986f7bd0e75433ef5e83fcd1758f85d7f8f67f6bc7f",
+          "seconds": 258.45785718399566,
+          "source": "84b57b9b1e57086d28e539163ee0eec3d5d99f3727b7c68a97273f7a9db1bf7c",
+          "target": "d3705fb43df2dcdb672ad4de600927970a0b19de18481997bf067a496c88676e",
+          "verification": "exact policy, Adam, Torch/NumPy RNG, and exposure at prior boundary"
+        },
+        "last_age": 3000,
+        "last_recovery": {
+          "sha256": "5fd5a830e6d9dec8ea2afbb406a05104061bcf0124a2598a4cf02a117267ff88",
+          "status": "saved; restart not verified"
+        },
+        "policy_sha256": "b7f16f4f940e57625ce5a70d4005371db9a0b93bb3896da7dd3b4a469977d545",
+        "raw_sha256": {
+          "age-1000/complete.json": "90277e56a84e55d0a0654af897d613be9c3e117cbc13034303802f4f4cc8d5f5",
+          "age-1000/updates.json": "f1943fd027f124b4fab33016231b621cc4847aed346d5271ad67ca42cd8a3216",
+          "age-1250/complete.json": "3d8b8faac1c7f88185f37b1e9c4e9bb83508e708b02c4229164259f87261d13f",
+          "age-1250/updates.json": "58d184a92308ee7070ce1344756a76b578b63f4e9da5bf5ec889e9c014d5150f",
+          "age-1500/complete.json": "7b884d1e41a8fce881274dbcdb284d855d276bf09b1ddf56a6d18fe066dbd122",
+          "age-1500/updates.json": "a90d5f3ad1b91c1b0b89bd63278516b57751069027428187e84f58058bc109c0",
+          "age-1750/complete.json": "c4437e202ddfcb0df4a8183195b622c653fe58cb46a01cb2bdc908292986350a",
+          "age-1750/updates.json": "3d04433d0eb470f035e6dd46e59e6310ca07583592ac8565e4ae3b206f01c83a",
+          "age-2000/complete.json": "250c03bc2309c079aff9ab78a222674a76e33321812f88a7ffdfd94243d8a124",
+          "age-2000/updates.json": "04222a860c79927faa43308c207e4c6aefa61996896c0ca3d390124135102398",
+          "age-2250/complete.json": "03ad4fb2698cd3d0916bb608e13e23099903f0c75fb954398db380b172d87ac6",
+          "age-2250/updates.json": "aae50d1619b0a6f85000c0d1fba88b0ad355049b9bb7d73a248c9fa948691e1a",
+          "age-2500/complete.json": "845497e36d1170c46a20d2e9477c13fd317d413b2a8d585e4e99c57f68c36d05",
+          "age-2500/updates.json": "65c4a44d3790850f0369e4655e966a28e6f5c57c097684d2f67470a066961e74",
+          "age-2750/complete.json": "137d0f2c133025ae6fc984b137b7bf2ded3f4bd4e3389d1da50e704a154e59cf",
+          "age-2750/updates.json": "b42b2fdf992646305dfc2120c621227c91a66d6db33b5ea8a5bad6123d7b5eae",
+          "age-3000/complete.json": "41ac22ec4616ef4df2e0973f06d86bb1472da337c7c0da199f34226548f38f27",
+          "age-3000/updates.json": "0bde9171e20ff31afe340d78d179bb5d3b5bdcd2bbdef16b59e275f150c6d1de",
+          "done.json": "e46ab6e856c4b0e21884789ea0dc00befda7c0264bbe047a6f237a03f8caaa5c"
+        }
+      },
+      "A-cell0-190452": {
+        "exact_replay": {
+          "decisions": 750000,
+          "exact": true,
+          "receipt_sha256": "3566aacccfd5f4fb546391c74cfa2922d73893e702055428061738a97d92eec2",
+          "seconds": 256.85342356498586,
+          "source": "281270f486b657f5b74d347389afbe64bfae70962e830db25c6df68d17bfe08f",
+          "target": "d2f485a13fe69204cf5c09c8d72b59dea000de33a4848adf7558498421387d5e",
+          "verification": "exact policy, Adam, Torch/NumPy RNG, and exposure at prior boundary"
+        },
+        "last_age": 3000,
+        "last_recovery": {
+          "sha256": "8b26c0a1009e5093ffd7e3ce1e10bae6c5497991367a9d1c7370d72fc57dfa7c",
+          "status": "saved; restart not verified"
+        },
+        "policy_sha256": "398d73e34d8a6a6377932804649295ec7baec722205b0aef1619848a3bf28ee4",
+        "raw_sha256": {
+          "age-1000/complete.json": "584dbb7df9c7b2d2fd176e5cc862b1a9d792b34b50d4ca13dc092514efd6a1c6",
+          "age-1000/updates.json": "be8a3ded7943e851d1db2f9bd707dcc7d4cfe8647ddb7430f5a403238fe4ba07",
+          "age-1250/complete.json": "f7412eaafbaff81b396592cc4941e6d19c648fcce18cd2e7859ba91067a8d3b8",
+          "age-1250/updates.json": "10d24f20248b124b5706b70a37afb065b3d373ff5fe24650d0f28686fe42b1a5",
+          "age-1500/complete.json": "89bd329c5dc2f80efc5f993cf61d15fbf79c1b2216da2ac497bc8f2af821f2f3",
+          "age-1500/updates.json": "e8ad24cbc0e8fdc4b8bb8703ce7558688ff6bb850a962c9c7a7b4ab37b310875",
+          "age-1750/complete.json": "990e8c8327cf1d15b4d3d9c57965899c1967b6f068836a66308e88370b1463aa",
+          "age-1750/updates.json": "fb598f2aaa24f23d68fae45e1db849d3391e333aadd2ca5cf0d64c969aff6989",
+          "age-2000/complete.json": "106633551975cc63d52891603825f825fcbba2299e08a3b16ff1c9461fd02104",
+          "age-2000/updates.json": "fce5f0ad46ab673d861efb1a5b80ad860a12e55d7b98e8f88037a120c80eaabb",
+          "age-2250/complete.json": "cb59986621db5c0852a3d592ef1ec0803dcc50b253a579c7447f50a1a6c738fe",
+          "age-2250/updates.json": "0223c7aee786db52b1948353a5af10f5537f988dca5b7056307c1c81b9d2e7b0",
+          "age-2500/complete.json": "4fe8969c4ec89fbaf39037bfbd14df82bc28a7b6cf4f3ba8ec3c5c78f1a6428c",
+          "age-2500/updates.json": "aaae3540d49b052c025e444d967abd76c6cfb17efc694bdd3cfce5bdbc9f96d8",
+          "age-2750/complete.json": "538763224c792bc1b3a87dca5fb4b041faa37d6f681621cc480a95939b818f4f",
+          "age-2750/updates.json": "8606efb75623c3d3264e30bb2dd7aab3853d4bdf29179598fc16709fc0f37c0e",
+          "age-3000/complete.json": "2f0dba81b03e7de87d9882ce2e5e97b601413ae093debab3d24ebac643d30329",
+          "age-3000/updates.json": "4be8f3f3623b8023e9eb268e1312c11360f5d8a3774bcb6f9af4579857a622a9",
+          "done.json": "4004ef55508738fd1ab8c55785e0ad77314d2c8e07e86b1a1950a2794b25a7bc"
+        }
+      },
+      "A-cell1-190451": {
+        "exact_replay": {
+          "decisions": 750000,
+          "exact": true,
+          "receipt_sha256": "bbc4084eef4cb7759ea65bb9a617829145994576fe206f8baf111c1ebebf129b",
+          "seconds": 263.6481701709854,
+          "source": "b7227a0e92daabb35d4c67b60fd770801e2ba80841f59a4494c0a94f54466ecb",
+          "target": "04b8db0e33bfaf45434967f3f61d41ffe94abac7bb0ccea60a1644c1251ff945",
+          "verification": "exact policy, Adam, Torch/NumPy RNG, and exposure at prior boundary"
+        },
+        "last_age": 3000,
+        "last_recovery": {
+          "sha256": "dcc063c9862575d664d9711c721f2554c20383cfbd881b9794d843695adb950b",
+          "status": "saved; restart not verified"
+        },
+        "policy_sha256": "fda9e756ee5aff45ddd7fa320fc8f5e66a52df1096fe56ad629a74ccc2f78608",
+        "raw_sha256": {
+          "age-1000/complete.json": "c32d7b7c4db66403d8548d491e1f3bf00445d88216ecbf51dba18f7de9fbe4d7",
+          "age-1000/updates.json": "bed82ad527595189b69564375f0b445d1455fcd087ab413ee3ace087acd65459",
+          "age-1250/complete.json": "c58482cf073a8e8af8dd2397b97a9e639da7e05701c81851fd2d1ccbd84bb3ab",
+          "age-1250/updates.json": "9e667a1f3aa00010731d8bb69f2420c8b1016f51b725800fb0ba7c5b7b31104d",
+          "age-1500/complete.json": "28cd1966d225a03046b08c50540a9624b3a4187ccd68d6b73f26714ad0d4bd54",
+          "age-1500/updates.json": "7a598019f53d870d3e2d6f967ed69c54a52cad4549cfbd4002b042386c921ce1",
+          "age-1750/complete.json": "984a65885aaa7b12437bbc13eed5962fa7120b25fe8abbe783ee07d0d146614a",
+          "age-1750/updates.json": "0b52b09479a045c25f28e92d3d1912e78a4b491a2387f287529ad284cfc3fdd8",
+          "age-2000/complete.json": "d6e2756f6d940a803ce31e1eab24cad459fc98343f34bd3ff268005dd5af9f78",
+          "age-2000/updates.json": "d14ceef608720a7b163fc3d870b3620e8868fb5b21433c0ec25bea85baac556e",
+          "age-2250/complete.json": "b24c550cc9a7796751b5b59873972bf0d7160f2e6f99384f3d4a1f2a51ddfdee",
+          "age-2250/updates.json": "a5b70401710db2226b90ed2f54fa01595382cd8179b704cd5b062e37362e8f69",
+          "age-2500/complete.json": "5d84409974d5e7deb288670bafed6e71910e8197e821564c7fd64edf8541fe5f",
+          "age-2500/updates.json": "3fb281487f63d7a07d753c0381b57ff2309afa96974303a811431e0c714272ec",
+          "age-2750/complete.json": "c4447f683f61aac3bd8948c5d3b1d58a2863725ec55355d5cb52d8adef62e8d1",
+          "age-2750/updates.json": "9cfe9005708f7a58da11ea423584a459a99f0d218d6693e58a71807608bfb5c5",
+          "age-3000/complete.json": "0640b80d16833be5e70660bdd343fdd8c487c6ff9420509f8b099b7fd97bed6c",
+          "age-3000/updates.json": "33557a0d2e2db0aefe2005de63354606294bdbb0cbc5fb5ad9212a2e0c402d02",
+          "done.json": "48ce61871891d40d2f887a9942b9e6b301d09a3ca28fef39dfa7f7a1b472000d"
+        }
+      },
+      "A-cell1-190452": {
+        "exact_replay": {
+          "decisions": 750000,
+          "exact": true,
+          "receipt_sha256": "096efa6dc619c0f1fc707e76a9a6678e5bca302d1961ba62e9b25bafe73ee989",
+          "seconds": 260.68385532600223,
+          "source": "6b87539efec3953f0ff9901ad5a0e1a44575085f82fe05675ed5b3d13273ae7b",
+          "target": "ef387da6f8f58283eacd02842ce99158b87102a2cb0d1267455fec4a2d617af1",
+          "verification": "exact policy, Adam, Torch/NumPy RNG, and exposure at prior boundary"
+        },
+        "last_age": 3000,
+        "last_recovery": {
+          "sha256": "bae9634111b678ab1f75b2e6ee6dc0ff8121803358a887b1613ee518ed467d92",
+          "status": "saved; restart not verified"
+        },
+        "policy_sha256": "00a4fa009dd5e609b829292d8f7fdc0559939311566555b4ce7f9e4e7cfd667c",
+        "raw_sha256": {
+          "age-1000/complete.json": "6009833a1032efab110a91a2c355724c723dc4877b1ca0a002361e808fadb19d",
+          "age-1000/updates.json": "ba1130d3f9f34ad7f382e6aa6e59a266505dc4ca86704da3b2707aeca9b3003f",
+          "age-1250/complete.json": "61011e392ada204739a6f036487c376ef8885b905d6254a84623bef67e47c019",
+          "age-1250/updates.json": "7fb1f3437cca79eac82d5e53b7685b69d38e47e05ff4ec126f220bffb08a3d51",
+          "age-1500/complete.json": "88ca355bf60c2e14500b6da8349ad06498e29671a8be2c11ffc6b7dc4c46b76c",
+          "age-1500/updates.json": "8fabd074294fd5be7b5540658393cedc82d86e6baa0d00fe356cb22e5c2aafc2",
+          "age-1750/complete.json": "64e92ba20bc2ddf1ae20b1ced34273496d502c23a1d0f1ebca4ef4fbaf4e3e6c",
+          "age-1750/updates.json": "0d3468f83b0c59d884a896319893c4d257aabcd692378f1105ce46f7cf67624e",
+          "age-2000/complete.json": "095828bb8dad8c3dd079e78d0de40cb25b5b76cfffaefb0fc3daecbf06dadcdf",
+          "age-2000/updates.json": "6dce4d10954e056e079b900833ca506fe1183e5deb271eb2505457f21e976582",
+          "age-2250/complete.json": "2345bad9ef40771f6a798ecc3b2d8fa5b99e0007a64c96ebc09edabe534f70a3",
+          "age-2250/updates.json": "9ffd7a4f92f5d13addc192e1969373e543b745732b756d2c5019632b27ef027c",
+          "age-2500/complete.json": "48a3b837fa74dcdd79dabd347fd2f09542d2492bc56766958ee492820fe4094c",
+          "age-2500/updates.json": "a561ebd6ffb45ce60bc4cba53d3766033e5c6ba28dc6788e12fc8bc56ded3c43",
+          "age-2750/complete.json": "fff6a35d22c6f051530536553daea822b7bd45992f1be56530b6687c3005a9f8",
+          "age-2750/updates.json": "e204697b807bbec279748d99c5c3500f33b9568920f29f08eb073af0bde1088f",
+          "age-3000/complete.json": "7bdf0c98c1efafe5d0d05bbf3ea34363aea663e40e008172bfe4572df69a1695",
+          "age-3000/updates.json": "f3e50c5e55767e0509131774e659a43754c7e5734d4e14f72ce09358601222bd",
+          "done.json": "7372dc219cfe09b19de0e454254edf637fceedd6d221fbcad519ee90a872f63e"
+        }
+      }
+    },
+    "evaluation": {
+      "checkpoints": [
+        {
+          "age": 1000,
+          "name": "A-cell0-190451",
+          "sha256": "7f714952a871ac283c20ef4cd0c1efc2e65e31013b4318d7f40b90ba0b9588eb"
+        },
+        {
+          "age": 1250,
+          "name": "A-cell0-190451",
+          "sha256": "581ad121f8782f92e1449867b119bd0513a8d56214c85cff5e1136a2310691ed"
+        },
+        {
+          "age": 1500,
+          "name": "A-cell0-190451",
+          "sha256": "614b3cde859d79d4aefd17dda23a8fadd7115c7cf6d970806ad26ccee0b53e0f"
+        },
+        {
+          "age": 1750,
+          "name": "A-cell0-190451",
+          "sha256": "f718205f41c5cbe67e7d600eea14fbdc240401dc6c9a6a0720cbd254dc176285"
+        },
+        {
+          "age": 2000,
+          "name": "A-cell0-190451",
+          "sha256": "343e70f55252a49c78c4b412ec44efc9577b2f9d010fbd5a23a504a329c85044"
+        },
+        {
+          "age": 2250,
+          "name": "A-cell0-190451",
+          "sha256": "b01fef0fe98490a4f59bf9bfdb9e5781c196dbe77edb96334f4322a7ce82252e"
+        },
+        {
+          "age": 2500,
+          "name": "A-cell0-190451",
+          "sha256": "89df7f70a6916286763cfcc194c6c89acf25b69931590c094a916151b014c301"
+        },
+        {
+          "age": 2750,
+          "name": "A-cell0-190451",
+          "sha256": "11c3af35b7a086165d42d36a2c4e0e60d9f68989b9aefbcd513d6de1dee556b9"
+        },
+        {
+          "age": 3000,
+          "name": "A-cell0-190451",
+          "sha256": "b7f16f4f940e57625ce5a70d4005371db9a0b93bb3896da7dd3b4a469977d545"
+        },
+        {
+          "age": 1000,
+          "name": "A-cell0-190452",
+          "sha256": "1a424ac5ca206ac28be6068365600ea9e7b6a3ef91447ded587df51a781f7580"
+        },
+        {
+          "age": 1250,
+          "name": "A-cell0-190452",
+          "sha256": "f7dda4610d73af5492461bd1207e97a936299bd020a430aa988c86bfc28fe424"
+        },
+        {
+          "age": 1500,
+          "name": "A-cell0-190452",
+          "sha256": "60139eec0af27500429e67887481669b6016f2d8c9d06c8f1b5c53ca9f9a0cf5"
+        },
+        {
+          "age": 1750,
+          "name": "A-cell0-190452",
+          "sha256": "83b40781803abad088038eeefacfdf7c1a3bdef6cb13a8831eee4b70e782a1f8"
+        },
+        {
+          "age": 2000,
+          "name": "A-cell0-190452",
+          "sha256": "f0103efd9f33204f9d86ab63a074c67c2b1058df9cc44ddb1f8d74d28a25fe78"
+        },
+        {
+          "age": 2250,
+          "name": "A-cell0-190452",
+          "sha256": "1935dc29f67954a9d50fe9265d2fe4efe622e74808e4323eb15e3eaf7eb558fd"
+        },
+        {
+          "age": 2500,
+          "name": "A-cell0-190452",
+          "sha256": "84ae79c0a93823fadfc9e7d54a76d2cae934786067960be8f2708102fd8bcaea"
+        },
+        {
+          "age": 2750,
+          "name": "A-cell0-190452",
+          "sha256": "4c428e7786d7f38f6cc37ff8b9257db6897f31e8d239a916ed74ddc6d50c3357"
+        },
+        {
+          "age": 3000,
+          "name": "A-cell0-190452",
+          "sha256": "398d73e34d8a6a6377932804649295ec7baec722205b0aef1619848a3bf28ee4"
+        },
+        {
+          "age": 1000,
+          "name": "A-cell1-190451",
+          "sha256": "8fbb4cd69b4e67cb55fb7a5ed0f4b7564e95d38d14615ed52c1a0b77ed830acd"
+        },
+        {
+          "age": 1250,
+          "name": "A-cell1-190451",
+          "sha256": "f3bcc8916568c575104d094a98716725a619a85ab6773ecf5c25f25508248e40"
+        },
+        {
+          "age": 1500,
+          "name": "A-cell1-190451",
+          "sha256": "73f2826e1476f11e7680d4912238324ce51d99973a85393edff1523ccda2384d"
+        },
+        {
+          "age": 1750,
+          "name": "A-cell1-190451",
+          "sha256": "cddd6cbc74e55b46a80e9782ba29a4da21f73df6b6c3f8d0dbdb89b2e2bbf840"
+        },
+        {
+          "age": 2000,
+          "name": "A-cell1-190451",
+          "sha256": "e01684c3561d58038313da17a8b571a8bd5f73ac616603750efe9f3c1542b545"
+        },
+        {
+          "age": 2250,
+          "name": "A-cell1-190451",
+          "sha256": "d50360b4f46384027ee1c1bb46a65e4908e4202f254cea8c36f2078508f2536b"
+        },
+        {
+          "age": 2500,
+          "name": "A-cell1-190451",
+          "sha256": "f662d7fe2c70fb446b6b76879dd2ad31d285fc6eedd07f218ad4309a30175abf"
+        },
+        {
+          "age": 2750,
+          "name": "A-cell1-190451",
+          "sha256": "2092e60e913ce26fd5fe44c2400088c7187c3569220dfa9552bc31a33725d6af"
+        },
+        {
+          "age": 3000,
+          "name": "A-cell1-190451",
+          "sha256": "fda9e756ee5aff45ddd7fa320fc8f5e66a52df1096fe56ad629a74ccc2f78608"
+        },
+        {
+          "age": 1000,
+          "name": "A-cell1-190452",
+          "sha256": "8bb1abed169542213bfec4fca16277344b63b67ef8a1d130811f13a4b1563598"
+        },
+        {
+          "age": 1250,
+          "name": "A-cell1-190452",
+          "sha256": "474cd0dd60be52d3469e98a251b7dd1f4d431a127c8d49ba90aa7982b14a0970"
+        },
+        {
+          "age": 1500,
+          "name": "A-cell1-190452",
+          "sha256": "6468d765fd40f789e9584cf82c49ac309b3f6066c763c776508745d86593f62a"
+        },
+        {
+          "age": 1750,
+          "name": "A-cell1-190452",
+          "sha256": "7ef2baa7d9800ff0e73cf0d2aecafa5e5d8ba48b6825c80ee2081598e628910a"
+        },
+        {
+          "age": 2000,
+          "name": "A-cell1-190452",
+          "sha256": "b2f3eb732187456319b6bb30e42450ee2a95807d99627eb243170b4548621365"
+        },
+        {
+          "age": 2250,
+          "name": "A-cell1-190452",
+          "sha256": "57d7b2008cd0c548b06eac4c535238e3510130de1bd41630e7574747ba89feb9"
+        },
+        {
+          "age": 2500,
+          "name": "A-cell1-190452",
+          "sha256": "72a74c4a885e9d7d8cc862cf42a8677f3932e6e54092895dc7632e98925abce1"
+        },
+        {
+          "age": 2750,
+          "name": "A-cell1-190452",
+          "sha256": "7e68c195f235f682ccb05b2be56b6ab652b4917006add9a2cb014bed711e2696"
+        },
+        {
+          "age": 3000,
+          "name": "A-cell1-190452",
+          "sha256": "00a4fa009dd5e609b829292d8f7fdc0559939311566555b4ce7f9e4e7cfd667c"
+        },
+        {
+          "age": null,
+          "name": "Leap",
+          "sha256": "97441c5f9508dc7ee5feb30b5eeaede73e86d95c1e8f0ceb1bf62c2ca7b28578"
+        },
+        {
+          "age": null,
+          "name": "Tempo",
+          "sha256": "65dbef65ae81f3917056ad23f4aef80e1e2e5d7623ab557de5707352a04e686f"
+        },
+        {
+          "age": null,
+          "name": "horizon/wide/1536",
+          "sha256": "09bce3b20d9d29b6df093b84613cc3349016c71ec783ec030ecf7b613738851f"
+        },
+        {
+          "age": null,
+          "name": "length/usual0/4096",
+          "sha256": "39668baac400eccbf8c8626b065bc0a9e5eed21dc5105f25867d84d69f4c6931"
+        },
+        {
+          "age": null,
+          "name": "memory.progressive.4114@384",
+          "sha256": "48d29af2f2a2808274c9770bb72d7fc93d22c45d8864c0cc02a20926b0d88029"
+        }
+      ],
+      "code": "df9ac2eb031cec71ede3257ad638b946a05be883",
+      "namespace": "three-hour-eval-a",
+      "raw_sha256": {
+        "complete.json": "068c48b7ee33b675db55c682ea6f68b7918236604a4a26e6b5c5cb91870b8099",
+        "history-continuation.json": "b88666831a69636ff412847077b76ef90e0dd6ee8dd185c8af22230db8f3f3d6",
+        "independent.json": "b53604302d5bda2bfe8dedadfd3ca0a1e8e871bc0eaf556fbe27e5799e5c7884",
+        "registration.json": "10d178e7b2e4c48e9308de6bb2d77e7e68b99f714608c11c5e712c4d74e5ff8e",
+        "selection.json": "4d1912dbadc951e6393f50c4061120d26277726a8b71eb016b65ad87adf7badc",
+        "validation.json": "b3965fece68875582df38f13d88f70723c15eebc45158085de46b999ab3c0bac"
+      },
+      "revision_source": "recorded in registration"
+    },
+    "prior_training": {
+      "code": "c16895d252de528228ba8e7c35d10f4a7a80f610",
+      "registration_sha256": "a6cbda9ca845b2791df88ded3072699a96658c3eed4bc559ac5934ae5e73d250"
+    },
+    "training": {
+      "code": "1f4b6080499dae920ba87231ddb92d2ae1d7a4c6",
+      "complete_sha256": "bb2f7481065c2e0a8408fb096ae941a42fe52a32b1aaafe135ee4355e8285584",
+      "namespace": "three-hour-earth-a",
+      "registration_sha256": "34ea0f54f0a9a3de20afa7050e5fa93bc76d1a3e55daccde3227221759723d6a"
+    }
+  },
+  "B": {
+    "careers": {
+      "190501-wide": {
+        "exact_replay": {
+          "age": 1280,
+          "commands": 524288,
+          "exact": true,
+          "receipt_sha256": "df71b54871abaa371fec8c597a03ba1e762232371788a1a57dcfc2a85355f671",
+          "seconds": 437.56642264698166,
+          "source": "792d1fa719c32c6080114d43c36e74c5d03bb63790fc10064b2dfb66c5568fb1",
+          "verification": "update 1152 to 1280; exact policy tensors and deterministic logged metrics"
+        },
+        "last_age": 3072,
+        "last_recovery": {
+          "sha256": "a66ef73407ee58edc0bea77cdd193ae9ebc5ef4750ec92ce862ec3b534698b87",
+          "status": "saved; restart not verified"
+        },
+        "policy_sha256": "c99870bab804e373ca42b64fa74d9902529b6b017bb72da820d27dc712ade787",
+        "raw_sha256": {
+          "1792-recovery.json": "375e54f5c0d2bb842672ebe7a659ab964d4e3cfc28011fa7f1bc9d7f5165053a",
+          "2048-recovery.json": "bdb111a1903734725f17f8a91b4f7d2a6a5039799b1aeddae39beb61ac628dd6",
+          "2304-recovery.json": "2071c749391f381e76c67e08efb7a466e03da9be463615b98585d5cff4ac80b9",
+          "2560-recovery.json": "7b5e80be467d1967b6d8522cc9a5877f8c729164551eb0ea051a539c12cfdac4",
+          "2816-recovery.json": "ac44e573c97de92bd074206f345abc585df780e2188df110a4ddeb667fa5ae6c",
+          "3072-recovery.json": "3891a7f4d0c45067d87db463a1a8d9c010f9068e4024d5e0b163c1512c2ede3a",
+          "config.json": "03d0f886a8de1c96d55e616a1ff89807043f73c04c0405fd79fbd33e76da3a21",
+          "done.json": "471902b18a62ddc287a71fee134904b730dd4df7cbafa956f5a6df8e411b80a6",
+          "progress.csv": "79ca4e8f99b8ffd5b221925fac1e553617f2a27314859dd0b2f6f37aa9f28643",
+          "validation.csv": "039450946d4845516859ee1cf1717e56caf88c2a68ad0e19703354d5d24a8155"
+        }
+      },
+      "190501-wideShort": {
+        "exact_replay": {
+          "age": 1280,
+          "commands": 524288,
+          "exact": true,
+          "receipt_sha256": "5807bff1ad287d3f97deb7c5f16e8a6f57d70f7fb285daa5b6c1264a607510eb",
+          "seconds": 448.389442374988,
+          "source": "261e3447ac61aaba630925a701bfa67f685880c783f132820716ee029440d0fa",
+          "verification": "update 1152 to 1280; exact policy tensors and deterministic logged metrics"
+        },
+        "last_age": 3072,
+        "last_recovery": {
+          "sha256": "0175f4ded5d8131698aa03366a61abaed6f705a1a0df7484e34e1902f1abfdac",
+          "status": "saved; restart not verified"
+        },
+        "policy_sha256": "f1fa5db282a471132fdc1f8e6adcd0dfaec286ee75ab84be77fded9d5111a7fe",
+        "raw_sha256": {
+          "1792-recovery.json": "d333ee43dd998465751bef8ebb8490ffb96bd8133e77cf3d02ae1ce7c060064a",
+          "2048-recovery.json": "f52edb4ed66042555e3c313ad29512b93e0431a05f8ce5b864690ff9b4a54b3d",
+          "2304-recovery.json": "0611d8f06b1efbf338ff650dd3b25c55364b0c752f1ce3714ddd3ef5da32d1f6",
+          "2560-recovery.json": "9099ceba865a9fdd57b17cfb98914e2e540faa9f1509e3fed37b18cf9cd42b0e",
+          "2816-recovery.json": "e7073f1250f77365c76d65d12d6e3166a91f17da916e8a53a49ae130404f14e2",
+          "3072-recovery.json": "336ccc73d443bc1fbd52585c57632049de91f6eb7c6fb97aefaa4ceef77b4d08",
+          "config.json": "997b36eed3622a5cb183a53235e00a60c133edede98cc18d532c912238b40ea8",
+          "done.json": "39d69a7c692bbf3e6edb585f055259036c4d79e9553b6c836616d0714e25e5c9",
+          "progress.csv": "c32b960ea5fc4d6ef733021a391d58d866052269591585aab47b21f028e157d6",
+          "validation.csv": "03595101904e24dac00bbf9d256c6c0fe1fa541ee024eecc56d2931cddd43517"
+        }
+      },
+      "190502-wide": {
+        "exact_replay": {
+          "age": 1280,
+          "commands": 524288,
+          "exact": true,
+          "receipt_sha256": "fa3e98cdd833570d4abf16c3db265bda5ad2d32a493bba2e4aee2a2af2597291",
+          "seconds": 417.3767974830116,
+          "source": "60b8e5dc604bca403825c6298f421215a5f1076294f6043614f2cc769dfc707f",
+          "verification": "update 1152 to 1280; exact policy tensors and deterministic logged metrics"
+        },
+        "last_age": 3072,
+        "last_recovery": {
+          "sha256": "01927154de5ce88b8b1aa13c51fb5d4d24c0b04db8dc80fa0ce3827c93660df1",
+          "status": "saved; restart not verified"
+        },
+        "policy_sha256": "95a87b0a05463c631050463973e2e749b6d8002e15fffb38ad9dac3ff82be248",
+        "raw_sha256": {
+          "1792-recovery.json": "d48f07f6b337c90f9e57827ad9cb6a10d1732654c7bd519677a90c2f8958c00d",
+          "2048-recovery.json": "c61f6bb02719e598f43a6ad75b4166cc2c3e96345f6fde8b5510edd3b9d034fa",
+          "2304-recovery.json": "92512b59b957d82243774c2efb2a25468c06a167cffb3dd78e6fecf5acfc8f44",
+          "2560-recovery.json": "5a30303851c8704212c4300b41acbc3ed913dd3ab1197dbb4abca44e148c445d",
+          "2816-recovery.json": "5b542f836b5830df6854cdc78b1cc64747b6879ba11a6c8401c2528ddcfbd4cd",
+          "3072-recovery.json": "a8524fc3caed202dd13892dcba73b2c653388dd88918bee875c8e4e17768d323",
+          "config.json": "d1127319ffff8fb9a851645b301e26994c331eca8ec6667f7d559c8a24dfd82e",
+          "done.json": "e51f091e20bb060b8dd05959a990c08f8bc100b06dd794794dbe87d789ae7d0c",
+          "progress.csv": "9b332703e0c8472b9196339c0ba3e670613b677d80c83e28af06cab780a1a025",
+          "validation.csv": "5d3c3e94ccc8e1d9339bceb3e37a3f6f0c17b5258362d2d5b2d29ee03687a4e4"
+        }
+      },
+      "190502-wideShort": {
+        "exact_replay": {
+          "age": 1280,
+          "commands": 524288,
+          "exact": true,
+          "receipt_sha256": "5d116001d1b2a8c026bb2631320088ee6851b924f2ee85041215130aaa2712ad",
+          "seconds": 414.7862261419941,
+          "source": "a84166b1285745bcc2482fe695755eb1108fe9bc9033dee42689cf43836124dc",
+          "verification": "update 1152 to 1280; exact policy tensors and deterministic logged metrics"
+        },
+        "last_age": 3072,
+        "last_recovery": {
+          "sha256": "34c85a4a455a55d06d3d9398f07932918858802ced6cd639982e216f52df7513",
+          "status": "saved; restart not verified"
+        },
+        "policy_sha256": "6f8e109bfee8531850d55912d2a3c6ac64d92e077f9e3bcf22ad1f0f3354206c",
+        "raw_sha256": {
+          "1792-recovery.json": "b2de107973a8cde98037d1acaf4157b2a502d3559b9a561e6e58fc3449b04480",
+          "2048-recovery.json": "13573fd5c8824b599899a19691e3ca7d7e23706b831262c05af8eac3926a4c85",
+          "2304-recovery.json": "84194da9768af32db04186a430f5932fad7e16a29d3d15ce554157784cdb5ea1",
+          "2560-recovery.json": "f80b31f148e0f9d7b048bae51d7efa8789d6054e1611d2b61dffc273889eda69",
+          "2816-recovery.json": "7bb5389a12960c226e63244156ea2b340b72608f1dcc2521a0cec79aaf5f0dde",
+          "3072-recovery.json": "c91af911430eef95e14e086d952bef44d35d4223b621818f3752fc931d23a5b0",
+          "config.json": "e0cd7f046de672c7e49354aa0d4b79f86851166187ab31f098f0ddb265c6565a",
+          "done.json": "6d0b8479587a927432a5e05d89b2657d3b377658940abee83a05381ef3ac5b70",
+          "progress.csv": "04bc3b0e4ef8875c1f7df039e8bc7b7aebbc124056a09d27aee13e3e1c421a56",
+          "validation.csv": "daec7584cfb8bd2fd95c8063b7f7db442c9754bb9463c999237c88720298beff"
+        }
+      },
+      "190503-wide": {
+        "exact_replay": {
+          "age": 1280,
+          "commands": 524288,
+          "exact": true,
+          "receipt_sha256": "b6f5bde6b43a81e89aaa8ba8628db436eee441c363b55457dbe4605cbdf91549",
+          "seconds": 428.9922247379727,
+          "source": "6dd843fc9c0af65e3c7c72f66ffdffc0190e561dddbc3b7b3bfc7ed1b4a928f3",
+          "verification": "update 1152 to 1280; exact policy tensors and deterministic logged metrics"
+        },
+        "last_age": 3072,
+        "last_recovery": {
+          "sha256": "e3144c7f97b713682109b8896c0b512e1fec69e34aa66dc34aced2e36ca63db3",
+          "status": "saved; restart not verified"
+        },
+        "policy_sha256": "1a99492909e3448f19f5adbbe86c037845b5a56965abcf0c4523a1db6fa01dea",
+        "raw_sha256": {
+          "1792-recovery.json": "160485ed979c47a3ad1d8501a6a56b7eda98c62d6330c809d913bdccde97fdc3",
+          "2048-recovery.json": "27c4f3004ef87855b604ed20c8bdcdc6a91eb378336b054549147e9c6aac22b0",
+          "2304-recovery.json": "0ceaf6de2e3a969071e78f6f23dadd5416e66eb393e2ce1709b35d177d104a41",
+          "2560-recovery.json": "e6a50a8ad0dc35be57aa8721d015d0b48507161a0467f253173661ae848dddb4",
+          "2816-recovery.json": "134fd954ab92c7ce39f8d0ecbe1b418a0251ad5800429fe401471c4545ec915b",
+          "3072-recovery.json": "fa3242eb6cd4cf747d9406e52a03d8e49df3c6eee57ee93016fe1c94787d13ed",
+          "config.json": "af8fc6b0f11618a5cd901a039fdfb7d0ab4c9a9ab08fd2f46835f7770dcea1b3",
+          "done.json": "421fc32f79732c050cd49f0ae6e82e08fdde5ac3cacb123dd69cdd23826a69e9",
+          "progress.csv": "01aa3296966a6298d9c79b00939b6cce1ede2c1e43e1fad8550805b1c03b6153",
+          "validation.csv": "a6ef2c8e2a4ba2f03740fe3e65bec10936077740242fc66b54178a2d7fee1a7d"
+        }
+      },
+      "190503-wideShort": {
+        "exact_replay": {
+          "age": 1280,
+          "commands": 524288,
+          "exact": true,
+          "receipt_sha256": "3fe20be598eba8bd639bb7c5cde6f39766b49dffb6dc3d4e0177398a98c9a9ae",
+          "seconds": 413.1924164349912,
+          "source": "453c282eaa09293bca870bb1c895396bfc0fef560dcf704da76b9cee1da72cb0",
+          "verification": "update 1152 to 1280; exact policy tensors and deterministic logged metrics"
+        },
+        "last_age": 3072,
+        "last_recovery": {
+          "sha256": "f6dcb3563ca75fcbb6dd2308bd885f272e4c22aa52c31258eb308e00e387e053",
+          "status": "saved; restart not verified"
+        },
+        "policy_sha256": "9315699c8fe45b050417f6e6d52699920c472f40a1b804c5783f3233e6615a83",
+        "raw_sha256": {
+          "1792-recovery.json": "6c075425d4709c40758539599f81b9a5a1996252fb7a691f32941ce4579cf7e5",
+          "2048-recovery.json": "97064cb446e6cbdd83199e0a7b8c0612b737fb00517e83b35530295dbfba15e5",
+          "2304-recovery.json": "5ec5df4f02a77877faabe930d984657d6dc7e5330881efbd91398ee899957bf9",
+          "2560-recovery.json": "91ecb24d945339a3c28c6cab4f4ceca0683c591fcb73dab76db45af9d9124644",
+          "2816-recovery.json": "3f63d4a2af7e5798ad57d22015912d93a74e36cf0f3bc400f2540dc6b08e5df2",
+          "3072-recovery.json": "19ce2d2cfa65b9c791e3ea8220b0859552e0487f358a54e55d61c005e684ec26",
+          "config.json": "4209a961389618565ddeda1f47b0f45a62f6a99fcd36eb7820330bdd91cbd806",
+          "done.json": "5a0660d398a8d854274f7ba2e30d82ed6d883135543be30bf882844c8bbbd69f",
+          "progress.csv": "d9f4c3315a7598a138285fb1f84cd96ca82db86de9a2882ac812d3dbd4c952d6",
+          "validation.csv": "bb6f95d447e11fadb31e849d5549a5e42ddffb2ea4a4f85de85595e159285a17"
+        }
+      }
+    },
+    "evaluation": {
+      "checkpoints": [
+        {
+          "age": 1536,
+          "name": "190501-wide",
+          "sha256": "0856a2ec32e07e6ca3d157bdb92c26cbdc8eb61cbcb52ee4ba743f4c51fcf6b8"
+        },
+        {
+          "age": 1792,
+          "name": "190501-wide",
+          "sha256": "5de849077f3f174f9f16ec83542d080f0148a2e39d33358cfaa31ebd939b8b3e"
+        },
+        {
+          "age": 2048,
+          "name": "190501-wide",
+          "sha256": "73b30a71accbb070fd58694a96b1cca57c637fd1b214c7c9f09eab751b64528a"
+        },
+        {
+          "age": 2304,
+          "name": "190501-wide",
+          "sha256": "6c571c2d001e2412ed4999142dc426e174a5356395e92b7b34ea865d54ecd3af"
+        },
+        {
+          "age": 2560,
+          "name": "190501-wide",
+          "sha256": "71a515fd997d13c3ea1fab1c53e9150e7e17ea9c407b8a29012dbfc4d09336dd"
+        },
+        {
+          "age": 2816,
+          "name": "190501-wide",
+          "sha256": "211d5c9c0165d78ba43ba4564dbef276102b4eee4cbda9694d58ff477ffd27b0"
+        },
+        {
+          "age": 3072,
+          "name": "190501-wide",
+          "sha256": "c99870bab804e373ca42b64fa74d9902529b6b017bb72da820d27dc712ade787"
+        },
+        {
+          "age": 1536,
+          "name": "190501-wideShort",
+          "sha256": "1adc060ffa7a03c6aca1d81213f6213aa68db5f7f4043093745ba909ac3059d4"
+        },
+        {
+          "age": 1792,
+          "name": "190501-wideShort",
+          "sha256": "4a4217a8dee6a25324d762fb7276f9156b156df09b3985e3375c6f3a6a6df7c3"
+        },
+        {
+          "age": 2048,
+          "name": "190501-wideShort",
+          "sha256": "5db3ec6cb1f173c088240cccdd169a845161e94a7f85d20d8a394a3ca2ea038f"
+        },
+        {
+          "age": 2304,
+          "name": "190501-wideShort",
+          "sha256": "bbca07e998265d32cbf2f3dd64693fa89b868aecb23df0f7b0219d8d08e997a0"
+        },
+        {
+          "age": 2560,
+          "name": "190501-wideShort",
+          "sha256": "486a88eb863cc0b5137663567ae822d0d1bd60dfeb2622dbc096d970175b717b"
+        },
+        {
+          "age": 2816,
+          "name": "190501-wideShort",
+          "sha256": "8a8b3b241deb5d5273843df41664a31180ee83bd5de31ceb0e9f2caca150c1ea"
+        },
+        {
+          "age": 3072,
+          "name": "190501-wideShort",
+          "sha256": "f1fa5db282a471132fdc1f8e6adcd0dfaec286ee75ab84be77fded9d5111a7fe"
+        },
+        {
+          "age": 1536,
+          "name": "190502-wide",
+          "sha256": "a2eec16e13ade1099202170dcd06d169d20ded02d05e4407f7a2c9910104565c"
+        },
+        {
+          "age": 1792,
+          "name": "190502-wide",
+          "sha256": "04f72410f1fb255afc6119aaeaed7676a3060030d86f7bc669f8466300a51caf"
+        },
+        {
+          "age": 2048,
+          "name": "190502-wide",
+          "sha256": "37e5d21b3043a33ba13ab67ee66fc8026ae1b1e5b07124150eaa478c4d1c6446"
+        },
+        {
+          "age": 2304,
+          "name": "190502-wide",
+          "sha256": "4266399e8d1abaf6c5dc301ab658dd988e43ce5f2843f9286eddd4445be8e35b"
+        },
+        {
+          "age": 2560,
+          "name": "190502-wide",
+          "sha256": "997974b7d046f51c696c6aae57658d6f3fdc3526babefb55ab0bcd774f68ae86"
+        },
+        {
+          "age": 2816,
+          "name": "190502-wide",
+          "sha256": "ae48b9bad5e9df703734615b6dd43adf596e577de7379c19a4ddb97b67027742"
+        },
+        {
+          "age": 3072,
+          "name": "190502-wide",
+          "sha256": "95a87b0a05463c631050463973e2e749b6d8002e15fffb38ad9dac3ff82be248"
+        },
+        {
+          "age": 1536,
+          "name": "190502-wideShort",
+          "sha256": "810615f580f5179b4bace13ab639a6c22f09976564fca6c19126308a71c62336"
+        },
+        {
+          "age": 1792,
+          "name": "190502-wideShort",
+          "sha256": "e164ff7dc63ce45f30223c3d30433f4b60c86230862f3912b22b3a93ddc4f223"
+        },
+        {
+          "age": 2048,
+          "name": "190502-wideShort",
+          "sha256": "e5958fdd815d8c80156587ef6fc5ab980da2e4ad745b6cb594cbf7f921b50e11"
+        },
+        {
+          "age": 2304,
+          "name": "190502-wideShort",
+          "sha256": "64910cfbf64411ec5300b219443c2b1d76b461e470006565a8800671d60a6328"
+        },
+        {
+          "age": 2560,
+          "name": "190502-wideShort",
+          "sha256": "5b6e2f08e19e3e4942bca7e8366abfb7ebbf6a4c15ad113db54ef269de63386a"
+        },
+        {
+          "age": 2816,
+          "name": "190502-wideShort",
+          "sha256": "d47406b0495195f214b8a297eb98de848abbabb603de716e839efdb364c5a8c9"
+        },
+        {
+          "age": 3072,
+          "name": "190502-wideShort",
+          "sha256": "6f8e109bfee8531850d55912d2a3c6ac64d92e077f9e3bcf22ad1f0f3354206c"
+        },
+        {
+          "age": 1536,
+          "name": "190503-wide",
+          "sha256": "6b8b086392fecdffa60d21e648f94eb6a9f035442d3cbb6520e688438e687ac3"
+        },
+        {
+          "age": 1792,
+          "name": "190503-wide",
+          "sha256": "92108859f3dd2e904a51281ed674acec46a959cb23f572c3b70d4979063f87ff"
+        },
+        {
+          "age": 2048,
+          "name": "190503-wide",
+          "sha256": "44ea99a3a83a68f0ab191097827de0bc8de3124131687011a0215fa7978aea57"
+        },
+        {
+          "age": 2304,
+          "name": "190503-wide",
+          "sha256": "cf523d3c8bdeb51848f60632d9a80fd2ccb8943cd6c60ac93fc6d80f15dbe8dc"
+        },
+        {
+          "age": 2560,
+          "name": "190503-wide",
+          "sha256": "ff2b7ea6c9cf75385679cc2b5e2582afdcb03b84bb4f1c66399eef407545a39d"
+        },
+        {
+          "age": 2816,
+          "name": "190503-wide",
+          "sha256": "0bc31f442b3070badb1a883d779b6ee91ad214cebbf742720908d21a04773713"
+        },
+        {
+          "age": 3072,
+          "name": "190503-wide",
+          "sha256": "1a99492909e3448f19f5adbbe86c037845b5a56965abcf0c4523a1db6fa01dea"
+        },
+        {
+          "age": 1536,
+          "name": "190503-wideShort",
+          "sha256": "b4667d8e85bff283397658e64befb19339fb64c5972350f706291c0ef9cfe8c9"
+        },
+        {
+          "age": 1792,
+          "name": "190503-wideShort",
+          "sha256": "f6510fed5bbea512f66efdc59080286bd6ba90d124e1dfd0ef4d7dd5d788056c"
+        },
+        {
+          "age": 2048,
+          "name": "190503-wideShort",
+          "sha256": "66ce39c70e9ab3ce452d5ee672ef129b9d2f55039e185c763cba3f27093fbf5b"
+        },
+        {
+          "age": 2304,
+          "name": "190503-wideShort",
+          "sha256": "16296aac8c0496b5615a9add1f37dce3233d6632ad154482d0690100726902fa"
+        },
+        {
+          "age": 2560,
+          "name": "190503-wideShort",
+          "sha256": "44d3f6b17607748ef0e8179b478a979b9f46c3bc7deff5a7fa86622e75d0b1f6"
+        },
+        {
+          "age": 2816,
+          "name": "190503-wideShort",
+          "sha256": "fbaf58e445f50416cc90359f6e06c6ccbb899da5d47751446474e2e61defdd7c"
+        },
+        {
+          "age": 3072,
+          "name": "190503-wideShort",
+          "sha256": "9315699c8fe45b050417f6e6d52699920c472f40a1b804c5783f3233e6615a83"
+        },
+        {
+          "age": null,
+          "name": "Spring",
+          "sha256": "259953799288d071003443c492b8a3e014895904f965f0588273a4073c047d97"
+        },
+        {
+          "age": null,
+          "name": "horizon/wide/1536",
+          "sha256": "09bce3b20d9d29b6df093b84613cc3349016c71ec783ec030ecf7b613738851f"
+        },
+        {
+          "age": null,
+          "name": "horizon/wideShort/1536",
+          "sha256": "1e70d153dda9a7d67e10f5a504bb77b40539680afa0a25106ebcb6fbd860f222"
+        }
+      ],
+      "code": "9aac1c330d26f636f115ca3a1cb93f518bd19c8a",
+      "namespace": "three-hour-eval-b",
+      "raw_sha256": {
+        "complete.json": "1b025c8694de5eebb5e21cd2a1527ce97ba676d8eb25aa5e17335ff62e1ea5eb",
+        "history-continuation.json": "bdd4445c72182459b4d610ad208fae7a1fcc34c66fc0d29651d46acb9723a655",
+        "independent.json": "466cadf0d5f2dc3784da0285b44c3f0750c06985e35df3032e3c71bdd84dc25a",
+        "registration.json": "c7046f0ab1452384bb5758e8cfc2937f1f2317a406ca568a43c208fe4a534f7b",
+        "selection.json": "70f43f09f2f601ba61591a47be9c8cb8700f709a0be8f09f9949f51cada4e947",
+        "validation.json": "3a66abc0457ff63991de9c7d2e6fee6b4e1a339cf1171ddf403de75c38218fec"
+      },
+      "revision_source": "recorded in registration"
+    },
+    "prior_training": {
+      "code": "8c6f96d3b43c1bf79795c990476ffec8fafd07aa",
+      "registration_sha256": "851204ab1397bce289060d865013c05e0a02840966f88803c3d3202b98547eeb"
+    },
+    "training": {
+      "code": "19a885f242700bd95c8d039183fdf43214d87554",
+      "complete_sha256": "37630771ae8b9524e28f39924dd237b0c5f20b98e64db06a2670edf23120993d",
+      "namespace": "three-hour-hurdles",
+      "registration_sha256": "4759388110b101a8f46c9373aac496836ef42d3eb1681eeb994b6355d3b4c2f3"
+    }
+  },
+  "Earth correction": {
+    "calibration": {
+      "coefficients_used_in_reward": true,
+      "details": "Only the Earth economy arm applies the calibrated coefficients.",
+      "loaded_slip": 0.00047560233668298,
+      "positive_work": 0.00013933890640177845,
+      "sha256": "b82c4465927c3279d58f44d7ae3f35ad429b1381e46c2e82318138a05244abae"
+    },
+    "careers": {
+      "190801-baseline": {
+        "exact_replay": null,
+        "last_age": 300,
+        "last_recovery": {
+          "sha256": "858e580e302759d78dc0094e9e8a15a6324ed8f034a038708af2a97b120a6634",
+          "status": "saved; restart not verified"
+        },
+        "policy_sha256": "a9de6eadd5db24554a668192e03bc647adef3b9534629b74b8d0358eaeea5575",
+        "raw_sha256": {
+          "age-000/complete.json": "02ae928ca6a886dc930e5a93f3cdad238be3d65d7fbf48282a1f51a8a9b66609",
+          "age-000/updates.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "age-075/complete.json": "a4fd44175d97bb03c8b47e33b1bb05363efc112bb10feb730c8c8476b69c0faf",
+          "age-075/updates.json": "abb0eb3da8aa5d79a680e5ceaeb868fab170b05d2e08fa2fedffb74eac69e015",
+          "age-150/complete.json": "449be68f4bc5cd597af51ae1bf6adae1a2401850a04d305ba2e3e81f27b01905",
+          "age-150/updates.json": "61f338824c20cce6f59b83be6457997a161539eebe1037bf03e483dabc92b905",
+          "age-225/complete.json": "c85b293e9752addfb27db1815af47182987178952f00106e6115bba969d04b77",
+          "age-225/updates.json": "d0a39295ae99d7951d79b819eacfb6442d9b93e9dd89a28713079aaf8f0755a3",
+          "age-300/complete.json": "1670c79b0452d2db7bb07b8bd539f07542dfb09b92e5be5148fdc1670b3835d9",
+          "age-300/updates.json": "442beee1b309a199b31eb0e2ecc9231a4e08727d23f8e9a53fe8875ad1626cc5",
+          "done.json": "3d84e218839c71d59212fd4b78633cd9c42e9e6fe12c98ccf0e7f4e3d76514d5",
+          "origin.json": "68f3cab7e03c70273253d4819d997cdc9bd1cf0525aac660ecf87f19feae2b9f"
+        }
+      },
+      "190801-economy": {
+        "exact_replay": null,
+        "last_age": 300,
+        "last_recovery": {
+          "sha256": "f51a309c65d160ab1ae91f0c9803bf9f4a9d6edd1b080e0fca4861a3b8e28d7d",
+          "status": "saved; restart not verified"
+        },
+        "policy_sha256": "dbb94976cebe8f603a2fb30a081674e97197d6d5623805819779717d174557e6",
+        "raw_sha256": {
+          "age-000/complete.json": "deda1dab2875c5550c1a6e843cccee6b7d4410bd771a17a8030f88d96bac1f23",
+          "age-000/updates.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "age-075/complete.json": "692348cf827a4422fe17649f5d25242b87890eb24bd5cb1102b0174c4afe01c0",
+          "age-075/updates.json": "191f2e16d9838b8609bf18ce9ab656887915cecf570e3a56080f517e19d2840f",
+          "age-150/complete.json": "4d2377a7a721cc079419e830ffe2316d0a895d1dd6581bc9752e4795c0a43b10",
+          "age-150/updates.json": "c66f0dc9451f3216821154626d94a1c62b5c187795bff61bcd8ea234b1c0b83c",
+          "age-225/complete.json": "fdebafcb1bd73febf4f57d9f868c260e99956af179c60054b57eb77ddf3154b8",
+          "age-225/updates.json": "67fc3b48c79237a71062fa5408aaaf2b9f7012d01173133fa109ca05f7fbd515",
+          "age-300/complete.json": "4755e85c10d52e6e4bb88e89c41dc680889caedb63fef5c7ac323d02c3b1cde9",
+          "age-300/updates.json": "2c139864166ae4eb286be405ee4977ca8e9f445487f856e6e648b5b8b4b062dc",
+          "done.json": "e6861d4360bcde2f0ed2b425138b6e38c3e0ccaf055d865f768f8f64ef87168b",
+          "origin.json": "99632490bd1bd4ec66fbfe349cfcc129dc6b2fe02462a3b3bc77fbcb894de487"
+        }
+      },
+      "190802-baseline": {
+        "exact_replay": null,
+        "last_age": 300,
+        "last_recovery": {
+          "sha256": "5d05aefa3628afd0db8f3b97b7e05bc48f5e7ad9622e83031e6292ceeb066d6f",
+          "status": "saved; restart not verified"
+        },
+        "policy_sha256": "3eb9edacf21e6b5a4735233cb22a46958c1f914f49ba361987f5b32dff1dadf5",
+        "raw_sha256": {
+          "age-000/complete.json": "4b7c9a8a4a6946bdba31091e29e029f9fdc2eb0bb3795e2df413f04cc2aabdb1",
+          "age-000/updates.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "age-075/complete.json": "4d1d218252eacc1dd8b5b3f95ec49e0b2028331abcdf38c62aecbdb31757d9a7",
+          "age-075/updates.json": "29446b56fa364dab6c79ec72cf9b66b11a904695e3ed110e4418a2f5cdfabdce",
+          "age-150/complete.json": "ce8ddd4cc88aeb4c7f110b14b97680dc068b4867f3ebab39ddb3f999753beddf",
+          "age-150/updates.json": "39a50db9e2ec20e66e7a98c2b6530ed0b447f84949dbbfc40c73ed3910856cd4",
+          "age-225/complete.json": "3ede193a9adf69f415d8bb26f8bb7be6ad0e1f8427468d64132b5e1c37bc32fa",
+          "age-225/updates.json": "6f8d0b7fbc34f6cf177cb91841e4c61907d69aa627ada6fb9a17c917a84b8e2f",
+          "age-300/complete.json": "38acda24267b67f5a82968e7c4a5b253dfd427126b7304937360e1eb0138bd3d",
+          "age-300/updates.json": "2b51cb1cec700b85b7ce0fb0d3b701c389ab1ae97ae9ed070647133037dc3787",
+          "done.json": "5769b161cf0dda417469bb2bb4e209c65e8443917d5b3ad53fd35e755feaaae8",
+          "origin.json": "3d8f457747abe1b1c2c81b0861386c16b01c56775d52c62866777f0c35362c35"
+        }
+      },
+      "190802-economy": {
+        "exact_replay": null,
+        "last_age": 300,
+        "last_recovery": {
+          "sha256": "0eb823c750e060a38496a2499119d289f4ef8ec626fcde4fc311882095ef2cd0",
+          "status": "saved; restart not verified"
+        },
+        "policy_sha256": "72a313baa303c841e3796e0862d39d085addfeec79cb5fcb9fc28537e04b4fc0",
+        "raw_sha256": {
+          "age-000/complete.json": "a8d7116c3f2b07b9f7b3e13ddc0ea338d5d00663a2ecc40f9baa061b2fb56fe3",
+          "age-000/updates.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "age-075/complete.json": "c7a21e62b94808f6a26527ddbdef94e1971b7d7a1d99539f39535c839ef440d4",
+          "age-075/updates.json": "1054538628f6fc884fc52583bf6c61aadf43d6eeefcaa9122006674eaa9808c7",
+          "age-150/complete.json": "1c216312980238e8be7b12aec1f7cd2926d0c47ce34e4b37226abd2ed24c33aa",
+          "age-150/updates.json": "52d60fd1e93751283586f3e33d1e3b6f9627f0e514bccfa72eb5e936b1982e68",
+          "age-225/complete.json": "eec2bb509029f9f51acbe775b401399b21247cea391d6f1eb0fa1479a3fb8f16",
+          "age-225/updates.json": "92cbbf6fc0d7d1187ae9b493593cd94d5acc6e2f3563cab533c02fa8b9f74a29",
+          "age-300/complete.json": "52c0babf3146f66d8bf3bcac5a0d2e9434a0d6a8a872d00f83eb0ac8088bd52a",
+          "age-300/updates.json": "1265c1b7115b989a3bdf9565277849b1da9f26db16ff071b295409dc38b1e280",
+          "done.json": "2bbce16b776d6f8d911ba6edf2bda52b11d7329e6e53950f5e8b4fad817027c1",
+          "origin.json": "0175d5032b911c82c5aa60e899ec30b2bfe0950922f09f8ecb3681a2bee1d3bd"
+        }
+      },
+      "190803-baseline": {
+        "exact_replay": null,
+        "last_age": 300,
+        "last_recovery": {
+          "sha256": "25ad6fb4e8e012f28f3618ec5bdda7df59cf1a694f55e33a39852a0f32d00904",
+          "status": "saved; restart not verified"
+        },
+        "policy_sha256": "9d51adbea3a44ee8afd34c42d2d2e651fb5c0e74985883a74e380c87666f322f",
+        "raw_sha256": {
+          "age-000/complete.json": "3f34c06a4c4cdb84330de4ba166b4c3b5207ff42f133a78d205ec9b5c1830db5",
+          "age-000/updates.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "age-075/complete.json": "73e82cfe5f85190ff245d1d8301d60a11cda53a99a4af9535f7f9090484aad80",
+          "age-075/updates.json": "7f852ddc5c6fcf837181bf4cfc8141baa6f54a348819b563d876d236828cad55",
+          "age-150/complete.json": "e31d61233e70789b626fc3d5d724006fa3e4054c899dc189b4b19f88fa3a0e65",
+          "age-150/updates.json": "021c6f6b463635a9b112a1c77b540c914d5ba53d0962d5bd03ce8f287e694253",
+          "age-225/complete.json": "668f97640109684e4177757a6920b1ea3fe8461b5d40af88c66e8c76d46b617f",
+          "age-225/updates.json": "e28eb5973b9d0485e95497b14a7eda0f703bc89a74397b303a7ac70c936cc585",
+          "age-300/complete.json": "23d86d2c2c9e04161ed4ce2851e63f37d9601e4f74046be388619f32dbc5e769",
+          "age-300/updates.json": "1475cbe74c85619c866a594e149b495d37658511ea64ab7d82649450075a2a26",
+          "done.json": "a436b290aadd064acbc5be36d285a8d72ca8180a58cccfa6013646f66facb592",
+          "origin.json": "89fd04a61abfb87c1f9c3248c4dfc711c904cf1f9211bda2eaebb9a38fab21f1"
+        }
+      },
+      "190803-economy": {
+        "exact_replay": null,
+        "last_age": 300,
+        "last_recovery": {
+          "sha256": "ff433d43ba5aec5e81809780ad967ab18d801612198268cc92acd88d774227ef",
+          "status": "saved; restart not verified"
+        },
+        "policy_sha256": "a890a76873bf8d1357b72499a91d4b2190b733dd39ea5dedab5b13cd63c61288",
+        "raw_sha256": {
+          "age-000/complete.json": "d2457dd80ff8f6067c3bf6f699943cd67f260adbc4d1054ee22b7481e4f08d9c",
+          "age-000/updates.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "age-075/complete.json": "b598e9abd3081f4d6f6f56a0f63500727603e5aeda9070a0cbba5773b287b65a",
+          "age-075/updates.json": "d27be65d173b9cf53a1eec78b68f6d225bf93ab00103fd08562b22557973a96e",
+          "age-150/complete.json": "3fb7b7dd902d9dbce605c172cf780df367c9f1477f2b7f25e0ef411bd074fe6f",
+          "age-150/updates.json": "992ff7f694d02d0a15164a2ff0eac2926ae0686639b41c5babefe22e56482b6b",
+          "age-225/complete.json": "ab9af2b8083094cba5ef22ed682cbf62131f75644c8df68401d5a034c8bab309",
+          "age-225/updates.json": "9efdcfec9a3b3ea53c62c044a60381a9cff23639425771cbb3f04ffa216c3018",
+          "age-300/complete.json": "3875586f81e6f48e767d3cbc67769fae6f9096339c7de5f7e120416138f42002",
+          "age-300/updates.json": "4262e0d64e371ce7b1b2fea4fda810b72b5aa96d3632963581e2cf0f765bed3d",
+          "done.json": "79fe92b679340ea1509baeacb943c930c5a4f07d67839e6b587bf026b0bf09ea",
+          "origin.json": "5831b407072ce395e47054c31304726f233b26f46362822bf2453a0dcdc8f7d8"
+        }
+      }
+    },
+    "evaluation": {
+      "checkpoints": [
+        {
+          "age": 0,
+          "name": "190801-baseline",
+          "sha256": "9b95fb3f7aa4d1a6fc4cb87ede50d4a190db71cc947927a1202feff4062a5742"
+        },
+        {
+          "age": 75,
+          "name": "190801-baseline",
+          "sha256": "cfda18d474bcb0303038ac4ffcb989bd13f60941e5a7f08e1e496ebadf4b147a"
+        },
+        {
+          "age": 150,
+          "name": "190801-baseline",
+          "sha256": "1e9497d3954feade3cb57a5b275620cf2b25cb1985e779e7290bab1768692d26"
+        },
+        {
+          "age": 225,
+          "name": "190801-baseline",
+          "sha256": "620e22cf051e9027457c5285046c621d2f0395fac9e2d3c4b44084f3d1475f7e"
+        },
+        {
+          "age": 300,
+          "name": "190801-baseline",
+          "sha256": "a9de6eadd5db24554a668192e03bc647adef3b9534629b74b8d0358eaeea5575"
+        },
+        {
+          "age": 0,
+          "name": "190801-economy",
+          "sha256": "9b95fb3f7aa4d1a6fc4cb87ede50d4a190db71cc947927a1202feff4062a5742"
+        },
+        {
+          "age": 75,
+          "name": "190801-economy",
+          "sha256": "a364af4b06755fe46eb0562616e0a8b322e363e82597a090244854bb2092b733"
+        },
+        {
+          "age": 150,
+          "name": "190801-economy",
+          "sha256": "4bd7a909efb7c276e2b75f08dc7ed227b586b853f57165dfc5036140a20d5f32"
+        },
+        {
+          "age": 225,
+          "name": "190801-economy",
+          "sha256": "5b9b8eed1658cebf1c58283cd27b26f887a1c383a2a1e63e7e1ffd14e6b49c84"
+        },
+        {
+          "age": 300,
+          "name": "190801-economy",
+          "sha256": "dbb94976cebe8f603a2fb30a081674e97197d6d5623805819779717d174557e6"
+        },
+        {
+          "age": 0,
+          "name": "190802-baseline",
+          "sha256": "e150cb68c556149d785018e190102777fc2741a5dd1dc13244ee3e2565752a28"
+        },
+        {
+          "age": 75,
+          "name": "190802-baseline",
+          "sha256": "866db337bb9dcde7e18b558e89244078ce1bbcaec666dc22039f12003c2017c8"
+        },
+        {
+          "age": 150,
+          "name": "190802-baseline",
+          "sha256": "0165386d1b2a941480e3bb1de774feb8e28687a43aa458658093e374061fc097"
+        },
+        {
+          "age": 225,
+          "name": "190802-baseline",
+          "sha256": "29a87bc82f68ff6e91f81d15513735221eca42ea4daa00a0f7ddf60570525482"
+        },
+        {
+          "age": 300,
+          "name": "190802-baseline",
+          "sha256": "3eb9edacf21e6b5a4735233cb22a46958c1f914f49ba361987f5b32dff1dadf5"
+        },
+        {
+          "age": 0,
+          "name": "190802-economy",
+          "sha256": "e150cb68c556149d785018e190102777fc2741a5dd1dc13244ee3e2565752a28"
+        },
+        {
+          "age": 75,
+          "name": "190802-economy",
+          "sha256": "c3ff7928c1bf3b074c5224a38e97cb9da7474fcfcd39aa275ad31e7b633f10c3"
+        },
+        {
+          "age": 150,
+          "name": "190802-economy",
+          "sha256": "8a88cef5c5350b3cdac9e5d0f385697af0d483a4c0f316b0dd76003ee72df206"
+        },
+        {
+          "age": 225,
+          "name": "190802-economy",
+          "sha256": "f8a4facaf373583c6d082f58f3ba872fa547cae581d6f0dd92d19ce5e6adff52"
+        },
+        {
+          "age": 300,
+          "name": "190802-economy",
+          "sha256": "72a313baa303c841e3796e0862d39d085addfeec79cb5fcb9fc28537e04b4fc0"
+        },
+        {
+          "age": 0,
+          "name": "190803-baseline",
+          "sha256": "77b99277090e0ccc3c624ab9474917715a9af4fc1f85a94d33d11feaaaea6e16"
+        },
+        {
+          "age": 75,
+          "name": "190803-baseline",
+          "sha256": "b8ae550cb79d6aa6495b986a0bc0680859015188c3025b5115e75175c3eedc85"
+        },
+        {
+          "age": 150,
+          "name": "190803-baseline",
+          "sha256": "8811b7624ad25cd0f4bb520a975dcb8b6dab2d2381863e413e846d7d3454c234"
+        },
+        {
+          "age": 225,
+          "name": "190803-baseline",
+          "sha256": "d5c7b537e4a8d8c4339cc8e9d03ce5e4b547ba64b7eb960e2b57a69d14ed12e0"
+        },
+        {
+          "age": 300,
+          "name": "190803-baseline",
+          "sha256": "9d51adbea3a44ee8afd34c42d2d2e651fb5c0e74985883a74e380c87666f322f"
+        },
+        {
+          "age": 0,
+          "name": "190803-economy",
+          "sha256": "77b99277090e0ccc3c624ab9474917715a9af4fc1f85a94d33d11feaaaea6e16"
+        },
+        {
+          "age": 75,
+          "name": "190803-economy",
+          "sha256": "c8403832f7ef700802a4b3506c1ff5798bb1dfbe5cf90808c8a3a42e9d7f15b0"
+        },
+        {
+          "age": 150,
+          "name": "190803-economy",
+          "sha256": "eba6ffb48e7b520bcfaee4a6decc47f7ef0068c4eed0d5208ac796cd2ea40128"
+        },
+        {
+          "age": 225,
+          "name": "190803-economy",
+          "sha256": "a0df54953365ec2aa2d957e5c871aa3a994b6638f1fbf12a20309f7c384b5264"
+        },
+        {
+          "age": 300,
+          "name": "190803-economy",
+          "sha256": "a890a76873bf8d1357b72499a91d4b2190b733dd39ea5dedab5b13cd63c61288"
+        },
+        {
+          "age": null,
+          "name": "Leap",
+          "sha256": "97441c5f9508dc7ee5feb30b5eeaede73e86d95c1e8f0ceb1bf62c2ca7b28578"
+        },
+        {
+          "age": null,
+          "name": "Tempo",
+          "sha256": "65dbef65ae81f3917056ad23f4aef80e1e2e5d7623ab557de5707352a04e686f"
+        },
+        {
+          "age": null,
+          "name": "horizon/wide/1536",
+          "sha256": "09bce3b20d9d29b6df093b84613cc3349016c71ec783ec030ecf7b613738851f"
+        },
+        {
+          "age": null,
+          "name": "length/usual0/4096",
+          "sha256": "39668baac400eccbf8c8626b065bc0a9e5eed21dc5105f25867d84d69f4c6931"
+        },
+        {
+          "age": null,
+          "name": "memory.progressive.4114@384",
+          "sha256": "48d29af2f2a2808274c9770bb72d7fc93d22c45d8864c0cc02a20926b0d88029"
+        }
+      ],
+      "code": "8436a315f69e4800ac5c23310f8be4fa7636a8fa",
+      "namespace": "three-hour-correction-eval-earth",
+      "raw_sha256": {
+        "complete.json": "6ec3a3491ad165eb2876b40576dec1ff4c716794f017ef7cab60b013df67ca6c",
+        "independent.json": "5fda921adc0c9e7e36dd5d483a36b382dd82130afbe2dcab737116dbf50ee30a",
+        "pairs.json": "c83a0b2ead67677d30a22c3d8c23bf623f2f07c19dae8562ba517642b3cb8716",
+        "registration.json": "d7d5c227c1d1db39849bfd143df1cd2431aefb32fa99d8b193d21ae321b42c69",
+        "validation.json": "372f4cf8a3f4f349f016eebf6341816011a42fad8909c0b300a7c29374402a37"
+      },
+      "revision_source": "reconstructed scorer source revision"
+    },
+    "training": {
+      "code": "28e692a82d7be90dc026ebf27335b2f070cfbff4",
+      "complete_sha256": "f5bc0440d2bbb3af330655976ae5ff0c40668a1b08c4517210b01215219f1d94",
+      "namespace": "three-hour-correction-earth",
+      "registration_sha256": "81d7aed1d460a90b5c9cfca89039153cd534ad22f705f5514bd0d966feea5107"
+    }
+  },
+  "Launch-only correction": {
+    "calibration": {
+      "coefficients_used_in_reward": false,
+      "details": "Only the Earth economy arm applies the calibrated coefficients.",
+      "loaded_slip": 0.00047560233668298,
+      "positive_work": 0.00013933890640177845,
+      "sha256": "b82c4465927c3279d58f44d7ae3f35ad429b1381e46c2e82318138a05244abae"
+    },
+    "careers": {
+      "190801-launch": {
+        "exact_replay": null,
+        "last_age": 300,
+        "last_recovery": {
+          "sha256": "210f5feb2631668a29e41f5c9b6d84cfb76bb35e846915c9f1c19ad0366ac286",
+          "status": "saved; restart not verified"
+        },
+        "policy_sha256": "70cccac8a8c1c1bf6adfbe52d3707d843c185f5cb1b15ac6f66ab48d5f44dc9f",
+        "raw_sha256": {
+          "age-000/complete.json": "b24fe9cf89c85590fda4ea2abdd0777f7300bd85af4d20471b9482397d3b041e",
+          "age-000/updates.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "age-075/complete.json": "52eceec1729920f83403b28f542db7a70fab5903eb8c41925415b5c5cf32c6a8",
+          "age-075/updates.json": "b7eccbf2cdcf43d4090a2416aa86f9cce299ede25ae5801774ad21a19e34b98b",
+          "age-150/complete.json": "42057ee781f7a31bac82b602c3eb8f949c578735b0b0cf6dacae35f18a4a97bc",
+          "age-150/updates.json": "2aa9aeb73bcd5015f18f88384be78c3444315e8f1d02adca3866cd7c5782ba63",
+          "age-225/complete.json": "8699ca76e549e80aa76ea7a450aeed4f0a2902b3e1a9fa0db67b0c4a6561af01",
+          "age-225/updates.json": "44a395d18b2c4232d8a152b8962ba240fa10ca53b1cec9340931d157ba521948",
+          "age-300/complete.json": "28b1e880f8c5f44fbfcfa80ece265c393c156b5f1e0b929f895aa29f04c2ed2a",
+          "age-300/updates.json": "1d1fa34219b847bfd01b64df0a6cdf7901689c0e027b766792fdbf6a208a986c",
+          "done.json": "b2659e48a1d869c0db8edcb3d3e4efc23eb574188e35d8db5ad0eb11566817f1",
+          "origin.json": "0e89f353d9f62b3c6a53234e7f6e541738c1e109c4f1f0880fc64df890aca463"
+        }
+      },
+      "190802-launch": {
+        "exact_replay": null,
+        "last_age": 300,
+        "last_recovery": {
+          "sha256": "2049e2b8c47226551af26e935c15fef11e29bdd2041277f0f1761e10039ab3ef",
+          "status": "saved; restart not verified"
+        },
+        "policy_sha256": "643c5e8b0cd6e8d5d00bfc192c930f969537a961ae1006d846d480d701d09f71",
+        "raw_sha256": {
+          "age-000/complete.json": "0f9a20763685354243db6a91fbf1a9f58064d18b44070de839d01b96c692cf4c",
+          "age-000/updates.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "age-075/complete.json": "5133643decd1d2ac29d522fd19a1c66a9f467e2c3620e1852c09e80f9a18f2a4",
+          "age-075/updates.json": "5a10ec0e556bc7303cf48765e2d5d272498ddb5a52442277cfeb6b2ba6d9130b",
+          "age-150/complete.json": "5009fce897cab93ab256b78d9d6a205b37580e3c6a8f54b1e574b275c4fc56b9",
+          "age-150/updates.json": "3ed90784c1f4c30da457eebc429a96e026d892d725ba25a7f2f97af3da5e4b41",
+          "age-225/complete.json": "2d1f28b8ffc77bc482d00967087dd2323d30b8ffbf9d5d47d424ad341328fffa",
+          "age-225/updates.json": "72bcd2bc96fd01ef04005847dba2d7c7f7950265aa3402b3baa6406e0e0ce9b0",
+          "age-300/complete.json": "7e4d55a68965a2ef3ae9143bea610df6604d23fb5ed4d46f013d5fea2f967e25",
+          "age-300/updates.json": "ec7a02428eca9b8e543ce4d0326ab2dbf4e6e43a3d585f1bb348fd1eeac9158f",
+          "done.json": "af157212d5487e05fd8cfbe23c6f36fbddb74be460d56ac3df06ec8cee9ecb48",
+          "origin.json": "8892ab7fd1f32188d123434ba873aec0e69b1d1519f19ceec825b9f78718abe1"
+        }
+      },
+      "190803-launch": {
+        "exact_replay": null,
+        "last_age": 300,
+        "last_recovery": {
+          "sha256": "a50e8b53e59503265099634f2b624695bdf9a5a7d39d46340536e22944d40a8f",
+          "status": "saved; restart not verified"
+        },
+        "policy_sha256": "70cd196cae3a3e9f288c98fa7cadc9f39d773d0c4aa359b8dab24bc91e8f9d52",
+        "raw_sha256": {
+          "age-000/complete.json": "553cb79c302214f34506459cd6ccd95c0a23bf104d33fd27197f7a478ab765a7",
+          "age-000/updates.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "age-075/complete.json": "83a26d9ac4bd53a0f1a657ec14d6410cb6dcced772420e3cf656f338ce39eba6",
+          "age-075/updates.json": "15ca0c1c5f89e00bf7885cd07daaae1a27cde1538e36310c665ea24bd918f1a7",
+          "age-150/complete.json": "e3ab4162da224f85ed699e716e56d7512d1093124179bbd00c9840b6891af14a",
+          "age-150/updates.json": "1d076285ec6aab80cc014b39b22cec7d596868ad209e3acac1a04481a00e0b20",
+          "age-225/complete.json": "dd4f3288859f969a9f36c281c0a295d5d2f6b942552c44a547b5c7c82db739b9",
+          "age-225/updates.json": "eb636e269c0f30529e8d125548590e2133c7ed36b3a5eeec33e6ce663437eca9",
+          "age-300/complete.json": "4fa54f76a7bac1f319fe35bed025bd7828b46eb85e24df0274ff01520de73428",
+          "age-300/updates.json": "1ca98e69473383350dcf2b465c5c0f82eb7d90de16684d9e0d789e194e66d617",
+          "done.json": "30fe9764f38cd90232751e6320acc2660b732fe8829b584cb47d2d58e48d5c13",
+          "origin.json": "59d99e2d9ab0b7743c34928cfb6e777ea5649c6f97f6341c48a7c7b14f9dbbfe"
+        }
+      }
+    },
+    "evaluation": {
+      "checkpoints": [
+        {
+          "age": 0,
+          "name": "190801-baseline",
+          "sha256": "9b95fb3f7aa4d1a6fc4cb87ede50d4a190db71cc947927a1202feff4062a5742"
+        },
+        {
+          "age": 75,
+          "name": "190801-baseline",
+          "sha256": "cfda18d474bcb0303038ac4ffcb989bd13f60941e5a7f08e1e496ebadf4b147a"
+        },
+        {
+          "age": 150,
+          "name": "190801-baseline",
+          "sha256": "1e9497d3954feade3cb57a5b275620cf2b25cb1985e779e7290bab1768692d26"
+        },
+        {
+          "age": 225,
+          "name": "190801-baseline",
+          "sha256": "620e22cf051e9027457c5285046c621d2f0395fac9e2d3c4b44084f3d1475f7e"
+        },
+        {
+          "age": 300,
+          "name": "190801-baseline",
+          "sha256": "a9de6eadd5db24554a668192e03bc647adef3b9534629b74b8d0358eaeea5575"
+        },
+        {
+          "age": 0,
+          "name": "190801-launch",
+          "sha256": "9b95fb3f7aa4d1a6fc4cb87ede50d4a190db71cc947927a1202feff4062a5742"
+        },
+        {
+          "age": 75,
+          "name": "190801-launch",
+          "sha256": "912cf6cdfcc041d725f458d5441ff71c2c984436ca5cc9a1b36cd2985f42cdf9"
+        },
+        {
+          "age": 150,
+          "name": "190801-launch",
+          "sha256": "37eb4cb3d801d5e6a96937c78c02080840586250e08fac962c4bb7b2aa13db8e"
+        },
+        {
+          "age": 225,
+          "name": "190801-launch",
+          "sha256": "26201c876ea6977b35908440cbc514d2e8e7e3658af00a81beea0baab15e829e"
+        },
+        {
+          "age": 300,
+          "name": "190801-launch",
+          "sha256": "70cccac8a8c1c1bf6adfbe52d3707d843c185f5cb1b15ac6f66ab48d5f44dc9f"
+        },
+        {
+          "age": 0,
+          "name": "190802-baseline",
+          "sha256": "e150cb68c556149d785018e190102777fc2741a5dd1dc13244ee3e2565752a28"
+        },
+        {
+          "age": 75,
+          "name": "190802-baseline",
+          "sha256": "866db337bb9dcde7e18b558e89244078ce1bbcaec666dc22039f12003c2017c8"
+        },
+        {
+          "age": 150,
+          "name": "190802-baseline",
+          "sha256": "0165386d1b2a941480e3bb1de774feb8e28687a43aa458658093e374061fc097"
+        },
+        {
+          "age": 225,
+          "name": "190802-baseline",
+          "sha256": "29a87bc82f68ff6e91f81d15513735221eca42ea4daa00a0f7ddf60570525482"
+        },
+        {
+          "age": 300,
+          "name": "190802-baseline",
+          "sha256": "3eb9edacf21e6b5a4735233cb22a46958c1f914f49ba361987f5b32dff1dadf5"
+        },
+        {
+          "age": 0,
+          "name": "190802-launch",
+          "sha256": "e150cb68c556149d785018e190102777fc2741a5dd1dc13244ee3e2565752a28"
+        },
+        {
+          "age": 75,
+          "name": "190802-launch",
+          "sha256": "462f1559f53a5cefff52bfd2072f4ad8c0889b49a5208a25a3d43a1c7f2a9d75"
+        },
+        {
+          "age": 150,
+          "name": "190802-launch",
+          "sha256": "ad064ff85cf195bae3acb2cbe5f2a7804c0b0a8bcfa46489dd1a471fee4d8b7d"
+        },
+        {
+          "age": 225,
+          "name": "190802-launch",
+          "sha256": "7af3720dc986ce4e6bf8a56d33d413698ff1d755f961b2078b13316ecca0c5ac"
+        },
+        {
+          "age": 300,
+          "name": "190802-launch",
+          "sha256": "643c5e8b0cd6e8d5d00bfc192c930f969537a961ae1006d846d480d701d09f71"
+        },
+        {
+          "age": 0,
+          "name": "190803-baseline",
+          "sha256": "77b99277090e0ccc3c624ab9474917715a9af4fc1f85a94d33d11feaaaea6e16"
+        },
+        {
+          "age": 75,
+          "name": "190803-baseline",
+          "sha256": "b8ae550cb79d6aa6495b986a0bc0680859015188c3025b5115e75175c3eedc85"
+        },
+        {
+          "age": 150,
+          "name": "190803-baseline",
+          "sha256": "8811b7624ad25cd0f4bb520a975dcb8b6dab2d2381863e413e846d7d3454c234"
+        },
+        {
+          "age": 225,
+          "name": "190803-baseline",
+          "sha256": "d5c7b537e4a8d8c4339cc8e9d03ce5e4b547ba64b7eb960e2b57a69d14ed12e0"
+        },
+        {
+          "age": 300,
+          "name": "190803-baseline",
+          "sha256": "9d51adbea3a44ee8afd34c42d2d2e651fb5c0e74985883a74e380c87666f322f"
+        },
+        {
+          "age": 0,
+          "name": "190803-launch",
+          "sha256": "77b99277090e0ccc3c624ab9474917715a9af4fc1f85a94d33d11feaaaea6e16"
+        },
+        {
+          "age": 75,
+          "name": "190803-launch",
+          "sha256": "e573d238c0026529530010390e70b63f8d19a4413789de0595bf06e7b1765399"
+        },
+        {
+          "age": 150,
+          "name": "190803-launch",
+          "sha256": "f27c029b2b1050ae5b3697542ea1e357e3227f3749bf3de03d0cc9aa157d2e46"
+        },
+        {
+          "age": 225,
+          "name": "190803-launch",
+          "sha256": "447e8897ac7bd98cb1ff1f5f9f884641ae260b9faa38cdae57f8aa3cd397284a"
+        },
+        {
+          "age": 300,
+          "name": "190803-launch",
+          "sha256": "70cd196cae3a3e9f288c98fa7cadc9f39d773d0c4aa359b8dab24bc91e8f9d52"
+        },
+        {
+          "age": null,
+          "name": "Leap",
+          "sha256": "97441c5f9508dc7ee5feb30b5eeaede73e86d95c1e8f0ceb1bf62c2ca7b28578"
+        },
+        {
+          "age": null,
+          "name": "Tempo",
+          "sha256": "65dbef65ae81f3917056ad23f4aef80e1e2e5d7623ab557de5707352a04e686f"
+        },
+        {
+          "age": null,
+          "name": "horizon/wide/1536",
+          "sha256": "09bce3b20d9d29b6df093b84613cc3349016c71ec783ec030ecf7b613738851f"
+        },
+        {
+          "age": null,
+          "name": "length/usual0/4096",
+          "sha256": "39668baac400eccbf8c8626b065bc0a9e5eed21dc5105f25867d84d69f4c6931"
+        },
+        {
+          "age": null,
+          "name": "memory.progressive.4114@384",
+          "sha256": "48d29af2f2a2808274c9770bb72d7fc93d22c45d8864c0cc02a20926b0d88029"
+        }
+      ],
+      "code": "df9ac2eb031cec71ede3257ad638b946a05be883",
+      "namespace": "three-hour-correction-eval-launch",
+      "raw_sha256": {
+        "complete.json": "2129eb1afb79e4f5a08f6bc556d140c1cd00ac437d8867d60b132ad8374804d9",
+        "independent.json": "3f35f9f10e9cf7e78ee5318a0b1e817ccd3ce4bfe2aa2f78400639bf05d05687",
+        "pairs.json": "288a9cb2a0a7d6a6555f07eae35233cead19a04a7cdba0226ae6e6d7a052a174",
+        "registration.json": "672dbe1cc38dd72de58f703036d53e33925084e306a6afe7929f0e7feaf9cc68",
+        "validation.json": "99ee93e34ccd66121d2313cf97a0baaecd1eb3930180b4c1d8f4a3f77b29103d"
+      },
+      "revision_source": "reconstructed scorer source revision"
+    },
+    "training": {
+      "code": "df9ac2eb031cec71ede3257ad638b946a05be883",
+      "complete_sha256": "6dc18b6fa7f374c6f7c46088a74e014d06ecf62c8fc4ffb0f93479f0283c93c6",
+      "namespace": "three-hour-correction-launch",
+      "registration_sha256": "87fe6c290076f58c1f12a4d82bf462f7f0a32c5d92584322dd59fc8b2e461e5d"
+    }
+  },
+  "Leap": {
+    "careers": {
+      "seed-190461": {
+        "exact_replay": {
+          "decisions": 225000,
+          "exact": true,
+          "receipt_sha256": "4f92336db253c605a488397ff9a54db80a942e6111d0e5797e00ce40d07dce5c",
+          "seconds": 116.52927283098688,
+          "source": "d1c9fcb09f6bd84c5596733843ef0ded01c4a3b6349f3335f8f4ef5cf12f3354",
+          "target": "1fbd4fca0bc422e352c247737a1c255e879bd7dda66691df58e1db4c1b6bf0b2",
+          "verification": "exact policy, Adam, Torch/NumPy RNG, and exposure at prior boundary"
+        },
+        "last_age": 1000,
+        "last_recovery": {
+          "sha256": "97305c2f86720ef1ae9ed78159217a23edf67eed7cb5bf81e0b6515d3c66549c",
+          "status": "saved; restart not verified"
+        },
+        "policy_sha256": "b8efd0d1b85bdb172c3bedfc13819ed194bee47b9d6e16b2e321b38c6a58158f",
+        "raw_sha256": {
+          "age-1000/complete.json": "23c80c775eccf7441c8850591998e9bd7be68301367a87d341667ba646438f36",
+          "age-1000/updates.json": "83891d633b29f1af17ff59f37a8dbd6d63c247b7a778294bd4a6a8923bfda953",
+          "age-300/complete.json": "72937a334caa5d3215835481230180a1360caf9725295a8a30e3e1f65b424039",
+          "age-300/updates.json": "76519ebb0f7b80db9a8e3d0f760ad9053ebd2fef1c1b72d99def468ecb88053c",
+          "age-400/complete.json": "f1a0300a7a27289e8316af2b8e589d844ba88511bca24c3713bf447a60f6bf20",
+          "age-400/updates.json": "7d34a7726852736be4e6a4330a3abc69b90b09fe0b1fafc5d5d7ba60a2e57f58",
+          "age-500/complete.json": "abb0ba74be819fcb3533385539f9767473ecc9b537fce420aa2f10f9e330ec2d",
+          "age-500/updates.json": "737ded025f34c4db0e63a67c30b32c02f9385c47f9f160c104d28ac622c11af1",
+          "age-600/complete.json": "4f2e55c531fa7ced74edfd9a2941b58224d88e22ff98960706029cf4a2e24bd7",
+          "age-600/updates.json": "3cc7862027e1d82809152a02b88325d366b05f21cef1da4943cff3607c07394c",
+          "age-700/complete.json": "2ac73c189544f3aa5ee8be91855e9c2e0b5b63d1128e7fd9e1f3e4bd9909ea4d",
+          "age-700/updates.json": "3ae94705335dbe1cd684e6ecba57092e16528675561cc9eaadf94f585bdc5f2b",
+          "age-800/complete.json": "764a6071094a0df67cf01bf430ee7ed49655e32417f21be275327c790b0a5442",
+          "age-800/updates.json": "63dfce9abbda30b75e48c8b891ef2641deb65c580434ddd282bc83e79ed3ddc9",
+          "age-900/complete.json": "d7a1ab2d01ef10836c3866e8e0a2ee2517b6e654d11cc739d836bebf2ffff9be",
+          "age-900/updates.json": "83fab5ef93f70cdc055248de1230e59d7c94d7aac708747fbfdb5cf90419ed59",
+          "done.json": "cd573e42ee2f38e4bc5f2914585ce951c1d0fc918ccb6abfd65203d1589967f4"
+        }
+      },
+      "seed-190462": {
+        "exact_replay": {
+          "decisions": 225000,
+          "exact": true,
+          "receipt_sha256": "458bf25fd2088f9ad65a91acd4c07af3155bda00ba7566ccdb4f1d7fd95fd9cc",
+          "seconds": 115.26688845400349,
+          "source": "66df5a805e4916aae1ed2ded26cc3094dad062184e84d3a07ae8592878a12128",
+          "target": "5d5d5e514c074e25889f20e23d0433ca9601f7e425c555bdb8b57076469f4302",
+          "verification": "exact policy, Adam, Torch/NumPy RNG, and exposure at prior boundary"
+        },
+        "last_age": 1000,
+        "last_recovery": {
+          "sha256": "86175b9cc8ee92a2e7d74d083c0647a6fc3dcca61a6945156a5f1801f78a02f2",
+          "status": "saved; restart not verified"
+        },
+        "policy_sha256": "f5dfc90229fb514fb3de4630d26901ca73294268115897b04991e2d276c996c3",
+        "raw_sha256": {
+          "age-1000/complete.json": "b7d6a6d6bf2e69f3e2f02ff50dea81b04294fde31986e75aae5be7f96df536f4",
+          "age-1000/updates.json": "1c356263643c3065cdc7ced0ab1eb15a119ac94b3e9a500a7404b74b80098e5b",
+          "age-300/complete.json": "23629e065934a17a08b707846bd11841226f70c7600d59aa8520037978dda856",
+          "age-300/updates.json": "2628fe87391f32b7a27cb5b61b6b6695c1eabb9f9d25a6e6176c6aa225ad4282",
+          "age-400/complete.json": "07f07d995db7c723c53d3010039838c3cd9540bc3e63a1abf298ed9bec1ff7b7",
+          "age-400/updates.json": "761179992107e214d9221e9962c645d2b1f6c2bf6bcbffd816e54d05f12daecf",
+          "age-500/complete.json": "a56da94a79e8769093f014dc063fab590c1657fb489b555aeea9e3316cfc0fc1",
+          "age-500/updates.json": "145a7677e76527819cb219b96fd807141341bddc080ba624a39eeec4bb1730d1",
+          "age-600/complete.json": "d2c389846bc7096c2cf1f1ed2ad89bbabffe9d661b7fe632119264388394e2e8",
+          "age-600/updates.json": "e8a0aeebbd735b6749dc82a44d3877da3034cafb3bdff8aef928856a0d157b84",
+          "age-700/complete.json": "765fc8cd18533e73304bfcffc3b45c1a74cb0404deee684d38cd6eb38ffd3378",
+          "age-700/updates.json": "b5fe63c478b05bb6ec526d46e476ef70d7b86a99dfd10f62dd8fd89b1b59eba1",
+          "age-800/complete.json": "5a24bc3e89aa81d09592ecf8d28d0289f630e155d3508362ff428202064516e4",
+          "age-800/updates.json": "53523cb1fe751162779fbf76f1e39960ce974003b10239f4547d0a370fbc3cd2",
+          "age-900/complete.json": "e70384267ff490439a829347a435e07a91cc45d495f87229c1c5a3a99634daf4",
+          "age-900/updates.json": "243f7ee3b55043c2169d7f10e79bd82acc3b2321b293eb4c0d1a0bcda635c961",
+          "done.json": "1c48d6fc25e189d14f4f4e83d12030f091db124d3c54217346dbce84a785dee1"
+        }
+      }
+    },
+    "evaluation": {
+      "checkpoints": [
+        {
+          "age": null,
+          "name": "Leap",
+          "sha256": "97441c5f9508dc7ee5feb30b5eeaede73e86d95c1e8f0ceb1bf62c2ca7b28578"
+        },
+        {
+          "age": null,
+          "name": "Tempo",
+          "sha256": "65dbef65ae81f3917056ad23f4aef80e1e2e5d7623ab557de5707352a04e686f"
+        },
+        {
+          "age": null,
+          "name": "horizon/wide/1536",
+          "sha256": "09bce3b20d9d29b6df093b84613cc3349016c71ec783ec030ecf7b613738851f"
+        },
+        {
+          "age": null,
+          "name": "length/usual0/4096",
+          "sha256": "39668baac400eccbf8c8626b065bc0a9e5eed21dc5105f25867d84d69f4c6931"
+        },
+        {
+          "age": null,
+          "name": "memory.progressive.4114@384",
+          "sha256": "48d29af2f2a2808274c9770bb72d7fc93d22c45d8864c0cc02a20926b0d88029"
+        },
+        {
+          "age": 300,
+          "name": "seed-190461",
+          "sha256": "ee12f8724e3fb7e6b70f5ca559053e00222f3350e70138ae6f41f06a7ca7f781"
+        },
+        {
+          "age": 400,
+          "name": "seed-190461",
+          "sha256": "c2ad535ae152742603920071cb2eaf82a38b3454ea8c68a6a5cafeb1cdde4842"
+        },
+        {
+          "age": 500,
+          "name": "seed-190461",
+          "sha256": "b2cc3b368b405b61bd6f648771e7160a0396b813c9b2c236fdffa482ca35d577"
+        },
+        {
+          "age": 600,
+          "name": "seed-190461",
+          "sha256": "eea7be22e208f2967d438d19aaba28687313ec907f5d49b36ef2b5c0d708538f"
+        },
+        {
+          "age": 700,
+          "name": "seed-190461",
+          "sha256": "7ae251adf2df056f0d7064418e4a322c5cfc726f6ad14ec689d7373146223c0e"
+        },
+        {
+          "age": 800,
+          "name": "seed-190461",
+          "sha256": "8b5c960fd3c7e29c83bab5ad88cc264661dfa4c43a629eb0d1461dd83e767831"
+        },
+        {
+          "age": 900,
+          "name": "seed-190461",
+          "sha256": "44fa9d1eb65bd8d56e796bb4026e657c6f9183a32be6d53e6b36df170c319264"
+        },
+        {
+          "age": 1000,
+          "name": "seed-190461",
+          "sha256": "b8efd0d1b85bdb172c3bedfc13819ed194bee47b9d6e16b2e321b38c6a58158f"
+        },
+        {
+          "age": 300,
+          "name": "seed-190462",
+          "sha256": "b2b796ec8d661b91da68a93379a44de5135ceeba8f1beb2093c3ff182cea050d"
+        },
+        {
+          "age": 400,
+          "name": "seed-190462",
+          "sha256": "9e4b85798ac0775b6b57fac0d10e658ecab0b1aa0edb65349442080c29e0c464"
+        },
+        {
+          "age": 500,
+          "name": "seed-190462",
+          "sha256": "a8a9c532d1832be1ab0d517110d02e7897c6390100db8ccc3b21717078dd1712"
+        },
+        {
+          "age": 600,
+          "name": "seed-190462",
+          "sha256": "482a55fbed8f7500489c08050b650d6012220f7da5cbf2f0a8ce7027bfa28fdd"
+        },
+        {
+          "age": 700,
+          "name": "seed-190462",
+          "sha256": "15d0816e195f9926147bc00d4cf17e569f4f3c490ca2b9658da47328e5310ac2"
+        },
+        {
+          "age": 800,
+          "name": "seed-190462",
+          "sha256": "3ff869948045a334231b4088baf03eb306fab9ca66edd0623646a45ee61b1b30"
+        },
+        {
+          "age": 900,
+          "name": "seed-190462",
+          "sha256": "c33b6b2f4823c2f65fa5e81d7f94b94d3afe686cda5399f874387179c232aee7"
+        },
+        {
+          "age": 1000,
+          "name": "seed-190462",
+          "sha256": "f5dfc90229fb514fb3de4630d26901ca73294268115897b04991e2d276c996c3"
+        }
+      ],
+      "code": "00a28bafa3f7a7ebcef8a0a84fd95777a3b08e1e",
+      "namespace": "three-hour-eval-leap",
+      "raw_sha256": {
+        "complete.json": "1fc58cf759434a915cf85f3cace5c059eb6f61ba64ef7dd80f9f236def2db930",
+        "history-continuation.json": "cbf89026d3021ca0e61d300846c45ac3e07ed77fa909de12b1775c7ac9478f35",
+        "independent.json": "c9649235d976b77ceac8e05a022c8eb90f024c3f0c4a6d0667cd0582fcdf5a07",
+        "registration.json": "3c9dfbb688c9d4535bc65ac4391abb0fdc67b1e45fc0f8ebce68c5058c01c218",
+        "selection.json": "a09708f9729380bbf53b478fbfee9c3040601bd44ee2132c5641a13885cf0889",
+        "validation.json": "b9c6da5177f35fafffcfb4ff2bf696090989c9524676de99880ffb05bd3b1e27"
+      },
+      "revision_source": "recorded in registration"
+    },
+    "prior_training": {
+      "code": "c16895d252de528228ba8e7c35d10f4a7a80f610",
+      "registration_sha256": "ba5bd1018ae6ae3b9faa32d674b815cb5f260f693747914f7e40def32ff7256d"
+    },
+    "training": {
+      "code": "19a885f242700bd95c8d039183fdf43214d87554",
+      "complete_sha256": "d36358cc2c5a980908d04a70ce6ddfc3ba4181286b439263f9889c08fb5ce8cb",
+      "namespace": "three-hour-earth-leap",
+      "registration_sha256": "33f2aeaa0203f5933a58c8e607cc792193585dd2cd3d97c4e43a47b92cb1e76f"
+    }
+  },
+  "Switch correction": {
+    "careers": {
+      "190801-gated": {
+        "exact_replay": null,
+        "last_age": 300,
+        "last_recovery": {
+          "sha256": "808d033c1f60ce3087835496a95de8052234a8ec0ce66c0262007ff5542aa3cb",
+          "status": "saved; restart not verified"
+        },
+        "policy_sha256": "6533a79828ba9a72c5ed80c20235be44e7700393f288f683df92be8a350675b4",
+        "raw_sha256": {
+          "age-000/complete.json": "82742455ec6f81c1bc39dc808c97d577f964865451d52c397388a5cb96aebc3b",
+          "age-000/updates.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "age-075/complete.json": "dc2fb5a1f89719bfc5b549528f5a19fa615ceef9ffc5f77ddd140486a3d5d92c",
+          "age-075/updates.json": "b0478da0421f4820030612f12906ceaca0fe642f3df92372649f0a4304d147c6",
+          "age-150/complete.json": "c94182ad07e702a08d49f0159364fb701be2c7f1915f192bb610e94e210ece32",
+          "age-150/updates.json": "b3642ab559fe488a913950492503c7bf5e1b0bebc361ae58603d6ee01ea765be",
+          "age-225/complete.json": "54656919c04150ed8c9b0dfb72913d7cd0de6110714d821860dd9dc00406e5d9",
+          "age-225/updates.json": "393cae9ea8e98b4a5c573979b86f4c82839cb4248714621485bbb4c8a6179bba",
+          "age-300/complete.json": "9239e72a0fadc63231aafdcd2d441036c42960281490a391d75eb4d1bb01baa2",
+          "age-300/updates.json": "eb7588aead280889a159dfde2d30a1de2e6d51d1c591fd42a3acb250faaf8699",
+          "done.json": "2452ef94789bba5ee755a62ab8d624f614f86381efd196acede1bc0f3008d9a4",
+          "origin.json": "010d41ef9a04c101f863c7dc9047e26934877b5eacfeec057bdb53cdc1f525af"
+        }
+      },
+      "190801-ungated": {
+        "exact_replay": null,
+        "last_age": 300,
+        "last_recovery": {
+          "sha256": "63bba4cc0f02e8ce5f8d120d5e38e41561432d9ec3bb482eda40be15ca9850df",
+          "status": "saved; restart not verified"
+        },
+        "policy_sha256": "ae63425e4154e7d29360394b883cbade5e3829bc1aa2b4ce144ae51006b1cb4f",
+        "raw_sha256": {
+          "age-000/complete.json": "6ee46c0b5ca1a0530f94e9d6bb146cebaccfe78f2960e8c508bb05edf6f14267",
+          "age-000/updates.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "age-075/complete.json": "31f0e4a0f79d8b4d8ea3971fdf625c9f4427c910e3729c37c0f75560becf0a1e",
+          "age-075/updates.json": "6e4b9fe75b93567ff361d962d9ca45757221d6ef6c06cba868761c6072ceb733",
+          "age-150/complete.json": "520eb24b76bb209b449205a038e7b650a05e24845d5b0c6914f61a79aaa72576",
+          "age-150/updates.json": "4ae9a52b6a8160bc944a96585c71ccfadd0c228bf5d0d9e4d0c4f36c386dc1b8",
+          "age-225/complete.json": "d158fd332245572aaf8bd9750e654866bdfe82391cc8bacd9baf21bb790f55c4",
+          "age-225/updates.json": "7eb98f96eea9783a695cc046cf0dab766fe6a38b0f5fad28a364409ff7ecf70e",
+          "age-300/complete.json": "cbffa8351dfc1edae1786bae4e005ac1901d6ef5751f8933b169690759f8c21e",
+          "age-300/updates.json": "bd6d302bb84b805a00b36f255a722f4725e1a83f392bcbac52e5ffc500a860b9",
+          "done.json": "20e8c92812e6dcf49de965e3208979c2fbbbedabac8f858673906f3311185e25",
+          "origin.json": "1594da40f59c0418a2e9c94c7506c5365089c78fb590cf115c37232897040ed1"
+        }
+      },
+      "190802-gated": {
+        "exact_replay": null,
+        "last_age": 300,
+        "last_recovery": {
+          "sha256": "fc0dd8e87f1d158432b9eb744e25e5ed2d2a99cf81b9de03faf3f12505cd9b2b",
+          "status": "saved; restart not verified"
+        },
+        "policy_sha256": "9ccfb55ce94a75eed7a91019f2ef10f1e9c0900a56d8e810d6a12a9adf94413f",
+        "raw_sha256": {
+          "age-000/complete.json": "8769504ae3a2df1f1a176c622f4d8bc896c4f9eef7fcc9083e97e64cdf3805c2",
+          "age-000/updates.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "age-075/complete.json": "d318e7886fe978bea0aa336a93e9b2a21032500dc092b2664fb420905e8b0d25",
+          "age-075/updates.json": "06544c30c3db0b17f6c176900e167169a2bed2c4210e0dc044f4fc0a6fbb151d",
+          "age-150/complete.json": "1588c77acb178311af2142a9b6550fc99d24a7a5b36bf73884aa71fe1039b29f",
+          "age-150/updates.json": "a545c390b0cfaa92426d340be410f8a4844abc050794d9ad71f36d929be816c2",
+          "age-225/complete.json": "935cbcd6c2595d0e9894a40736d544c07e07966145adf511d53aba3311dfa978",
+          "age-225/updates.json": "9a065c10be5eee27438f56a560fdae947cdd053d4396fea2878670c96f014c45",
+          "age-300/complete.json": "05a1bc1b8aa08fcf05f1c02ea0175a39a4d5a82f0d4ba4a367f99f1b7dde0bb1",
+          "age-300/updates.json": "eb4bb42249b6020923ddb4eda5dfc3720bb1b6589e4734df2284e0390b00bf55",
+          "done.json": "2ab0881dc40b3b9425513b5df5531a6bbd36b0a91f5ea7bc53679845834bc38a",
+          "origin.json": "015b3eed4311f02be873e7410c55cbf9ec149e88026a055df386797a9c869fc6"
+        }
+      },
+      "190802-ungated": {
+        "exact_replay": null,
+        "last_age": 300,
+        "last_recovery": {
+          "sha256": "f10c83248e96332f8240ac8322d3548fbd03ad5a803ad1a220de469cd334c564",
+          "status": "saved; restart not verified"
+        },
+        "policy_sha256": "1ab09e2468301112a6db6ef655fa1966a75bf9c38aaaee42cf1d535c883503d6",
+        "raw_sha256": {
+          "age-000/complete.json": "22a9f627680ca0a5fa4511368737d528d9d47d86974fefb05cc75c706ffef023",
+          "age-000/updates.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "age-075/complete.json": "8e6a1f7e7b223789d7a16cf22c8dc7778cbb5ec7cbda1becc29873e22423b8f9",
+          "age-075/updates.json": "3c46867dc44bcf3a53c6175780dcb143111238176871962a95d46490aea9a508",
+          "age-150/complete.json": "d9d0be888f86a4b88317d6586d3a95755f6bb4deeb74f0a1139b56d27a1e1d3c",
+          "age-150/updates.json": "7fc8b017fa7470941a7a1512c5f4bf8b6d794d32e1451befa3fa7be9ddfa7343",
+          "age-225/complete.json": "fc8c28dd7e72e9034b00b1640d7d8b04858a2e5f1b9cfb880fcab0d86c159583",
+          "age-225/updates.json": "d71a938b7399edcda8c68ff22cd1b6f10c1d16c1e1bcf39122ac303e77453012",
+          "age-300/complete.json": "ee4a71422d9f95fe5c416ab2f32168aebe7a69a2c4736e98cee4fe9ac6298841",
+          "age-300/updates.json": "54d7bde3ad8cb5a2215bea1cb16fae21c074a961feb48f6ae83597ca9d4db385",
+          "done.json": "ba51e0a45a0969f1ef43bb819e5cc53ad801bcc8f1a620a2dc7403c07e84550c",
+          "origin.json": "076b4b9646c8a9c10aa91913b7ee83e338865ee4f8ccfe7db88d86b652d8d04b"
+        }
+      },
+      "190803-gated": {
+        "exact_replay": null,
+        "last_age": 300,
+        "last_recovery": {
+          "sha256": "b08b99468fb1660d9cc2f39c5449de67c8104deed1b55bebb63b22682bb316a6",
+          "status": "saved; restart not verified"
+        },
+        "policy_sha256": "dc3a2af01ef9b2dc155a74c52e887557d375718ca73a650ca73d2443f2cf7e77",
+        "raw_sha256": {
+          "age-000/complete.json": "e76b08ff3b5dea88b5607fbece4ab24ed71b48e003190ad8297d071942df5b01",
+          "age-000/updates.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "age-075/complete.json": "a0f34e17725e46d36ed339d4d44a8c9914dcf53a7bec28f48e4542185266396a",
+          "age-075/updates.json": "4c5ef3b7480afc29d17b8bf6ac370945361c55718c06909d6dae96386dea426f",
+          "age-150/complete.json": "de08bf0b4213d4e5be513953b8b7c582c859c9b73cc1c4b710aaf10a03583ba1",
+          "age-150/updates.json": "ca7449cf9ac462af8bcaab86eee0b702dc9a93caed6a90171ab65f7683da07a9",
+          "age-225/complete.json": "34ade5ea1a417a6d8100f0c4e1058d0d361bc87f5cef15c8e6f47856e4cf0461",
+          "age-225/updates.json": "2d308a54ae31c38d156a8de9133ca46f17d3b2bd75b0d2b662543e42348371ff",
+          "age-300/complete.json": "0d530d55cdbdf70aa94b34cde35544bec1a79dbad3fa70f6fb71740fa27758a6",
+          "age-300/updates.json": "bd7f8d720c72b28f144dee4010a6d3a6c5b300fa05e3cd882ebdd6b100d9b80f",
+          "done.json": "86f296904cefebfacb7334f73d6da8d9e2569ee693ae8dfbd6667192d90c07cf",
+          "origin.json": "d91a6a3f9e029c9bc42ecffe32c78b7b556d5e3bd4358a777ae6642baaceaf98"
+        }
+      },
+      "190803-ungated": {
+        "exact_replay": null,
+        "last_age": 300,
+        "last_recovery": {
+          "sha256": "4a9d2f8d90e7f59783ba71f8e344397d7a9df9e92fc821295c7a2f57d7811483",
+          "status": "saved; restart not verified"
+        },
+        "policy_sha256": "72dc932120db52c04bb618a57959e890aef06ccb5f3d538ff76f9b3200c47614",
+        "raw_sha256": {
+          "age-000/complete.json": "823a961170e97be5df8a6c6a957f2d2b865b764549d50e27361f6677928fbe14",
+          "age-000/updates.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "age-075/complete.json": "dff771e6548d50f18a75639c2b6b528b5d6c02cc6ed29e4e8dd608246eb6afb5",
+          "age-075/updates.json": "cbd7dddd07d0cfec5fab46854d64efe68c48370fdab7cd974e86c748a80eebe1",
+          "age-150/complete.json": "37a96021f5a49ab303d86e33e609bd7395a6397febdb0f3d8b38627773319f10",
+          "age-150/updates.json": "2c8ed6f1e786bf8bb40f7150649e648ca3ae961f018b9ae619cdccfe825cbe6a",
+          "age-225/complete.json": "4f90fedd3b372dea5874871266b68750132d5bca5f1d207407dd11952e46726a",
+          "age-225/updates.json": "5a345f27825a358eb096e0ca339b7df8cf341729f5ea671da4b2f8bdb6058ac7",
+          "age-300/complete.json": "37c928f1c2a035f9e06e9765dc0f204a5a32aedffbf90c77c7b8a01d3fb30bae",
+          "age-300/updates.json": "eb0f8b5826559f171cd89326a73013a696dc76b7df8b03bd6425a2bafe472ff5",
+          "done.json": "4d4ff41783d3b302a7f60b5e2045458d53d1d553cec9248659924e92ba2925d1",
+          "origin.json": "6bf48867de6b51fb7b44bfd7db77d0a983285c883e8f0535e345fcb065197235"
+        }
+      }
+    },
+    "evaluation": {
+      "checkpoints": [
+        {
+          "age": 0,
+          "name": "190801-gated",
+          "sha256": "9b95fb3f7aa4d1a6fc4cb87ede50d4a190db71cc947927a1202feff4062a5742"
+        },
+        {
+          "age": 75,
+          "name": "190801-gated",
+          "sha256": "950570a7c667da6073040236996668ac4ecfdc12b8cc97444bd130503c015899"
+        },
+        {
+          "age": 150,
+          "name": "190801-gated",
+          "sha256": "d4e55101175d7f8abbc17071f1fd58b71d6960b308f276bf6dcbf7ac76797285"
+        },
+        {
+          "age": 225,
+          "name": "190801-gated",
+          "sha256": "76e18b0ea1e1d91d754b4880b464a0d9b2ad4ca3eacd7fe084209a2ac98b7bb0"
+        },
+        {
+          "age": 300,
+          "name": "190801-gated",
+          "sha256": "6533a79828ba9a72c5ed80c20235be44e7700393f288f683df92be8a350675b4"
+        },
+        {
+          "age": 0,
+          "name": "190801-ungated",
+          "sha256": "9b95fb3f7aa4d1a6fc4cb87ede50d4a190db71cc947927a1202feff4062a5742"
+        },
+        {
+          "age": 75,
+          "name": "190801-ungated",
+          "sha256": "39eeb1bf8191423d8a01cb399db3a4614b1f9a0d47ebf7c56653961575d7b8e7"
+        },
+        {
+          "age": 150,
+          "name": "190801-ungated",
+          "sha256": "0a6f0abd797782a6d3efb85beac1e68e8e59106585a897e977ca130bdad58c7a"
+        },
+        {
+          "age": 225,
+          "name": "190801-ungated",
+          "sha256": "8615e3e81b3984c92fbc663c361ee14594d020913148c1ac21ef1b487396f853"
+        },
+        {
+          "age": 300,
+          "name": "190801-ungated",
+          "sha256": "ae63425e4154e7d29360394b883cbade5e3829bc1aa2b4ce144ae51006b1cb4f"
+        },
+        {
+          "age": 0,
+          "name": "190802-gated",
+          "sha256": "e150cb68c556149d785018e190102777fc2741a5dd1dc13244ee3e2565752a28"
+        },
+        {
+          "age": 75,
+          "name": "190802-gated",
+          "sha256": "80cfc16f755acda8fd612770b9caa96c208963bb033408623372082114a97a73"
+        },
+        {
+          "age": 150,
+          "name": "190802-gated",
+          "sha256": "9b3f786cf76abbe1104da053cdce89ba33b0ab763cc15941f961fe250aa4cf55"
+        },
+        {
+          "age": 225,
+          "name": "190802-gated",
+          "sha256": "88684880f08cc6d6d86aa08ed1b4aa2f420ecbe11a78aa711bedfd478c64bccb"
+        },
+        {
+          "age": 300,
+          "name": "190802-gated",
+          "sha256": "9ccfb55ce94a75eed7a91019f2ef10f1e9c0900a56d8e810d6a12a9adf94413f"
+        },
+        {
+          "age": 0,
+          "name": "190802-ungated",
+          "sha256": "e150cb68c556149d785018e190102777fc2741a5dd1dc13244ee3e2565752a28"
+        },
+        {
+          "age": 75,
+          "name": "190802-ungated",
+          "sha256": "f4b362676ff5a1d4a868ec7da9482e2c4dd75541854b4138c88916088f9fe5e5"
+        },
+        {
+          "age": 150,
+          "name": "190802-ungated",
+          "sha256": "f62bad75a095d17c95977c13b51b527755eb4094f6cb93d2e3036d2c29e3d4c9"
+        },
+        {
+          "age": 225,
+          "name": "190802-ungated",
+          "sha256": "c54bd651e13de7ce757f9a384c21a1744ac70b9e1b83c421c747810bf180a69e"
+        },
+        {
+          "age": 300,
+          "name": "190802-ungated",
+          "sha256": "1ab09e2468301112a6db6ef655fa1966a75bf9c38aaaee42cf1d535c883503d6"
+        },
+        {
+          "age": 0,
+          "name": "190803-gated",
+          "sha256": "77b99277090e0ccc3c624ab9474917715a9af4fc1f85a94d33d11feaaaea6e16"
+        },
+        {
+          "age": 75,
+          "name": "190803-gated",
+          "sha256": "01ad560b0336f9c495801315f69821afef6441a622e3f0c5a530718b0717807a"
+        },
+        {
+          "age": 150,
+          "name": "190803-gated",
+          "sha256": "8ecefe22a46cd71b42c33bd3452e6228ee7aebeb492be2fb945058f3a1c09c56"
+        },
+        {
+          "age": 225,
+          "name": "190803-gated",
+          "sha256": "ca52851ddf17bce929441f8f7091aff29fb9cdf41083f765e7f6718e51b03e60"
+        },
+        {
+          "age": 300,
+          "name": "190803-gated",
+          "sha256": "dc3a2af01ef9b2dc155a74c52e887557d375718ca73a650ca73d2443f2cf7e77"
+        },
+        {
+          "age": 0,
+          "name": "190803-ungated",
+          "sha256": "77b99277090e0ccc3c624ab9474917715a9af4fc1f85a94d33d11feaaaea6e16"
+        },
+        {
+          "age": 75,
+          "name": "190803-ungated",
+          "sha256": "d36480553b240880f8d67be0b0fc430b1cbaf613c15da9fdef2d899e8772a1da"
+        },
+        {
+          "age": 150,
+          "name": "190803-ungated",
+          "sha256": "e6cabac4643442af04f16f44fa1535998e7d959647580f2e29a93bd38af15be2"
+        },
+        {
+          "age": 225,
+          "name": "190803-ungated",
+          "sha256": "4d923bd1472f028ae4ab8fd526f5e88f41ff58e15743d7bf624db18db0ab77c2"
+        },
+        {
+          "age": 300,
+          "name": "190803-ungated",
+          "sha256": "72dc932120db52c04bb618a57959e890aef06ccb5f3d538ff76f9b3200c47614"
+        },
+        {
+          "age": null,
+          "name": "Flux",
+          "sha256": "d3273d23d01287f413b1556a0d43989f10b5ed01c9c22b9efe715a9828365bfb"
+        },
+        {
+          "age": null,
+          "name": "Leap",
+          "sha256": "97441c5f9508dc7ee5feb30b5eeaede73e86d95c1e8f0ceb1bf62c2ca7b28578"
+        },
+        {
+          "age": null,
+          "name": "Switch",
+          "sha256": "dd20970a6ab80f4e39591a7d2693b7fa4170dd7ed835562dd322610c557990a1"
+        }
+      ],
+      "code": "8436a315f69e4800ac5c23310f8be4fa7636a8fa",
+      "namespace": "three-hour-correction-eval-switch",
+      "raw_sha256": {
+        "complete.json": "c7c4cec1cd2abcf12c01af6499f5f48c8b2d0d4903779c8766bc3d8becae5dfa",
+        "independent.json": "fdcfd646060797ffd9a761178e33953c09c3c7013b353fa79a82581f7de236d2",
+        "pairs.json": "bbab27ecbce0867e57bb5f2ce1858b436455cd3edb22ff7f3d965d897239a547",
+        "registration.json": "4ca803bad44f89ab932f4dcb6632058a60183921cbac8356f4d78bf8f79937d7",
+        "validation.json": "a83214d3342249e4cf2ce0979ac2a99f60e21b42b8dee9496f95e98e3f9d1ff4"
+      },
+      "revision_source": "reconstructed scorer source revision"
+    },
+    "training": {
+      "code": "00a28bafa3f7a7ebcef8a0a84fd95777a3b08e1e",
+      "complete_sha256": "3049940963f9f33ad105590164207fa159bd001b118b6432792676460b8776d9",
+      "namespace": "three-hour-correction-switch",
+      "registration_sha256": "5563a61348e992b9b6ddc144c691eaba690153874b7e0aced28e5473eca812fe"
+    }
+  }
+}
