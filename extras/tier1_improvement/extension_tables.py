@@ -144,10 +144,9 @@ def write(out):
         earth_a(rows(out/"a-learning.csv")), leap(rows(out/"leap-learning.csv")),
         hurdles(out), timing(out),
     ]
+    contents = "\n".join(line for section in sections for line in section).rstrip()+"\n"
     with (out/"TABLES.md").open("x") as f:
-        for section in sections:
-            for line in section:
-                print(line,file=f)
+        f.write(contents)
 
 
 if __name__=="__main__":

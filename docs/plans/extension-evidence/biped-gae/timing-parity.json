@@ -1,0 +1,18 @@
+{
+  "code": "8c6f96d3b43c1bf79795c990476ffec8fafd07aa",
+  "commands": 37748736,
+  "exact_numeric_updates": 384,
+  "finished": "2026-12-23T14:44:00+00:00",
+  "new_commands": 28311552,
+  "parity_384_receipts": [
+    "1315a9120d5cefb5814482f98ee913e0adf8d450d5996e65fff51da420a3d40c",
+    "d38a17eb665702187c6961fc7f82f4fd424945a385602de47d549030959a8ec8",
+    "0876124f700ec4c8e0983807c240e193012e48f4ef463573be81dfb03a106721",
+    "47cae2308badd799277d717a4a442af3fdff6e9deb8394ffa8a81c4b5270adb4",
+    "0e86d5075fcfaf0cdde7ec4d1dbe9d04135a91ba8ca8a35a6f475df52142da29",
+    "8cffdfefac17e8ba8d7d63c1e317e2c1440113b705a82195d3aa94bfae85ae9e"
+  ],
+  "repeated_commands": 9437184,
+  "scoring_finished": "2026-12-23T14:46:00+00:00",
+  "wall_s": 2761.6852926209976
+}

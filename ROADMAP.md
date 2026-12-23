@@ -16,7 +16,7 @@ The Biped timing rival and associated motor refinement were gated because no pol
 
 ## Tier 1 follow-up studies
 
-The frozen-athlete audit and matched extensions are separate development studies after the Tier 1 cutoff. The original stopping decisions and held-out evidence remain in the Tier 1 archive. Use the [approved continuation](docs/plans/tier1-training-improvements.md#approved-continuation-after-prs-2831) for the three extensions and frozen diagnosis, and the [reassessment](docs/plans/athlete-improvement-reassessment.md#proposed-order-and-decision-gates) for the later intervention choices.
+The frozen-athlete audit and matched extensions are separate development studies after the Tier 1 cutoff. The original stopping decisions and held-out evidence remain in the Tier 1 archive. Use the [approved continuation](docs/plans/tier1-training-improvements.md#approved-continuation-after-prs-2831) for the three extensions and frozen diagnosis, the [results and learning curves](docs/plans/extension-results.md) for the completed follow-ups, and the [reassessment](docs/plans/athlete-improvement-reassessment.md#proposed-order-and-decision-gates) for the later intervention choices.
 
 | Question | Evidence and next decision |
 | --- | --- |
