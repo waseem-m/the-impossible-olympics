@@ -3,7 +3,6 @@ from pathlib import Path
 import math
 import time
 
-import gymnasium as gym
 import numpy as np
 import stable_baselines3 as sb
 import torch
@@ -26,9 +25,8 @@ class NativeLane(Lane):
     """Same Tier 1 simulator and reward, with the historical Earth sensor."""
     def __init__(self, seed, lane, record, first=0):
         super().__init__("biped", "T1", seed, lane, first=first)
-        self.sensor, _ = reader(record, self, 20, running=True)
-        value = self.sensor()
-        self.observation_space = gym.spaces.Box(-np.inf, np.inf, value.shape, dtype=np.float32)
+        self.sensor, native_reader = reader(record, self, 20, running=True)
+        self.observation_space = native_reader.observation_space
 
     def obs(self):
         return self.sensor()
