@@ -54,7 +54,10 @@ def train_sources(kind,root,reg):
                 control=n.replace("cell2","cell0").replace("cell3","cell1")
                 grids[control]={}
                 for age in reg["ages"]:
-                    p=((INITIAL/"motor") if age==300 else PREVIOUS/"three-hour-earth-a")/control/f"age-{age:03}"/"policy.pt"
+                    base = {300: INITIAL/"motor",
+                            500: workspace()/"athlete-budget-extensions/extras/results/artifacts/earth-extension-a-v1",
+                            750: workspace()/"athlete-budget-extensions/extras/results/artifacts/earth-extension-a-v1"}
+                    p=base.get(age, PREVIOUS/"three-hour-earth-a")/control/f"age-{age:03}"/"policy.pt"
                     if p.is_file():
                         grids[control][age]=checkpoint(control,age,p)
             if kind=="leap":
