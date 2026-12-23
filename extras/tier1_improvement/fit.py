@@ -44,7 +44,7 @@ class Learner(sb.PPO):
         begin = time.monotonic()
         super().train()
         self.audit["optimizer_s"] += time.monotonic() - begin
-        assert self._n_updates == 10 * age
+        assert self._n_updates == self.n_epochs * age
         metrics = {}
         for key in ("value_loss", "policy_gradient_loss", "clip_fraction", "std",
                     "approx_kl", "explained_variance"):
@@ -81,7 +81,7 @@ def store_resume(path, model, age):
     return sha(path)
 
 
-def model_for(seed, gamma, lam, method, record=None, resume_at=0, *, learner=Learner):
+def model_for(seed, gamma, lam, method, record=None, resume_at=0, *, learner=Learner, settings_override=None):
     first = resume_at // 5
     if record:
         parent_path = ROOT/record["path"]
@@ -94,6 +94,8 @@ def model_for(seed, gamma, lam, method, record=None, resume_at=0, *, learner=Lea
         env = DummyVecEnv([lambda i=i: Lane("biped", "T1", seed, i, first=first) for i in range(6)])
     kwargs = settings("biped", seed)
     kwargs.update(gamma=gamma, gae_lambda=lam)
+    if settings_override is not None:
+        kwargs.update(settings_override)
     lr, log_std = (.00006, math.log(.30)) if record else (.0001, -.5)
     model = learner("MlpPolicy", env, learning_rate=lr, **kwargs, policy_kwargs=dict(
         net_arch=dict(pi=pi, vf=pi), activation_fn=torch.nn.Tanh, log_std_init=log_std,
@@ -112,7 +114,7 @@ def model_for(seed, gamma, lam, method, record=None, resume_at=0, *, learner=Lea
     for key, value in kwargs.items():
         if key not in ("device", "clip_range"):
             assert getattr(model, key) == value
-    assert model.n_envs == 6 and model.device.type == "cpu" and model.clip_range(1.) == .2
+    assert model.n_envs == 6 and model.device.type == "cpu" and model.clip_range(1.) == kwargs["clip_range"]
     assert model.rollout_buffer.gamma == gamma and model.rollout_buffer.gae_lambda == lam
     assert not p.squash_output and not p.optimizer.state
     assert p.optimizer.defaults["eps"] == 1e-5 and p.optimizer.defaults["lr"] == lr
