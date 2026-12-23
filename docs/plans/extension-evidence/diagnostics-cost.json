@@ -1,0 +1,17 @@
+{
+  "code": "a65a6ca2e184fce4601135bcfda82b4c0815d55e",
+  "commands": 428035,
+  "finished": "2026-12-23T14:05:25+00:00",
+  "hurdles": 55495,
+  "receipts": {
+    "calibration.json": "768c741f692d52d419dbea721e847f7ab28d1a20c713ee656640b5aa0f81d262",
+    "complete.json": "381e4ac7107eb2df364b13f0ed5e2715e8b0119be5cb5c9781e59c90e832575a",
+    "diagnosis.json": "a4a2525d957c16850819e3c030ad2b278cc036330fa8bcc9c850f2315f811af5",
+    "fixed-recipients.json": "7f4bde1eb41c0a4c1f84b55bc8d93d2479d443824b20458bfd76955e668d6dff",
+    "hurdles.json": "962f131095c1e030aa01b4ebf058c833f91669925a9914cb928262be3fc137a3",
+    "registration.json": "0a04e5ffc92f8b66f4a563a9c832c008084b3f49511267e5a201211defa6cd8f",
+    "snapshots.json": "0e21c907e40c7b032dd197cc7f733121195ed60d3d8e0c24d79e503c42d098c6"
+  },
+  "running": 372540,
+  "seconds": 115.16883173098904
+}

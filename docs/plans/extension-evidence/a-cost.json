@@ -1,0 +1,68 @@
+{
+  "code": "c16895d252de528228ba8e7c35d10f4a7a80f610",
+  "elapsed": 1756.5673335129977,
+  "eval_new": 123306,
+  "fit_new": 8400000,
+  "fit_repeated": 900000,
+  "fitting_wall": 1736.5500612870092,
+  "receipt": "ff27d772a335268f260730c0321b305b041380aa0b60bb5b4a40a5960d6ac26e",
+  "registration": "a6cbda9ca845b2791df88ded3072699a96658c3eed4bc559ac5934ae5e73d250",
+  "workers": [
+    {
+      "code": "c16895d252de528228ba8e7c35d10f4a7a80f610",
+      "final_decisions": 3000000,
+      "fitting_worker_seconds": 791.2229899270169,
+      "gae_lambda": 0.95,
+      "gamma": 0.99,
+      "name": "A-cell0-190451",
+      "new_decisions": 2100000,
+      "optimizer_seconds": 317.7875471271109,
+      "resume_receipt": "2a3c50bb90a8bae20f7924bd05b66571e0f32987145082535ddde8e376c19296",
+      "seed": 190451,
+      "verification_decisions": 225000,
+      "worker_seconds": 879.3025490189902
+    },
+    {
+      "code": "c16895d252de528228ba8e7c35d10f4a7a80f610",
+      "final_decisions": 3000000,
+      "fitting_worker_seconds": 792.914715951978,
+      "gae_lambda": 0.95,
+      "gamma": 0.99,
+      "name": "A-cell0-190452",
+      "new_decisions": 2100000,
+      "optimizer_seconds": 316.12431680737063,
+      "resume_receipt": "5522eb811392b66eaeaef2b3047b648ef2e1e78a1a71547f06b338bdbf240ba0",
+      "seed": 190452,
+      "verification_decisions": 225000,
+      "worker_seconds": 880.9517997679941
+    },
+    {
+      "code": "c16895d252de528228ba8e7c35d10f4a7a80f610",
+      "final_decisions": 3000000,
+      "fitting_worker_seconds": 765.7372658360109,
+      "gae_lambda": 0.95,
+      "gamma": 0.998,
+      "name": "A-cell1-190451",
+      "new_decisions": 2100000,
+      "optimizer_seconds": 309.051103179052,
+      "resume_receipt": "2674dbff1752791edae2d1404574d38ba57b9ad3ebf60b64107522d281d0e5a0",
+      "seed": 190451,
+      "verification_decisions": 225000,
+      "worker_seconds": 850.0345340950007
+    },
+    {
+      "code": "c16895d252de528228ba8e7c35d10f4a7a80f610",
+      "final_decisions": 3000000,
+      "fitting_worker_seconds": 769.5997874839813,
+      "gae_lambda": 0.95,
+      "gamma": 0.998,
+      "name": "A-cell1-190452",
+      "new_decisions": 2100000,
+      "optimizer_seconds": 309.74125144281425,
+      "resume_receipt": "3b5fd7d847abb4e8c9b64087f202017bcc7a034a1398b2bb4e46b4fd4f1abe5c",
+      "seed": 190452,
+      "verification_decisions": 225000,
+      "worker_seconds": 854.2741290430131
+    }
+  ]
+}

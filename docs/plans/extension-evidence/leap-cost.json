@@ -1,0 +1,40 @@
+{
+  "code": "c16895d252de528228ba8e7c35d10f4a7a80f610",
+  "elapsed": 352.333639243996,
+  "eval_new": 120000,
+  "fit_new": 900000,
+  "fit_repeated": 450000,
+  "fitting_wall": 328.17509611102287,
+  "receipt": "398e9b56fa6dc4a227272e5562e8be4a04c9d31a07b69abfe0768ff44ed0abfe",
+  "registration": "ba5bd1018ae6ae3b9faa32d674b815cb5f260f693747914f7e40def32ff7256d",
+  "workers": [
+    {
+      "code": "c16895d252de528228ba8e7c35d10f4a7a80f610",
+      "final_decisions": 900000,
+      "fitting_worker_seconds": 218.03501900899573,
+      "gae_lambda": 0.95,
+      "gamma": 0.99,
+      "name": "seed-190461",
+      "new_decisions": 450000,
+      "optimizer_seconds": 111.9608358880796,
+      "resume_receipt": "30ccf62ba8623e882ae41f620a7a639c54d4184960a96aeb4cdcb5b675dea4ef",
+      "seed": 190461,
+      "verification_decisions": 225000,
+      "worker_seconds": 326.8682491930085
+    },
+    {
+      "code": "c16895d252de528228ba8e7c35d10f4a7a80f610",
+      "final_decisions": 900000,
+      "fitting_worker_seconds": 217.32515678097843,
+      "gae_lambda": 0.95,
+      "gamma": 0.99,
+      "name": "seed-190462",
+      "new_decisions": 450000,
+      "optimizer_seconds": 111.9639007949736,
+      "resume_receipt": "e13dce27edd3b466b0d3384261447439539e1c2332d977f1fa8c9a0008d68e50",
+      "seed": 190462,
+      "verification_decisions": 225000,
+      "worker_seconds": 325.42848381600925
+    }
+  ]
+}
