@@ -74,7 +74,7 @@ def restore(source, age, cls, *, historical):
     return model,receipt["sha256"],cfg
 
 
-def run_piece(source, start, end, target, cutoff, validation=False):
+def run_piece(source, start, end, target, cutoff, validation=False, *, schedule=None, ages=AGES):
     begin=monotonic()
     metrics=("value_loss","policy_gradient_loss","clip_fraction","std","explained_variance","approx_kl")
 
@@ -87,7 +87,7 @@ def run_piece(source, start, end, target, cutoff, validation=False):
             rewards=buf.rewards.mean()
             rate=self.policy.optimizer.param_groups[0]["lr"]
             if not validation:
-                assert rate==.000009
+                assert rate==(.000009 if schedule is None else schedule(age))
             stats=[self.logger.name_to_value["train/"+k] for k in metrics]
             rec=[age,self.num_timesteps,monotonic()-begin,rewards,buf.episode_starts.sum(),
                  (np.abs(buf.actions)>1).mean(),rate,*stats,
@@ -95,7 +95,7 @@ def run_piece(source, start, end, target, cutoff, validation=False):
             writer.writerow(rec)
             assert self._n_updates == age*self.n_epochs
             timed_out=time()>=cutoff and age%32==0
-            if not validation and (age in AGES or timed_out):
+            if not validation and (age in ages or timed_out):
                 weights=target/f"{age}.pt"
                 safe_write(weights,lambda f:torch.save(self.policy.state_dict(),f))
                 path=target/f"{age}-recovery.pt"
@@ -107,6 +107,9 @@ def run_piece(source, start, end, target, cutoff, validation=False):
                 raise StopFit
 
     model, digest, _ = restore(source,start,Continued,historical=validation)
+    if schedule is not None:
+        assert not validation
+        model.lr_schedule=lambda _:schedule(model.num_timesteps//ROLLOUT)
     try:
         filename=target/("validation.csv" if validation else "progress.csv")
         with filename.open("x",buffering=1) as f:
