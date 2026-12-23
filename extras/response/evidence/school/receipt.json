@@ -1,0 +1,35 @@
+{
+  "sources": {
+    "method": "e0402e63ca8d3cbb3f5a8cc226e7fe043d5a572029cd26d93b6ab805797631f8",
+    "race": "f1bfb1f7502b784795da0993f16fd5ec5f6024b897bb7c5a69a13f482fb5422c",
+    "rules": "b236ee1ff41c482143a8efca381f609f013fcf68c954e9c82ac219df39f91fb0",
+    "opponent": "fc754c075219507015701cc176670d704ab06af91abe1696f63586f5922bc702",
+    "athlete": "0479234c67e3a1e0c051c3d2b706aae6dd3535017828c558954889db76c8615a",
+    "common": {
+      "running.py": "41c88169ec2e36cd8da4fc86e8ca58ef6f33e12c4a80c3d40e0b715f078ed17e",
+      "walk.py": "3553195d0bfe4d266d963bf7d0698e0cb4ee2147b7bd1b6a71d47fef22566c3e",
+      "practice.py": "50394e8ffeebc99a02c7fa3b84e520e2cb2fcaff21b5e50b309097f2d94adab4",
+      "live/actors.py": "bfe0a4c481e33df4262b3ec628fc602d8c1a9558ef486448c39a948b8523da44",
+      "live/models/walker2d.xml": "ac13373c7ac9003a5311c4704b314ed11149b3dd7600bbc02770487300f9ad2d"
+    },
+    "checks": {
+      "track.py": "a1cf3549b2749b78febf19921b98babf9e154ec21f094ca629aa37490952d178",
+      "game.py": "490ed23d21b0939e3611a533208f7c412842a1a47115ed896b3c239335a87ee0",
+      "live_test.py": "260e1b975c950952ace6184802cf83b11dfa7e6691305afc11c34952fff256ee",
+      "evaluate.py": "70463780d1507258d520cfbc5bfafacd9887264959e6a45dab27532b6f0613ed",
+      "collect.py": "dfa3d79b08696f01911c2b5bbddfdc04099506167c691a8059c22cf2d852ec70"
+    }
+  },
+  "cpu": 3684.5692410009997,
+  "elapsed": 6961.600233420002,
+  "workers": 3,
+  "completed": 4800,
+  "rng": 57020,
+  "sources_run": 400,
+  "decisions": 8610314,
+  "files": {
+    "attacks.csv": "8a944699d3b153bd6607e9cc4485ba877c405fd1341b8e10596185ccabb114f0",
+    "readings.npz": "570608b8ecc3ac0c989955b1426fa7cde8e5640f39207026b1cf386ad64d804f",
+    "responses.csv": "6018fa637f990b1d981bf5b6a1d3cc1996ab63bf0965eafdcdb6a1f8e16b8e2f"
+  }
+}
