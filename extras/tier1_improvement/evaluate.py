@@ -79,8 +79,8 @@ def race(path, record, key, event="earth", stochastic=False, inspect=False, subs
         nonlocal get_obs, physics
         if get_obs is None:
             physics = geometry_hash(env)
-            get_obs = reader(record, env, 20, running=True)[0]
-        obs = get_obs() if record["schema"] != "tier1" else native_obs
+            get_obs = env.obs if record["schema"] == "tier1" else reader(record, env, 20, running=True)[0]
+        obs = native_obs if record["schema"] == "tier1" else get_obs()
         if not inspect:
             return frozen(obs)
         raw = mean(obs)

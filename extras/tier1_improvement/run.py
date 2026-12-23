@@ -102,9 +102,22 @@ def evaluate(pool, out, specs, parent=None):
             k = f"{group}-age-{age:03}"
             jobs.append((k, path, parent or dict(schema="tier1"), REG["earth_keys"]))
             pointers[k] = (s, age, expected)
-    for key, result in pool.map(score_job, jobs):
+    pending = []
+    for job in jobs:
+        key = job[0]
+        path = out/"evaluations"/f"{key}.json"
+        if path.exists():
+            receipt = read(path)
+            s, age, digest = pointers[key]
+            assert receipt["checkpoint"] == digest
+            assert [r["key"] for r in receipt["rows"]] == REG["earth_keys"]
+            rows.append(metrics(s, receipt["rows"], age))
+        else:
+            pending.append(job)
+    for key, result in pool.map(score_job, pending):
         s, age, digest = pointers[key]
-        save(out/"evaluations"/f"{key}.json", dict(checkpoint=digest, rows=result))
+        save(out/"evaluations"/f"{key}.json", dict(checkpoint=digest, rows=result,
+                                                    evaluation_revision=revision()))
         rows.append(metrics(s, result, age))
     return rows
 
@@ -158,21 +171,37 @@ def execute(out, workers):
     probes = read(out/"preflight.json")
     assert reg["plan_revision"] == REG["plan_revision"]
     rev = revision()
-    assert rev == reg["execution_revision"]
     specifications_a = [spec("A", f"cell{i}", seed, gamma, lam, "fresh")
                         for i,(gamma,lam) in enumerate(REG["A_cells"]) for seed in REG["A_seeds"]]
     assert (len(specifications_a)+4)*900000 == REG["budget"]["fitting_decisions"]
     with ProcessPoolExecutor(workers) as pool:
         ref_specs = [(n, ROOT/reg["references"][n]["path"], reg["references"][n], REG["earth_keys"])
                      for n in REFERENCES]
-        frozen = dict(pool.map(score_job, ref_specs))
-        for name, result in frozen.items():
-            assert len(result) == len(REG["earth_keys"])
-        save(out/"frozen.json", frozen)
-        fit_batch(pool, out, specifications_a, None, rev)
+        if (out/"frozen.json").exists():
+            frozen = read(out/"frozen.json")
+        else:
+            frozen = dict(pool.map(score_job, ref_specs))
+            save(out/"frozen.json", frozen)
+        assert set(frozen) == set(REFERENCES)
+        assert all([r["key"] for r in rows] == REG["earth_keys"] for rows in frozen.values())
+        if rev == reg["execution_revision"]:
+            fit_batch(pool, out, specifications_a, None, rev)
+        else:
+            # An evaluator-only correction may reuse already completed A careers.
+            # A revision change cannot quietly resume, train or replace an A job.
+            for s in specifications_a:
+                path = out/"motor"/identifier(s)
+                origin, done = read(path/"origin.json"), read(path/"done.json")
+                assert origin["code"] == reg["execution_revision"]
+                assert all(origin[key] == done[key] == value for key,value in s.items())
+                assert done["samples"] == 900000
+            print(stamp(), "Reusing all eight completed A fits before repaired evaluation.", flush=True)
         rows_a = evaluate(pool, out, specifications_a)
         selection = choose_a(rows_a)
-        save(out/"A-selection.json", selection)
+        if (out/"A-selection.json").exists():
+            assert read(out/"A-selection.json") == selection
+        else:
+            save(out/"A-selection.json", selection)
         print(stamp(), "A evaluated, C settings", selection["settings"], flush=True)
         gamma, lam = selection["settings"]
         specifications_c = [spec("C", method, seed, gamma, lam, method)
