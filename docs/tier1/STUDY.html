@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Impossible Olympics · Study track</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f9f6ed;color:#12243a;font:18px/1.54 system-ui,sans-serif}
+main,header>div,nav>div{max-width:970px;margin:auto;padding:18px 4%}header{background:#0b1e39;color:white;border-top:7px solid #ff813a}
+header>div{padding-block:38px}h1{font-size:clamp(32px,6vw,57px);line-height:1.04;letter-spacing:-.044em;margin:.46em 0}
+h2{font-size:1.6em;line-height:1.15;margin:1.2em 0 .45em;letter-spacing:-.025em}h3,p{margin:.62em 0}
+header p{color:#b6d5ec}small{font-size:.8em;letter-spacing:.09em;text-transform:uppercase;font-weight:750;color:#ffb26c}
+nav{background:#ffe3bd}a{color:#005d73;text-underline-offset:3px}nav a{margin-right:1em;display:inline-block;font-weight:650}
+article{border-left:4px solid #1196a4;background:white;padding:7px 19px;margin:18px 0;border-radius:0 9px 9px 0}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px}section article{margin:0}
+strong{color:#142945}table{border-collapse:collapse;width:100%;font-size:.93em}td,th{text-align:left;padding:10px 6px;vertical-align:top;border-bottom:1px solid #c8cdd0}td:first-child{min-width:6em;font-weight:700}
+aside{background:#0b1e39;color:white;padding:16px 20px;border-radius:12px;margin:24px 0}aside a{color:#6be4ff}code{overflow-wrap:anywhere;font-size:.9em}
+@media print{body{font-size:11pt;background:white}header,aside,header p,aside a,small{color:black;background:none}nav{display:none}article,tr,h2,h3{break-inside:avoid}h2,h3{break-after:avoid}}
+</style>
+<header><div><small>Study 01 &nbsp; / &nbsp; 23 December 2026</small>
+<h1>Can you train for a world that changes mid-stride?</h1>
+<p>The Impossible Olympics · Waseem Mousa &amp; Doaa Kaadan<br>31 December · 09:45–09:55 Israel time · Rehearsal copy</p></div></header>
+<nav><div><a href="#race">Race</a><a href="#ppo">PPO</a><a href="#evidence">Evidence</a><a href="#talk">10 minutes</a><a href="#questions">Questions</a></div></nav>
+<main>
+<p><strong>Start here.</strong> <a href="../../extras/surprise/films/The_Blind_Medley.mp4">Watch the Blind Medley</a>. Ask which athlete you would hire if the rule were “stay upright”, then change it to “go farthest”. The two answers can differ. All numbers in this edition come from completed earlier studies. The new matched races are pending.</p>
+<h2 id="race">Build a race in your head</h2>
+<p>The athlete is a feedback controller. Pause one frame. Given its joint angles and velocities, how hard should it drive each joint next? MuJoCo applies the commands, resolves gravity, friction and contact, and produces another observation. The same push can propel a runner forward or send a foot sliding.</p>
+<section><article><h3>What can it know?</h3>Physical state includes pose, velocities and the active law. The clock matters in a finite race. The new runners observe eight pose values, nine velocities, the current physics and time remaining. We omit absolute track position. A hidden future schedule makes prediction uncertain.</article>
+<article><h3>What can it do?</h3>Six real motor commands per decision. A Cat acts 20 times a second, a Biped 125. During 20 seconds that is 400 or 2,500 decisions. No scripted jump, gait or correction. Switching gravity preserves the body's incoming pose and momentum.</article>
+<article><h3>What pays?</h3>In a Cat sprint, add each change in horizontal position. The undiscounted sum telescopes to final displacement. A Biped learns with speed, survival and effort terms. The common race score is metres. An early fall stops Biped progress. A tumbling Cat can keep scoring.</article></section>
+<p><strong>Three schools.</strong> T1 rehearses Earth. T5 changes the law between races. T6 also experiences changes within a race. To isolate timing, match T5 and T6 practice opportunities under each law. Compare matched starts, law sequences and scoring. T1 measures the price or benefit of specialization. Test Cat and Biped separately.</p>
+<article><strong>Pending in this edition.</strong> New 20-second training at 25% gravity, 5% friction or 35% drive on the affected leg. Four fixed races, three single disruptions and two medleys. Average the five changing races equally first. We will also ask whether an opponent can time a legal surprise, and whether practising against it helps in ordinary races. Living Hurdles uses ordinary physics.</article>
+<h2 id="ppo">Why PPO?</h2>
+<p>Six continuous commands make a joint menu unwieldy. Even five choices per motor give 5⁶ = 15,625 combinations. Our actor outputs a Gaussian mean per motor and learns a noise scale. Sampling explores. At a scored start we typically deploy the clipped mean. During learning the simulator receives bounded commands, while the probability calculation uses the original draw.</p>
+<ol><li><strong>Collect.</strong> Freeze the current policy long enough to collect a rollout. Record actions, rewards, log probabilities and the critic's value estimates.</li>
+<li><strong>Judge each action.</strong> The critic forecasts remaining return. The surprise is δ = r + γV(next) − V(now), with zero future value at termination. GAE adds later surprises with weights 1, γλ, (γλ)², … . The resulting advantage A says how much better or worse things went than expected.</li>
+<li><strong>Improve.</strong> Let ρ be the new action density divided by the old one for that motor vector. Maximize the smaller of ρA and clip(ρ, 1−ε, 1+ε)A. For A = 2 and ε = 0.2, increasing ρ from 1.2 to 1.5 earns no more than 2.4 on this sample. This limits the incentive to change too far. It cannot guarantee stability. Fit the critic too, then refresh the rollouts.</li></ol>
+<p><strong>Check the choice experimentally.</strong> In a separate Cat comparison at 786,432 decisions, PPO averaged 40.68 m, Monte Carlo policy gradient 9.06, its baseline variant 7.88 and one-step actor–critic 0.55. PPO spent more optimizer work. Initial spreads 0.223, 0.607 and 1.0 yielded 30.15, 40.68 and 32.04 m in the spread study. Exploration has a cost. <a href="../rl-study/experiments.md">Design and tuning</a>.</p>
+<h2 id="evidence">Read the scoreboard like a scientist</h2>
+<table><tr><th>Question</th><th>What we saw</th><th>What it establishes</th></tr>
+<tr><td>Does switching help?</td><td>Original 12.8 s Cat. Jolt trailed Atlas by 1.87 m on changing races and 2.83 m on fixed races.</td><td>A relative gain of 0.96 m, positive in only four of eight pairs. Jolt still trailed. The 20 s mild-training exhibition used different stakes.</td></tr>
+<tr><td>Who wins the pool?</td><td><a href="../../demo/films/pool-lens.mp4">Switch the scoring point</a>. Bending can move a joint ahead of the body.</td><td>The film illustrates one start. Separately, rewarding centre-of-mass motion gained 6.313 m on that physical measure across five paired fits.</td></tr>
+<tr><td>What does a teacher save?</td><td>Memory Coach retained standing on 384/384 checks versus 90/384 for Plain. Standard legal finishes per 1,536 were Coach 239, Plain 8, Direct 276, Progressive 297.</td><td>Sixteen independent training blocks. Coach uses earlier versions of itself. Saving balance does not guarantee superior racing. The newer 4,608 trials per strategy include three geometries and must stay separate.</td></tr>
+<tr><td>Can it recover?</td><td>One Spring career, newer three-panel test. Rollback 84.38%, continued PPO 65.84%, Copy 83.90%, KL 84.03%, PPD 83.77%.</td><td>Eight continuations share one original. Imitating a better past can repair damage. Reverting is competitive. We cannot declare PPD best or claim a new skill.</td></tr>
+<tr><td>Can it race blind?</td><td>One Biped parent, two practices, 16 starts each. The student that learned from its informed self survived 17/32 medleys versus PPO 0/32 and gained 5.72 m.</td><td>Over four changed events it survived 59/128 versus 35/128 yet averaged 1.10 m less. The student also slowed on Earth. The new main racers can sense the current law.</td></tr></table>
+<aside><small>Verify a detail</small><p><a href="../rl-study/The_Impossible_Olympics_v1.1.pdf">Full illustrated report v1.1</a> · <a href="../rl-study/common.md">Three-panel comparison</a> · <a href="../../extras/arena_runtime/films/The_Crowd_Experiment.mp4">Live Arena backup</a> · <a href="../../extras/arena_runtime/README.md">Controls</a></p></aside>
+<h2 id="talk">Rehearse this spine in ten minutes</h2>
+<p>Suggested speaker split. Keep the final 30 seconds as a buffer. Replace the middle comparison once the new evidence is signed off.</p>
+<table><tr><td>0:00–1:00</td><td>Waseem · Ask for a vote. Would a runner trained on ice beat a runner that first feels ice at speed? Show the starting line and one switch.</td></tr>
+<tr><td>1:00–3:10</td><td>Waseem · Freeze a pose. Explain the six decisions, the clock, reward and why PPO. Give one comparison and the optimizer caveat.</td></tr>
+<tr><td>3:10–4:25</td><td>Waseem · Describe the three schools, matching, falls and the original Jolt result. Hand off with “What if our scoreboard rewards the wrong thing?”</td></tr>
+<tr><td>4:25–5:45</td><td>Doaa · Show the pool reversal. Separate rescoring identical motion from training five new pairs.</td></tr>
+<tr><td>5:45–8:05</td><td>Doaa · Play the Blind Medley. Explain the informed teacher, the blind student, the win on survival and the loss on average distance.</td></tr>
+<tr><td>8:05–9:30</td><td>Doaa · Give the matched-evidence verdict. Ask what would change if falling were disqualifying. Close on the difference between faster, safer and better rewarded.</td></tr></table>
+<h2 id="questions">Questions to answer without slides</h2>
+<p><strong>Is the agent learning during the film?</strong> No. The trained policy reacts to observations. Its weights stay fixed.</p>
+<p><strong>Why keep the failures?</strong> Averaging only successful times can reward a reckless runner that finishes one fast race. Report success over everyone, then time among finishers.</p>
+<p><strong>What is independent?</strong> A new training seed changes the learned athlete. More starts test that athlete more precisely. They cannot create more independent careers.</p>
+<p><strong>Why can’t Spring prove the best curriculum?</strong> Different sensors, rewards, training history and checkpoint selection. A head-to-head race compares contestants. An algorithm comparison changes one factor with matched opportunities.</p>
+<p><strong>How can a rival prove it reads the runner?</strong> Beat a strong fixed plan and beat the same decisions legally reassigned to different starts. A useful clock trick can win against a random rival without reading a single joint.</p>
+<p><strong>What would overturn our story?</strong> If a survival boost comes entirely from walking slowly, show the speed cost. If a simpler method ties the teacher, give the simpler method credit.</p>
+</main></html>
