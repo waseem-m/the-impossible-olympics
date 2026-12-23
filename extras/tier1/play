@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+if [[ -z "${OLYMPICS_PYTHON:-}" && ! -x "$here/../.venv/bin/python" && ! -x "$here/../../.venv/bin/python" && -x "$here/../../../.venv/bin/python" ]]; then
+    export OLYMPICS_PYTHON="$here/../../../.venv/bin/python"
+fi
+export CUDA_VISIBLE_DEVICES="" SDL_RENDER_DRIVER="${SDL_RENDER_DRIVER:-software}"
+args=()
+preview=0
+for arg in "$@"; do
+    if (( preview )); then
+        arg="$(realpath -m -- "$arg")"
+        preview=0
+    elif [[ $arg == --preview ]]; then
+        preview=1
+    elif [[ $arg == --preview=* ]]; then
+        arg="--preview=$(realpath -m -- "${arg#*=}")"
+    fi
+    args+=("$arg")
+done
+exec "$here/../live/run" -m tier1.classroom "${args[@]}"
