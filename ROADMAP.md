@@ -27,6 +27,10 @@ The frozen-athlete audit and matched extensions are separate development studies
 
 Judge future budgets by measured wall time, opportunity cost, matched designs, and likely scientific or athletic benefit. The [longer continuation and protected-controller results](docs/plans/athlete-refinement-session.md) report what held at longer budgets, the benefit of selecting intermediate checkpoints, and the context dependence of protected corrections. Further experiments await review.
 
+### Engineering research proposal
+
+The [RL engineering reassessment](docs/plans/rl-reassessment/README.md) audits experiments through PR #33 and proposes a measured next sequence. Verify controller authority and reference performance first, then consider an Earth motor-interface comparison, better hurdle approach and landing coverage, and controlled adaptation to changes in physics. The proposed work awaits independent review and a separate implementation decision.
+
 ## Presentation preparation
 
 **31 December 2026, 09:45–09:55 Israel time.** Use the [offline theatre](docs/tier1/OPEN.html) and [speaker notes](docs/tier1/REHEARSE.html) for the talk. Keep the [live Arena](extras/tier1/COURSE.md) available for questions.
