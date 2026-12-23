@@ -2,6 +2,8 @@
 
 # 3 · Meet the athletes
 
+Two questions organize the roster. A runner needs to adapt when the transition law changes. A hurdler needs a legal flight, landing and approach when the geometry changes. See [running schools](running-test.md) and [hurdle tests](hurdle-test.md) before comparing any two athletes with similar names.
+
 Start with **who actually practised**. Two networks can be trained independently under the same recipe. Two generations of Spring can behave quite differently yet represent the same training history. A name can also describe a team or a method. Use this register to find the right record.
 
 | Looking for | Go to |
@@ -48,10 +50,19 @@ PPO is the default only where indicated. Budgets are simulator decisions per fit
 | Response selector | Warning defence | Learn when to notify Relay. Eight fits share data. | Six alternatives per practice case | 39.41 m, no reliable gain over fixed delay. |
 | Dark, Informed, Announced | Flat Switch | Same 19,857,408-decision teacher with sensors removed, current only, or warnings | No extra training | Three views of one policy. |
 | Physics PPO, Coach, Copy, Label | Blind Medley | 9511–9512 paired, one Switch parent | 65,536 or 131,072 additional | Two schedules with the same seed numbers. Both pilot gates closed. |
-| Specialist continuation controls | Late Spring | Cautious, parameter tether, critic restored, historical restart. Eight practices each. | 32,768 additional | Trained. Final controls outside this cutoff. |
+| Specialist continuation controls | Late Spring | Cautious, parameter tether, critic restored, historical restart. Eight practices each. | 32,768 additional | Final results in [6.2](recovery.md). |
 | Fixed-career replications | Walker specialist | Six fresh roots 6201–6206, same six-stage strategy | 15,990,784 per original career | None met the earlier competence screen. |
-| Recovery replications | Specialist and selected Coach histories | Own teacher. Four matched practice seeds per arm per history, four arms. | 32,768 additional | 96 specialist and 64 Academy-family fits. Exam pending at cutoff. |
+| Recovery replications | Specialist and selected Coach histories | Own teacher. Four matched practice seeds per arm per history, four arms. | 32,768 additional | 96 specialist and 64 Academy-family fits. Distinct populations. |
 | Observation pilot | Walker 24 m | 5201–5202, Direct or sequential with neutral or active sensor extension | 1,048,576 | Eight fits. No legal finish. |
+
+### New 20-second racing and paired hurdle tests
+
+| Family | Body and inputs | Independent units | Decisions per fit | What can be compared? |
+|---|---|---|---:|---|
+| Earth, static, switches | 21 inputs per body | Three training blocks per body. All three Earth Cats reused. | Cat 4,915,200. Biped 9,000,000 | Changing races, fixed races and the Earth cost |
+| Timing practice | Cat only | Three eligible switching parents, two continuations each | 960,000 more | Random versus rival, ordinary versus attacked |
+| Living Hurdles | Spring 413, Vault 73 | One original parent per body, three practice seeds each | 98,304 more | Ordinary, random or rival order, also with heights or spacing changed |
+| Earlier Cat teacher | One fixed height reading | One career. Four continuation seeds | 32,768 more | Continued PPO, Copy and KL. Compare to entering either parent. |
 
 ## Which student is “Academy”?
 

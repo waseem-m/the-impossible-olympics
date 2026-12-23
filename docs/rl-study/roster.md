@@ -110,3 +110,11 @@ flowchart LR
 Switch inherits Walker, then physics2/balance/1920 → physics4/moon/768 → physics5/mix/896 → physics6/steady/768 → physics7/all/1024 → physics8/branch/1920 → balance/steady/896. Starting with Walker's 3,080,192 decisions, the seven later updates cost 2,048 decisions per round. The resulting parent cost 19,857,408. Each pilot starts from this same parent. The two final ages including that cost are 19,922,944 and 19,988,480. Only Coach and Copy receive the motor prediction as a target. [Practice and deployment](https://github.com/waseem-m/the-impossible-olympics/blob/a108fe4ae27ebea5d4d42d7ccc7f1f69d414ce1b/extras/surprise/PLAN.md).
 
 The 342 fits in the [specialist dictionary](ledger.md) are a fixed historical inventory. The [new register](athletes.md) and [benchmark](common.md) keep independent histories, practice seeds, controller variants and examination roles distinct.
+
+## Two directions, several kinds of inheritance
+
+![Matched race starts, earlier selves, rival practice and the three major parent lineages](figures/inheritance.png)
+
+**Running.** At a given training seed the three schools start with the same policy. The Earth Cats come from the exact long-race archive. Static and switching Cats are fresh. All nine Bipeds are fresh. All ordinary scores use the final checkpoint. We could choose a switching parent for rival practice only through the registered development and selection procedure. The three eligible Cat parents happened to be final. No Biped passed. Follow the [parent decisions](../../extras/tier1/evidence/tables/parents.csv) and [ages, hashes and charged costs](../../extras/tier1/evidence/accounting/histories.csv).
+
+**Hurdles.** Spring is the selected 1,280-update specialist, already 13,893,632 decisions old. Vault is the 384-update racer at 12,386,304. Each supplies three ordinary, three random and three opponent-practice continuations. Their three rivals learn independently per body. The earlier and later Cat used for teaching have an unchanging 26 cm height reading. Although these Cat records can share ancestors, no policy from a sibling branch is substituted as its teacher. The early intervention study uses another age of Spring at update 960. Hindsight is a diagnostic, never an entrant.

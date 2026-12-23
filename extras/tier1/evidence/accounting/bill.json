@@ -1,0 +1,23 @@
+{
+  "exam": {
+    "audit_commands": 66590,
+    "cases": 78952,
+    "commands": 34635235,
+    "replayed": 91163,
+    "simulation_s": 6211.521710856847
+  },
+  "motor": {
+    "charged_decisions": 118413888,
+    "fit_s": 39820.947373248026,
+    "fits": 51,
+    "optimizer": 8362944,
+    "replay_commands": 51539
+  },
+  "opponent": {
+    "charged_decisions": 1179648,
+    "fit_s": 145.79795383902092,
+    "fits": 12,
+    "optimizer": 29184,
+    "replay_commands": 0
+  }
+}

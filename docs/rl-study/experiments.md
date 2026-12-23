@@ -2,6 +2,8 @@
 
 # 5 · One question at a time
 
+For a first reading compare two controlled changes. In [running](running-test.md) change the timing of physics exposure while keeping counts under every law equal. In [hurdles](hurdle-test.md) change the height or position of the obstacles for an already trained policy. The former changes training, the latter changes the exam. Neither isolates the effect of another athlete's architecture.
+
 The [index](index.md) holds designs, exact trials and source links. The [score tables](results.md) give denominators, training costs and uncertainty. Here we focus on why each comparison exists and which alternative explanation survived it.
 
 ## Does practising surprises create a more adaptable runner?

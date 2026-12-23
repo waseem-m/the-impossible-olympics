@@ -2,7 +2,11 @@
 
 **[Open the team task tracker in Google Sheets](https://docs.google.com/spreadsheets/d/1ZEzoqhpPXJ-ROaPxwZI-f-eOp973a7EnRkMDRm6BYFM/edit?gid=0#gid=0)** · Tasks, owners, deadlines and status · [Project roadmap](ROADMAP.md)
 
-**Can a runner learn to handle a surprise by practising when the physics changes?** Three mechanical cats compete in MuJoCo. Turn down gravity, take away traction or cut the rear motors mid-stride. In the specialist events, a biped and a cat meet solid hurdles, and two different rewards decide what it means to win a swim.
+**Robust reinforcement learning in two sports.** How can an athlete keep performing when the conditions change? In **running**, change gravity, traction or motor power in the middle of a stride. In **hurdles**, raise the bars, move them apart or combine both changes. We compare training schedules, test a learned opponent and ask when athletes can teach themselves. A swimming race shows how a scoring rule can reverse a winner.
+
+**31 December · 09:45–09:55 Israel time.** [Start here](docs/tier1/START_HERE.html) · [Study both questions](docs/tier1/STUDY.html) · [Rehearsal script](docs/tier1/REHEARSE.html) · [Classroom player](docs/tier1/OPEN.html) · [Course paper](docs/tier1/Report.pdf) · [Research report](docs/rl-study/README.md) · [Reproduce the talk](docs/tier1/README.md) · [Run the models](extras/tier1/COURSE.md)
+
+Open the HTML files from a local copy in a browser. The player contains recorded demonstrations. For a new live competition, launch `./extras/tier1/play` after [setup](extras/tier1/COURSE.md). The Arena computes fresh MuJoCo trajectories, using the trained policies on each control step. The two sports, archived comparisons and current evidence each keep their own rules.
 
 [Find the videos](WATCH.html) &nbsp;·&nbsp; [Play the competition](finals/SCREENING.md) &nbsp;·&nbsp; [Running study · PDF](finals/report/Impossible_Olympics.pdf) &nbsp;·&nbsp; [Methods taught in the course](finals/COURSE.md) &nbsp;·&nbsp; [Specialist report · PDF](extras/output/pdf/Specialist_Events.pdf) &nbsp;·&nbsp; [Offline field lab](demo/index.html)
 

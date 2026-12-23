@@ -2,15 +2,15 @@
 
 # Appendix A · What remains, what changed and why
 
-**23 December 2026, 01:14:40 Jerusalem.** The 22 December scope decision remains the basis for the course project. A result below means an adjudicated comparison within the reported scope. Active entries describe the evidence cutoff, so check the next dated release before commissioning more work.
+**23 December 2026.** The approved additions connect two equally central directions in robust reinforcement learning. Running tests the laws of motion. Hurdles tests course geometry. The older ideas below preserve their original status and rationale.
 
-## A.1 · In progress at the cutoff
+## A.1 · Closed and gated work at the cutoff
 
-| Study | What is fixed | Remaining at this edition |
-|---|---|---|
-| Continuation controls (P3) | Four added controls trained, eight paired practices. Historical optimizer replay verified. | Final adjudication, paired recovery and improvement beyond rollback, sampling and cost. Keep the historical task separate. |
-| Independent histories (P4) | Six specialist careers and four separately screened Coach histories. All matched continuations trained. | All-origin estimates, the empty specialist recovery subset, separate conditional Coach analysis and selection limitations. |
-| Cross-study audit | P0–P2 verified. P5 short pilot closed without advancement. | Combined 14-test correction, adjudication sensitivity including later cohorts and final presentation claim check. Do not tune against these starts. |
+All scored work from the 1.1 outstanding list now has a disposition. The [continuation controls, separate six and four original histories, sampled deployment checks and 14-test audit](recovery.md) are complete. Zero qualifying specialist declines leave that conditional question unanswered. No replacement roots were selected.
+
+The [running study](running-test.md) retains every ordinary runner. Only Cat qualified for the clock rival and motor refinement. [Both hurdle studies](hurdle-test.md) include rival controls and ordinary exams. The Cat earlier-self study qualified. The Biped longer rewind failed its gate, so the downstream Cat test was withheld. We did not add a new Academy, a Cat finishing-head study or changed physics in hurdles.
+
+No test is awaiting more seeds within this release. Remaining classroom checks are live room playback, sound and handoff timing. The blocked branches are feasibility findings. They do not imply a zero effect.
 
 **Moved to the main report.** The [full retention and racing studies](results.md#memory-coach-at-the-cutoff), [doubled schedules and transfer](curves.md#fresh-students), [cohort cue test](experiments.md#can-a-policy-remember-or-acquire-something-new), [common examination and checkpoint choice](common.md) and [Blind Medley](results.md#the-blind-medley) now have results. The optional two extra long seeds were never allocated. Keep the initial [historical snapshot](interim.md) separate.
 
@@ -18,7 +18,7 @@
 
 | Horizon | Documented task | Dependency and completion condition |
 |---|---|---|
-| Before December 31 | Verify the controlled continuation and independent replication evidence. | Report positive, negative and unresolved outcomes. The presentation need not depend on a successful replication. |
+| Before December 31 | Rehearse both sports, their controls and the live fallback. | The later comparisons are in [6.2](recovery.md). Present conditional and failed results together. |
 | Presentation preparation | Select claims supported by data, scoring rules, uncertainty and course attribution. | The recorded target dates are December 25 for candidate selection, December 28 for readiness and December 29–30 for rehearsal. These are presentation milestones. |
 | December 31 | Connect the Blind Medley, retention, recovery and the opponent's alternative decisions. | Keep the qualification beside each example. Preserve the sampling reversal and the Earth speed cost. |
 | After the course | Consider an additional sport that adds a distinct learning decision. | No specific event selected. Specify observation, action, loophole, baseline, legal result and cost before selection. |
@@ -112,8 +112,8 @@ Status and scheduled milestones follow the dated record. Value, difficulty and n
 | Two opponents and Notebook | Generalization | Complete | Retention and label economy | High | Done | Reference | Available |
 | Warning response | Defence | Inconclusive | Counterattack | Medium | Done | Backup | Available |
 | Common examination and selection | Fairness | Core verified | Interpret the chosen checkpoint | High | Done | Core | Available |
-| Scientific review | Synthesis | Final blocks in progress | Defensible course claims | High | Medium | Core | December 25–31 |
-| Continuation and repeated careers | Replication | Trained, final comparison outstanding | Generality | High | High | Committed | Next release |
+| Scientific review | Synthesis | Exam and correction complete | Defensible course claims | High | Medium | Core | December 25–31 |
+| Continuation and repeated careers | Replication | Reported in 6.2 | Generality | High | High | Closed | 23 December |
 | Additional observations | Acquisition | Short pilot closed | Test added inputs | Conditional | High | Deferred | Later |
 | Adaptive memory, EMA, generations | Continual | Deferred | Preserve several skills | Conditional | Medium–high | Conditional | Later |
 | Blind Medley | Privileged self | Two pilots complete | Infer physics from recent motion | High | Done | Core example | December 31 |

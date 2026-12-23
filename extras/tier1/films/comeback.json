@@ -1,0 +1,298 @@
+{
+  "dimensions": [
+    1280,
+    720
+  ],
+  "fps": 50,
+  "frames": 1922,
+  "master": {
+    "beats": [
+      [
+        0,
+        "intro"
+      ],
+      [
+        65,
+        "tick"
+      ],
+      [
+        116,
+        "tick"
+      ],
+      [
+        165,
+        "go"
+      ],
+      [
+        1196,
+        "end"
+      ],
+      [
+        1634,
+        "intro"
+      ]
+    ],
+    "data": {
+      "athletes": [
+        {
+          "contacts": [],
+          "label": "Early",
+          "layout": [
+            [
+              10.0,
+              14
+            ],
+            [
+              20.0,
+              20
+            ],
+            [
+              30.0,
+              26
+            ],
+            [
+              40.0,
+              10
+            ],
+            [
+              50.0,
+              42
+            ],
+            [
+              60.0,
+              38
+            ],
+            [
+              70.0,
+              32
+            ]
+          ],
+          "origin": "cb95f2882b988d33dea2c18c8cfde9a04a2402b3cd6171d8ff1911ed426c6579",
+          "samples": 2063,
+          "step_ms": 10
+        },
+        {
+          "contacts": [
+            [
+              4,
+              12830
+            ]
+          ],
+          "label": "More PPO",
+          "layout": [
+            [
+              10.0,
+              14
+            ],
+            [
+              20.0,
+              20
+            ],
+            [
+              30.0,
+              26
+            ],
+            [
+              40.0,
+              10
+            ],
+            [
+              50.0,
+              42
+            ],
+            [
+              60.0,
+              38
+            ],
+            [
+              70.0,
+              32
+            ]
+          ],
+          "origin": "cb95f2882b988d33dea2c18c8cfde9a04a2402b3cd6171d8ff1911ed426c6579",
+          "samples": 1285,
+          "step_ms": 10
+        },
+        {
+          "contacts": [],
+          "label": "PPO + teacher",
+          "layout": [
+            [
+              10.0,
+              14
+            ],
+            [
+              20.0,
+              20
+            ],
+            [
+              30.0,
+              26
+            ],
+            [
+              40.0,
+              10
+            ],
+            [
+              50.0,
+              42
+            ],
+            [
+              60.0,
+              38
+            ],
+            [
+              70.0,
+              32
+            ]
+          ],
+          "origin": "cb95f2882b988d33dea2c18c8cfde9a04a2402b3cd6171d8ff1911ed426c6579",
+          "samples": 2037,
+          "step_ms": 10
+        }
+      ],
+      "edit": {
+        "bell": 1196,
+        "board": 1634,
+        "go": 165,
+        "replay": 1314
+      },
+      "evidence": [
+        [
+          [
+            "Early",
+            "78.1%",
+            "75 finishes in 96 races"
+          ],
+          [
+            "More PPO",
+            "15.9%",
+            "61 finishes in 384 races"
+          ],
+          [
+            "PPO + teacher",
+            "71.1%",
+            "273 finishes in 384 races"
+          ]
+        ],
+        "One career. Four continuations per method. Early raced once per start."
+      ],
+      "method": "Independent re-run compared at every motor boundary on the track or every judged substep over hurdles",
+      "recorded": {
+        "end_ms": 20620,
+        "lanes": [
+          {
+            "actions": "24e504596d4f8f06a0c28236a7328a85372a9f990e3c66aa87189eaaeec2b37b",
+            "manual": [],
+            "order": null,
+            "origin": 0.05160790997723563,
+            "outcome": {
+              "approach": "8d1f8d4696283a3366c83b5f6f3ec9f413ff9d11be436d6cfac42e30de0d92c6",
+              "commands": 413,
+              "decision": 36,
+              "fall": 0,
+              "hit": 0,
+              "legal": 1,
+              "location": 4.816498114557441,
+              "metres": 80.04282162613717,
+              "prefix": 7,
+              "reached": 1,
+              "reason": "legal",
+              "start": "cb95f2882b988d33dea2c18c8cfde9a04a2402b3cd6171d8ff1911ed426c6579",
+              "stop": 2062,
+              "time": 20.62,
+              "timeout": 0,
+              "trace": "e26d2c12bfe6d7f624847d9e31a11e4da1ea8804f1980ef68bc7a592b930647b"
+            },
+            "poses": "e26d2c12bfe6d7f624847d9e31a11e4da1ea8804f1980ef68bc7a592b930647b",
+            "reveal_ms": null,
+            "role": "early",
+            "switch_ms": null,
+            "weights": "4a886b4bc35603551e7326cb5b6be3a890206b8d1999b3830b08f3b777148287"
+          },
+          {
+            "actions": "fb9b2f4e45d53f30082acf64e13b25746c4b4ef7dfeb5bb1e75f9d61774c6bd1",
+            "manual": [],
+            "order": null,
+            "origin": 0.05160790997723563,
+            "outcome": {
+              "approach": "8509a8054870b5dc2ec5030725313ecc6cce5766367c2f790a20499c650dd2bc",
+              "commands": 257,
+              "decision": 36,
+              "fall": 0,
+              "hit": 1,
+              "legal": 0,
+              "location": 4.863446196400532,
+              "metres": 50.286981516546504,
+              "prefix": 4,
+              "reached": 1,
+              "reason": "hit",
+              "start": "cb95f2882b988d33dea2c18c8cfde9a04a2402b3cd6171d8ff1911ed426c6579",
+              "stop": 1284,
+              "time": null,
+              "timeout": 0,
+              "trace": "d1ced103f01318226a07111f268c4ca932888fc7574db68711d727d026a845a3"
+            },
+            "poses": "d1ced103f01318226a07111f268c4ca932888fc7574db68711d727d026a845a3",
+            "reveal_ms": null,
+            "role": "ppo",
+            "switch_ms": null,
+            "weights": "d091ed05cb1e55b0f96d76c6ec29ccf2a14afa66a0f6428041f238ae58d3e165"
+          },
+          {
+            "actions": "41e26cfc125e2fad13fcb92536f9b0fd10e1380955cdba2c590ba6f7fefbfb04",
+            "manual": [],
+            "order": null,
+            "origin": 0.05160790997723563,
+            "outcome": {
+              "approach": "815715fe104239567b23396c4eedddbe6e803e584c13f4eb77490c3b04da87d2",
+              "commands": 408,
+              "decision": 37,
+              "fall": 0,
+              "hit": 0,
+              "legal": 1,
+              "location": 4.943663918457562,
+              "metres": 80.03374459642014,
+              "prefix": 7,
+              "reached": 1,
+              "reason": "legal",
+              "start": "cb95f2882b988d33dea2c18c8cfde9a04a2402b3cd6171d8ff1911ed426c6579",
+              "stop": 2036,
+              "time": 20.36,
+              "timeout": 0,
+              "trace": "baa67ad81ba5abb36224a4a06b51d78d427eb9b501d86a0ae7af4f3dd4f73aba"
+            },
+            "poses": "baa67ad81ba5abb36224a4a06b51d78d427eb9b501d86a0ae7af4f3dd4f73aba",
+            "reveal_ms": null,
+            "role": "kl",
+            "switch_ms": null,
+            "weights": "b5869c490678e956890f3659225caa3193ef2c95a03b53c6058404061e8756c1"
+          }
+        ],
+        "rival": null,
+        "start": "cb95f2882b988d33dea2c18c8cfde9a04a2402b3cd6171d8ff1911ed426c6579",
+        "ticket": {
+          "body": "cat",
+          "event": "ordinary",
+          "game": "teacher",
+          "key": 69000001,
+          "seed": 75201
+        },
+        "winners": [
+          2
+        ]
+      },
+      "replay": {
+        "focus": 1,
+        "rate": 0.25,
+        "starts_ms": 11770
+      },
+      "selection": "First declared training block and first exhibition key."
+    },
+    "encoder": "nvenc",
+    "fps": 50,
+    "frames": 1922,
+    "sha256": "6ea6c11d76a9eef19b6445cbd1866cce4ec0ed4c8228e6340cb26d06d8107b9f"
+  },
+  "sha256": "1c299bc8c90be0cc13a65a363412795a665bd0c9acc40b3c20796133641f265f"
+}

@@ -1,0 +1,201 @@
+{
+  "dimensions": [
+    1280,
+    720
+  ],
+  "fps": 50,
+  "frames": 1891,
+  "master": {
+    "beats": [
+      [
+        0,
+        "intro"
+      ],
+      [
+        65,
+        "tick"
+      ],
+      [
+        116,
+        "tick"
+      ],
+      [
+        165,
+        "go"
+      ],
+      [
+        1165,
+        "end"
+      ],
+      [
+        1603,
+        "intro"
+      ],
+      [
+        365,
+        1
+      ]
+    ],
+    "data": {
+      "athletes": [
+        {
+          "changes_ms": [
+            [
+              4000,
+              1
+            ]
+          ],
+          "clock": null,
+          "label": "Earth",
+          "origin": "6209c886fd1ea4147a07094a1a68aab1e3ccf93591190a5beb3d31bda7bfa983",
+          "samples": 2201,
+          "step_ms": 2
+        },
+        {
+          "changes_ms": [
+            [
+              4000,
+              1
+            ]
+          ],
+          "clock": null,
+          "label": "Static laws",
+          "origin": "6209c886fd1ea4147a07094a1a68aab1e3ccf93591190a5beb3d31bda7bfa983",
+          "samples": 3037,
+          "step_ms": 2
+        },
+        {
+          "changes_ms": [
+            [
+              4000,
+              1
+            ]
+          ],
+          "clock": null,
+          "label": "Switches",
+          "origin": "6209c886fd1ea4147a07094a1a68aab1e3ccf93591190a5beb3d31bda7bfa983",
+          "samples": 3141,
+          "step_ms": 2
+        }
+      ],
+      "coverage": [
+        840,
+        1,
+        0,
+        4320
+      ],
+      "edit": {
+        "bell": 1165,
+        "board": 1603,
+        "go": 165,
+        "replay": 1283
+      },
+      "evidence": [
+        [
+          [
+            "Earth",
+            "11.83 m",
+            "3 blocks, 96 starts each"
+          ],
+          [
+            "Static laws",
+            "13.76 m",
+            "3 blocks, 96 starts each"
+          ],
+          [
+            "Switches",
+            "11.81 m",
+            "3 blocks, 96 starts each"
+          ]
+        ],
+        "Three paired training seeds. Each start uses the same physics schedule across lanes."
+      ],
+      "method": "Independent re-run compared at every motor boundary on the track or every judged substep over hurdles",
+      "recorded": {
+        "end_ms": 20000,
+        "lanes": [
+          {
+            "actions": "31430334a727db07e9ce0b338ef1273b10203c14f36fc028efb4da9ad012fc91",
+            "manual": [],
+            "order": null,
+            "origin": -0.0012881810946421867,
+            "outcome": {
+              "commands": 550,
+              "credited": 17.38572998859419,
+              "inverted": 0.0,
+              "metres": 17.38572998859419,
+              "survive": 0,
+              "time": 4.4
+            },
+            "poses": "86f2bac7c07c77495560c0e22449748d82dacb4affed18a654f3327772c521a0",
+            "reveal_ms": null,
+            "role": "T1",
+            "switch_ms": null,
+            "weights": "f2eef6ebd6a523995c571645f2e040de5b72e45951a438aa8259a0f298d0763e"
+          },
+          {
+            "actions": "c8154547bdd6a1f6fb4e856727e2cab39b16077a02ab02b9e48dc7ce28bc24db",
+            "manual": [],
+            "order": null,
+            "origin": -0.0012881810946421867,
+            "outcome": {
+              "commands": 759,
+              "credited": 19.622516610644396,
+              "inverted": 0.0,
+              "metres": 19.622516610644396,
+              "survive": 0,
+              "time": 6.072
+            },
+            "poses": "74b911ad2bcb4a54e1382cb6c7ceb02bfe1d8413203e20d1b58d398a33cdc2c1",
+            "reveal_ms": null,
+            "role": "T5",
+            "switch_ms": null,
+            "weights": "8ce76ef9b5f3e7168fd254fe20b5aa994c22013809d788d6db01d61ce2298d5b"
+          },
+          {
+            "actions": "008947d4428670befcf953621a24029997928a7a0320a89473ce2d843cabede0",
+            "manual": [],
+            "order": null,
+            "origin": -0.0012881810946421867,
+            "outcome": {
+              "commands": 785,
+              "credited": 18.64208961071527,
+              "inverted": 0.0,
+              "metres": 18.64208961071527,
+              "survive": 0,
+              "time": 6.28
+            },
+            "poses": "714bf4c4031b0c2450556faf794c3f9794e502a2218f9eff73da07ff727774fe",
+            "reveal_ms": null,
+            "role": "T6",
+            "switch_ms": null,
+            "weights": "7b763735696388bac167340fc2cd131b4fc7c0d17a9136b070380259d83127a1"
+          }
+        ],
+        "rival": null,
+        "start": "6209c886fd1ea4147a07094a1a68aab1e3ccf93591190a5beb3d31bda7bfa983",
+        "ticket": {
+          "body": "biped",
+          "event": "moon_ice",
+          "game": "schools",
+          "key": 69000001,
+          "seed": 86201
+        },
+        "winners": [
+          1
+        ]
+      },
+      "replay": {
+        "focus": 2,
+        "rate": 0.25,
+        "starts_ms": 2940
+      },
+      "selection": "First declared training block and first exhibition key."
+    },
+    "encoder": "nvenc",
+    "fps": 50,
+    "frames": 1891,
+    "sha256": "f446d500a83cb7d252d723d6d07fe3b873ab37ef92e7ce81cb36ced5a1440578"
+  },
+  "sha256": "1314b7ed18d27f3cf03f038154a7a5bb3439a0fcb591c16f1e3cf1444b30a450"
+}

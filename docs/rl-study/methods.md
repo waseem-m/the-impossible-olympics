@@ -2,6 +2,8 @@
 
 # 4 · How we taught the athletes
 
+Keep the question about robustness separate from the tool used to study it. We can change when an athlete meets a physical law, choose difficult but legal layouts, or consult an older policy when a skill deteriorates. Each intervention needs its own control. For instance, longer practice by itself could help a student with a new coach. Its comparison runner should get the same number of extra decisions.
+
 A biped takes 125 actions each second. A “good jump” includes the approach, force at takeoff, flight and the stable steps after landing. The action just before the finish line rarely deserves all the credit. Our methods change **how we assign credit, which experiences the learner gets, or who supplies the target action**. These are separate choices.
 
 ## Learning directly from reward
@@ -105,3 +107,13 @@ Taking smaller PPO steps tests whether further updates erase a useful solution. 
 These extensions connect policy distillation, continual learning, interactive imitation and feedback-conditioned teaching to concrete control problems. The rival learns from simulated alternatives and the runner learns from its own privileged policy. Neither implements a language-model SDPO training pipeline. See [research background](reading.md), [equations](reference.md) and [open directions](roadmap.md).
 
 [Next · Experimental questions](experiments.md)
+
+## 4.2 · Teaching by changing the test the athlete practises
+
+In [running](running-test.md), a paired exchange sends one lane from Earth to a different law and the other in the opposite direction. The two lanes spend the same total time under the two laws as a pair that never switches. Repeating across all three pairs at every command controls the opportunities to learn each law. It deliberately changes the poses in which the athletes experience it.
+
+A rival chooses a legal challenge. The timing rival repeatedly chooses between waiting and acting. Acting ends its choices. A [hurdle rival](hurdle-test.md) chooses one layout and then watches. The second setting is a contextual bandit. The context is a body measurement and the action is one of six orders. Its reward is one for a failed finish. The hurdle race is still a long control problem for the athlete.
+
+The rival and athlete learn in separate stages. First freeze the athlete. Reward the rival for making this athlete struggle. Next freeze the rival. Give copies of the athlete equal extra practice, with and without the rival. Finally remove the rival and grade the athletes. This distinguishes finding weaknesses from teaching better responses. The adversary has a bounded menu. The study makes no equilibrium or worst-case optimality claim.
+
+In the Cat recovery test the teacher sees the student's current observation. We penalize disagreement between the teacher's distribution and the student's on these states. A saved sequence of commands alone would give poor advice when the student has already drifted away from the recorded trajectory. Copy tests whether teacher supervision needs the student's actor reward term. Rollback tests whether the new policy is worth training at all.

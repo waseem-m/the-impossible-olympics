@@ -1,0 +1,101 @@
+{
+  "101-T1": [
+    "parents/earth-101.pt",
+    "4f1fa514f97e5194a97400e23dd9b31b3d9a829dab1fba02b71d57dd03a87fbb"
+  ],
+  "101-T5": [
+    "entrants/cat-running/101-T5.pt",
+    "bfa13d7342ef2bad5bff025d240b0eebcccb78f897d944f0614590955cd3394e"
+  ],
+  "101-T6": [
+    "entrants/cat-running/101-T6.pt",
+    "9e67807f445b611ef3bbc2f727874b1b33f23f523d313bb4709c50abc770da36"
+  ],
+  "101-T8": [
+    "entrants/cat-running/101-T8.pt",
+    "1232de9f0030b3325bd2ba1189a61d96ace7b4b5a2d3ccdd004252019edff954"
+  ],
+  "101-choice": 2048,
+  "101-clock": [
+    "entrants/cat-running/101-clock/policy.pt",
+    "dcfda1ac63f9c19e2abe2a0d149a2e5682e0cbcc93a1c3299fac9602d66a1f95"
+  ],
+  "101-parent": [
+    "entrants/cat-running/101-T6.pt",
+    "9e67807f445b611ef3bbc2f727874b1b33f23f523d313bb4709c50abc770da36"
+  ],
+  "101-random": [
+    "entrants/cat-running/101-random.pt",
+    "4a73dfe29ba19700ff7ed02cd7d0fa49a6e6fa96ae00f65392d303a25b486feb"
+  ],
+  "101-state": [
+    "entrants/cat-running/101-state/policy.pt",
+    "afb77cfbdf99cf4ce60d6617d5f6375d4e12316c9c4d3bd6b90e3244d60cdf52"
+  ],
+  "67112-T1": [
+    "parents/earth-67112.pt",
+    "0453e79bcd274137f804dccd975987879b5b515ef192d8258e4b1b02a7d21755"
+  ],
+  "67112-T5": [
+    "entrants/cat-running/67112-T5.pt",
+    "2f95084cf0396ec0eccadd9e9d9eb491d85d99732c1ef9b2eaf80647e46c0e83"
+  ],
+  "67112-T6": [
+    "entrants/cat-running/67112-T6.pt",
+    "a6bdb7b297a42410caf90a08c16ca853b88b46cd943f67c64f45b0212a82888e"
+  ],
+  "67112-T8": [
+    "entrants/cat-running/67112-T8.pt",
+    "7b89dd2f9f09da93b0c0c49584d025416c14d6ef423e8723e2e1c00f771f0d37"
+  ],
+  "67112-choice": 2048,
+  "67112-clock": [
+    "entrants/cat-running/67112-clock/policy.pt",
+    "587a74b2d7d530df37c8ffa72d89e81cca39c7077e0daf12b18d8f4140becae4"
+  ],
+  "67112-parent": [
+    "entrants/cat-running/67112-T6.pt",
+    "a6bdb7b297a42410caf90a08c16ca853b88b46cd943f67c64f45b0212a82888e"
+  ],
+  "67112-random": [
+    "entrants/cat-running/67112-random.pt",
+    "01cca22ade02cc093eb3ff052a906e2b31f40df95d96ec417dd293511ea9e53e"
+  ],
+  "67112-state": [
+    "entrants/cat-running/67112-state/policy.pt",
+    "076ebad6fc8044dde45b8336ac07495d6a5ed6e49fe6572c97b88227e605c68a"
+  ],
+  "67129-T1": [
+    "parents/earth-67129.pt",
+    "dd09adfad1bfcf8a82860d42666b9b5cc57ee5abd2a2b0e78b988aa3930e4567"
+  ],
+  "67129-T5": [
+    "entrants/cat-running/67129-T5.pt",
+    "8b6f511f882719899b1115c1011d0732405c9dddb7a0d6900dc53d7b8e98ca0b"
+  ],
+  "67129-T6": [
+    "entrants/cat-running/67129-T6.pt",
+    "252820240929bdf3d01a94bdf05034a74997e96e89a6d8f8362e99e710f54dd7"
+  ],
+  "67129-T8": [
+    "entrants/cat-running/67129-T8.pt",
+    "edde1709524fa086672522c9d4e41faa79ce6a49d0d2b030514327d831f9c50e"
+  ],
+  "67129-choice": 2048,
+  "67129-clock": [
+    "entrants/cat-running/67129-clock/policy.pt",
+    "15d75f8e72b94240c0af34ab82906f855b2fda59466561e3d5c98ed4470b2d94"
+  ],
+  "67129-parent": [
+    "entrants/cat-running/67129-T6.pt",
+    "252820240929bdf3d01a94bdf05034a74997e96e89a6d8f8362e99e710f54dd7"
+  ],
+  "67129-random": [
+    "entrants/cat-running/67129-random.pt",
+    "2177b54503b7e0d56175c1f0bf855cc4b52f42fa747d739e28068938959a45b6"
+  ],
+  "67129-state": [
+    "entrants/cat-running/67129-state/policy.pt",
+    "ab123573c2f178ae160c9677aec246912a4364e9d99993a0c27a4042750aafdf"
+  ]
+}

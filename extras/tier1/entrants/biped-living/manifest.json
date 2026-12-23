@@ -1,0 +1,51 @@
+{
+  "74111-adversarial": [
+    "entrants/biped-living/74111-adversarial.pt",
+    "a3467724c8b64faa41b44c1af8fd3954a760f9998114348b9a7509e159917c9a"
+  ],
+  "74111-layout": [
+    "entrants/biped-living/74111-layout/policy.pt",
+    "acc463292e970e36264282a9583cc6621e9bad44dcffa9f9d0d0e5c528145560"
+  ],
+  "74111-ordinary": [
+    "entrants/biped-living/74111-ordinary.pt",
+    "f91ef1def0c25fd2ac6c69bd9b00a9338fbb6bc7efdba31da6d2688d97eca540"
+  ],
+  "74111-randomized": [
+    "entrants/biped-living/74111-randomized.pt",
+    "1e2ae904d846114f2a660097fe6d43b0f7bcd64685fb8950a89dd1b8d8c340c6"
+  ],
+  "74112-adversarial": [
+    "entrants/biped-living/74112-adversarial.pt",
+    "1871dc6338b93ede128a198e04ef8efe596a09e24bdced86616b5054ab4126f2"
+  ],
+  "74112-layout": [
+    "entrants/biped-living/74112-layout/policy.pt",
+    "7b752171054aefef5bb7728547ae33cac0e05f4d0ce5d7d146f1cb2d49623781"
+  ],
+  "74112-ordinary": [
+    "entrants/biped-living/74112-ordinary.pt",
+    "86c327b8a464e7045bfac023eeb1f925c3a6eb1ff612fe07092a231f3faa580c"
+  ],
+  "74112-randomized": [
+    "entrants/biped-living/74112-randomized.pt",
+    "f994b79c8f4be19669694d3aecb84263b11cb52d4de6f17288e285fddc7956d2"
+  ],
+  "74113-adversarial": [
+    "entrants/biped-living/74113-adversarial.pt",
+    "578e9c34af8d8fcd9c2b0656ba221981549a45a7183cb3b07bd200089a760b69"
+  ],
+  "74113-layout": [
+    "entrants/biped-living/74113-layout/policy.pt",
+    "038dbba6d73eaba1e0c17f8da4443f12972211dbb03e2c9de76225a48279bb93"
+  ],
+  "74113-ordinary": [
+    "entrants/biped-living/74113-ordinary.pt",
+    "ca88b8feeb84f35815047deff163d0be9328098d724f0e85ffe9512a2aef55cc"
+  ],
+  "74113-randomized": [
+    "entrants/biped-living/74113-randomized.pt",
+    "ccffc1caa62dd98eae1b05a54c657b82ef8da4a2575c4bf5c29dfe8edd6fecb1"
+  ],
+  "index": 3
+}

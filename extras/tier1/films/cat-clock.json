@@ -1,0 +1,227 @@
+{
+  "dimensions": [
+    1280,
+    720
+  ],
+  "fps": 50,
+  "frames": 1891,
+  "master": {
+    "beats": [
+      [
+        0,
+        "intro"
+      ],
+      [
+        65,
+        "tick"
+      ],
+      [
+        116,
+        "tick"
+      ],
+      [
+        165,
+        "go"
+      ],
+      [
+        1165,
+        "end"
+      ],
+      [
+        1603,
+        "intro"
+      ],
+      [
+        365,
+        2
+      ],
+      [
+        465,
+        2
+      ],
+      [
+        515,
+        2
+      ],
+      [
+        715,
+        0
+      ],
+      [
+        815,
+        0
+      ],
+      [
+        865,
+        0
+      ]
+    ],
+    "data": {
+      "athletes": [
+        {
+          "changes_ms": [
+            [
+              4000,
+              2
+            ],
+            [
+              11000,
+              0
+            ]
+          ],
+          "clock": 4000,
+          "label": "Parent T6",
+          "origin": "b5e88ffb449cbe1ffca3fa059ea42652ce60104ec5fa71780563e03d92c39689",
+          "samples": 2001,
+          "step_ms": 10
+        },
+        {
+          "changes_ms": [
+            [
+              6000,
+              2
+            ],
+            [
+              13000,
+              0
+            ]
+          ],
+          "clock": 6000,
+          "label": "Random timing",
+          "origin": "b5e88ffb449cbe1ffca3fa059ea42652ce60104ec5fa71780563e03d92c39689",
+          "samples": 2001,
+          "step_ms": 10
+        },
+        {
+          "changes_ms": [
+            [
+              7000,
+              2
+            ],
+            [
+              14000,
+              0
+            ]
+          ],
+          "clock": 7000,
+          "label": "Rival timing",
+          "origin": "b5e88ffb449cbe1ffca3fa059ea42652ce60104ec5fa71780563e03d92c39689",
+          "samples": 2001,
+          "step_ms": 10
+        }
+      ],
+      "edit": {
+        "bell": 1165,
+        "board": 1603,
+        "go": 165,
+        "replay": 1283
+      },
+      "evidence": [
+        [
+          [
+            "Parent T6",
+            "78.73 m",
+            "3 blocks, 96 starts each"
+          ],
+          [
+            "Random timing",
+            "79.89 m",
+            "3 blocks, 96 starts each"
+          ],
+          [
+            "Rival timing",
+            "80.15 m",
+            "3 blocks, 96 starts each"
+          ]
+        ],
+        "Matched continuations of the same selected parents. No rival in this test."
+      ],
+      "method": "Independent re-run compared at every motor boundary on the track or every judged substep over hurdles",
+      "recorded": {
+        "end_ms": 20000,
+        "lanes": [
+          {
+            "actions": "45712603e2751e0e322bbfe2c8ac79e20ef01bf3a81f4cf6e10f92b218469b09",
+            "manual": [],
+            "order": null,
+            "origin": 0.002044579889811854,
+            "outcome": {
+              "commands": 400,
+              "credited": 62.965887162679934,
+              "inverted": 0.0,
+              "metres": 62.965887162679934,
+              "survive": 1,
+              "time": 20.0
+            },
+            "poses": "85b39fe72adf10c6b72c7863cafb5acb53c3a698a8d7a0e8b319368294b0e842",
+            "reveal_ms": null,
+            "role": "parent",
+            "switch_ms": 4000,
+            "weights": "9e67807f445b611ef3bbc2f727874b1b33f23f523d313bb4709c50abc770da36"
+          },
+          {
+            "actions": "4a9550f1ce9e7daae663e9b012c785effb9ac14f19163b029ae7dbacc7d22264",
+            "manual": [],
+            "order": null,
+            "origin": 0.002044579889811854,
+            "outcome": {
+              "commands": 400,
+              "credited": 67.29857304992193,
+              "inverted": 0.0,
+              "metres": 67.29857304992193,
+              "survive": 1,
+              "time": 20.0
+            },
+            "poses": "67f32c05b008e11e098635054bdb249e9adc0f10b9ac6dd5b3172528a41a37cc",
+            "reveal_ms": null,
+            "role": "random",
+            "switch_ms": 6000,
+            "weights": "4a73dfe29ba19700ff7ed02cd7d0fa49a6e6fa96ae00f65392d303a25b486feb"
+          },
+          {
+            "actions": "929cee8bf5591ce84b5a508d517059731d98c417cb0c03459a8059df8ea1f9c7",
+            "manual": [],
+            "order": null,
+            "origin": 0.002044579889811854,
+            "outcome": {
+              "commands": 400,
+              "credited": 64.26234240224663,
+              "inverted": 0.0,
+              "metres": 64.26234240224663,
+              "survive": 1,
+              "time": 20.0
+            },
+            "poses": "e2ff53040c00c2291c6b1e51b9159f58d53e2988b72a6fd976c09d942a051b34",
+            "reveal_ms": null,
+            "role": "T8",
+            "switch_ms": 7000,
+            "weights": "1232de9f0030b3325bd2ba1189a61d96ace7b4b5a2d3ccdd004252019edff954"
+          }
+        ],
+        "rival": "afb77cfbdf99cf4ce60d6617d5f6375d4e12316c9c4d3bd6b90e3244d60cdf52",
+        "start": "b5e88ffb449cbe1ffca3fa059ea42652ce60104ec5fa71780563e03d92c39689",
+        "ticket": {
+          "body": "cat",
+          "event": "attack_to_ice",
+          "game": "timing",
+          "key": 69000001,
+          "seed": 101
+        },
+        "winners": [
+          1
+        ]
+      },
+      "replay": {
+        "focus": 0,
+        "rate": 0.25,
+        "starts_ms": 2940
+      },
+      "selection": "First declared training block and first exhibition key."
+    },
+    "encoder": "nvenc",
+    "fps": 50,
+    "frames": 1891,
+    "sha256": "632e142c37a510d23a746fb86b8b0909735a19039e52782a4c66341fb17c8348"
+  },
+  "sha256": "b666e43c4e2b5dcd4ef895ba63dfae8513704ea35c54866db1ce76b098115b4d"
+}

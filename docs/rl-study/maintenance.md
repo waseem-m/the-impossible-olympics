@@ -2,7 +2,7 @@
 
 # Maintaining the research report
 
-**Version 1.1 · fixed evidence cutoff 22 December 2026 at 23:14:40 UTC (23 December at 01:14:40 Jerusalem).** The [revision register](versions.md) and [exam receipt](exam-lock.json) define this edition. The previous version is preserved at [6434db5](https://github.com/waseem-m/the-impossible-olympics/blob/6434db5787bb009d3eb4316641d7e66e5fe09009/docs/rl-study/README.md). Merge dates do not determine which outcomes qualify.
+**Version 1.2 · fixed cutoff 03:04:20 UTC on 23 December 2026.** See [versions](versions.md). Preserve [the previous PDF](../../docs/rl-study/The_Impossible_Olympics_v1.1.pdf), the original [exam receipt](exam-lock.json) and historical appendices. Raw records remain with the respective research snapshots.
 
 ## Update only what changed
 
@@ -13,18 +13,16 @@
 5. Update affected narrative, figures and the top summary together. Move completed work from A.1 to a result row in C1. A trigger or recommendation in A.3–A.4 becomes a commitment only when a dated decision records it. Update this changelog and the revision register. Use a minor version for new evidence and a patch version for editorial corrections.
 6. Check relative Markdown links from this directory and GitHub paths against the pinned Git trees. Check table column counts, headings, totals, pairings and chart data. Review the staged diff and run the repository's whitespace check. Keep private artifacts outside Git. Open a documentation PR and leave merging to the owner.
 
-## Pending result map
+## Outstanding experiments and checks
 
-The fixed trigger for 1.1 was verification of the locked matched cohort (P0), common exam (P1) and checkpoint comparison (P2). It was met. The release uses the full M1–M4 cohorts, their restarts and the evidence available at that moment. Later research cannot delay this edition. P5 and the physics pilots were already complete. Control and career continuation **training** had finished. Their separate final comparisons had not.
+The fixed 1.1 trigger (P0, P1 and P2) was satisfied before that report. P3, P4 and all 14 follow-up comparisons have since closed. The v1.2 cutoff includes the two-sport release. No new seed or training run is waiting for inclusion. [Appendix A](roadmap.md) preserves the earlier proposals and their dispositions. The following limitations stay visible.
 
-| Next report item | Required evidence | Change only after verification |
+| Item | Disposition | Reporting rule |
 |---|---|---|
-| P3 · recovery and deployment | Controls, cost and final receipts together with paired recovery, retention and neither-parent outcomes. Keep historical PPO separate. | Update Spring controls, main scoreboard, training register, uncertainty and the talk. Include rollback and the sampling test. |
-| P4 · independent careers | All six histories and the four selected Coach cases. Preserve the pre-outcome screen and confirmation rows. | Give root-level results, including failures to acquire. An empty regression subset gets no estimate. Update the generality claim. |
-| Full standard audit | Sealed combined release, replayed summary tables and all 14 tests with their planned adjustment | Add the later blocks separately. Check the 1.1 main rows against the release by group and exact actor, then retain this snapshot. |
-| Corrections or scientific changes | Frozen revision, reason and date | Add a version entry. Distinguish presentation examples, settings changes and new experiments. |
-
-The earlier M1 retention, M2 new controls, M3 duration, M4 cue and M5 restart tasks are closed. The two blind pilots and sensor screen did not meet their expansion criteria. No training, re-selection or reuse of the final keys is authorized by this maintenance queue.
+| Biped disturbance timing | No eligible switching parent | Leave the rival and its motor forks unestimated. Count every ordinary runner. |
+| Independent specialist recovery | No early competence in six fresh histories | Give every fixed-age result. The four confirmed Coach declines are a separate population. |
+| Earlier corrections | Longer Biped rewind hit the stopping rule. Cat was conditional. | Keep both sets of 25 choices. No downstream training result exists. |
+| Course handoff | Live projector and sound depend on the room. | Rehearse with local recordings. Keep historical scores and current votes separate. |
 
 ## The local evidence boundary
 
@@ -38,6 +36,8 @@ For 1.1 use the committed [P0 release](https://github.com/waseem-m/the-impossibl
 
 To check an update economically, compare the P0 endpoint rows for 4101–4116 and the long major checkpoints against [curves](curves.md#fresh-students). Confirm that the 1.1 tables have 1,689 actor roles, 779 distinct deployments and 224,352 graded trials, without treating the roles as 1,689 independent policies. Reproduce the published tables with the linked [standard audit commands](https://github.com/waseem-m/the-impossible-olympics/blob/c57bc43c888dc98124eb4562f6a91e35f9ffda94/extras/standard/README.md), [P0 analysis](https://github.com/waseem-m/the-impossible-olympics/blob/3d662155909ea06754a31420622571ce1397fd9e/extras/memory/RESULTS.md) and [physics checks](https://github.com/waseem-m/the-impossible-olympics/blob/a108fe4ae27ebea5d4d42d7ccc7f1f69d414ce1b/extras/surprise/README.md) where the corresponding sources and data are installed. These are read-only analysis paths. Use metadata only to validate links to protected legacy material.
 
+For 1.2 run `python3 docs/rl-study/check_standard.py` from the repository root. The overlap checks use the released tables only. In the numerical environment run `./extras/run -m tier1.tables --check` to derive every new panel from the five packets. Use `./extras/run -m tier1.figures --out /absolute/new-directory` to redraw the new plots. The [readme](../../extras/tier1/COURSE.md) gives dependencies and the [print instructions](../../docs/rl-study/PRINT.md) preserve the print workflow. Keep the old 779 deployments within the 983, never sum them. The fit ledger charges an inherited model once where it was actually trained. A renewed teacher query has a cost even without another simulated command.
+
 ## Decision trail
 
 The [repository history](https://github.com/waseem-m/the-impossible-olympics/pulls?q=is%3Apr) includes the early specialist and scope work, [hurdle review](https://github.com/waseem-m/the-impossible-olympics/pull/3), [roadmap](https://github.com/waseem-m/the-impossible-olympics/pull/4), [competitive race](https://github.com/waseem-m/the-impossible-olympics/pull/5), [self-teaching options](https://github.com/waseem-m/the-impossible-olympics/pull/6) and [Academy](https://github.com/waseem-m/the-impossible-olympics/pull/9). Later research is distributed across [timing](https://github.com/waseem-m/the-impossible-olympics/pull/10), [own teachers](https://github.com/waseem-m/the-impossible-olympics/pull/12), [defence](https://github.com/waseem-m/the-impossible-olympics/pull/13), [Spring assistance](https://github.com/waseem-m/the-impossible-olympics/pull/14) and [alternative choices](https://github.com/waseem-m/the-impossible-olympics/pull/15). No separate project issue supplied additional experimental evidence in the issue search. For future updates prefer dated study results over stale PR descriptions.
@@ -48,7 +48,10 @@ The [repository history](https://github.com/waseem-m/the-impossible-olympics/pul
 |---|---|---|
 | 1.0 | 2026-12-22 15:29 Jerusalem | First project-wide RL synthesis. Main through Academy, seven additional study revisions, frozen local scores, historical run dictionary, research status and maintenance queue. |
 | 1.1 | 2026-12-23 01:14:40 Jerusalem | Completed matched and duration cohorts, cue and restart results, Blind Medley pilots and film, independent historical recount, common exam and equal selection opportunities. Added learner and specialist lineages, replication eligibility, input pilot and a revised 15-minute story. Preserved the original preliminary tables. |
+| 1.2 | 2026-12-23 05:04:20 Jerusalem | Two central robustness questions, completed recovery audit, paired height and spacing tests, switching schedules, two types of rivals, Cat earlier teacher, longer rewind and ten-minute demonstration. |
 
-**Changes to interpretation.** Stronger evidence for holding onto standing. The early numerical lead over Direct reversed with all 16 seeds. Independent selection changed that ordering again. Broad cue benefit and a privileged position for PPD lack support. The specialist demonstration appears harder to reproduce than one successful career suggested. The physics result is promising for combination, with a real speed cost.
+**Changes at 1.2.** Conditional recovery now extends to selected regressed careers. The earlier acquisition claim stays limited to assisted students. The clock opponent and hurdle rival provide no reliable evidence of better ordinary practice. Earlier practice under moderate physics, the Blind Medley and the common test retain their own rules.
+
+**Changes at 1.1.** Stronger evidence for holding onto standing. The early numerical lead over Direct reversed with all 16 seeds. Independent selection changed that ordering again. Broad cue benefit and a privileged position for PPD lack support. The specialist demonstration appears harder to reproduce than one successful career suggested. The physics result is promising for combination, with a real speed cost.
 
 [Return to the executive summary](README.md)

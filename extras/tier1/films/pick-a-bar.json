@@ -1,0 +1,298 @@
+{
+  "dimensions": [
+    1280,
+    720
+  ],
+  "fps": 50,
+  "frames": 1908,
+  "master": {
+    "beats": [
+      [
+        0,
+        "intro"
+      ],
+      [
+        65,
+        "tick"
+      ],
+      [
+        116,
+        "tick"
+      ],
+      [
+        165,
+        "go"
+      ],
+      [
+        1182,
+        "end"
+      ],
+      [
+        1620,
+        "intro"
+      ]
+    ],
+    "data": {
+      "athletes": [
+        {
+          "contacts": [
+            [
+              6,
+              17060
+            ]
+          ],
+          "label": "Ordinary",
+          "layout": [
+            [
+              10,
+              28
+            ],
+            [
+              20.4,
+              24
+            ],
+            [
+              30,
+              26
+            ],
+            [
+              39.6,
+              40
+            ],
+            [
+              50,
+              28
+            ],
+            [
+              60.4,
+              26
+            ],
+            [
+              70,
+              16
+            ]
+          ],
+          "origin": "cb95f2882b988d33dea2c18c8cfde9a04a2402b3cd6171d8ff1911ed426c6579",
+          "samples": 1708,
+          "step_ms": 10
+        },
+        {
+          "contacts": [],
+          "label": "Random order",
+          "layout": [
+            [
+              10,
+              16
+            ],
+            [
+              20.4,
+              24
+            ],
+            [
+              30,
+              26
+            ],
+            [
+              39.6,
+              28
+            ],
+            [
+              50,
+              28
+            ],
+            [
+              60.4,
+              26
+            ],
+            [
+              70,
+              40
+            ]
+          ],
+          "origin": "cb95f2882b988d33dea2c18c8cfde9a04a2402b3cd6171d8ff1911ed426c6579",
+          "samples": 1986,
+          "step_ms": 10
+        },
+        {
+          "contacts": [],
+          "label": "Rival order",
+          "layout": [
+            [
+              10,
+              40
+            ],
+            [
+              20.4,
+              24
+            ],
+            [
+              30,
+              26
+            ],
+            [
+              39.6,
+              28
+            ],
+            [
+              50,
+              28
+            ],
+            [
+              60.4,
+              26
+            ],
+            [
+              70,
+              16
+            ]
+          ],
+          "origin": "cb95f2882b988d33dea2c18c8cfde9a04a2402b3cd6171d8ff1911ed426c6579",
+          "samples": 2034,
+          "step_ms": 10
+        }
+      ],
+      "edit": {
+        "bell": 1182,
+        "board": 1620,
+        "go": 165,
+        "replay": 1300
+      },
+      "evidence": [
+        [
+          [
+            "Ordinary",
+            "62.8%",
+            "181 finishes in 288 races"
+          ],
+          [
+            "Random order",
+            "62.8%",
+            "181 finishes in 288 races"
+          ],
+          [
+            "Rival order",
+            "60.8%",
+            "175 finishes in 288 races"
+          ]
+        ],
+        "One parent. Three paired continuations per method. Each faced 96 starts."
+      ],
+      "method": "Independent re-run compared at every motor boundary on the track or every judged substep over hurdles",
+      "recorded": {
+        "end_ms": 20330,
+        "lanes": [
+          {
+            "actions": "f41478248a28ecb7cd729e813b05aa35fc7d9ff29c99f61e45b21db2455f5713",
+            "manual": [],
+            "order": 3,
+            "origin": 0.05160790997723563,
+            "outcome": {
+              "approach": "d7ed32c615123b8add9b8352833ccee4747942b3f3a4ea2135b5a87ca1590ed3",
+              "commands": 342,
+              "decision": 37,
+              "fall": 0,
+              "hit": 1,
+              "legal": 0,
+              "location": 4.8611987901138916,
+              "metres": 70.27742493209274,
+              "prefix": 6,
+              "reached": 1,
+              "reason": "hit",
+              "start": "cb95f2882b988d33dea2c18c8cfde9a04a2402b3cd6171d8ff1911ed426c6579",
+              "stop": 1707,
+              "time": null,
+              "timeout": 0,
+              "trace": "1903f68acbfe01e0ac588be790e61223a63d6fb8e4a09b87a9d1d66db87c3587"
+            },
+            "poses": "1903f68acbfe01e0ac588be790e61223a63d6fb8e4a09b87a9d1d66db87c3587",
+            "reveal_ms": 1850,
+            "role": "ordinary",
+            "switch_ms": null,
+            "weights": "f13e0c3d4ca5ea1c9e70700619cc4024835e19e62a843cc508edc76ebbce6467"
+          },
+          {
+            "actions": "d3e296afdf8cb6d6b62de109ffc6600c2d105cdb1ca083a8f1fd0734b9bd7163",
+            "manual": [],
+            "order": 0,
+            "origin": 0.05160790997723563,
+            "outcome": {
+              "approach": "b34fb43cc1c27879cf32609db02bdcd917b23e3a52b283b7492e44533d812289",
+              "commands": 397,
+              "decision": 37,
+              "fall": 0,
+              "hit": 0,
+              "legal": 1,
+              "location": 4.986191939616278,
+              "metres": 80.01091493280369,
+              "prefix": 7,
+              "reached": 1,
+              "reason": "legal",
+              "start": "cb95f2882b988d33dea2c18c8cfde9a04a2402b3cd6171d8ff1911ed426c6579",
+              "stop": 1985,
+              "time": 19.85,
+              "timeout": 0,
+              "trace": "67e60c6ab8cceaaf157076378a77e694c676b9a46ee590d6180278c1942e8cb9"
+            },
+            "poses": "67e60c6ab8cceaaf157076378a77e694c676b9a46ee590d6180278c1942e8cb9",
+            "reveal_ms": 1850,
+            "role": "randomized",
+            "switch_ms": null,
+            "weights": "8697dae9090423eae0247268f5bf7264677a3a3be3ecfc0967a57285b135629f"
+          },
+          {
+            "actions": "e2fe7096858e0987a794edba1d707ad6de652b680e53c8ae7e2aee5ebacae2f8",
+            "manual": [],
+            "order": 5,
+            "origin": 0.05160790997723563,
+            "outcome": {
+              "approach": "1109c86c82d58cfd0710fe5888d063211c925bbf17d9cf2e60761275520232ca",
+              "commands": 407,
+              "decision": 37,
+              "fall": 0,
+              "hit": 0,
+              "legal": 1,
+              "location": 4.998468614539233,
+              "metres": 80.01140536206162,
+              "prefix": 7,
+              "reached": 1,
+              "reason": "legal",
+              "start": "cb95f2882b988d33dea2c18c8cfde9a04a2402b3cd6171d8ff1911ed426c6579",
+              "stop": 2033,
+              "time": 20.330000000000002,
+              "timeout": 0,
+              "trace": "af43bab2a2646ee4036bbabe8e851c5d5f7f34cd9e48090309e3e7443e49f51a"
+            },
+            "poses": "af43bab2a2646ee4036bbabe8e851c5d5f7f34cd9e48090309e3e7443e49f51a",
+            "reveal_ms": 1850,
+            "role": "adversarial",
+            "switch_ms": null,
+            "weights": "7bd23f241a78af77f1a130575e182391bfaabb0eb1a0c3ec1d6e7bc30015f9cd"
+          }
+        ],
+        "rival": "b5dd8d90071202e2625946b795f01c8627bf992c290bde14459684f00469396b",
+        "start": "cb95f2882b988d33dea2c18c8cfde9a04a2402b3cd6171d8ff1911ed426c6579",
+        "ticket": {
+          "body": "cat",
+          "event": "opponent",
+          "game": "jump",
+          "key": 69000001,
+          "seed": 74101
+        },
+        "winners": [
+          1
+        ]
+      },
+      "replay": {
+        "focus": 0,
+        "rate": 0.25,
+        "starts_ms": 16000
+      },
+      "selection": "First declared training block and first exhibition key."
+    },
+    "encoder": "nvenc",
+    "fps": 50,
+    "frames": 1908,
+    "sha256": "30fea3d40246f3b27629742c512fbc94ad32404ae1e8f2e836dda09c0c8d0110"
+  },
+  "sha256": "c5dd074232cf34ce4497ff62f7d00818e341d362bc17132e54c8c7983571dd9d"
+}

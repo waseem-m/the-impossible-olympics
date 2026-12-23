@@ -1,0 +1,21 @@
+{
+  "receipts": {
+    "biped": {
+      "draws": 60000,
+      "equivalent": true,
+      "full": "2099b432fb2bbcb8eed18786a29ba88202b7ed25369cf53ceb9ff49bd3bd8b44",
+      "resumed": "da136b3f92a395d16e8100321ec0a549c1dc085041c5a7c382ad9da0ec02e9f0",
+      "seconds": 10.84263238600397,
+      "tensor": "f70644415dade793dd12450b279ad3d56ffd740c64c14076c5200bd0a655a83d"
+    },
+    "cat": {
+      "draws": 9600,
+      "equivalent": true,
+      "full": "523442d02a748fd4277bfbbc971c18ae8b9e04780660f9af692dba52acddb3c5",
+      "resumed": "5dbe75add855a847137a7b60dbd09c9df463c023c96ff446712ea2139fa96981",
+      "seconds": 1.5314954259956721,
+      "tensor": "c10f4878cfe8f960a905336c8f4460dc5a3e61b5953d4fe6130046ee65ec6bf6"
+    }
+  },
+  "verified": "2026-12-23T01:21:27+00:00"
+}

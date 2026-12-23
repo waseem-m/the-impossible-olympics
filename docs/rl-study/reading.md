@@ -79,3 +79,9 @@ The project’s existing literature inventory. Inclusion indicates background re
 | Eugene Vinitsky | 2020 | arXiv | [Robust Reinforcement Learning using Adversarial Populations](https://arxiv.org/abs/2008.01825) |
 | Minqi Jiang | 2021 | arXiv | [Replay-Guided Adversarial Environment Design](https://arxiv.org/abs/2110.02439) |
 | Martin Mráz | 2026 | arXiv | [Dynamic Context Scheduling: Learning Beyond the Static Universe](https://arxiv.org/abs/2608.20799) |
+
+## How the two-sport comparisons use the sources
+
+The project uses the [course evidence and boundary](../../METHODOLOGY.md) and the [earlier algorithm audit](../../finals/COURSE.md). The motor actor uses a Gaussian policy, the discrete selector a categorical policy, and both learn with PPO. Matching the marginal law counts is an experimental control. A one-decision course designer is an application of contextual bandits. We use ordinary policy distillation as an explicitly identified research extension. Our teacher is a saved policy from the same career. The calibration, multiple-comparison procedure, simulation rewinds and independent judges contribute to evidence quality. None supplies an extra reward to a final exam entrant.
+
+[Generalized advantage estimation](https://arxiv.org/abs/1506.02438) trades variance for bias in the policy update. [Dynamics randomization](https://arxiv.org/abs/1710.06537) trains across physical settings. [Dynamic Context Scheduling](https://arxiv.org/html/2608.20799v1) studies when to vary the training context and tests on static contexts. We ask what happens if the test itself changes mid-stride. [Robust Adversarial RL](https://proceedings.mlr.press/v70/pinto17a.html) uses a competing policy to disturb the protagonist. Our selector can choose only a legal time or course. Freezing it before the second phase lets us test what the athlete learned on ordinary races without the opponent.

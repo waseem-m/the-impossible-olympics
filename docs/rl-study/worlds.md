@@ -2,7 +2,9 @@
 
 # 1 · What counts as learning a sport?
 
-A race can reward distance even if an athlete has learned to slide. A curriculum can produce a beautiful standing jump that costs speed on the way to a running jump. Both examples illustrate our central problem. **How does the way we train a policy shape the skills it can demonstrate under new conditions?**
+**How can an athlete keep performing when the conditions change?** This is a question about robust reinforcement learning. In running, we change the forces during a stride. In hurdles, we change the height of the bar or the distance available for the next jump. Success in one sport says little about success in the other.
+
+Imagine two runners. The first travels 100 metres on Earth and 80 metres after a surprise. The second travels 60 on Earth and 59 after a surprise. Who coped better? The first went farther. The second lost less. We name the conditions, report absolute performance and compare changes on the same starting poses. For hurdle races we also keep each pass and failure paired. A steady average can conceal a different set of winners. These are empirical tests over defined conditions. They give no guarantee against the worst imaginable challenge.
 
 Think of a coach choosing three things. The coach can change what the athlete practises, what counts as progress and what information the athlete gets. The examiner then judges observable behaviour under fixed rules. An improvement in practice return answers the coach's question only if it survives the exam.
 

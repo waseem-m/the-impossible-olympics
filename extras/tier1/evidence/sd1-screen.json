@@ -1,0 +1,893 @@
+{
+  "code": "eef4f85ca26ba91bb4cce650b59854d208261f0c3c19119ea947e464c4aa5145",
+  "commands": 526366,
+  "engine": "92c6e1d12bfeac06335243d5e7277b553be3e5d5bd9d787c027202faabcb3f67",
+  "races": 1616,
+  "rules": "9a19cf7ca64cad7f383d0bbba85163eab1a8784312f80942306de32a60457493",
+  "screened": [
+    {
+      "ages": [
+        {
+          "age": 0,
+          "cumulative": 11599872,
+          "hash": "4a886b4bc35603551e7326cb5b6be3a890206b8d1999b3830b08f3b777148287",
+          "legal": 11,
+          "record": "29ba2d127cb00dcc2c138361c01aa6601e2d91acabb750d9a66eed940dc68d2e"
+        },
+        {
+          "age": 128,
+          "cumulative": 11862016,
+          "hash": "997349a78a42f7f614f6e5079e8cb180afc0d73e35ee93c79c7348c302491017",
+          "legal": 12,
+          "record": "92c2500eab4cac10031bc489b43a9a3ee4045b3374d2d7b0fa889eea1935f027"
+        },
+        {
+          "age": 256,
+          "cumulative": 12124160,
+          "hash": "eeec4a71c32f62c314875a510aec891106ac2c0a7706347f3319fd1342f95b83",
+          "legal": 7,
+          "record": "8beefb5968087454d5264a63cf588b2712a777b04dbd69133d8a9038f54bede7"
+        },
+        {
+          "age": 384,
+          "cumulative": 12386304,
+          "hash": "29067f77e7b09f3a243499bf344ae61be005b382cbf8914b0393fb52070d1c0c",
+          "legal": 12,
+          "record": "17d8902597ffbbf79355dd10dc6fcca7e3b5d8152081548fb0b7a518570a3590"
+        },
+        {
+          "age": 512,
+          "cumulative": 12648448,
+          "hash": "4ba7c50f06d5364a2c6fcd58d68002f2ab7b9430fd90df22658f293c79ec729e",
+          "legal": 13,
+          "record": "52a9f9fc8ee5cd1a8979c4b05c65fe39697b7f9570dd807ebdd25c814428c948"
+        },
+        {
+          "age": 640,
+          "cumulative": 12910592,
+          "hash": "61bf8498284281c4e6333396470853b9db2f5556618dc5b36506436e72894b7f",
+          "legal": 11,
+          "record": "4f01c927cb308982d5d045912204a4862abc26111faa0791e642796de6a18d80"
+        },
+        {
+          "age": 768,
+          "cumulative": 13172736,
+          "hash": "95573784f8782330482a9e615b127ef086eee2008f696bdb3fd0629e65973a54",
+          "legal": 10,
+          "record": "c0ec4ef25f0a43003b584c0f05e7e9f65ce2e750d0db8d7e4eee2fd549d55f88"
+        },
+        {
+          "age": 896,
+          "cumulative": 13434880,
+          "hash": "d39849b64cbaf639db461b927a6cea4c55e21e786908b291feeb8629aebd7f9f",
+          "legal": 5,
+          "record": "c385ed8e779f4735c3056eb2230ccc3aef9ecfd189104aefb10dd928e5b7fb76"
+        },
+        {
+          "age": 1024,
+          "cumulative": 13697024,
+          "hash": "49b4dab34cbe9f05dfa82f43d144a41c516e5f3005281efb296bf1d4c447bf09",
+          "legal": 9,
+          "record": "835784f9aa2f6d08d953c602de5d31bea4c4f5692e3bcb1d4b817d651823331a"
+        },
+        {
+          "age": 1152,
+          "cumulative": 13959168,
+          "hash": "852b08a8d6bfcac213679573e312e10b3d26794641c4ee51465b381a4a23d31b",
+          "legal": 11,
+          "record": "dc789d9300395570757dce13602d1d17c2b3ab69a292f10a723ec72f547f5cab"
+        }
+      ],
+      "config": "f27409cb575638f628bb733f9d60ea0e47112a01b68cd3b240dfe66644449526",
+      "early": null,
+      "eligible": false,
+      "late": null,
+      "nominated": 512,
+      "stage_parent": "finish/usual/128",
+      "trial": "flying/gauge"
+    },
+    {
+      "ages": [
+        {
+          "age": 0,
+          "cumulative": 11599872,
+          "hash": "4a886b4bc35603551e7326cb5b6be3a890206b8d1999b3830b08f3b777148287",
+          "legal": 11,
+          "record": "d7d8d9acb894aab32119b9c6ce5247e4cdef8d877550921582fc69b49a70bbe0"
+        },
+        {
+          "age": 128,
+          "cumulative": 11862016,
+          "hash": "3c39002c34f88693f5354c8521de805ce2cc55048eb2bc52788443d9daa3bbe0",
+          "legal": 11,
+          "record": "b001fddd8cc930913b446db3cf88b472ac062e37e8d903b92a40b62c6737f390"
+        },
+        {
+          "age": 256,
+          "cumulative": 12124160,
+          "hash": "b2bc61c2e25a1dcc0ca7ecd0f888c751a012744235552bbc3de9548093706099",
+          "legal": 8,
+          "record": "68bad574a9a2e931026c1a0ab321a1fc216109964d8b50a7573ef5ef7b3abf81"
+        },
+        {
+          "age": 384,
+          "cumulative": 12386304,
+          "hash": "c2392a598fc4300f51cbfe3e10320c8588fa8e58d8d93524906b84f14ff6ea79",
+          "legal": 11,
+          "record": "a16b63c9b95d9c6b3944acb0c47c465782295412d1caf4199116e19f11949f70"
+        },
+        {
+          "age": 512,
+          "cumulative": 12648448,
+          "hash": "69e567a9ef408675e4d7244e8e12186a7155c012e30ec72934ca2426c98b97e2",
+          "legal": 5,
+          "record": "09836a28387f3c886c38c88b9bda6d6b92dcfadc0f1a9abb3c7c88ce682c76af"
+        },
+        {
+          "age": 640,
+          "cumulative": 12910592,
+          "hash": "974a9629db4bc5da16c35ec9a6a859490b837994ac9530b6bbf9d94475e09398",
+          "legal": 10,
+          "record": "62dd2b7c13da79fa37d405496909936ac3a500e408ff7323435f47f7c87c76de"
+        },
+        {
+          "age": 768,
+          "cumulative": 13172736,
+          "hash": "b10822e38120bb0ec4aab4ee3a43909eaf07cb6d2750479c1b3df798b3bc8bac",
+          "legal": 10,
+          "record": "1770c4acfdb17cc2bb9f54471005bd45e31b661fd498b68a328ee09efad45a8a"
+        },
+        {
+          "age": 896,
+          "cumulative": 13434880,
+          "hash": "565c1101c848c5df692193d83a1142cf5b7987de4e777c41459432cba1382c6f",
+          "legal": 8,
+          "record": "387dcdbb03fa151ab8051c1ac194502aeb05ff4d39f6c0c5061073447c70430d"
+        },
+        {
+          "age": 1024,
+          "cumulative": 13697024,
+          "hash": "2c235a4a36a655e812c8857cbec276b5eea3f59d9cdbbd7b34742d577ee2c9d2",
+          "legal": 10,
+          "record": "d13232ea7e5ad7a593d5aad8e970854387fac1b436a251f9c26d042a11c17d92"
+        },
+        {
+          "age": 1152,
+          "cumulative": 13959168,
+          "hash": "84a34504b3bbdc50ea7983041cdc5665010b802d88e0e6c395ff7b1842c81acf",
+          "legal": 12,
+          "record": "a2271044e7a3d2e1a9a318844f3f016d62d08ea940943d0c467f4ba51a8d08f0"
+        }
+      ],
+      "config": "2cc663f2fa038b19f9d54d61556f006739fd4c4015b1ffe558d2d491acb74e3b",
+      "early": null,
+      "eligible": false,
+      "late": null,
+      "nominated": 0,
+      "stage_parent": "finish/usual/128",
+      "trial": "flying/repeat"
+    },
+    {
+      "ages": [
+        {
+          "age": 0,
+          "cumulative": 11599872,
+          "hash": "4a886b4bc35603551e7326cb5b6be3a890206b8d1999b3830b08f3b777148287",
+          "legal": 11,
+          "record": "622f2902cfde5ecd6d2daeb2679cb736b50e4c1cefdae466fc1b772631d7f438"
+        },
+        {
+          "age": 128,
+          "cumulative": 11862016,
+          "hash": "2bf5cc396f30a2909e9bdfb15a56f7cb8316fc5708302ef0fec8c81180c99f0f",
+          "legal": 5,
+          "record": "a9a38a29df6956f579ed9e9fce47144ebe262054888d8666bd51eca03fe411f8"
+        },
+        {
+          "age": 256,
+          "cumulative": 12124160,
+          "hash": "416700d014ddda84a0a1e9196eb3fe13485dee921e66da0acc0d99bfe305c19b",
+          "legal": 5,
+          "record": "14018dcf4f51e24b83ef008f1401437e43fad147557d54cdec0807fb79b612e8"
+        },
+        {
+          "age": 384,
+          "cumulative": 12386304,
+          "hash": "f6f13189aee6c71bbf0453cfa339a1f873f65fbe643f8f16b8dda34c6aa96e53",
+          "legal": 2,
+          "record": "043bfdd1c6933965b30024fce9c776dd4975af4674d52084d59806ad32950f14"
+        },
+        {
+          "age": 512,
+          "cumulative": 12648448,
+          "hash": "c766daba0f6c7ae6f62f9dfbdcb12e3c76d5a09d64ce6bbccf191b9be7b6ac14",
+          "legal": 0,
+          "record": "3c711c2e2d23be1e1ca7717edd0be540e36bac88006b4869e1cc526293088414"
+        },
+        {
+          "age": 640,
+          "cumulative": 12910592,
+          "hash": "9f8eb185bc0833811bd9462a3047e084824559321c0a8d99f5788e411659f13c",
+          "legal": 1,
+          "record": "05a8df46580b74e8dd329c6bdadace0c0a3f130904bfbe6d2e5ba5000cf17177"
+        },
+        {
+          "age": 768,
+          "cumulative": 13172736,
+          "hash": "d1c6eabb372c2112f2372e59c2eca72747ad4884cdb20d00c55e1ba876a61b03",
+          "legal": 0,
+          "record": "7c6b06e749c3a72c2e35adc788983731517d7fa2161a04e935449c4f4a1c0704"
+        },
+        {
+          "age": 896,
+          "cumulative": 13434880,
+          "hash": "fd70a4ec4682126204664f138823df63cec92c306dfe0061247001634028b8ba",
+          "legal": 1,
+          "record": "fcad3351a3f8d5b10e837396185af2562b3e0360e0f997be1d86dfa496f81ca1"
+        },
+        {
+          "age": 1024,
+          "cumulative": 13697024,
+          "hash": "f2f73590b3601bcced1db7ec5b4e8c0597b759a66bb0a6d8882eaa3b21549bd7",
+          "legal": 3,
+          "record": "9b7d5f134c341789ea9bb2d99a615a6e9d54581fba1725778039cc9c60c9513c"
+        },
+        {
+          "age": 1152,
+          "cumulative": 13959168,
+          "hash": "284bea327c2b3bfd148192bb751c43f051e691d50bf54a70603ad3f31612b102",
+          "legal": 3,
+          "record": "206c08b1a38fce69bb06f738201e5982e338d78154a25b41ac270afcb964f348"
+        }
+      ],
+      "config": "c5e5fd5496e477466230a2528baf3d8ffddf0f7cda67719726cc9cfbbb0a249e",
+      "early": {
+        "age": 0,
+        "cumulative": 11599872,
+        "hash": "4a886b4bc35603551e7326cb5b6be3a890206b8d1999b3830b08f3b777148287",
+        "legal": 21,
+        "record": "993dd9fe80bc43dfa5ddb0c71ae8a686a7ba78b9ecbb3386f7df56ad84e1d40f"
+      },
+      "eligible": true,
+      "late": {
+        "age": 1152,
+        "cumulative": 13959168,
+        "hash": "284bea327c2b3bfd148192bb751c43f051e691d50bf54a70603ad3f31612b102",
+        "legal": 1,
+        "record": "6c9c4b45a85943e195acaec19b992b1fb6f8445355cddc0ceabed62c0ab5df63"
+      },
+      "nominated": 0,
+      "stage_parent": "finish/usual/128",
+      "trial": "flying/constant"
+    },
+    {
+      "ages": [
+        {
+          "age": 0,
+          "cumulative": 7536640,
+          "hash": "ae7d25028d3d3f1bb9a8579f211cb2bc85df1832b70aa432d509ee86ab9929d4",
+          "legal": 9,
+          "record": "61bc989f3445bea470cbce72e6b20717f85876284d7a7cb7ea3174837ccadea2"
+        },
+        {
+          "age": 128,
+          "cumulative": 7798784,
+          "hash": "4b1ebe9ff0368b6462c59a3c6035c0ca7fc0f914fc9770c2a70ae3a52964dde7",
+          "legal": 5,
+          "record": "29c0eaf396cb65d8c6ee107c5d63e68784238afc390f8cb84ad1ff90a22fab8c"
+        },
+        {
+          "age": 256,
+          "cumulative": 8060928,
+          "hash": "12c54e90f59f8167209a451bb7c02651bbc381739e81c1092a746fd171576a22",
+          "legal": 5,
+          "record": "f042975e185caf84cb208935cadaa43b1a643018c7e6c190949a417a6e432e86"
+        },
+        {
+          "age": 384,
+          "cumulative": 8323072,
+          "hash": "3ec43fd40491d47083b143581792b988a8cf2b98835951d3d13f0b62e3c6b784",
+          "legal": 4,
+          "record": "b00b2b67cd39650badf378b22cf9ba01368dad0107a455d33e734560b26b3c53"
+        },
+        {
+          "age": 512,
+          "cumulative": 8585216,
+          "hash": "ee3b68afd7b8d3dbf9ef83f6cf9d246c1dd763c4e266847ecfc8146f2f457b59",
+          "legal": 4,
+          "record": "052c2857695b7cc945a659b623142c880d89c4723d42c38c2e5f2345e10a0b80"
+        },
+        {
+          "age": 640,
+          "cumulative": 8847360,
+          "hash": "91d0fb4c696161a6b324193dfdd1b27351adf2cc76c5592083df988689d342db",
+          "legal": 4,
+          "record": "758350896422a6e140eb758fea52608a0226981f3da1597bf7c3e8eca7a38fed"
+        },
+        {
+          "age": 768,
+          "cumulative": 9109504,
+          "hash": "43e8793f6617166f26d8e36ef6088018c312b84a60d26e734e00fdb1ae10fe88",
+          "legal": 5,
+          "record": "ebd16c222dc57c239b28067eea37cbf4b205b0f9e5fb866d6ac1a712252321d3"
+        },
+        {
+          "age": 896,
+          "cumulative": 9371648,
+          "hash": "41d6d7c221ffa4ceac91ae3e9f8f7bbdf4fca1586137375a6a77f3ec9bfe5c0c",
+          "legal": 8,
+          "record": "be2518c2f95238727d4eb986ac9a86bfb6256c221b86184f25fd7b4f3e750618"
+        },
+        {
+          "age": 1024,
+          "cumulative": 9633792,
+          "hash": "63b9522a2088e0ad60ae69b12f6ebd55336f3d6c9d1e882c36d27303dfc95b77",
+          "legal": 3,
+          "record": "83807ef9296505bcdb6923531f23389da113406aec226135d30a6ddc3d84337b"
+        },
+        {
+          "age": 1152,
+          "cumulative": 9895936,
+          "hash": "02ae1f4e6a6482ddd81d05c74deabef866e866dfb175f8120c5daa0dfe76f858",
+          "legal": 7,
+          "record": "cda218ea8b98ee67fdda76789fbb2433434785ffe6c10570e82dbf138a45e130"
+        }
+      ],
+      "config": "25db438659f90b76233d7a5ce9abcf5f70ccb328a73007de274bd9007d3b5c2b",
+      "early": null,
+      "eligible": false,
+      "late": null,
+      "nominated": 0,
+      "stage_parent": "adaptive1/jump/1280",
+      "trial": "flying/first"
+    },
+    {
+      "ages": [
+        {
+          "age": 0,
+          "cumulative": 11599872,
+          "hash": "b620ac99e5ab47ce9261f785fbff40e283fea1cbe1c4fc919e5cc30ee1aa0c35",
+          "legal": 11,
+          "record": "cdc09ca7d3d7e99ed0e6ccc6cdc86c4e83df31404faad9ccf58b596f20e70df6"
+        },
+        {
+          "age": 128,
+          "cumulative": 11862016,
+          "hash": "771181f662f65cd22a7ddb964b21da6f64a97c2455642dcb0d767c3207058bcd",
+          "legal": 7,
+          "record": "4a1afcfa22b36119b56ae782df5c1323989cf1ab7fd847ef39979677f4debbf3"
+        },
+        {
+          "age": 256,
+          "cumulative": 12124160,
+          "hash": "75215917de925083ec1d672712ee8f3903a765bef0186c156d6efde94327b276",
+          "legal": 10,
+          "record": "5bed3c154a22459d984367ac95ebdbe3a2a0ad5da8d04e1f056b131570edded9"
+        },
+        {
+          "age": 384,
+          "cumulative": 12386304,
+          "hash": "03bf4cee36999c5396bbb27795b8fc5fd526bb61866d6c065bcbfadcb1d78c5b",
+          "legal": 6,
+          "record": "73710f814c9ab2f98234216a3e7de1fbfafa209e60f934cc455bdb45e6ce3543"
+        },
+        {
+          "age": 512,
+          "cumulative": 12648448,
+          "hash": "863a5b5fa8bc7e8abe3da1804f740aa541dde223496763bdfb547bf1a4ae61f4",
+          "legal": 5,
+          "record": "a1935db875aa60b40ad308d1622e9ac67aff18a92850a695f6a39da593ac4cd0"
+        },
+        {
+          "age": 640,
+          "cumulative": 12910592,
+          "hash": "93f524c909357f17b945f2d2ae04239926131be22d39cb2c6d816ab6de02cebe",
+          "legal": 10,
+          "record": "2788d1f4ee6d982668cec35e75f3936ce2baaff5dd1a179eeb0ea669fb41495a"
+        },
+        {
+          "age": 768,
+          "cumulative": 13172736,
+          "hash": "2c00efb942182d76f4573473fee431d160d4cdf81bcbf74e5de0bf2d29f93674",
+          "legal": 10,
+          "record": "249ec513654717de2a9b59e34693b0e9af7453c76d016b6a82f12af0939a1850"
+        },
+        {
+          "age": 896,
+          "cumulative": 13434880,
+          "hash": "c3350c5e1d5e8834bce3d11f909e91bf5153281a20c5c0178f5dd1b79f7c80b7",
+          "legal": 11,
+          "record": "f6eb4a73ebfe8a12d0248374675024944bb5c39bf75266961ae5a50d4c3b4ae6"
+        },
+        {
+          "age": 1024,
+          "cumulative": 13697024,
+          "hash": "2d0daacdd632f00c62d0ac559512deb808f2006aceb3ffaaf359af8d403e4b28",
+          "legal": 12,
+          "record": "ff9af96ca2ec4e5f21310646b0d9db0282c43f4356c3cc176a248b4227fd4d8c"
+        },
+        {
+          "age": 1152,
+          "cumulative": 13959168,
+          "hash": "19161b4b960cc3a6137e84ab9266605046efcb0513b9fcbd1d5b5694464990aa",
+          "legal": 10,
+          "record": "2fc2f414b544b356681fd8f09f566c5811f789ee610c7ae0e7c134cdf78ae5ad"
+        }
+      ],
+      "config": "2b2b317fd452163b8e46c0410a8388c8a60f3d7a2b91a25deeab8c6479a80bef",
+      "early": null,
+      "eligible": false,
+      "late": null,
+      "nominated": 0,
+      "stage_parent": "finish/usual/128",
+      "trial": "flying/free"
+    },
+    {
+      "ages": [
+        {
+          "age": 0,
+          "cumulative": 8224768,
+          "hash": "c662963e6ef54b540c5d126516968bc2bf17c8155c4a0a898e5dd478bafc9fb7",
+          "legal": 5,
+          "record": "e10f69c6c60fe0c728428d6ec10f29fe2a0a34dc42650a2bef06d2daaefd93c3"
+        },
+        {
+          "age": 128,
+          "cumulative": 8486912,
+          "hash": "be49a805ea5e8d4f286f9d48c434776c69624deed2dc34b2e1cdd6c4ca690c93",
+          "legal": 9,
+          "record": "10acbab256ad4990c861709f982d628eafe64df259a18eac159c518d3d834573"
+        },
+        {
+          "age": 256,
+          "cumulative": 8749056,
+          "hash": "95b5cc02ea0282013ae10b54a4a591c74d3d5b0202ffc0bfec1d760afd11eb03",
+          "legal": 7,
+          "record": "2dbf2bd43de56a88aaba0a1dfab05a46ecab2a5f5a88f92a3084fb5807843d5e"
+        },
+        {
+          "age": 384,
+          "cumulative": 9011200,
+          "hash": "d9ae5f7ea40624b3ab85097eb99959514c229403084ed25c90ca6cfe02e33bbf",
+          "legal": 6,
+          "record": "25d8beb2edc70087d9dda8d8ce0d439c448ac8dd350dfbd2c52b3fe3dc99f7ab"
+        },
+        {
+          "age": 512,
+          "cumulative": 9273344,
+          "hash": "02e2a62f543e1544c556e16d904d844e2de467bf93a7ea79344258153c7c551c",
+          "legal": 8,
+          "record": "240a58330d53c86b998a96696c36b2d2228dc7f878af1b4326eaa779ab92c91c"
+        },
+        {
+          "age": 640,
+          "cumulative": 9535488,
+          "hash": "3b5f4aa4828fb4b590da05ba50eaa52bb227bef91c2deae7d8d8fefe72f9e5eb",
+          "legal": 9,
+          "record": "bdc54254fbb9bda8258fce647573803c71c9a4a9784515b88efe14998b397457"
+        },
+        {
+          "age": 768,
+          "cumulative": 9797632,
+          "hash": "2fc60035e756d218519d5a798159649e6d69f13d3eb2e10842dc923443e5ad09",
+          "legal": 6,
+          "record": "71dd725517bcc5babd0e015614a519dfe267843ac37cd0cdf5f4136093e9b49b"
+        },
+        {
+          "age": 896,
+          "cumulative": 10059776,
+          "hash": "317ecb191baf6d40c3815cce9e2dba051d6b49287d99e1cf9895c6aae9464c4a",
+          "legal": 7,
+          "record": "20e0498c8163edc2a1a9de79dcc3da3f4bbbb2b6195bc3c8e989ef310f3f3512"
+        },
+        {
+          "age": 1024,
+          "cumulative": 10321920,
+          "hash": "836559876820503c946c8640cb15653b8eb3c37432664cc05b36ef3f54ccee96",
+          "legal": 6,
+          "record": "efedb10ee9137b0218ab818b532f7b7cf0c0d86c5a6934020b16842ffb125740"
+        },
+        {
+          "age": 1152,
+          "cumulative": 10584064,
+          "hash": "494283df280e346f27fea6fa48c4f08f22798f4198721c35de1fc838d74cd171",
+          "legal": 4,
+          "record": "ad4c335facf9363dba5d928fa37c60b62651ea01391d01cdcdc6a6aa10940913"
+        }
+      ],
+      "config": "2ef349c0ce7b01c5ad31b102c7fd71b894a6280f30aef013f2b9b1be7241d10b",
+      "early": {
+        "age": 128,
+        "cumulative": 8486912,
+        "hash": "be49a805ea5e8d4f286f9d48c434776c69624deed2dc34b2e1cdd6c4ca690c93",
+        "legal": 11,
+        "record": "0c6714ce760f0bc26c2a6829226659517d069c1f8f13531a0b0c21d6f4b41f98"
+      },
+      "eligible": false,
+      "late": {
+        "age": 1152,
+        "cumulative": 10584064,
+        "hash": "494283df280e346f27fea6fa48c4f08f22798f4198721c35de1fc838d74cd171",
+        "legal": 12,
+        "record": "b8d75019845680b1d5c5e284aecc2476a81fa4ef9f7a012a09e3cd894dbb8de8"
+      },
+      "nominated": 128,
+      "stage_parent": "catfinal/ordinary0/576",
+      "trial": "flying/ordinary"
+    },
+    {
+      "ages": [
+        {
+          "age": 0,
+          "cumulative": 11599872,
+          "hash": "b620ac99e5ab47ce9261f785fbff40e283fea1cbe1c4fc919e5cc30ee1aa0c35",
+          "legal": 11,
+          "record": "476ef4c4db4c3c14ecc7a5a40b3e223391b0b0d50a92c584a4f471e1a5f2d374"
+        },
+        {
+          "age": 128,
+          "cumulative": 11862016,
+          "hash": "43de082a02bd293b95034e0238dedbcf162d99975b77642205ef78f275299289",
+          "legal": 9,
+          "record": "d93145de9f1529cde4ded8c0df51516130acab9ac66f40de14f535782dcab4b3"
+        },
+        {
+          "age": 256,
+          "cumulative": 12124160,
+          "hash": "79f5ad4996ddb92a55718764c62b01e05f2dbb52dcf7eed6021cb50d4e839b03",
+          "legal": 2,
+          "record": "b6fb17330bc9e320c9f60a7a13bf5fce324e1c5f642706d3f4029a8715941e6c"
+        },
+        {
+          "age": 384,
+          "cumulative": 12386304,
+          "hash": "69d939d300771b17659c5d0b4baa604b5b6a254aa9d61450616c5b2a88a2b7b3",
+          "legal": 4,
+          "record": "3995dc2b7e32d7c42c302c5b40bf15adf88a7956741d0a285e8b1e8cbec098fe"
+        },
+        {
+          "age": 512,
+          "cumulative": 12648448,
+          "hash": "0b12579f50b5bbb291ec4a04359111cdc0dc19a25097ebc3723637c98bc43fb4",
+          "legal": 7,
+          "record": "6721f5ace9672938093ecc275b64d7866c58f4cdd39fa67ac79c0e232d8fe773"
+        },
+        {
+          "age": 640,
+          "cumulative": 12910592,
+          "hash": "e8d19e4a4de75c2d1591c88b7adf13ebb80f5dd3b71c8c81e849ab56b7987abe",
+          "legal": 6,
+          "record": "09ac2fe24efad51e5a239f3ba6cfc4deedd39fb1b54eea3a127dc0d4934bb647"
+        },
+        {
+          "age": 768,
+          "cumulative": 13172736,
+          "hash": "9edb7480f77bf89833af698b186b3cbba9104796603a24b591c0995e2128b211",
+          "legal": 5,
+          "record": "0e8e6eb7e23458e3e0806223062056e12184f5035585622b127d9e57a351069a"
+        },
+        {
+          "age": 896,
+          "cumulative": 13434880,
+          "hash": "8cedd43cc194a6eabbc86181f71ff689d826a5a7c0ea1a7db3e3635edf71e809",
+          "legal": 8,
+          "record": "442f7b5b5d80995d86fa07f12e4fd5337642618a0e86221b85738908702ae49c"
+        }
+      ],
+      "config": "45bd45611267a51848667438291df0a93d6e2d92d2663e10f5d60720f2e1077c",
+      "early": null,
+      "eligible": false,
+      "late": null,
+      "nominated": 0,
+      "stage_parent": "finish/usual/128",
+      "trial": "order/catrise0"
+    },
+    {
+      "ages": [
+        {
+          "age": 0,
+          "cumulative": 11599872,
+          "hash": "b620ac99e5ab47ce9261f785fbff40e283fea1cbe1c4fc919e5cc30ee1aa0c35",
+          "legal": 11,
+          "record": "0ff4b6127a6db9849a7761a7488d77daed5a5fd19d0739a26910e59257d88463"
+        },
+        {
+          "age": 128,
+          "cumulative": 11862016,
+          "hash": "4eae097782375382ebfe821191a33c6d0d43ff439e968cae3f6557964fe3ae48",
+          "legal": 10,
+          "record": "fba06b0403122527b7aa84199caa667ffcce7aae6ec185a04e04dd329a85cc00"
+        },
+        {
+          "age": 256,
+          "cumulative": 12124160,
+          "hash": "6d9b9a42b91c13cc97a4c34d5a97f73bf2e520ba74cc0eca4598fd5a0bcc9ff8",
+          "legal": 8,
+          "record": "f8ceba8671ed9fb2110c564e40d60be860224623925a147d0323fc1c824f06a2"
+        },
+        {
+          "age": 384,
+          "cumulative": 12386304,
+          "hash": "cb9c065babc3ee1c9fd5a6a51225e9d29996b109285786e6004ea5816ed4b667",
+          "legal": 6,
+          "record": "78335cf750d45f084124387d649c5bd8a9bdce97f8ce6910a30cd87174cf1f53"
+        },
+        {
+          "age": 512,
+          "cumulative": 12648448,
+          "hash": "161ddce679f6a5636586127f92280b6ad4707732ef81fe2659b12fd5141a2ea0",
+          "legal": 8,
+          "record": "5faaf29af46258b5f20abb8cf24f4fb6f6ea9dac1bdbb149a739997e79df3d13"
+        },
+        {
+          "age": 640,
+          "cumulative": 12910592,
+          "hash": "e756fb2ad691085a3e7dfb3ecbb57a2a903e80e697009c03f6e598870e459dc4",
+          "legal": 6,
+          "record": "202d72ceb48781fd13106ebbba6546d86c3d2179a949057d72eac33519a115fc"
+        },
+        {
+          "age": 768,
+          "cumulative": 13172736,
+          "hash": "e43f53b01b9f8632b49628f86511d58c18c4154fecaec434f27cda7d164c2c34",
+          "legal": 11,
+          "record": "bdd9f4e27b79571c752e5ebb0e89da048c849c88cbb2d9caa3af1ee76a7cf824"
+        },
+        {
+          "age": 896,
+          "cumulative": 13434880,
+          "hash": "0289b37d69a2005155d47913b0e898ff737d4b6fb6a27f1d6f1f2e0690238aad",
+          "legal": 5,
+          "record": "91e60b1497f1313b23190d1db697f29be0b5da2a89e88a8a54449fecee20779d"
+        }
+      ],
+      "config": "8fa73f4740d4526b545628c2602e2813b4ca540161db207d609a7c5f8bdd62cc",
+      "early": {
+        "age": 0,
+        "cumulative": 11599872,
+        "hash": "b620ac99e5ab47ce9261f785fbff40e283fea1cbe1c4fc919e5cc30ee1aa0c35",
+        "legal": 21,
+        "record": "49dc6b143b7dcce9d1ccd9131bfe98c8f530f7db7c5b4fa80b87ccecee65b419"
+      },
+      "eligible": true,
+      "late": {
+        "age": 896,
+        "cumulative": 13434880,
+        "hash": "0289b37d69a2005155d47913b0e898ff737d4b6fb6a27f1d6f1f2e0690238aad",
+        "legal": 14,
+        "record": "d0039de37abc6af6b155f8d3b4899cbe0c247ac37906f9ea4f2fe559be82dd91"
+      },
+      "nominated": 0,
+      "stage_parent": "finish/usual/128",
+      "trial": "order/catrise1"
+    },
+    {
+      "ages": [
+        {
+          "age": 0,
+          "cumulative": 11599872,
+          "hash": "b620ac99e5ab47ce9261f785fbff40e283fea1cbe1c4fc919e5cc30ee1aa0c35",
+          "legal": 11,
+          "record": "99cbe37704bc00f3e5dbfa22131db89059d6e7377699bf3758cdb6c9bdba4acf"
+        },
+        {
+          "age": 128,
+          "cumulative": 11862016,
+          "hash": "bf598b68c63150d2fd9c709e06b7749554088084c5a86fec894bbe6b8cfdaf2f",
+          "legal": 9,
+          "record": "046b1fc4b7dd7e1f5a48a0df0689b11582056400b9fd918a4e7849da4bf77a70"
+        },
+        {
+          "age": 256,
+          "cumulative": 12124160,
+          "hash": "8fb290d1501c83679a09b5424b91fdf5c567e9eaab943e26cdf0567abce8da59",
+          "legal": 9,
+          "record": "4c6684ad2f8ccdc96d794213d46020edd50a499a68054bf277f12c5efd032bda"
+        },
+        {
+          "age": 384,
+          "cumulative": 12386304,
+          "hash": "c92c48300f403d9c4445fb778a91703bcb5e38d6efb28c411fb206a79f66161d",
+          "legal": 8,
+          "record": "7915bba7f6041a223d29dab7289d34cb2a7dd439b11f116c1db0dd2bf15e0062"
+        },
+        {
+          "age": 512,
+          "cumulative": 12648448,
+          "hash": "246a44dfa7a2225acffb9249c0d4df6ef63c4545a5a9c57b7269084139dcdb66",
+          "legal": 11,
+          "record": "4ef3752e05b2334bdea13e04d1964c26be59e18e46bf817eebf8ed4d2ca5f564"
+        },
+        {
+          "age": 640,
+          "cumulative": 12910592,
+          "hash": "2d2ab76bd1aa1eb547fda3539995cd1a68a38f3c085f877cad1ff32b608474dc",
+          "legal": 9,
+          "record": "cd4d13f1037ff8075f74e98e3a3a2866e59deae9e3ebebeccb4817ca3a03a0a1"
+        },
+        {
+          "age": 768,
+          "cumulative": 13172736,
+          "hash": "acc657b861519ac3d825abdc78a99f04e641f077ce87f6f8770733c2dbf20c14",
+          "legal": 14,
+          "record": "7698627596883e504dcd3f1acaf0933c09504d462ad416695b05e8458a9a59d0"
+        },
+        {
+          "age": 896,
+          "cumulative": 13434880,
+          "hash": "477870b154a21be698cc07faa83946e1fa9b48f2d73d27665a6edf0937540045",
+          "legal": 12,
+          "record": "95597f503aaca11a4281ba74c1ac3ceb91eb8b06554efd874f970d9e71301d54"
+        }
+      ],
+      "config": "4375a1b347b7cb1cc725459e8b7ede7d407c082e5b0b4b429d46d0e47511f9ed",
+      "early": null,
+      "eligible": false,
+      "late": null,
+      "nominated": 0,
+      "stage_parent": "finish/usual/128",
+      "trial": "order/catshuffle0"
+    },
+    {
+      "ages": [
+        {
+          "age": 0,
+          "cumulative": 11599872,
+          "hash": "b620ac99e5ab47ce9261f785fbff40e283fea1cbe1c4fc919e5cc30ee1aa0c35",
+          "legal": 11,
+          "record": "d5ee10ff06813a20a208ce73036fe3bf95ddce7c1b93680864cdc36f70ed5bc9"
+        },
+        {
+          "age": 128,
+          "cumulative": 11862016,
+          "hash": "ce3d14dc4b2fe18dd6e71d7a7a846ebe77b74b8827ec6664682de38f53c25bbd",
+          "legal": 9,
+          "record": "840ac94fa733d8b8ccce7ada3153f677b55f9143e6d946965872db64548fa950"
+        },
+        {
+          "age": 256,
+          "cumulative": 12124160,
+          "hash": "91c1bbc9d6de3002d84ac6b9eb949f88daa98ac8ac1ff6042fea838a8c0b293e",
+          "legal": 10,
+          "record": "a79db01d52d92ea4dd5fc392fd417fb0c5c5a69f248e924a73d43393ff9b3776"
+        },
+        {
+          "age": 384,
+          "cumulative": 12386304,
+          "hash": "27614ea9744b248cb0872a45d686e34b9779ca9a2ea9b1506e00f25637fc5eb3",
+          "legal": 11,
+          "record": "ce983b602ee805af8708df483cc9960889017d0ad45639ba15e83e98a7df9416"
+        },
+        {
+          "age": 512,
+          "cumulative": 12648448,
+          "hash": "67cfc2ed68de03c8949336427538fb849f4e8e7cb685e796ba38e4da2497d83f",
+          "legal": 10,
+          "record": "e0cd5b065e0dd5a152e835f7210469598191d4fc5e2883bcdf6afada02aad9b5"
+        },
+        {
+          "age": 640,
+          "cumulative": 12910592,
+          "hash": "3a52d608485d0641a11ac1ab2656ff04e7d67d6ebddcfae1c4906cad96918462",
+          "legal": 12,
+          "record": "567763aa9726c6992d39240555c1f9133f7b95fcd78fccc755314d0b2798d3b9"
+        },
+        {
+          "age": 768,
+          "cumulative": 13172736,
+          "hash": "0431eeffca364ab391c9ac37a1c529d9f38418532da3635558cf26567171fa6d",
+          "legal": 11,
+          "record": "7d56fde1bb1f58939101fdc4dcc1756467d4a4dd604817fa687de7e3ff14e870"
+        },
+        {
+          "age": 896,
+          "cumulative": 13434880,
+          "hash": "1bfebab56ba02ed38ca5d63595846f01da3c324b9fc0a4c9b0c589e0b517c8ba",
+          "legal": 10,
+          "record": "aec89984675378ece943d1d4373656fb4b32266b634e665266fa3224422b4217"
+        }
+      ],
+      "config": "6cd17bcf5be4be0aea58b43dad8fcb53525f839f7757728ce5a587bbe7c3ce8b",
+      "early": null,
+      "eligible": false,
+      "late": null,
+      "nominated": 640,
+      "stage_parent": "finish/usual/128",
+      "trial": "order/catshuffle1"
+    }
+  ],
+  "seconds": 279.7281592849904,
+  "selected": {
+    "ages": [
+      {
+        "age": 0,
+        "cumulative": 11599872,
+        "hash": "4a886b4bc35603551e7326cb5b6be3a890206b8d1999b3830b08f3b777148287",
+        "legal": 11,
+        "record": "622f2902cfde5ecd6d2daeb2679cb736b50e4c1cefdae466fc1b772631d7f438"
+      },
+      {
+        "age": 128,
+        "cumulative": 11862016,
+        "hash": "2bf5cc396f30a2909e9bdfb15a56f7cb8316fc5708302ef0fec8c81180c99f0f",
+        "legal": 5,
+        "record": "a9a38a29df6956f579ed9e9fce47144ebe262054888d8666bd51eca03fe411f8"
+      },
+      {
+        "age": 256,
+        "cumulative": 12124160,
+        "hash": "416700d014ddda84a0a1e9196eb3fe13485dee921e66da0acc0d99bfe305c19b",
+        "legal": 5,
+        "record": "14018dcf4f51e24b83ef008f1401437e43fad147557d54cdec0807fb79b612e8"
+      },
+      {
+        "age": 384,
+        "cumulative": 12386304,
+        "hash": "f6f13189aee6c71bbf0453cfa339a1f873f65fbe643f8f16b8dda34c6aa96e53",
+        "legal": 2,
+        "record": "043bfdd1c6933965b30024fce9c776dd4975af4674d52084d59806ad32950f14"
+      },
+      {
+        "age": 512,
+        "cumulative": 12648448,
+        "hash": "c766daba0f6c7ae6f62f9dfbdcb12e3c76d5a09d64ce6bbccf191b9be7b6ac14",
+        "legal": 0,
+        "record": "3c711c2e2d23be1e1ca7717edd0be540e36bac88006b4869e1cc526293088414"
+      },
+      {
+        "age": 640,
+        "cumulative": 12910592,
+        "hash": "9f8eb185bc0833811bd9462a3047e084824559321c0a8d99f5788e411659f13c",
+        "legal": 1,
+        "record": "05a8df46580b74e8dd329c6bdadace0c0a3f130904bfbe6d2e5ba5000cf17177"
+      },
+      {
+        "age": 768,
+        "cumulative": 13172736,
+        "hash": "d1c6eabb372c2112f2372e59c2eca72747ad4884cdb20d00c55e1ba876a61b03",
+        "legal": 0,
+        "record": "7c6b06e749c3a72c2e35adc788983731517d7fa2161a04e935449c4f4a1c0704"
+      },
+      {
+        "age": 896,
+        "cumulative": 13434880,
+        "hash": "fd70a4ec4682126204664f138823df63cec92c306dfe0061247001634028b8ba",
+        "legal": 1,
+        "record": "fcad3351a3f8d5b10e837396185af2562b3e0360e0f997be1d86dfa496f81ca1"
+      },
+      {
+        "age": 1024,
+        "cumulative": 13697024,
+        "hash": "f2f73590b3601bcced1db7ec5b4e8c0597b759a66bb0a6d8882eaa3b21549bd7",
+        "legal": 3,
+        "record": "9b7d5f134c341789ea9bb2d99a615a6e9d54581fba1725778039cc9c60c9513c"
+      },
+      {
+        "age": 1152,
+        "cumulative": 13959168,
+        "hash": "284bea327c2b3bfd148192bb751c43f051e691d50bf54a70603ad3f31612b102",
+        "legal": 3,
+        "record": "206c08b1a38fce69bb06f738201e5982e338d78154a25b41ac270afcb964f348"
+      }
+    ],
+    "config": "c5e5fd5496e477466230a2528baf3d8ffddf0f7cda67719726cc9cfbbb0a249e",
+    "early": {
+      "age": 0,
+      "cumulative": 11599872,
+      "hash": "4a886b4bc35603551e7326cb5b6be3a890206b8d1999b3830b08f3b777148287",
+      "legal": 21,
+      "record": "993dd9fe80bc43dfa5ddb0c71ae8a686a7ba78b9ecbb3386f7df56ad84e1d40f"
+    },
+    "eligible": true,
+    "late": {
+      "age": 1152,
+      "cumulative": 13959168,
+      "hash": "284bea327c2b3bfd148192bb751c43f051e691d50bf54a70603ad3f31612b102",
+      "legal": 1,
+      "record": "6c9c4b45a85943e195acaec19b992b1fb6f8445355cddc0ceabed62c0ab5df63"
+    },
+    "nominated": 0,
+    "stage_parent": "finish/usual/128",
+    "trial": "flying/constant"
+  }
+}

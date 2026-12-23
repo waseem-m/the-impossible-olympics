@@ -1,0 +1,41 @@
+{
+  "86201-T1": [
+    "entrants/biped-running/86201-T1.pt",
+    "f2eef6ebd6a523995c571645f2e040de5b72e45951a438aa8259a0f298d0763e"
+  ],
+  "86201-T5": [
+    "entrants/biped-running/86201-T5.pt",
+    "8ce76ef9b5f3e7168fd254fe20b5aa994c22013809d788d6db01d61ce2298d5b"
+  ],
+  "86201-T6": [
+    "entrants/biped-running/86201-T6.pt",
+    "7b763735696388bac167340fc2cd131b4fc7c0d17a9136b070380259d83127a1"
+  ],
+  "86201-choice": null,
+  "86202-T1": [
+    "entrants/biped-running/86202-T1.pt",
+    "7f1de25b4731f55285c1a8b37c193b7ac321359884d061cde92afe8450a4e234"
+  ],
+  "86202-T5": [
+    "entrants/biped-running/86202-T5.pt",
+    "1024cb270c56c33b56a64416ebdd57629a5c913ec96a6e7545b8a80c1590f5bb"
+  ],
+  "86202-T6": [
+    "entrants/biped-running/86202-T6.pt",
+    "44a76ea52adce426c581027418c4b484aff9291b52ccc4d6350a570726e80da1"
+  ],
+  "86202-choice": null,
+  "86203-T1": [
+    "entrants/biped-running/86203-T1.pt",
+    "a28c2ba4082d14bddb16edd5463ae74791dfc657b59b827113e99a8a17d83f81"
+  ],
+  "86203-T5": [
+    "entrants/biped-running/86203-T5.pt",
+    "cff95603de0733bc44f730b5e8881ddab7d594faa400027f4c4d2de7082b0ce8"
+  ],
+  "86203-T6": [
+    "entrants/biped-running/86203-T6.pt",
+    "78cb635c0ab8028fba593ca56407c3dcdb1074aa300414b9bdad43a0c9bfad8a"
+  ],
+  "86203-choice": null
+}
