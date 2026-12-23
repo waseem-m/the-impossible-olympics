@@ -1,0 +1,393 @@
+Overview    /    23 December 2026
+Robust reinforcement learning in two sports
+
+A motor loses power halfway down the track. The middle hurdle starts half a metre closer. Can a policy that learned to run yesterday still compete today? The Impossible Olympics uses these two surprises to test robustness in simulated locomotion.
+
+@photo cat-medley 9.40
+
+**Figure 1.** Three frozen policies in a Moon-to-ice exhibition. Each controls its own body. All lanes start from the same pose and share a clock and horizontal scale. The scientific estimates use all registered starts.
+
+# Main findings
+
+In running, the Earth-only Cat group led on average when altered physics lasted seven seconds. It managed only 0.47 m when weak motors lasted the whole race. In hurdles, a trained Biped handled a small increase in height but lost 23 of 96 finishes in net terms when the middle bar moved. A learned rival gave no reliable benefit on ordinary races. Advice from an earlier policy restored much of a lost skill. Simple copying and restoring the old policy were strong alternatives.
+
+@call A robustness claim needs a named challenge, a fair comparison and a measure of what the athlete retained.
+---
+Problem formulation    /    1
+What does the athlete control?
+
+# State and observation
+
+The simulator state includes joint positions and velocities, the active law, time, the event schedule and any obstacle and judging state. Knowing it would let us compute the next state given the motor commands. The policy gets only an observation. Two identical body poses can precede different, unannounced laws. With a hidden schedule the athlete faces partial observability.
+
+Each new runner sees eight pose values, nine velocities, three gauges for current physics relative to Earth and the fraction of the race remaining. We exclude absolute horizontal position. We initialize the gauge weights at zero and leave them trainable. Otherwise an Earth specialist could respond at random to previously silent inputs.
+
+# Actions and transitions
+
+A neural policy chooses six real commands. During practice each comes from a Gaussian with a learned mean and log standard deviation. The likelihood uses the raw draw. We clip what reaches each actuator to its allowed range. The simulator integrates joint motion, torque, gravity, friction and contact. When we change a law we keep the incoming physical state.
+
+@table 28 21 25 26
+Body | Decisions/s | Solver steps | Race budget
+Cat | 20 | 5 × 10 ms | 400 actions
+Biped | 125 | 4 × 2 ms | 2,500 actions
+
+A policy computes commands from scratch on every observation. The motor weights remain frozen during evaluation and in the live exhibition. Reactions can be immediate even when no learning occurs during a race.
+
+**Scope.** These planar MuJoCo athletes use the HalfCheetah and Walker2d body designs. The work tests empirical robustness in simulation. It supplies neither a worst-case bound nor evidence about deployment on physical robots.
+---
+Problem formulation    /    2
+What does the reward leave out?
+
+# Running
+
+The Cat earns the change in horizontal position each step. With discount 1 the sum is exactly final minus initial position. It may tumble. The Biped earns forward speed plus one if healthy, minus 0.001 times the sum of squared commands. It uses discount 0.99 and falls when torso height leaves (0.8, 2) metres or pitch leaves (−1, 1) radians. We check after every command. The surrogate promotes movement and survival. The umpire scores metres reached by 20 seconds, carrying the last position forward after a fall.
+
+# Hurdles
+
+All hurdle races retain ordinary physics. Static geometry is part of the state. Native obstacle readings expose local information about distance and height. Different specialist inputs are legitimate for athlete comparisons but can confound method comparisons. The policies cannot directly select a jump or order the simulator to clear a bar.
+
+For the new practice experiments, terminal reward equals the consecutive legal prefix divided by the number of bars, plus one for a legal finish. This gives partial credit when the last jump fails. A runner cannot make up for hitting an early bar by clearing later ones. Assessment asks first about legal completion, then reports time among legal finishers. The fastest legal finisher wins a live heat.
+
+# A score can change a winner
+
+We deliberately selected an earlier failure for illustration. Atlas travelled 62.37 m on ice, much of it upside down. Withholding positive credit while inverted, while still charging backward motion, reduced the same trajectory to 0.38 m. An athlete retrained with that rule travelled 66.45 m upright. These are different comparisons. Across eight fresh training triplets, the upright rule gained just 1.27 credited metres on average, ranging from −22.08 to +16.59. Six gains and two weaker results kept the original scoring rule open to criticism. We preserved every historical result.
+---
+Algorithm choice    /    3
+Why use PPO for six motors?
+
+Even five discrete choices at each joint would give 15,625 joint commands. A continuous policy explores directly in motor space. A single score after a race, however, is a noisy guide to whether the knee command 50 milliseconds earlier helped. This is a credit assignment problem.
+
+# Learning from recent experience
+
+We use proximal policy optimization (PPO) with a separate value network [1]. The actor predicts commands. The critic predicts expected discounted return. The advantage estimates how much better a sampled command worked than expected. With a true terminal step we set the continuation value to zero.
+
+**One-step residual.** δ(t) = r(t) + γ V(s next) − V(s now). Here s denotes the information available to the network.
+
+**Generalized advantage estimation.** A(t) = δ(t) + γλ A(t+1). Running this recursion backwards through a rollout spreads credit over several steps. The trace decay λ trades sensitivity to critic errors against the noise of long returns [2].
+
+**PPO update.** Let q be the new policy density divided by the sampling policy density for the same observation and motor draw. Maximize the batch average of the smaller of qA and clip(q, 1−ε, 1+ε)A. With positive advantage, pushing q beyond 1+ε stops earning extra credit. With negative advantage the lower boundary matters. This limits incentives and does not enforce a hard bound on changes in the policy.
+
+The critic fits return targets. We update on fresh rollouts for several shuffled minibatch passes, then collect new experience. Ordinary racing uses the mean action. A trained adversary instead chooses from discrete legal options. The simulator, judges and renderer provide infrastructure. They do not supply successful actions to the ordinary learner.
+---
+Algorithm choice    /    4
+The alternative algorithms got a race
+
+We reused a separate 12.8-second Cat comparison with five paired training seeds and ten evaluation starts. All four recipes got the same simulator budget. Each cell below is the mean distance in metres at the stated number of decisions.
+
+@table 40 20 20 20
+Method | 196,608 | 393,216 | 786,432
+REINFORCE | 0.22 | 1.48 | 9.06
+With value baseline | 0.17 | 5.48 | 7.88
+One-step actor–critic | 0.06 | 0.14 | 0.55
+Gaussian PPO | 16.18 | 29.28 | 40.68
+
+REINFORCE uses sampled returns. The baseline subtracts a state prediction to reduce noise. One-step actor–critic bootstraps from the next value. PPO won all 15 final pairings. It used 120 optimizer steps per 1,536 decisions while the other recipes used one. Equal actions do not buy equal compute.
+
+# Exploration and tuning
+
+Initial command spread is the exponential of the initial log standard deviation. Increased spread finds more diverse movement but can send more commands outside the actuator range. We tested three settings with the same evaluation rule.
+
+@table 32 22 23 23
+Initial spread | Saturated early | Mean action | Sampled
+0.223 | <0.01% | 30.15 m | 27.22 m
+0.607 | 10.17% | 40.68 m | 35.48 m
+1.000 | 31.78% | 32.04 m | 27.88 m
+
+One PPO pass instead of the standard reuse lost 16.67 m on average. A one-step advantage lost 34.32 m. A full return lost 20.46 m. Widening the clip lost 2.12 m but helped two seeds. After a broader learning-rate search chose 0.006 and 0.003 for the Monte Carlo methods, five new matched trios gave 3.18 and 9.17 m versus PPO's 38.62. This supports a practical recipe within the tested ranges.
+---
+Running    /    5
+Holding exposure constant
+
+We ask whether switching laws during practice helps on changing tracks. The Cat loses rear drive and the Biped loses left drive. The changed laws are 25% gravity, 5% sliding friction and 35% drive to the affected motors, each relative to its native value. Only one change can apply at a time.
+
+# Three schools
+
+**T1** practises Earth. **T5** practises one law per 20-second race. Three of six lanes get Earth. The other lanes get one changed law each. **T6** starts with the same allocation, randomly pairs each Earth lane with a different altered lane and exchanges their laws for seven seconds. Each pair gets its own integer onset from second 3 to 11, then restores the original laws. T5 and T6 get the same law counts at every training step. An athlete sees different states under those laws by design.
+
+A Biped that falls during practice restarts within its slot and follows the remaining schedule. A fall ends its return. During assessment there is no restart. This preserves equal training opportunities without pretending all policies survive long enough to receive the same disturbance in a race.
+
+# Match the learner and the examiner
+
+We used three matched initialization blocks per body, reusing the three exact historical Earth Cat finals within their blocks. The other 15 fits were new. Each actor and critic has two hidden layers of 64 tanh units. PPO uses ten passes, clip 0.2, λ = 0.95, critic weight 0.5, gradient limit 0.5, initial log spread −0.5 and no entropy bonus. We disabled advantage normalization for these runners.
+
+@table 24 19 20 17 20
+Per policy | Updates | Samples | Batch | Decisions
+Cat | 2,048 | 2,400 | 120 | 4,915,200
+Biped | 3,000 | 3,000 | 150 | 9,000,000
+
+Adam starts at 0.0003 for Cat and 0.0001 for Biped. After 512 and 1,000 updates respectively we taper linearly to one tenth. The primary test uses the mandatory final checkpoint in each block.
+---
+Running    /    6
+How long does the surprise last?
+
+Every policy gets 96 new starts in each of nine events. Four use fixed laws. Three start on Earth, apply one different law for seven seconds, then return. Two divide the seven seconds between Moon and ice in opposite orders. No student practised these two-law combinations. Starts and switch times match across competitors.
+
+**Primary outcome.** Average raw metres for each changing event and training block, then average the five events and three blocks equally. Altered below means the three full races under non-Earth laws. Survival is the proportion that lasted 20 seconds in the five changing events.
+
+@table 22 14 15 18 13 18
+Training | Earth | Altered | Changing | All nine | Survival
+Cat T1 | {cat_T1}
+Cat T5 | {cat_T5}
+Cat T6 | {cat_T6}
+Biped T1 | {biped_T1}
+Biped T5 | {biped_T5}
+Biped T6 | {biped_T6}
+
+The Earth-only Cat led on changing tracks. It had thirteen seconds of Earth per race. Its 146.85 m Earth performance gave it an advantage there. In a continuous weak-leg test it barely moved, 0.47 m versus 60.00 for static and 43.95 for switching practice. This changes the practical answer to which training to use.
+
+# Did switching help relative to static practice?
+
+Cat T6 minus T5 was {catdynamic}. The paired gaps were {catdynamicpairs} m. Biped showed {bipeddynamic}, with gaps of {bipeddynamicpairs} m. Brackets give descriptive 95% crossed bootstrap intervals. We cannot claim a reliable gain. Subtracting the corresponding fixed-law gap gives +1.95 m for Cat and about zero for Biped. That contrast is descriptive because the fixed and changing sets differ in exposure duration.
+---
+Running    /    7
+Before a policy can recover, it must stay up
+
+We take two cuts in each changing race. Response measures the two seconds immediately after onset. Recovery subtracts the position at restoration from the position two seconds later. Inversion counts seconds upside down over the full race. Upright credit removes positive progress on inverted commands. Distance columns use metres. We keep every early stop.
+
+@table 22 19 20 18 21
+Training | Response | Recovery | Inverted | Upright
+Cat T1 | {cat_T1_next}
+Cat T5 | {cat_T5_next}
+Cat T6 | {cat_T6_next}
+Biped T1 | {biped_T1_next}
+Biped T5 | {biped_T5_next}
+Biped T6 | {biped_T6_next}
+
+**Where did the Cat gap arise?** We divided the registered trajectories into four parts after scoring. The switching Cat group trailed the static group by 4.68 m before the law changed. It lost 2.41 m during the change, regained 0.69 m during recovery and gained 1.36 m later. The four parts add to the −5.04 m overall deficit. A recovery interval includes incoming posture and momentum as well as controller actions.
+
+**A failed Biped test is informative.** The three groups encountered the changed law on 115, 425 and 300 trials respectively out of 1,440 each. Only one trial reached any command after restoration, giving T6 a mean recovery of about 0.002 m. No Biped completed a changing race. On ordinary Earth, 5, 15 and 27 of 288 survived. Conditioning on survivors would change which athletes enter the comparison. Earlier successful walkers had other observations, histories or selection rules. We cannot substitute them into this comparison.
+
+@call The Biped scores mostly test early locomotion. They provide almost no evidence about which controller recovers better.
+---
+Hurdles    /    8
+What is a legal jump?
+
+A reward can tempt an athlete to run through an obstacle. We model bars as solid collision geometry and use a separate examiner. In both sports the policy chooses what to do with its limbs. We use physical evidence to decide whether it succeeded.
+
+@photo biped-field 7.46
+
+**Figure 2.** The same starting pose and shifted course for three Biped continuations. In the exhibition, the winner took 7.674 seconds. A second legal racer took 7.732 seconds. The other attempt failed. This single heat illustrates the rules.
+
+The Biped has 12 seconds to travel 24 m. Its three hurdles start at 6, 13 and 20 m. The judge samples every 2 ms. A clean jump needs support, at least 80 ms in flight, 15 mm of clearance during passage, the whole body past the bar, no collision, a foot landing within 250 ms of flight ending and 200 ms of stable follow-through. A simultaneous fall takes precedence over a finish.
+
+The Cat has 30 seconds to cover 80 m. Seven solid bars start 10 m apart. We use its native 10 ms judge, require consecutive legal passes and retain a fall at an absolute pitch of 1.35 radians. Timing uses the first valid torso crossing. These two tracks differ in control rate, body, length, judging and geometry. Compare a runner with its own matched control on the same course.
+---
+Hurdles    /    9
+Height and spacing expose different failures
+
+Take Spring, a selected Biped, and Vault, a selected Cat. Freeze the weights. For each athlete try the same 96 starting states on four layouts. We use new exam keys. Familiar means new starts on the usual distribution.
+
+Spring faces six orders of 12, 22 and 32 cm. Raise all three by 2 cm, move the middle bar 50 cm in either direction, or do both. Vault faces permutations of 10, 14, 20, 26, 32, 38 and 42 cm. Substitute 12, 17, 22, 28, 33, 37 and 41 cm in the corresponding order. For the spacing test, shift the five interior bars alternately by 35 cm.
+
+@table 24 20 18 19 19
+Policy | Familiar | Heights | Spacing | Both
+Spring | 92/96 | 93/96 | 69/96 | 65/96
+Vault | 62/96 | 62/96 | 61/96 | 64/96
+
+# Spring lost more to spacing
+
+Moving one bar reduced completion by 23.96 percentage points. A paired interval across starts was [−33.33, −14.58]. Twenty-five familiar passes became failures and two failures became passes. Among the 67 starts that finished both, the change slowed Spring by 0.269 seconds on average. Raising the bars alone changed success by +1.04 points [−4.17, +6.25]. Timing among successful races omits failures by definition.
+
+# Vault kept its total but lost 23 familiar successes
+
+When we changed only height, 39 starts finished both courses. Another 23 lost their pass, 23 gained one and 11 failed both. Thus 46 of 96 outcomes changed despite equal totals. These are descriptive paired diagnostics. Height and spacing shifts have different sizes and the policies have distinct sensors. The result tells us about these athletes under these changes. It does not rank obstacles by inherent difficulty.
+---
+Adversarial opponents    /    10
+Can the environment read an athlete?
+
+A rival gets a restricted legal action. First train it against a frozen runner. Then freeze the rival and test whether practising against it helps an athlete on ordinary races. These are different questions.
+
+# Running rival
+
+The rival knows the assigned law but chooses only the onset. At seconds 3 to 10 it may wait or fire. Second 11 forces a decision. Its reward is zero until it receives negative distance divided by 20. A categorical PPO policy reads the clock, the assignment and the body. A clock-only control receives zeros for the 17 body inputs. We use deterministic simulations to tabulate legal outcomes. A learner never observes rewards for unchosen times.
+
+All three switching Cats met the competence screen. No Biped among four checkpoint ages per block reached 11 seconds on the required 12 of 24 independent development starts. The best reached ten. We kept the ordinary tests and stopped the Biped timing comparison.
+
+@table 57 43
+Timing rule | Mean Cat metres
+Uniform random | 77.92
+Best fixed time fitted on practice | 75.91
+Clock-only PPO | 75.58
+Reassigned learned choices | 76.26
+State-aware PPO | 75.21
+
+Reassignment preserves the learned timing frequencies within each career and law but breaks their link to the starting state. Smaller distances favour the rival. Benefits over fixed and reassigned timing were 0.70 m [−0.72, +2.58] and 1.05 m [−0.17, +2.62] using the stricter family intervals.
+
+From each parent, give matched copies 960,000 more motor decisions with the frozen rival or random timing. After removing the opponent, they scored 80.15 and 79.89 m respectively on the five changing events. The +0.26 m gap [−2.56, +2.74] was inconclusive. Under attack the gap was +1.84 m [−1.00, +4.40].
+---
+Adversarial opponents    /    11
+Living Hurdles
+
+We separately calibrated legal courses for each body. The rival observes 17 body measurements just after 1.2 m for Spring or 4.8 m for Vault. We require at least 4 m to the first hurdle and no advance height information. Each rival chooses one of six permutations of the same three challenge heights. The runner faces real collision physics. The rival earns one for preventing a legal finish. This is a contextual bandit with one action.
+
+@table 38 30 32
+Challenge | Spring finishes | Vault finishes
+Random | 38.02% | 64.06%
+Ascending | 27.08% | 61.46%
+Optimized fixed | 37.50% | 61.46%
+Handcrafted | 31.25% | 61.46%
+Reassigned | 33.02% | 62.54%
+State-aware PPO | 25.00% | 63.19%
+
+Against Spring, the reductions of 12.50 and 8.02 points over optimized fixed and reassigned controls looked promising. Both 97.5% intervals excluded zero. The prespecified 99.375% intervals across the full family included zero. Neither rival met the joint requirement. A hard fixed order can already exploit a weakness.
+
+# Freeze the designer and teach three copies
+
+For each body, three matched practice seeds share one original parent. Each copy gets 98,304 decisions. The same challenge menu is random in one arm and rival-selected in another. The ordinary arm practises its familiar schedule. We remove the rival and count legal finishes on 96 familiar courses per seed.
+
+@table 29 23 24 24
+Athlete | Ordinary | Random | Rival
+Spring family | 254/288 | 276/288 | 248/288
+Vault family | 181/288 | 181/288 | 175/288
+
+Rival minus random was −9.72 points [−21.88, +2.43] for Biped and −2.08 [−18.40, +13.89] for Cat. A win in Figure 2 did not predict group superiority.
+---
+Continual learning    /    12
+Can an athlete remember without slowing down?
+
+In the first Academy, 13 of 16 Bipeds lost a standing skill. Some walked away from the mark. Memory Coach asks the student to reproduce earlier responses as it learns later skills.
+
+# Seven matched timetables
+
+Sixteen fresh seed blocks gave each method 12,582,912 decisions. Direct races throughout. Progressive raises difficulty. Plain teaches skills in sequence. Coach adds past policy targets. Recent, Review and Late change what is repeated and when. Time spent racing differs.
+
+@table 40 28 32
+Original study | Standing | Hurdle finishes
+Plain | 90/384 | 8/1,536
+Recent | 195/384 | 46/1,536
+Review | 3/384 | 65/1,536
+Late | 9/384 | 71/1,536
+Memory Coach | 384/384 | 239/1,536
+Direct | 0/384 | 276/1,536
+Progressive | 0/384 | 297/1,536
+
+Each seed had 24 standing and 96 racing tests. Direct and Progressive never studied standing. Across training, mean hurdle success (area divided by budget) was 0.08% for Plain, 5.79% for Coach, 7.14% for Direct and 11.91% for Progressive. Coach lost its early lead over Direct. Four Coach seeds earned 102/384 finishes, 101 with extra racing and 10 with longer lessons.
+
+# A shared exam on three course distributions
+
+The first 779 policies appear among the final 983. Each ran 288 standard, shifted or randomized starts. Coach finished 418/4,608, Plain 11 and Direct 476. Only Coach over Plain passed correction for 14 comparisons (+8.83 percentage points, adjusted p = 0.02734). We count each policy once.
+---
+Self-distillation    /    13
+Whose advice helps a fallen Cat?
+
+We screened ten archived Cat stages on development starts and confirmed eligible declines on separate starts. Two qualified. The first in the registered order had a height channel fixed at 26 cm. Distance information remained available. The earlier checkpoint had 11,599,872 cumulative decisions. A later checkpoint in the same career had 13,959,168. Its confirmation score had fallen from 21 to 1 in 24.
+
+# Free rollback, copying and an on-policy teacher
+
+We froze both parents. Each of four practice seeds starts three students from the same later policy. They receive 32,768 motor decisions apiece. PPO learns from reward. **PPO + KL** adds half the mean forward Kullback–Leibler divergence from the earlier policy to the student, evaluated at states visited by the student. This penalizes different motor distributions [3]. **Copy** uses that supervision alone for the actor. All arms compute the teacher and critic terms. **Rollback** enters the older policy without practice.
+
+@table 35 21 19 25
+Method | Familiar | Heights | Both shifts
+Earlier policy | 75/96 | 74/96 | 77/96
+Later policy | 8/96 | 11/96 | 19/96
+Continue PPO | 61/384 | 78/384 | 67/384
+PPO + KL | 273/384 | 295/384 | 304/384
+Copy | 291/384 | 311/384 | 319/384
+
+All four teacher-plus-PPO continuations beat their paired PPO controls on familiar courses. The average improvement was 55.21 points [45.83, 64.58]. The teacher-plus-PPO result still trailed rollback by 7.03 points [−17.71, +3.39]. Each frozen policy is counted once per start. Four continuations do not create four independent histories.
+
+@call The earlier self restored much of a known skill. This study cannot establish that it taught accurate height sensing or beat the earlier best.
+---
+Self-distillation    /    14
+Did recovery generalize?
+
+An earlier specialist experiment compared eight practices from Late Spring. It achieved 484/768 passes with continued PPO, 659 with Copy, 677 with ordinary KL and 661 with a penalty inspired by Proximal Policy Distillation (PPD) [4]. The two extra PPD finishes relative to Copy are weak support for the added complexity. This was one career and a two-course test.
+
+# A stricter common exam
+
+We reused the closed three-panel results separately. Each method has eight practices of 32,768 decisions from Late Spring. The restored historical optimizer also uses its original task. Its result mixes optimizer and reward differences. The lower rate, parameter tether and critic controls use the common continuation task.
+
+@table 43 29 28
+Continuation | Passes / 2,304 | Restored / 576
+Ordinary PPO | 1,517 | 207
+Lower learning rate | 1,570 | 240
+Parameter tether | 1,588 | 248
+Restored critic | 1,599 | 264
+Historical restart | 1,587 | 230
+Copy | 1,933 | 487
+PPO + KL | 1,936 | 471
+PPO + PPD | 1,930 | 474
+
+Restored cases passed with the earlier policy and failed with Late. Free rollback finished 243/288, or 84.38%. The best continuation average was 84.03%. Repeating one earlier policy across eight seeds cannot create eight independent teachers.
+
+Six new specialist careers missed the early competence threshold. We cannot estimate recovery in that stratum. In four independently confirmed declines from a separate screen of 248 Academy histories, Copy scored 1,958/4,608, KL 1,852, PPD 1,504 and PPO 960. Conditioning on a decline is essential to the interpretation.
+---
+Analysis    /    15
+How much do controls change the story?
+
+# Equal physics is only the first step
+
+On 144 shared starts Spring passed 11 at 12,582,912 cumulative decisions, 137 at the selected 13,893,632 checkpoint and 75 at the final 15,990,784. Spring inherited earlier training and used 413 inputs versus 64 in the Academy. The actor sizes were 31,046 and 8,710 parameters. Preview and landing information, rewards, discount and tuning also differed. Performance at a selected age can identify a strong entrant. It cannot establish that the specialist training method is better.
+
+A separate grid selected checkpoints on 24 validation races split between standard and shifted courses before testing on different starts. Some archives lack comparable ages. We retain fixed-budget and final scores as well as validation selections, and report learning across the common interval. We do not convert an unavailable checkpoint into a loss.
+
+# Is one different action enough?
+
+On 24 Biped practice starts, we rewound the simulator earlier in the approach to the third bar. We compared 25 possible corrections on each start while keeping the incoming state identical. With no change, 8 passed. One fixed correction passed 13. Hindsight, allowed to pick the best answer separately on every start, could reach 16. That is an upper bound for this menu. Three beyond the fixed rule fell short of the requirement of more than three. We stopped without a Cat expansion.
+
+# Replication and uncertainty
+
+The training block is the unit for method comparisons. Starts are repeated observations. For the new studies we used paired, crossed resampling over blocks and starts, with 12,000 draws. The motor family uses two-sided exact sign tests with Holm adjustment across eight planned slots, one gated. With three pairs, even three gains have two-sided probability 0.25 under the fair-sign null. All adjusted values were 1. This does not imply equality. Estimates from selected histories apply only to that selection.
+---
+Engineering    /    16
+What did the new evidence cost?
+
+@table 54 46
+New work | Cost
+Motor learning, {fits} fits | {motor} decisions
+Motor optimization | {updates} steps
+Twelve opponent policies | {selectors} decisions
+Evaluation, screening and response tables | {cases} recorded cases
+Commands for these cases | {exam}
+
+The three compatible Earth Cats already had 14,745,600 decisions together. We retained selected historical jumpers and teachers and report the full cost of each parent separately. Students can share the cost of training a teacher. Each still pays for its queries.
+
+Reported motor fits sum to {hours} worker-hours. Evaluation clocks sum to {judging} hours, excluding auxiliary checks. Jobs ran concurrently. These sums differ from elapsed time. A stop and restart added an estimated 1,933,200 to 3,073,200 discarded decisions. Engineering trials added 76,800, including a failed test. We kept both outside the scientific budgets. The ledger distinguishes new, inherited, diagnostic, simulated and replayed work.
+
+An earlier Memory Coach benchmark measured 255.302 ms per 56 optimizer steps with coaching, 254.545 ms with its weight zero and 203.891 ms without that computation. The auxiliary path added about 25% to these updates. Matched controls paid this cost. The percentage does not describe an entire training campaign.
+
+# Reproducibility
+
+The source package identifies its Git commit and checksums. A compact record keeps each start and verdict. Independent checks reconstruct the paired comparisons, controls, uncertainty, gates and score arithmetic. The live program runs fresh policy inference on exhibition-only keys. Its replay checks compare uninterrupted simulation with the presentation engine. Recorded films never serve as measurements.
+---
+Discussion    /    17
+What can an athlete teach itself?
+
+# Relation to existing work
+
+Dynamics randomization [5] encourages policies to cope with a range of environments. Dynamic Context Scheduling [6] varies context during training and uses static contexts for evaluation. We additionally impose changes inside scored races and balance the law counts per training command. Our complementary historical test also paired changes with their reverse. An initial +2.45 m motor-specific gain in eight pairs became −0.29 m across 16 new pairs. We kept both findings.
+
+Robust Adversarial Reinforcement Learning [7] trains an adversary to exploit an agent. Here the opponent has a limited legal choice and we freeze one side at a time. Testing against an optimized fixed choice and a legal reassignment guards against calling a universally hard layout intelligent. The ability to find a weakness and the ability to improve a student require different exams.
+
+# Boundaries and contributions
+
+We apply course concepts including returns, baselines, exploration, Gaussian policies and PPO. The paired law swaps, geometry controls and alternative-action checks are project designs. We identify policy distillation, PPD-inspired variants and adversarial task design as research extensions. Teacher advice from another career is external imitation. A preserved output head is architectural protection. Neither demonstrates that a policy discovered a missing skill on its own.
+
+The largest limitations are few independent training histories, selected specialists, distinct observation interfaces and early Biped falls. More resets characterize an athlete more precisely but cannot replace new training seeds. The fixed-assignment films preserve unexpected losses. They complement the quantitative evidence.
+
+**Conclusion.** Cat performance depended on the duration of the physical fault. In hurdles, moving a single bar exposed a weakness that raising all three did not. An earlier self can help recover a lost skill, but rollback and simple copying remain competitive. The evidence does not establish a general advantage for switching, adversarial practice or a particular distillation penalty.
+---
+References    /    Research and evidence
+References and reading guide
+
+**[1]** Schulman, J., Wolski, F., Dhariwal, P., Radford, A. and Klimov, O. (2017). [Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347). arXiv:1707.06347.
+
+**[2]** Schulman, J., Moritz, P., Levine, S., Jordan, M. and Abbeel, P. (2015). [High-Dimensional Continuous Control Using Generalized Advantage Estimation](https://arxiv.org/abs/1506.02438). arXiv:1506.02438.
+
+**[3]** Rusu, A. A. et al. (2015). [Policy Distillation](https://arxiv.org/abs/1511.06295). arXiv:1511.06295.
+
+**[4]** Spigler, G. (2025). [Proximal Policy Distillation](https://spigler.net/giacomo/files/spigler_tmlr25.pdf). Transactions on Machine Learning Research.
+
+**[5]** Peng, X. B., Andrychowicz, M., Zaremba, W. and Abbeel, P. (2017). [Sim-to-Real Transfer of Robotic Control with Dynamics Randomization](https://arxiv.org/abs/1710.06537). arXiv:1710.06537.
+
+**[6]** Mráz, M. and Biedenkapp, A. (2026). [Dynamic Context Scheduling: Learning Beyond the Static Universe](https://arxiv.org/abs/2608.20799). arXiv:2608.20799.
+
+**[7]** Pinto, L., Davidson, J., Sukthankar, R. and Gupta, A. (2017). [Robust Adversarial Reinforcement Learning](https://arxiv.org/abs/1703.02702). ICML.
+
+# Evidence in the accompanying code
+
+Read README.md for setup and verification. Under extras/tier1/evidence, tables contains matched results and eligibility. The accounting directory records cumulative budgets. The segments table gives actual exposure and recovery. The release preserves the cutoff of 23 December 2026 at 03:04:20 UTC.
+
+The historical comparison uses finals/generated/tables. The matched curricula, expansion limits and independent histories are documented in extras/memory and extras/standard. METHODOLOGY.md records the course boundary. Credits and software origins are in extras/CREDITS.md and finals/CREDITS.md.
+
+**Research practice.** This project used AI assistance for code, analysis checks, documentation and production. The experiments and replay records are the source of the reported scores. The coursework remains the responsibility of the team.

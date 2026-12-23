@@ -80,13 +80,26 @@ Budgets are new policy decisions per fit unless given as a total, a count of exi
 | Question | Scope | Status at cutoff | Evidence |
 |---|---|---|---|
 | P0 · Original locked questions | Recount original Academy and complete all matched studies, including geometry and costs | Verified. Earlier interim tables preserved | [Original](https://github.com/waseem-m/the-impossible-olympics/blob/9108db59085b5407d877f5e2c3de13b19bac43ea/extras/standard/HISTORY.md) · [Completion](https://github.com/waseem-m/the-impossible-olympics/blob/9108db59085b5407d877f5e2c3de13b19bac43ea/extras/standard/LOCKED.md) |
-| P1 · Same race? | 779 deterministic deployments × 288 shared trials | Sealed main cohort. Subsequent blocks and sampled sensitivity outstanding | [Lock](exam-lock.json) · [Exam](common.md) |
+| P1 · Same race? | 779 deterministic deployments × 288 shared trials | Main cohort preserved. See the later [separate blocks](recovery.md). | [Lock](exam-lock.json) · [Exam](common.md) |
 | P2 · Same chances? | 751 series, separate validation, common training ages, final and validation choices | Complete for main cohort. Observed ranking can change | [Opportunities](exam/area.csv) · [Effects](exam/selection_effect.csv) |
-| P3 · Beyond conservative practice? | Four new controls, eight practices, 32,768 decisions | Trained. No final comparisons in this edition | [Protocol](https://github.com/waseem-m/the-impossible-olympics/blob/c57bc43c888dc98124eb4562f6a91e35f9ffda94/extras/standard/PROTOCOL.md) |
-| P4 · Repeat recovery? | 170 archived fits screened, six new specialist roots, separate 248-history curriculum screen | No specialist met the Early threshold. Four Coach cases qualified. Continuation scores pending | [Design](https://github.com/waseem-m/the-impossible-olympics/blob/c57bc43c888dc98124eb4562f6a91e35f9ffda94/extras/standard/HISTORIES.md) |
+| P3 · Beyond conservative practice? | Four new controls, eight practices, 32,768 decisions | Controls complete. See [comparison](recovery.md). | [Protocol](https://github.com/waseem-m/the-impossible-olympics/blob/c57bc43c888dc98124eb4562f6a91e35f9ffda94/extras/standard/PROTOCOL.md) |
+| P4 · Repeat recovery? | 170 archived fits screened, six new specialist roots, separate 248-history curriculum screen | No specialist met the Early threshold. Four Coach cases qualified. [All continuations](recovery.md) reported separately. | [Design](https://github.com/waseem-m/the-impossible-olympics/blob/c57bc43c888dc98124eb4562f6a91e35f9ffda94/extras/standard/HISTORIES.md) |
 | P5 · More information? | Two training seeds × two timetables × two sensor masks | No legal finish. Gate closed | [Results](https://github.com/waseem-m/the-impossible-olympics/blob/9108db59085b5407d877f5e2c3de13b19bac43ea/extras/standard/INFORMATION.md) |
 | B0 · What does Switch know? | One policy, three deployments, eight keys, five tracks | Current readings helped on the changed tracks | [Probe](https://github.com/waseem-m/the-impossible-olympics/blob/a108fe4ae27ebea5d4d42d7ccc7f1f69d414ce1b/extras/surprise/PROBE.md) · [Scores](https://github.com/waseem-m/the-impossible-olympics/blob/a108fe4ae27ebea5d4d42d7ccc7f1f69d414ce1b/extras/surprise/README.md) |
 | B1 · Can an earlier informed self teach it? | Four arms × two practices, 65,536 decisions | No advancement. Weak drive rarely reached | [Design](https://github.com/waseem-m/the-impossible-olympics/blob/a108fe4ae27ebea5d4d42d7ccc7f1f69d414ce1b/extras/surprise/PLAN.md) · [First attempt](https://github.com/waseem-m/the-impossible-olympics/blob/a108fe4ae27ebea5d4d42d7ccc7f1f69d414ce1b/extras/surprise/PILOT.md) |
 | B2 · Equal practice under four laws | Same pairs, 131,072 per fit. Fresh 16-key panel. No direct Moon-to-ice practice | Combination gain, Earth cost, overall gate closed | [Rotation](https://github.com/waseem-m/the-impossible-olympics/blob/a108fe4ae27ebea5d4d42d7ccc7f1f69d414ce1b/extras/surprise/BALANCE.md) · [Results](results.md#the-blind-medley) |
+
+## C1.7 · Robustness in two sports
+
+| Question | Scope | Finding at cutoff | Evidence |
+|---|---|---|---|
+| R1 · Practise switches? | Two bodies, three schools, three paired blocks, nine events per start | Compare raw changing distance first. Separate survival and Earth cost. | [Races](running-test.md) |
+| R2 · Time a disturbance? | Three eligible Cats, two selectors each, nine legal times | No reliable advantage over both controls. No eligible Biped. | [Rival](running-test.md) |
+| R3 · Train against a rival? | Three paired Cat continuations | +0.26 m over random on changing races | [Comparison](running-test.md) |
+| H0 · Change the course? | Spring and Vault. 96 starts, heights and spacing crossed | Spring sensitive to spacing. Vault changes 46 verdicts on heights. | [Geometry](hurdle-test.md) |
+| H1 · A course that watches? | Six orders, three rivals per body, two main controls | Neither cleared the full inference rule. | [Living Hurdles](hurdle-test.md#living-hurdles) |
+| H2 · Rival as a coach? | Three practice blocks per body, three continuations each | No clear gain on the ordinary test. | [Students](hurdle-test.md) |
+| SD1 · Earlier Cat as teacher? | Three continuation rules, four practices, one qualified root | Recovery relative to PPO. Copy and rollback competitive. | [Cat recovery](hurdle-test.md) |
+| SD4 · Rewind earlier? | Biped, 24 practice starts, 25 alternatives | Failed the predeclared gate. No Cat rewind. | [Rewind](hurdle-test.md) |
 
 **Limits of the index.** Entries group rates, intermediate ages and diagnostics under the question they served. The original early pilot records in the surrounding workspace are historical context. The later studies linked here have more complete receipts. Full weights, private run directories and every raw trajectory are not promised in Git. Use the pinned revision and the data boundary in [maintenance](maintenance.md).

@@ -13,6 +13,7 @@ FILES = {
     "METHODOLOGY.md", "extras/CREDITS.md", "extras/STORAGE.md", "extras/requirements.txt",
     "extras/tools/between.py", "extras/live/evidence/stadium27.json",
     "extras/run", "extras/live/run", "docs/rl-study/check_standard.py",
+    "extras/standard/HISTORY.md", "extras/standard/LOCKED.md",
     "extras/standard/courses.json","extras/standard/AUDIT.md", "extras/standard/FAIRNESS.md",
     "extras/standard/PROTOCOL.md", "extras/standard/INFORMATION.md",
     "extras/memory/RESULTS.md", "extras/sprint80/DESIGN.md",
@@ -34,6 +35,8 @@ def selected(name):
     p = PurePosixPath(name)
     if name.startswith("extras/tier1/films/") or name.endswith(".mp4"):
         return False
+    if name in {"extras/tier1/rehearse.py", "extras/tier1/lab.py", "extras/tier1/figures.py"}:
+        return False  # Editorial tools depend on the separate teaching edition.
     if name.startswith("extras/tier1/submission/"):
         return False
     if name in FILES or name.startswith(TREES):

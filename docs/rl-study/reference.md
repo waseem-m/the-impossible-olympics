@@ -111,3 +111,22 @@ Eight streams × 256 decisions, six epochs, batches of 256, discount 0.9965, GAE
 | Deterministic / sampled | Execute a mean or most likely choice versus draw from the learned distribution. The rival shows why it matters. |
 
 [Method classification and examples](methods.md) · [Name lookup](athletes.md) · [Literature](reading.md)
+
+## Field guide to the 20-second comparisons
+
+The control cycle uses 50 ms for Cat and 8 ms for Biped. Both feedforward runners see 17 body features, three current-law readings relative to Earth and a fraction of time left. The last four channels have different order and scale by body. There is no future warning. A current reading cannot reveal the schedule. We initialize the gauge connections at zero and keep them trainable. On Earth they remain neutral, avoiding a random response to a gauge that was always zero. Clipping the delivered motor command leaves the original Gaussian sample available for PPO's likelihood calculation.
+
+| Setting | Cat | Biped |
+|---|---|---|
+| Six-lane samples per update | 2,400 | 3,000 |
+| Updates and minibatch | 2,048 and 120 | 3,000 and 150 |
+| Discount and trace decay | 1 and 0.95 | 0.99 and 0.95 |
+| Initial Adam rate | 0.0003 | 0.0001 |
+| Plateau then linear taper | 512 updates, end at 0.00003 | 1,000 updates, end at 0.00001 |
+| Failure rule | Keep tumbling | Check torso at every command. Stop progress after a fall. |
+
+Separate 64 by 64 tanh policy and value networks, ten passes per sample, initial log standard deviation −0.5, clipping width 0.2, critic coefficient 0.5 and gradient cap 0.5. No explicit entropy bonus or advantage normalization in these running fits. The product of the discount and trace decay determines how rapidly a later residual loses weight. With Cat discount 1, credit still decays through the trace parameter.
+
+Hurdle continuation uses eight lanes, 256 samples per lane, six passes, minibatches of 512, learning rate 0.00002, discount 1 and trace decay 0.995. Rate and rollout length differ from the original specialists. Use the [runner](../../extras/tier1/PROTOCOL.md) and [jumper](../../extras/tier1/HURDLES.md) protocols for separate policy, examiner and selector settings. The Cat hurdle and running environments also have different terminal rules.
+
+When a law returns to Earth at time b, progress in the next two seconds equals position at b + 2 seconds minus position at b. We hold the last position after a fall. This quantity depends on entry speed, posture and motor actions. Interpreting it as an isolated feedback skill would require additional controls. Never substitute the cumulative distance at b + 2 seconds.

@@ -2,6 +2,21 @@
 
 # Revision and evidence register
 
+## Version 1.2
+
+The evidence cutoff is 23 December 2026 at 03:04:20 UTC (05:04:20 Jerusalem). Later edits concern presentation, verification and packaging. Each revision below fixes one part of the record. Use the full hashes in the links to recover the originals.
+
+| Scope | Evidence |
+|---|---|
+| Inherited findings | [Merged studies and the earlier report](https://github.com/waseem-m/the-impossible-olympics/tree/e9800af80ddea989537469ae6a57faaf4a39eddf) |
+| Running | [Reuse audit and rules](https://github.com/waseem-m/the-impossible-olympics/tree/d910758f32ded2cd9f6b7d93bc7388259869ff4c/extras/tier1) |
+| Hurdles | [Registration](https://github.com/waseem-m/the-impossible-olympics/blob/5d33f92342ce35d20c7803192cad31198e28ce91/extras/tier1/HURDLES.md) · [Course calibration](https://github.com/waseem-m/the-impossible-olympics/tree/628536603025cd2d86959dc0618d5d0417d2fc8e/extras/tier1) |
+| Practice and finals | [Keys, budgets and gates](https://github.com/waseem-m/the-impossible-olympics/blob/f0a65f6808089bed2f7c3de96183decfd2800c14/extras/tier1/KEYS.md) |
+| Classroom examples | [Preassigned starts](https://github.com/waseem-m/the-impossible-olympics/blob/86f97a94d2b8b65a8381798478be2518ca67aad4/extras/tier1/EXHIBITION.md) |
+| All new cohorts | [Scores, decision ledger and contrasts](https://github.com/waseem-m/the-impossible-olympics/tree/162203d70ba1229b40c1b431174b9ba5cf3e6db7/extras/tier1/evidence) |
+
+The new chapters separate [recovery](recovery.md), [running](running-test.md) and [hurdles](hurdle-test.md). The [course package guide](../../extras/tier1/COURSE.md) explains how to reconstruct tables from the released data. The blocked Biped timing branch and stopped rewind branch have no missing success estimates to impute.
+
 ## Version 1.0
 
 | Study | Revision | Frozen source |

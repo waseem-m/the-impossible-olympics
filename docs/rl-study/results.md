@@ -2,6 +2,8 @@
 
 # 6 · Results at a glance
 
+The main comparisons in this edition are [20-second running under changing laws](running-test.md) and [hurdles with different heights and spacing](hurdle-test.md). Read them alongside the [common hurdle exam](common.md) and [recovery replications](recovery.md). The historical championship, specialist studies and smaller diagnostics below keep their original rules, participants and denominators.
+
 Use the **unit of replication** to decide what a number supports. A new reset tests the same policy. A new seed from random initialization tests the training recipe. A new optimizer seed after Spring tests how to continue that one specialist. In paired studies, compare each seed with its own counterpart first. Unless otherwise indicated, all newer trials are development evidence.
 
 ## Event leaders
@@ -191,5 +193,7 @@ The original [audit](../../finals/README.md) counts 297 segments, 404,422,656 de
 The new Memory programme used 2,214,592,512 decisions across 112 short, 24 long and 128 restart fits, roughly 391 summed worker CPU hours. Interrupted work adds at least 15,695,872 decisions. Tests and screens are separate. The [same 56 minibatches](https://github.com/waseem-m/the-impossible-olympics/blob/3d662155909ea06754a31420622571ce1397fd9e/extras/memory/evidence/pilots/overhead.json) took 203.891 ms without the auxiliary path, 254.545 ms with a zero-weight path and 255.302 ms with Coach (medians). The 25.2% cost refers to the optimizer comparison with the first setting. The zero-weight control paid nearly all of it.
 
 The two physics pilots added 524,288 and 1,048,576 decisions to one shared parent. Balanced practice alone consumed 510 summed CPU seconds, 215 on optimization. The fresh evaluation needed another 623 seconds. Every deployed learner computes four responses per step. [Receipts](https://github.com/waseem-m/the-impossible-olympics/blob/a108fe4ae27ebea5d4d42d7ccc7f1f69d414ce1b/extras/surprise/README.md#costs-and-verification) · [Audit budgets and selection](common.md).
+
+The [two-sport cost ledger](../../extras/tier1/evidence/accounting/bill.json) adds 118,413,888 motor decisions over 51 fits (8,362,944 optimizer steps, 11.06 summed worker-hours). The three reused Earth Cats cost 14,745,600 earlier decisions. Twelve rival fits used another 1,179,648 decisions, 29,184 optimizer steps and 145.80 worker-seconds. The 78,952 evaluation, screening and response cases used 34,635,235 commands in 1.73 summed worker-hours. Checks added 91,163 replay and 66,590 audit commands plus 51,539 training replay commands. Interrupted windows cost an estimated 1,933,200 to 3,073,200 discarded decisions. Separate engineering tests used 76,800, including a failed save. Never add a replay to the training budget or equate a selector decision to one motor command.
 
 [Next · Lessons and presentation](conclusions.md)

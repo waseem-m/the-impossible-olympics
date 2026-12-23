@@ -6,6 +6,10 @@
 
 | Observed | Defensible interpretation | Open explanation and discriminating test |
 |---|---|---|
+| Earth-only Cats led the five changing races on average. They barely moved with weak motors for 20 seconds. | The exposure duration changes which skills a score rewards. | Compare a whole-race average and the two seconds after restoration. Neither isolates a controller. |
+| Spring lost 23 net finishes when the middle bar moved. Vault exchanged 23 passes for 23 failures when heights changed. | Robustness to height and to spacing can differ. | These changes apply to individual policies and tested magnitudes. |
+| Cat self-teaching improved on continued PPO, as did copying. Verified Coach declines also responded to old teachers. | Recovery is plausible after demonstrated competence. | Six fresh specialist roots failed the competence screen. General acquisition remains unresolved. |
+| Neither set of rivals passed the full adjustment against both controls. | Difficult races alone cannot establish adaptive opposition or better teaching. | Inspect ordinary scores after removing the rival and count independent parents. |
 | Original motor gain disappeared with new policies. | Uncertainty across training runs dominates this example. | A fortunate gait might matter. Replicate a predeclared gait-by-disturbance interaction on new runs. |
 | Point moved more impressively than the whole swimmer. Some cats inverted and some walkers hopped. | An agent can satisfy an incomplete reward. | Compare body transport, energy and posture under paired single-term reward changes. |
 | Standing dropped sharply after running and many students walked away. | Behavioural forgetting includes losing the response to “stay”. | Whether the representation was erased is unknown. Compare frozen features with a new readout and measure relearning versus fresh. |
@@ -46,17 +50,15 @@ The last column proposes possible tests. It does not change the [project roadmap
 
 ## December 31
 
-A 15-minute talk can follow one question throughout. **When is an athlete's own experience a good teacher?** Give the audience one choice before playback and a second one in the timing game. Keep swimming, the original sprint replication, seven-bar specialists and the longer ablations for questions.
+The classroom slot runs from 09:45 to 09:55 in Israel. The [offline player](../../docs/tier1/OPEN.html) includes presenter notes, votes, selected excerpts and complete recordings. Use [the two experiments](../../docs/tier1/STUDY.html) to practise reading the evidence. Instructions for the separate live program are in [the course guide](../../extras/tier1/COURSE.md).
 
-| Minutes | On screen | Point to defend |
+| Minutes | What to show | What to say |
 |---|---|---|
-| 0–2 | Pause the [Blind Medley](https://github.com/waseem-m/the-impossible-olympics/blob/a108fe4ae27ebea5d4d42d7ccc7f1f69d414ce1b/extras/surprise/films/The_Blind_Medley.mp4). Pick Dark, Student or Informed. Play all 37 seconds, including the aggregate results. | One fixed start is an illustration. The student survives more medleys yet loses distance across all changes. |
-| 2–5 | Show observations, six Gaussian motor commands and reward. Use the [algorithm comparison](curves.md#cat-algorithm-comparison). | Why PPO? Learning a distribution over continuous actions, estimating advantages with a critic and clipping updates fit the problem. The paired cat experiment motivates the choice within that task. |
-| 5–8 | Ask how to spend 12.58 million decisions. Show the [paired results](figures/paired.png) and 4101 on an empty track with imaginary bars. | Standing stayed strong. The complete race sample removed the apparent advantage over Direct. Cues can change movement without physical contact. |
-| 8–11 | Reveal [three ages of Spring](figures/selection.png), then compare rollback, PPO, Copy, KL and PPD. | How much was inherited? Restoring competence in one career is different from discovering it in six new careers. |
-| 11–14 | Let the room time a motor fault. Reveal Relay and Switch, then the rival taught with alternative decisions. Include the sampling result. | Timing exploits the opponent. Replay supplies answers beyond the chosen action. The benefit depends on deployment. |
-| 14–15 | Return to the student without a gauge. Would the audience pay 10.33 m of Earth speed for this survival profile? | Protecting, recovering, acquiring and combining are separate claims. |
+| 0–1 | Waseem asks whether upside-down Atlas wins. | Rescore one trajectory. Check eight training triplets before claiming a fix. |
+| 1–2½ | Explain six motor commands, exploration and PPO. | Five paired fits support a practical choice. Optimizer costs differed. |
+| 2½–4½ | Predict the medley. Compare a short fault with a whole weak-leg race. | A filmed heat and the training averages can name different winners. |
+| 4½–6½ | Doaa moves a single hurdle, then reveals Vault's paired finishes. | Same starts, different heights or spacing. Equal totals can hide changed results. |
+| 6½–8 | Test an opponent as course designer and teacher. | A frozen opponent can challenge an athlete without improving it. |
+| 8–9½ | Watch a Cat consult its earlier self. | Compare PPO, teacher, copying and free rollback. Recovery requires earlier competence. |
 
-For a live demonstration, keep the prerecorded fallback ready. Use a fixed reset to explain a mechanism, then show all matched starts. Never replace an inconvenient audience-selected result. The outstanding control tests affect how broadly we can explain recovery. The class presentation can already make the narrower claim.
-
-[Appendix A · Research roadmap](roadmap.md) · [Report home](README.md)
+Reserve 30 seconds for transitions. Use the live Arena only if the room and time permit. Keep the result of an audience-selected race even if every runner falls.

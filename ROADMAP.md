@@ -2,7 +2,9 @@
 
 **December 2026 · The Olympians · University of Haifa**
 
-How do the rewards, practice conditions and information we give an athlete change what it learns? Each event should let the audience predict an outcome and then see the evidence.
+**Robust reinforcement learning.** Running asks how an athlete handles a physical law changing during a race. Hurdles asks how it handles unfamiliar heights and distances between obstacles. Both are central. Adversarial opponents and self-distillation are ways of investigating these questions. We evaluate improvement, recovery and retention separately.
+
+**23 December release.** [Study guide](docs/tier1/STUDY.html) · [Rehearse the ten-minute demonstration](docs/tier1/REHEARSE.html) · [Evidence and limitations](docs/rl-study/README.md). The [new experimental rules](extras/tier1/PROTOCOL.md) and [hurdle controls](extras/tier1/HURDLES.md) preserve the original research. Running and hurdles use separate examiners. Hurdles keep ordinary physical laws.
 
 | Order | Milestone | Status | Main question |
 |---|---|---|---|
@@ -12,10 +14,14 @@ How do the rewards, practice conditions and information we give an athlete chang
 | 4 | [Memory Coach](extras/memory/RESULTS.md) | Complete · 16 new paired seeds, four extended | Can a saved balance policy protect an old skill without sacrificing the race? |
 | 5 | [Adversarial opponents](https://github.com/waseem-m/the-impossible-olympics/pull/10) | Complete · [defence inconclusive](https://github.com/waseem-m/the-impossible-olympics/pull/13) | Can a rival learn when a runner is vulnerable? |
 | 6 | [Learning from Alternative Decisions](https://github.com/waseem-m/the-impossible-olympics/pull/15) | Both studies complete | Can feedback about all the other timings improve a rival at first sight? |
-| 7 | Scientific review and presentation | Rehearse by 30 December | Which claims can we defend and demonstrate in 15 minutes? |
+| 7 | Scientific review and presentation | Rehearse by 30 December | Which claims can we defend and demonstrate in 10 minutes? |
 | 8 | Additional Olympic sports | Post-course, events open | Which new decisions should athletes learn? |
 
-**31 December 2026 presentation.** Keep the [Academy](extras/academy/README.md) and the [live Arena](https://github.com/waseem-m/the-impossible-olympics/pull/8) available offline. Work through the next three studies in order. Freeze presentation candidates by 25 December. Check the projector and a second copy of the materials by 28 December. Reserve 29–30 December for rehearsal and fixes.
+**31 December 2026, 09:45–09:55.** Waseem opens with Atlas, continuous motor control and a Cat race under two surprising laws. Doaa contrasts changing the height with changing the spacing, tests a learned opponent and compares a former self with copying and rollback. Use the [local player](docs/tier1/OPEN.html) with recorded backups. The [live program](extras/tier1/COURSE.md) is available for questions. Test the projector, sound and a second local copy by 28 December. Rehearse both speakers together on 29–30 December.
+
+### Earlier presentation decisions
+
+The dates and cuts below record earlier proposals. The current ten-minute slot and two-sport focus supersede those presentation timings. The research record stays intact.
 
 **Fifteen-minute cut.** Use [the classroom player](https://github.com/waseem-m/the-impossible-olympics/pull/11) and [speaker notes](https://github.com/waseem-m/the-impossible-olympics/blob/classroom-theatre/extras/theatre/TALK.md). Have the room predict whether an imaginary hurdle can help a runner. Explain Gaussian PPO, memory and the controlled budgets. Show the recovery and let a volunteer choose a fault time. Close with the rival’s counterfactual lesson and the first-start reversal. Leave other events for discussion.
 
@@ -163,7 +169,7 @@ Of the Academy's 690 first clearances, 71 extended to a second. [Replay the fail
 
 **Review.** Link each claim to its data, filters, scoring code and limitations. Separate demonstrations from evaluation, starts from training seeds, and exploratory findings from independent confirmation. Check course coverage against both Haifa semesters and ACML. Attribute linked readings. Justify external methods separately and compare them with course baselines. The brief encourages research-informed choices without blanket authorization.
 
-**Delivery.** Select the strongest evidence for the 8–20 page report excluding references. Keep technical supplements separate. Verify contribution credits, reproducibility instructions and the 15-minute presentation. Rehearse an offline fallback for live demonstrations.
+**Delivery.** Select the strongest evidence for the 8–20 page report excluding references. Keep technical supplements separate. Verify contribution credits, reproducibility instructions and the 10-minute presentation. Rehearse an offline fallback for live demonstrations.
 
 [Course mapping](finals/COURSE.md) · [Classroom materials](finals/SCREENING.md) · [Project brief](https://teddylazebnik.com/files/haifa_rl_course/final_project.pdf)
 

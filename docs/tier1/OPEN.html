@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Impossible Olympics • Classroom theatre</title>
+<style>
+*{box-sizing:border-box}
+:root{font: min(1vw,1.77777778vh) Lato,Arial,sans-serif;--ink:#07182b;--navy:#0b2746;--white:#f8fbff;--gold:#ffcb4a;--cyan:#6ce7f4;--lilac:#ddafff;--heat:#ff9053;--quiet:#bdd1e4}
+body{margin:0;display:grid;place-items:center;background:#020812;color:var(--white);height:100vh;overflow:hidden}
+main{width:100rem;height:56.25rem;background:radial-gradient(ellipse at 105% 75%,#11436b,transparent 74%),var(--ink);position:relative;overflow:hidden}
+button,a{font:inherit;cursor:pointer;color:inherit}button{background:none;border:0;padding:.45em .7em;font-weight:800}
+button:hover,button:focus-visible,a:hover,a:focus-visible{color:var(--ink);background:var(--cyan);outline:solid .12rem var(--cyan)}
+[hidden]{display:none!important}
+header,footer,.spread,.rail,.compare,.pick,.voter{display:flex;align-items:center}
+header,footer{height:4.35rem;padding:0 3.5rem;gap:1.3rem;position:absolute;width:100%;z-index:2}
+header{top:0;border-bottom:1px solid #426380;letter-spacing:.07em;font-weight:900;font-size:1.17rem}
+header strong{font-style:italic;font-size:1.36rem}
+header i{display:block;width:.68rem;height:1.9rem;background:var(--heat);transform:skew(-22deg);box-shadow:.96rem 0 var(--cyan),1.92rem 0 var(--lilac);margin-right:1.9rem}
+header span{margin-left:auto;color:var(--gold)}
+header button{font:700 1.3rem Lato,Arial,sans-serif;font-variant-numeric:tabular-nums;background:#193853}
+footer{bottom:0;border-top:1px solid #426380;gap:.4rem;font-size:1.3rem;background:#08192b}
+footer em{font-size:1.05rem;color:var(--quiet);font-weight:700;letter-spacing:.04em;font-style:normal;margin-right:auto}
+footer #track{width:100%;height:.18rem;background:#264868;position:absolute;top:-.18rem;left:0}
+#fill{background:var(--gold);height:100%;transition:width .25s}
+#advance,.primary{color:#051929;background:var(--gold)}
+#advance:hover,.primary:hover{background:#ffdf81}
+section{position:absolute;inset:4.35rem 0;display:flex;flex-direction:column;padding:3.15rem 4.4rem;justify-content:center}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:950;letter-spacing:-.03em;line-height:1.04;text-wrap:balance}
+h1{font-size:6rem;line-height:.96;font-style:italic;letter-spacing:-.05em}
+h2{font-size:4.3rem}h3{font-size:2.6rem}
+p,li{font-size:1.9rem;line-height:1.36;color:var(--quiet);text-wrap:pretty}
+small{color:var(--gold);font-size:1.36rem;letter-spacing:.12em;display:block;font-weight:850;text-transform:uppercase}
+b{color:var(--white)}.a{color:var(--heat)}.b{color:var(--cyan)}.c{color:var(--lilac)}.g{color:var(--gold)}
+small+h2,small+h3,small+h1{margin-top:1.2rem}
+h2+p,h3+p,h1+p,p+p{margin-top:1.1rem}
+.spread{justify-content:space-between;gap:4rem}
+.spread>*{flex:1;min-width:0}.spread>aside{flex:1.1}
+aside{border-left:.21rem solid #5684a9;padding:1rem 0 1rem 3rem}
+.number{font-size:5.2rem;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.15}
+section .lead{font-size:2.35rem}
+section .cue{font-size:1.43rem;color:var(--quiet);margin-top:2rem}
+#entry{flex-direction:row;padding-right:0;gap:2rem;align-items:center;justify-content:space-between}
+#entry>div{flex:1.1}
+#entry article{width:43rem;height:100%;position:relative}
+#entry .poster{width:48rem;height:23.15rem;position:absolute;overflow:hidden;left:0;transform:skew(-10deg);border-left:.5rem solid var(--cyan)}
+.poster video,.actioncut video{position:absolute;transform:skew(10deg);height:40rem;top:-17.7rem;left:-12rem}
+.poster+div video{height:101rem;top:-13rem;left:-73rem}
+.actioncut{position:absolute;top:7rem;right:4.2rem;overflow:hidden;width:27rem;height:30.7rem;transform:skew(-10deg);border-left:.56rem solid var(--cyan);background:#07192b}
+.actioncut video{height:57rem;top:-24.6rem;left:-32rem}
+.actioncut::after{content:'ATLAS    /    REPLAY';position:absolute;bottom:0;left:0;background:var(--ink);font-weight:900;padding:.4rem 1rem;letter-spacing:.12em;color:var(--cyan)}
+#entry .poster strong{max-width:98%;z-index:3} #entry .poster:first-child{z-index:2} #entry .poster:first-child strong{bottom:1.3rem}
+#entry .poster+div{bottom:-.85rem;left:-4rem;border-color:var(--heat)}
+#entry .poster:first-child{top:-.85rem}
+#entry .poster strong{position:absolute;left:0;bottom:0;background:#051628ee;font-size:1.55rem;padding:.56rem 1.3rem}
+#entry .cue{font-size:1.47rem;margin:1.45rem 0}
+.primary{font-size:1.57rem;padding:.72em 1.4em}
+.pick{margin-top:2.6rem;gap:1.7rem;flex-wrap:wrap}
+.pick button{font-size:2rem;border:1px solid #5483ab;padding:.85em 1.25em}
+.pick button.active{background:#c2eff6;color:#0a213a;border-color:#c2eff6}
+.pick button span{font-variant-numeric:tabular-nums;margin-right:.82rem;color:var(--gold)}
+.pick button:hover span,.pick button.active span,.pick button:focus-visible span{color:var(--ink)}
+#voted{margin-left:auto;color:var(--cyan);letter-spacing:0}
+button:disabled{opacity:.45;cursor:default}
+table{border-collapse:collapse;width:100%;margin-top:1.5rem;font-size:2rem;font-variant-numeric:tabular-nums}
+th,td{padding:.95rem .9rem;border-bottom:1px solid #486583;text-align:right}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th{color:var(--quiet);font-size:1.42rem}
+td{font-weight:750}td strong{color:var(--gold)}
+.rail{justify-content:space-between;gap:3rem;margin-top:2.6rem}.rail>div{flex:1;align-self:stretch;border-top:.22rem solid #5483ab;padding-top:1.3rem}
+.rail p{font-size:1.66rem}.rail h3{font-size:2.4rem}
+.fine{border-left:.29rem solid var(--gold);margin-top:2.5rem;padding-left:1.3rem;font-size:1.7rem;color:var(--white)}
+.bars{display:grid;grid-template-columns:auto 1fr auto;gap:1.4rem 1rem;align-items:center;margin-top:1.8rem;font-size:1.7rem;font-weight:850;font-variant-numeric:tabular-nums}
+.bars i{height:1.4rem;background:linear-gradient(to right,currentColor var(--w),#264767 var(--w))}
+.bars b{text-align:right}
+.dotplot{display:grid;grid-template-columns:repeat(12,1fr);gap:.42rem;width:32rem}
+.dotplot i{height:2.15rem;border:2px solid currentColor;background:currentColor;border-radius:50%}
+.dotplot .fail{background:none;color:#8197ae}
+.placement{position:relative;margin:2.2rem 0;height:9rem;border-bottom:.38rem solid #9fb9d3}
+.placement i{position:absolute;bottom:0;width:.42rem;background:var(--white);left:25%;height:3rem}
+.placement i::before{content:"";position:absolute;top:-.5rem;left:-1rem;width:2.35rem;height:.56rem;background:inherit}
+.placement :nth-child(2){left:54.16%;height:5.5rem}.placement :nth-child(3){left:83.33%;height:8rem}
+.placement span{position:absolute;bottom:-2.6rem;font-size:1.35rem;left:-1.2rem;font-style:normal;white-space:nowrap}
+.placement i:nth-child(4),.placement i:last-child{left:52.08%;opacity:.62;height:5.5rem;background:var(--gold)}
+.placement i:last-child{left:56.25%}.placement i:first-child:before{background:var(--white)}
+dialog{color:var(--white);background:var(--ink);border:1px solid #356488;padding:2.6rem 3.1rem;width:80rem;max-height:53rem;overflow:auto;box-shadow:0 1.2rem 8rem #020812aa}
+dialog::backdrop{background:#000b}dialog h3{margin-bottom:1.3rem}
+dialog p,dialog li{font-size:1.67rem}dialog button{font-size:1.48rem}
+.library{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.3rem}
+.library button{text-align:left;background:#16344e;padding:.68rem 1rem}
+.library button:hover,.library button:focus-visible{background:var(--cyan)}
+.library button span{display:block;font-size:1.12rem;margin-bottom:.14rem}
+.close{float:right;border:1px solid #486583}
+#cinema{position:absolute;inset:0;background:#000;z-index:4}
+#movie{width:100%;height:100%;display:block;object-fit:contain}
+#bar{position:absolute;bottom:0;left:0;right:0;padding:1rem 1.3rem;display:flex;gap:1rem;align-items:center;background:#021123eb;transition:opacity .2s}
+#bar button{font-size:1.45rem}#now{font-size:1.22rem;flex:1;font-weight:700}
+#bar.idle:not(:focus-within){opacity:0;pointer-events:none}
+#missing{position:absolute;left:6rem;right:6rem;top:22rem;padding:1rem;background:var(--ink)}
+:focus-visible{outline:solid .16rem var(--white)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<main id="screen">
+<header><i></i><strong>THE IMPOSSIBLE OLYMPICS</strong> <span id="voted"></span><span id="chapter"></span><button id="time" title="Start or hold rehearsal time (T)">10:00</button></header>
+<footer><div id="track"><div id="fill"></div></div><em id="cue"></em>
+<button id="back" title="Go back (Left)">Back</button><button id="library">Films</button><button id="notes">Notes</button><button id="help">Keys</button><button id="full" title="Full screen (F)">Full screen</button><button id="advance">Begin ›</button></footer>
+<section id="entry" data-title="The Olympians" data-speaker="Waseem &amp; Doaa" data-at="Ready" data-next="Start the clock">
+<div><small>University of Haifa &nbsp; / &nbsp; 31 December 2026</small>
+<h1>Robust<br>reinforcement<br>learning</h1>
+<p class="lead">Can a trained athlete handle a surprise?</p>
+<p class="cue"><b>Waseem Mousa &nbsp; + &nbsp; Doaa Kaadan</b><br>The Impossible Olympics</p>
+<button class="primary" id="start">Start the show &nbsp; ›</button>
+</div><article>
+<div class="poster"><video muted playsinline preload="auto" data-still="loophole" data-t="19"></video><strong>01 &nbsp; Running under changing physics</strong></div>
+<div class="poster"><video muted playsinline preload="auto" data-still="biped-field" data-t="15"></video><strong>02 &nbsp; Hurdles of varying height and spacing</strong></div>
+</article>
+<template>Before the clock starts, open the player locally in Chrome or Firefox. Press F for full screen. Leave the sound off until you test it in the room. The two sports use the same learning idea and different definitions of success. Use the films as the guaranteed demonstration. Live play is optional.</template>
+</section>
+<section hidden data-title="01 &nbsp; / &nbsp; Running" data-speaker="Waseem" data-at="0:00" data-film="loophole" data-cut="24.5" data-next="Watch Atlas">
+<div class="actioncut"><video muted playsinline preload="auto" data-still="loophole" data-t="19.60"></video></div><small>Vote 1 &nbsp; / &nbsp; A selected 12.8-second ice race</small>
+<h2>Does it count if Atlas wins<br>upside down?</h2>
+<p class="lead">The reward pays for distance.</p>
+<div class="pick"><button><span>1</span>Give Atlas the medal</button><button><span>2</span>Disqualify Atlas</button></div>
+<p class="cue">Watch the cyan lane. The vote records a prediction and leaves the result intact.</p>
+<template>We study robust reinforcement learning. What if the ground changes while you run, or the next hurdle moves? First, decide what running means. Atlas is cyan. Raise your hand if an upside-down winner deserves a medal. Watch what happens when the reward cares only about distance. [Play.] We picked this historical failure because it is funny and revealing. We did not pick it to estimate a typical effect.</template>
+</section>
+<section hidden data-title="01 &nbsp; / &nbsp; Running" data-speaker="Waseem" data-at="0:38">
+<div class="spread"><div><small>One trajectory &nbsp; / &nbsp; Two scores</small><h2>Atlas obeyed<br>the reward.</h2>
+<p>Every forward step paid, even when the torso was on the ice.</p></div>
+<aside><p>Distance travelled</p><div class="number b">62.37 m</div>
+<p>With upright credit</p><div class="number g">0.38 m</div></aside></div>
+<p class="fine">Retraining with upright credit added 1.27 m on average across eight fresh triplets. Six of the eight gained ground.</p>
+<template>Atlas won under our rule. Score the exact same actions again and deny positive credit while inverted. The score drops from 62 metres to less than half a metre. If we train a new runner instead, one example looks spectacular, 66.45 metres upright. Across eight fresh training triplets the average gain in credited distance was just 1.27 metres. That is the difference between illustrating a problem and measuring a solution.</template>
+</section>
+<section hidden data-title="01 &nbsp; / &nbsp; Learning" data-speaker="Waseem" data-at="1:08">
+<small>One control loop, two sports</small><h2>How do you learn a stride?</h2>
+<div class="rail"><div><h3 class="a">1 &nbsp; Observe</h3><p>Read the joints, speed and current physics. Hurdlers also need the course ahead.</p></div><div><h3 class="b">2 &nbsp; Act</h3><p>Sample six continuous motor commands. MuJoCo computes the next pose.</p></div><div><h3 class="c">3 &nbsp; Learn</h3><p>Compare the outcome with the critic’s prediction. Adjust the odds of similar commands.</p></div></div>
+<p class="fine">The Cat acts 20 times per second. The Biped acts 125 times. At race time we freeze the policy and use its mean commands.</p>
+<template>A stride emerges from many decisions. The policy sees a pose and velocities. Our new runners sense the current law, with no warning about the next one. A neural network gives each motor a mean command. During practice we sample around those means to explore. The Cat earns the change in horizontal position. Those small rewards add up to the race distance. The Biped also values staying up. Its episode ends on a fall. MuJoCo handles contacts and moving bodies. The simulation never scripts a jump.</template>
+</section>
+<section hidden data-title="01 &nbsp; / &nbsp; Learning" data-speaker="Waseem" data-at="1:48">
+<div class="spread"><div><small>Five paired seeds &nbsp; / &nbsp; Earlier Cat study</small><h2>Why PPO?</h2><p>Proximal Policy Optimization reuses fresh practice. Clipping limits the incentive to change action probabilities too far in one update.</p><p>Each method had 786,432 decisions per fit.</p></div>
+<aside><small>Mean distance in metres</small>
+<div class="bars"><span>PPO</span><i class="b" style="--w:100%"></i><b>40.68</b><span>REINFORCE</span><i style="--w:22.27%"></i><b>9.06</b><span>With baseline</span><i style="--w:19.37%"></i><b>7.88</b><span>One-step actor–critic</span><i style="--w:1.35%"></i><b>0.55</b></div></aside></div>
+<p class="fine">PPO used 120 optimizer steps per 1,536 actions. The other three used one each.</p>
+<template>The critic estimates future reward. An advantage tells us how much better an action worked than expected over several steps. PPO encourages those actions and clips the incentive for big probability changes. It works naturally with continuous motors. We tried three alternatives, including plain policy gradients and an actor–critic. PPO won all 15 pairings on the same number of simulator decisions. But it spent much more optimization work. That supports our choice of a training recipe. It cannot tell us that clipping alone caused the gain.</template>
+</section>
+<section hidden data-title="01 &nbsp; / &nbsp; The medley" data-speaker="Waseem" data-at="2:28" data-film="cat-medley" data-cut="25.2" data-next="Race the medley">
+<small>Vote 2 &nbsp; / &nbsp; Pick a training school</small><h2>Who wins when Earth turns<br>to Moon, then ice?</h2>
+<p class="lead">The runners feel each change as it happens. They get no warning.</p>
+<div class="pick"><button class="a"><span>1</span>Earth only</button><button class="b"><span>2</span>One law per race</button><button class="c"><span>3</span>Switches</button></div>
+<p class="cue">First assigned training block and exhibition start. Practice never included this two-change combination.</p>
+<template>We train one group only on Earth. The next two spend exactly the same number of motor decisions on each surface. One keeps the law fixed throughout each race. The other swaps laws between paired lanes for seven seconds. Which school would you bet on? [Vote, play.] Moon has a quarter of normal gravity. Ice has five percent of the sliding friction. The order is new to all three. Watch the cyan lane. This is one preassigned demonstration.</template>
+</section>
+<section hidden data-title="01 &nbsp; / &nbsp; The medley" data-speaker="Waseem" data-at="3:18">
+<small>20-second Cat tests &nbsp; / &nbsp; Three training seeds × 96 starts per event</small>
+<h2>Which winner would you bet on now?</h2>
+<table><tr><th>Training</th><th>Filmed medley</th><th>Five changing races</th><th>Weak leg all race</th></tr>
+<tr><td class="a">Earth only</td><td>53.32 m</td><td><strong>103.76 m</strong></td><td>0.47 m</td></tr>
+<tr><td class="b">One law per race</td><td><strong>78.53 m</strong></td><td>83.76 m</td><td><strong>60.00 m</strong></td></tr>
+<tr><td class="c">Switches</td><td>44.42 m</td><td>78.73 m</td><td>43.95 m</td></tr></table>
+<p class="fine">Switches minus one law per race averaged −5.04 m on changing tracks. The three paired differences were −21.59, +14.17 and −7.69 m.</p>
+<template>The one-law school won that heat. Average over 96 starts, three training seeds and five changing events, and Earth-only leads. Why? Thirteen of twenty seconds are still on Earth. Make one leg weak for all twenty, and the Earth specialist manages less than half a metre. Our main comparison is switching versus static practice. The switching group trailed on average, but one seed reversed the result. Three seeds cannot settle which training method is better in general.</template>
+</section>
+<section hidden data-title="01 &nbsp; / &nbsp; The recovery" data-speaker="Waseem" data-at="3:58">
+<div class="spread"><div><small>When the original law returns</small><h2>Which runner recovers faster?</h2><p>Measure the next two seconds. The runner that trails overall can still cover more ground in this interval.</p></div>
+<aside><small>Cat &nbsp; / &nbsp; Two seconds after restoration</small><div class="bars"><span class="a">Earth only</span><i class="a" style="--w:86.8%"></i><b>6.36 m</b><span class="b">One law</span><i class="b" style="--w:90.6%"></i><b>6.64 m</b><span class="c">Switches</span><i class="c" style="--w:100%"></i><b>7.33 m</b></div></aside></div>
+<p class="fine" id="runnerPair">No Biped finished any of 4,320 changing races. Only one trial reached a motor command after restoration.</p>
+<template>Now zoom into the two seconds after Earth returns. The switching group covered 69 centimetres more than the one-law group, despite losing the full race. That interval depends on the pose and speed at restoration. It cannot isolate a better recovery controller. Nearly every Biped fell before Earth returned. Only one of 4,320 races gave us a chance to observe any response after restoration. [Turn to Doaa.] What happens if we leave the laws alone and move just one hurdle?</template>
+</section>
+<section hidden data-title="02 &nbsp; / &nbsp; Hurdles" data-speaker="Doaa" data-at="4:35" data-next="Reveal finishes">
+<small>Vote 3 &nbsp; / &nbsp; Spring, a Biped with 92 legal finishes in 96 starts</small>
+<h2>Which change costs more finishes?</h2>
+<div class="placement" aria-label="Example ordering. Bars at 6, 13 and 20 metres. The middle bar can move half a metre to either side."><i><span>6 m</span></i><i><span>13 m</span></i><i><span>20 m</span></i><i></i><i></i></div>
+<div class="pick"><button><span>1</span>Raise all bars 2 cm</button><button><span>2</span>Move the middle bar 50 cm</button></div>
+<p class="cue">One 24 m race, three bars, six orders of the heights. Contact, a fall or a missing landing can cost the race.</p>
+<template>Spring runs 24 metres. Its three bars are 12, 22 and 32 centimetres high in six different orders. Even a trailing foot matters. Our judge checks whether the body cleared each obstacle and the athlete landed. Now choose. Would you raise every bar by two centimetres, or move the middle one half a metre either way? Let’s ask the same athlete on the same 96 starts.</template>
+</section>
+<section hidden data-title="02 &nbsp; / &nbsp; Hurdles" data-speaker="Doaa" data-at="5:08">
+<div class="spread"><div><small>One frozen Spring</small><h2>Half a metre changed the race.</h2><p>Moving the middle bar cost 25 familiar finishes and rescued two failures.</p></div><aside>
+<small>Legal finishes out of 96</small><div class="bars"><span>Familiar</span><i style="--w:95.83%"></i><b>92</b><span>Heights</span><i class="b" style="--w:96.875%"></i><b>93</b><span>Spacing</span><i class="g" style="--w:71.875%"></i><b>69</b><span>Both</span><i class="a" style="--w:67.7083%"></i><b>65</b></div>
+</aside></div>
+<p class="fine">67 starts finished both original and re-spaced races. Those finishes took 0.27 s longer on average after the move.</p>
+<template>Raising the bars gave us one more finish. Changing spacing cost 23 net. That small shift can affect both takeoff and how much room is left to land before the next obstacle. We measured a vulnerability in this policy. We cannot tell which stage of its movement caused the difference. Even among the pairs that succeeded twice, the new layout cost about a quarter of a second.</template>
+</section>
+<section hidden data-title="02 &nbsp; / &nbsp; Paired starts" data-speaker="Doaa" data-at="5:42">
+<div class="spread"><div><small>Vault &nbsp; / &nbsp; Seven hurdles in 80 m</small><h2>62 finishes before.<br>62 finishes after.</h2>
+<p class="lead">When the heights changed, how many of the 96 starts changed their result?</p><div class="pick"><button id="flip" class="primary" aria-controls="dots legend">Show the pairs</button></div></div>
+<aside><div id="dots" class="dotplot" aria-label="96 matched starts grouped by outcome"></div><p class="cue" id="legend">One dot per matched start. Filled dots finished the familiar race.</p></aside></div>
+<p class="fine" id="turnover" hidden>23 lost + 23 gained = 46 changed verdicts. The average hid nearly half the starts.</p>
+<template>Now switch to Vault, our Cat. We changed only bar heights, by one to three centimetres. Its score stayed exactly the same. Does that mean it adapted perfectly? [Reveal.] No. 39 starts passed both versions and 11 failed both. Orange lost a finish and purple gained one. Almost half the starts changed verdict. Matching the exact initial poses lets us see what two averages hide. These dots are grouped for clarity.</template>
+</section>
+<section hidden data-title="02 &nbsp; / &nbsp; Living Hurdles" data-speaker="Doaa" data-at="6:20" data-film="biped-field" data-cut="19" data-next="Watch the final bar">
+<small>Adversarial training &nbsp; / &nbsp; A course that reads the runner</small><h2>Does a tough opponent<br>make a good coach?</h2>
+<div class="rail"><div><h3 class="a">Ordinary</h3><p>Practise familiar courses.</p></div><div><h3 class="b">Random</h3><p>Draw a challenge order at random.</p></div><div><h3 class="c">Rival</h3><p>A learned opponent picks the order after seeing the first strides.</p></div></div>
+<p class="fine">Three students start from Spring. We remove the opponent for this exhibition and change height and spacing.</p>
+<template>We gave the course one decision. It observes the runner’s approach and chooses a legal order for the same three challenge heights. It earns a point when the athlete fails. Freeze that opponent and train one athlete against it. Two controls get equal practice without it. [Play.] Watch the cyan runner’s trailing leg. The rival-trained athlete wins this exhibition. Has our rival taught it something useful?</template>
+</section>
+<section hidden data-title="02 &nbsp; / &nbsp; Living Hurdles" data-speaker="Doaa" data-at="7:02">
+<div class="spread"><div><small>The rival’s exam</small><h2>Can it trip up Spring?</h2><p>Spring finished <b>25%</b> against the learned rival, <b>37.5%</b> against a strong fixed order and <b>33%</b> after reassigning the rival’s choices.</p></div>
+<aside><small>The athlete’s exam</small><h3>Back on familiar courses</h3><div class="bars"><span>Ordinary</span><i class="a" style="--w:88.19%"></i><b>254/288</b><span>Random</span><i class="b" style="--w:95.83%"></i><b>276/288</b><span>Rival</span><i class="c" style="--w:86.11%"></i><b>248/288</b></div></aside></div>
+<p class="fine">Neither test established an advantage for the rival. Three practice seeds share one original Spring.</p>
+<template>Separate two tests. Can the rival pick a damaging order for this particular gait? It looks promising against the optimized fixed order and even when we shuffle its choices across runners. The uncertainty grows when we account for all the rival tests. Then ask whether the athlete improves on ordinary races. Random practice actually had the most finishes here. We kept every seed. Three continuations from one career cannot establish a general ranking.</template>
+</section>
+<section hidden data-title="02 &nbsp; / &nbsp; Self-distillation" data-speaker="Doaa" data-at="7:40" data-film="comeback" data-cut="25.8" data-next="Run the comeback">
+<small>A different Cat &nbsp; / &nbsp; One career</small><h2>What if your best coach<br>is your former self?</h2>
+<div class="rail"><div><h3 class="a">75 / 96 finishes</h3><p>Enter the earlier policy unchanged.</p></div><div><h3 class="b">8 / 96 finishes</h3><p>Start from this later policy and keep training with PPO.</p></div><div><h3 class="c">PPO + teacher</h3><p>From the same later policy, learn from reward and the earlier self.</p></div></div>
+<p class="cue">The teacher sees the student’s current pose and suggests a distribution of motor commands.</p>
+<template>Suppose more training ruins a jump. Here an earlier Cat cleared the race 75 times. A later version managed eight. Could the earlier runner teach the later one? On every current pose we ask which commands the teacher would favour. We add a KL penalty when their distributions disagree. [Play.] Orange is the earlier policy, cyan is more PPO, purple adds the teacher. All three still compute their own motor commands.</template>
+</section>
+<section hidden data-title="02 &nbsp; / &nbsp; Self-distillation" data-speaker="Doaa" data-at="8:32">
+<div class="spread"><div><small>Four practice seeds from one later Cat</small><h2>Teaching restored much of the skill.</h2><p>Simply entering the earlier runner cost zero new training and scored 78.1%.</p></div>
+<aside><small>Familiar race &nbsp; / &nbsp; Legal finishes</small>
+<div class="bars"><span>More PPO</span><i class="b" style="--w:15.885%"></i><b>61/384</b><span>PPO + KL</span><i class="c" style="--w:71.094%"></i><b>273/384</b><span>Copy</span><i class="a" style="--w:75.781%"></i><b>291/384</b></div>
+<p class="cue">Copy uses the teacher for the actor update without the PPO reward term.</p></aside></div>
+<p class="fine">With both height and spacing changed, PPO + KL finished 304/384 and more PPO finished 67/384.</p>
+<template>Across four practice seeds the teacher arm went from about 16 percent for continued PPO to 71 percent. Recovery also carried into the layout where height and spacing changed together. But copying alone did well. Even rolling back was competitive. These are four continuations of one career that had already learned the skill. They cannot show that a student can teach itself a jump it never mastered.</template>
+</section>
+<section hidden data-title="The finish" data-speaker="Waseem &amp; Doaa" data-at="9:05" data-next="Film library">
+<small>Robust reinforcement learning</small><h2>What changed, and what held up?</h2>
+<div class="rail"><div><h3 class="b">Running</h3><p>The Earth specialist led the Cat medleys and surprises on average. A full race with a weak leg exposed its limit.</p></div><div><h3 class="a">Hurdles</h3><p>Spring was sensitive to spacing. Vault’s unchanged total hid 46 reversals when heights changed.</p></div></div>
+<p class="fine">An earlier self helped recover a lost jump. A difficult opponent still has to prove it can teach.</p>
+<template>Our answer depends on what changes and what counts as success. In running, change the length of a motor fault and the strongest school can change. In hurdles, equal scores can hide completely different failures. Our clearest teaching result is recovering an old skill. A tough rival still has to prove it makes a better athlete. Thank you. [Stop at 9:30. Leave 30 seconds for handoffs or questions.]</template>
+</section>
+<dialog id="pop"><button class="close">Close &nbsp; ×</button><h3 id="heading"></h3><div id="panel"></div></dialog>
+<div hidden id="cinema"><video playsinline muted id="movie" preload="metadata"></video><p id="missing" hidden>Video unavailable. Press Escape to return. Open the corresponding film from the films folder or use the next result.</p>
+<div id="bar"><span id="now"></span><button id="pause">Pause</button><button id="restart">Replay</button><button id="sound">Sound off</button><button id="exit">Close</button></div></div>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), views=Array.from(document.querySelectorAll('section'));
+const player=el('movie'), pop=el('pop'), cinema=el('cinema');
+const root='../../extras/tier1/films/';
+const heats={
+  'cat-medley':'Cat • Moon to ice','biped-medley':'Biped • Moon to ice',
+  'cat-clock':'Cat • Timing rival','biped-field':'Biped • A changed course',
+  'cat-field':'Cat • A changed course','spring-rival':'Spring • Living Hurdles',
+  'pick-a-bar':'Vault • Living Hurdles','comeback':'Cat • Self-distillation'};
+const archive={
+  'loophole':['Atlas • Does it count?','../../finals/stadium/video/loophole.mp4'],
+  'rewards':['Atlas • Three rewards','../../finals/stadium/video/rewards.mp4'],
+  'methods':['Cat • Why PPO?','../../finals/stadium/video/methods.mp4'],
+  'pool-lens':['Swimming • Who wins?','../../demo/films/pool-lens.mp4'],
+  'jump-cost':['Cat • The cost of a jump','../../extras/sprint80/films/The_Cost_of_a_Jump.mp4'],
+  'blind':['Biped • The Blind Medley','../../extras/surprise/films/The_Blind_Medley.mp4'],
+  'spring':['Spring • The Comeback','../../extras/teacher/films/The_Comeback.mp4'],
+  'rival':['Spring • The Time Machine','../../extras/teacher/films/The_Time_Machine.mp4']};
+const films=Object.assign(Object.fromEntries(Object.keys(heats).map(k=>[k,[heats[k],root+k+'.mp4']])),archive);
+let step=0,watch=0,carry=0,cut=Infinity,target=-1,fading;
+function seconds(){
+ return (carry+(watch?performance.now()-watch:0))/1000;
+}
+function clock(){
+ const left=600-Math.floor(seconds()), sec=Math.abs(left);
+ el('time').textContent=(left<0?'+':'')+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
+ el('time').style.color=left<=30?'#ff9864':watch?'#fff':'#9ee7ff';
+}
+function toggleClock(){
+ if(watch){carry+=performance.now()-watch;watch=0}else watch=performance.now();clock();
+}
+setInterval(clock,450);
+function home(){
+ watch=carry=0;clock();show(0);
+ document.querySelectorAll('.pick .active').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false')});
+}
+function select(vote){
+ const votes=[...views[step].querySelectorAll('.pick button:not(#flip)')];
+ if(!votes[vote-1])return;
+ votes.forEach((m,i)=>{m.classList.toggle('active',i===vote-1);m.setAttribute('aria-pressed',m.classList.contains('active'))});
+ el('voted').textContent='Class pick  /  '+vote;
+}
+function pair(show){
+ const dots=el('dots');
+ dots.replaceChildren();
+ for(let i=0;i<96;i++){
+  const m=document.createElement('i');
+  m.className=i<39?'b':i<62?(show?'a':'b'):i<85&&show?'c':'fail';
+  dots.append(m);
+ }
+ el('legend').innerHTML=show?'<b class="b">39 both</b> &nbsp; <b class="a">23 lost</b> &nbsp; <b class="c">23 gained</b> &nbsp; 11 neither':'One dot per matched start. Filled dots finished the familiar race.';
+ el('turnover').hidden=!show;
+ el('flip').textContent=show?'Rewind':'Show the pairs';
+ if(views[step].contains(el('flip')))el('advance').textContent=show?'Next ›':'Reveal ›';
+}
+function show(k){
+ const next=Math.max(0,Math.min(views.length-1,k));
+ if(!next&&watch)toggleClock();
+ step=next;
+ if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
+ views.forEach((s,i)=>s.hidden=i!==step);
+ const scene=views[step], d=scene.dataset;
+ el('back').disabled=!step;
+ el('cue').textContent=d.speaker+'   /   '+d.at+'   •   '+String(step+1).padStart(2,'0')+' of '+views.length;
+ el('chapter').innerHTML=d.title;
+ el('fill').style.width=(100*step/(views.length-1))+'%';
+ el('advance').textContent=(d.next||'Next')+' ›';
+ el('voted').textContent='';
+ const voted=scene.querySelector('.pick .active');
+ if(voted)select(Array.from(voted.parentElement.children).indexOf(voted)+1);
+ if(scene.contains(el('flip')))pair(false);
+}
+function next(force=false){
+ if(!cinema.hidden){stop(!force);return}
+ if(!step&&watch===0)toggleClock();
+ const scene=views[step];
+ if(!force&&scene.contains(el('flip'))&&el('turnover').hidden){pair(true);return}
+ if(step===views.length-1){library();return}
+ if(!force&&scene.dataset.film){play(scene.dataset.film,step+1,Number(scene.dataset.cut));return}
+ show(step+1);
+}
+function info(title,html){
+ if(pop.open)pop.close();
+ el('heading').textContent=title;el('panel').innerHTML=html;
+ pop.showModal();pop.scrollTop=0;
+}
+function library(){
+ const options=Object.entries(films).map(([key,[title]])=>
+  '<button data-key="'+key+'"><span>'+(heats[key]?'New exhibition':'Archive')+'</span>'+title+'</button>');
+ info('Film library','<div class="library">'+options.join('')+'</div><p class="cue">Full recordings. Escape returns to the same point in the talk. Live races run separately in the Arena.</p>');
+ el('panel').querySelectorAll('button').forEach(b=>b.onclick=()=>play(b.dataset.key));
+}
+function notes(){
+ const d=views[step].dataset;
+ info(d.speaker+'   /   '+d.at,'<p>'+views[step].querySelector('template').innerHTML+'</p><p class="cue">These rehearsal notes are visible on the projector. Close before speaking.</p>');
+}
+function help(){
+ info('Run the show','<p><b>Space or Enter</b> follows the gold button. It plays a short race, reveals an answer or moves ahead. In a movie, Space pauses. <b>→</b> skips to the next result, <b>←</b> goes back. Use <b>1, 2, 3</b> for audience votes.</p><p><b>F</b> full screen · <b>T</b> hold or resume clock · <b>N</b> speaker notes · <b>L</b> film library · <b>Home</b> restart clock and show · <b>?</b> help.</p><p>During a film, <b>M</b> toggles sound, <b>R</b> replays, and <b>Escape</b> returns. Sound starts off. The talk clock keeps running during films and notes. The library plays each full film.</p><p><a href="STUDY.html" target="_blank" rel="noopener">Open both study exercises</a> &nbsp; · &nbsp; <a href="REHEARSE.html" target="_blank" rel="noopener">Open the speaker script</a></p>');
+}
+function controls(){
+ clearTimeout(fading);el('bar').classList.remove('idle');
+ if(!player.paused)fading=setTimeout(()=>{if(!player.paused)el('bar').classList.add('idle')},1600);
+}
+function play(key,to=-1,end=Infinity){
+ if(pop.open)pop.close();
+ document.activeElement?.blur();
+ cut=end;target=to;cinema.hidden=false;el('missing').hidden=true;
+ el('exit').textContent=to<0?'Close':'Show result ›';
+ el('now').textContent=films[key][0];
+ player.src=films[key][1];player.volume=.38;controls();
+ player.play().catch(e=>{if(e.name!=='AbortError'&&!cinema.hidden)el('missing').hidden=false});
+}
+function stop(go){
+ const to=target;target=-1;cut=Infinity;cinema.hidden=true;player.pause();
+ player.removeAttribute('src');player.load();clearTimeout(fading);
+ if(to>=0&&go)show(to);
+ else if(to<0)library();
+}
+function sound(){player.muted=!player.muted;el('sound').textContent=player.muted?'Sound off':'Sound on';controls()}
+function pause(){if(player.paused)player.play().catch(()=>{});else player.pause();controls()}
+function replay(){player.currentTime=0;if(player.paused)pause();controls()}
+async function full(){
+ try{if(document.fullscreenElement)await document.exitFullscreen();else await el('screen').requestFullscreen()}
+ catch{el('full').textContent='Use F11'}
+}
+document.onfullscreenchange=()=>el('full').textContent=document.fullscreenElement?'Window':'Full screen';
+el('time').onclick=toggleClock;el('start').onclick=()=>next();el('advance').onclick=()=>next();
+el('back').onclick=()=>show(step-1);el('notes').onclick=notes;el('full').onclick=full;
+el('library').onclick=library;el('help').onclick=help;
+el('flip').onclick=()=>pair(el('turnover').hidden);
+el('pause').onclick=pause;el('restart').onclick=replay;el('sound').onclick=sound;
+el('exit').onclick=()=>stop(true);pop.querySelector('.close').onclick=()=>pop.close();
+cinema.onmousemove=controls;player.onclick=pause;player.onended=()=>{if(!cinema.hidden)stop(true)};
+player.onpause=()=>{el('pause').textContent='Play';controls()};
+player.onplaying=()=>{el('pause').textContent='Pause';controls()};
+player.ontimeupdate=()=>{if(player.currentTime>=cut&&!cinema.hidden)stop(true)};
+player.onerror=()=>{if(!cinema.hidden&&player.hasAttribute('src'))el('missing').hidden=false};
+document.querySelectorAll('.pick').forEach(list=>list.querySelectorAll('button:not(#flip)').forEach((b,i)=>b.onclick=()=>{select(i+1);b.blur()}));
+document.querySelectorAll('video[data-still]').forEach(v=>{
+ v.onloadedmetadata=()=>v.currentTime=Number(v.dataset.t);v.src=films[v.dataset.still][1]});
+let pointer=false;
+document.addEventListener('pointerdown',()=>pointer=true);
+document.addEventListener('keydown',e=>{
+ if(e.key==='Tab')pointer=false;
+ if(e.ctrlKey||e.altKey||e.metaKey||e.repeat||pop.open)return;
+ const key=e.key.toLowerCase();
+ if(e.key===' '&&document.activeElement?.matches('button')&&pointer)document.activeElement.blur();
+ if((key==='enter'||key===' ')&&!pointer&&document.activeElement?.matches('button:focus-visible'))return;
+ if(key==='f')full();else if(key==='t')toggleClock();
+ else if(!cinema.hidden){
+  if(key===' '||key==='enter')pause();
+  else if(key==='m')sound();else if(key==='r')replay();
+  else if(key==='escape'||key==='arrowleft')stop(false);
+  else if(key==='arrowright')stop(true);else return;
+ }else if([' ','enter','pagedown'].includes(key))next();
+ else if(key==='arrowright')next(true);
+ else if(key==='arrowleft'||key==='pageup')show(step-1);
+ else if(key==='home')home();else if(key==='l')library();else if(key==='n')notes();
+ else if(key==='?'||key==='h')help();else if(['1','2','3'].includes(key))select(Number(key));else return;
+ e.preventDefault();
+});
+pair(false);show(0);
+</script>
+</html>

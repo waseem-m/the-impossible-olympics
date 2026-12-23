@@ -21,9 +21,10 @@ python3.12 -m venv .venv
 export OLYMPICS_PYTHON="$PWD/.venv/bin/python"
 "$OLYMPICS_PYTHON" -m pip install numpy==2.3.1
 ./extras/run -m tier1.tables --check
+./extras/run -m tier1.segments --check
 ```
 
-The last command reconstructs the tables from the five frozen score packets. It recomputes matched contrasts, crossed intervals, the Holm correction, legal denominators and exact reassignment using all donor indices. It verifies the associated digests. The reference files use the recorded numerical stack and single-threaded operations. For a different stack write to a fresh directory with `./extras/run -m tier1.tables --out "$(mktemp -d)"` and compare counts and tolerances before interpreting a byte difference.
+The tables command reconstructs the results from five frozen score packets. It recomputes matched contrasts, crossed intervals, the Holm correction, legal denominators and exact reassignment using all donor indices. It verifies the associated digests. The segments command checks the before, during and after distances, including the first two seconds after restoration. The reference files use the recorded numerical stack and single-threaded operations. For a different stack write to a fresh directory with `./extras/run -m tier1.tables --out "$(mktemp -d)"` and compare counts and tolerances before interpreting a byte difference.
 
 Open extras/tier1/evidence/tables/scores.csv. Filter by group, arm, panel and block. The row marked all is a summary. Never count it as another seed. For the running result select dynamic and read metres. For hurdles select ordinary and read finishes and n. The time column averages legal finishers in hurdles and elapsed duration in running. Empty cells are inapplicable. The comparison table stores legal-rate contrasts as fractions and distance contrasts in metres. Multiplying a difference of fractions by 100 gives percentage points. The remaining tables show paired changes of verdict, opponent comparisons, legal opportunities and checkpoint selection.
 
