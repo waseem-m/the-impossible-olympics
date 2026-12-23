@@ -26,3 +26,16 @@
 * **For publication.** Repeat the physics comparison across independent parents and fresh sequences. Control approach speed and swap controllers from identical poses and observation histories. For recovery, first demonstrate reliable early competence on independent specialist careers. Keep rollback and ordinary copying in every comparison.
 
 **Ready for class.** The remaining questions limit the scope of the claims. No new fitting or evaluation is needed for this talk. Keep a downloaded screening copy available and use a live simulator only for the audience choice. Announce which is playing.
+
+## Take the programme to class
+
+Build the [offline player and portable ZIP](classroom.py) from the local Git objects. The script reuses the [original film room](https://github.com/waseem-m/the-impossible-olympics/blob/994e7443639db2e5754296dcd52d94d52110a7f3/extras/theatre/README.md). It puts the medley first, then the specialist comeback and the rival. Keep the empty-track film for questions. The four clips run for 2 minutes 49 seconds in total. The timing challenge and the transfer decision use recorded simulations. A live MuJoCo demonstration is a separate program.
+
+Run from this repository's root. Use an ordinary non-shallow private clone with the revisions listed at the top of the script available locally. This includes the feature branches while the PRs are separate. The build uses Python 3.10+, Git, FFmpeg, ffprobe and Pandoc. Optional rehearsal uses Chrome in an isolated profile. Choose a new path.
+
+```sh
+python3 extras/standard/classroom.py Olympics --rehearse
+(cd Olympics && sha256sum -c SHA256SUMS)
+```
+
+Copy `Olympics.zip` to the presentation machine and extract the entire folder. Open `OPEN.html` locally. Use 1–4 to register a class prediction, Space to play or pause, R to reveal the results, N and P to switch films. Reload to clear votes. The talks, films, report, plots, timing activity and audit work without a network connection. Detailed research source links require access to the private repository. The player preserves the original film results and distinguishes them from the later audit. No application server, Python installation or policy files are needed during playback.
