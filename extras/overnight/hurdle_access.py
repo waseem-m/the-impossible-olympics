@@ -21,7 +21,7 @@ from tier1_improvement.hurdle_gae import judge
 
 SEEDS = (193611, 193612)
 ARMS = ("whole", "mixed", "competence")
-PARENT = "reserve/again/384"
+PARENT = "horizon/wideShort/384"
 ARCHIVE = workspace()/"extras/results"
 DONORS = ("Spring", "horizon/wide/1536")
 AGES = (0, 128, 384, 768, 1536)
@@ -48,7 +48,7 @@ def collect(key, rec, cfg):
     commands = []
     rows = {}
     act = contestant(rec)
-    checked = 0
+    checked = replayed = 0
     try:
         while not donor.e.stop and len(commands)<950 and len(rows)<2:
             cmd = act(donor.o)
@@ -69,6 +69,7 @@ def collect(key, rec, cfg):
             np.testing.assert_array_equal(state(clone.e),state(donor.e))
             orig = Track("biped",cfg)
             replay(orig,key,panel,commands)
+            replayed+=2*len(commands)
             # One branch came through a different sensor, then receives equal commands.
             for _ in range(8):
                 u = act(donor.o)
@@ -96,7 +97,7 @@ def collect(key, rec, cfg):
                 rows.pop("landing",None)
         elif donor.verdict()["prefix"]<1:
             rows.pop("landing",None)
-        return rows,donor.e.t,checked
+        return rows,donor.e.t+replayed,checked
     finally:
         for t in (clone,donor):
             if hasattr(t.e,"close"):
@@ -259,7 +260,7 @@ def score(job):
 
 
 def run(workers,cutoff):
-    out=artifacts("overnight-hurdle-access-v2",expected=1<<30)
+    out=artifacts("overnight-hurdle-access-v3",expected=1<<30)
     out.mkdir()
     began=monotonic()
     registry=records(DONORS)
@@ -278,7 +279,7 @@ def run(workers,cutoff):
     physical=checks=0
     for j,key in enumerate(BANK):
         found,n,checked=collect(key,registry[DONORS[j//36]],parent["recipe"])
-        physical+=n+sum(len(v["commands"])*2 for v in found.values())
+        physical+=n
         checks+=checked
         for mode,row in found.items():
             bank[mode].append(row)
