@@ -39,19 +39,25 @@ def earth_report(kind, root, out):
     reg = read(root/"registration.json")
     complete = read(root/"complete.json")
     frozen = read(INITIAL/"frozen.json")
+    references = read(INITIAL/"registration.json")["references"]
     fingerprints = lambda rs: [(r["key"],r["start"],r["physics"],r["tape"]) for r in rs]
     matched = fingerprints(frozen["Leap"])
     assert all(fingerprints(v)==matched for v in frozen.values())
     assert [row[0] for row in matched] == reg["keys"]
     jobs = {job[1]:job[2] for job in jobs_for(kind,root,reg["code"])}
     curves = rows(root/"learning.csv")
-    manifest=[]; evaluated=0
+    manifest = []
+    evaluated = 0
+    frozen_receipt = sha(INITIAL/"frozen.json")
     for summary in curves:
         name = summary["name"]
         age = int(summary["age"])
         if name in frozen and summary["group"]=="frozen":
             race_results = frozen[name]
-            item = dict(experiment=kind,name=name,age=age,policy="",receipt=sha(INITIAL/"frozen.json"))
+            ref = references[name]
+            actual = sha(workspace()/ref["path"])
+            assert actual == ref["checksum"]
+            item = dict(experiment=kind,name=name,age=age,policy=actual,receipt=frozen_receipt)
         else:
             race_results,item = earth_input(kind,name,root,jobs.get(name),age)
         assert fingerprints(race_results)==matched
