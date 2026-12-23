@@ -11,7 +11,7 @@ import numpy as np
 from actors import actor
 from archive_store import artifacts, workspace
 from athlete_audit.benchmark import ROOT, contestant, geometry_hash, reader
-from tier1.common import read, save, sha, stamp, write_csv
+from tier1.common import read, rows, save, sha, stamp, write_csv
 from tier1.lane import Lane
 from tier1.sprint import heat
 from tier1_improvement.hurdle_gae import DESIGN, judge
@@ -60,13 +60,15 @@ def measure(job):
     kind, item, split=job
     path=Path(item["path"])
     assert sha(path)==item["sha256"]
+    panel_keys=((DESIGN["development_keys"] if kind=="B" else earth.REG["earth_keys"])
+                if split=="historical" else keys(split))
     if kind=="B":
         rs=[judge(path,item["record"]["recipe"],k,panel)
-            for k in keys(split) for panel in PROTOCOL["hurdle_panels"]]
+            for k in panel_keys for panel in PROTOCOL["hurdle_panels"]]
     else:
         r=item["record"]
         act=contestant(r) if item["age"] is None else actor(path)
-        rs=[earth_trial(act,r,k) for k in keys(split)]
+        rs=[earth_trial(act,r,k) for k in panel_keys]
     return dict(item=item,rows=rs)
 
 
@@ -126,6 +128,37 @@ def register(kind, root):
                 protocol=sha(DESIGN_FILE),code=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip())
 
 
+def stitch(kind, roster, pool, out):
+    # Use the same development panel as PR #32 for uninterrupted age curves.
+    prior=workspace()/"the-impossible-olympics/docs/plans/extension-evidence"
+    path=prior/("biped-gae/learning.csv" if kind=="B" else f"{kind.lower()}-learning.csv")
+    history=[]
+    for r in rows(path):
+        if kind=="B":
+            if r["panel"]!="all":
+                continue
+            history.append(dict(name=f'{r["seed"]}-{r["arm"]}',age=int(r["age"]),n=int(r["n"]),
+                                finishes=int(r["legal"]),distance=float(r["mean_metres"])))
+        elif r["group"]=="extended":
+            history.append(dict(name=r["name"],age=int(r["age"]),n=int(r["n"]),
+                                finishes=int(r["finishes"]),distance=float(r["metres"])))
+    first=roster["common"][0]
+    fresh=list(pool.map(measure,[(kind,i,"historical") for i in roster["items"]]))
+    check_physics(fresh)
+    save(out/"history-continuation.json",fresh)
+    prior_index={(r["name"],r["age"]):r for r in history}
+    for trace in fresh:
+        i=trace["item"]
+        metric=summarize(i,kind,"historical",trace["rows"],"curve")
+        r={k:metric[k] for k in ("name","age","n","finishes","distance")}
+        if i["age"]==first:
+            assert r==prior_index[r["name"],first],(r,prior_index[r["name"],first])
+        else:
+            history.append(r)
+    write_csv(out/"stitched.csv",history)
+    return sum(v["commands"] for tr in fresh for v in tr["rows"])
+
+
 def run(kind, workers):
     begun=monotonic()
     source=artifacts("three-hour-hurdles" if kind=="B" else "three-hour-earth-"+kind.lower())
@@ -165,8 +198,18 @@ def run(kind, workers):
                 role=("selected+last" if x["selected_age"]==x["common_last"] else
                       "selected" if i["age"]==x["selected_age"] else "last")
             results.append(summarize(i,kind,"independent",v["rows"],role))
+        historic_commands=stitch(kind,roster,pool,out)
     write_csv(out/"summary.csv",results)
-    save(out/"complete.json",dict(seconds=monotonic()-begun,commands=sum(r["commands"] for r in results),
+    if kind=="B":
+        panels=[]
+        for split,subset in (("validation",validation),("independent",independent)):
+            for v in subset:
+                for panel in PROTOCOL["hurdle_panels"]:
+                    subset_rows=[r for r in v["rows"] if r["panel"]==panel]
+                    panels.append(dict(panel=panel,**summarize(v["item"],kind,split,subset_rows,"panel")))
+        write_csv(out/"panels.csv",panels)
+    save(out/"complete.json",dict(seconds=monotonic()-begun,commands=sum(r["commands"] for r in results)+historic_commands,
+                                  historical_commands=historic_commands,
                                   validation_commands=sum(r["commands"] for r in results if r["split"]=="validation"),
                                   independent_commands=sum(r["commands"] for r in results if r["split"]=="independent"),
                                   finished=stamp()))
