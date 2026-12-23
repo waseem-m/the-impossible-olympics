@@ -1,0 +1,143 @@
+{
+  "code": "eef4f85ca26ba91bb4cce650b59854d208261f0c3c19119ea947e464c4aa5145",
+  "commands": 739658,
+  "engine": "92c6e1d12bfeac06335243d5e7277b553be3e5d5bd9d787c027202faabcb3f67",
+  "races": 864,
+  "rules": "9a19cf7ca64cad7f383d0bbba85163eab1a8784312f80942306de32a60457493",
+  "screened": [
+    {
+      "body": "biped",
+      "eligible": false,
+      "file": "53f711e202067cd2361489c6b534ecaab7ddacafd16d9bd689eee57177872ca0",
+      "fraction": 0.9236111111111112,
+      "index": 0,
+      "legal": [
+        20,
+        17,
+        24,
+        24,
+        24,
+        24
+      ],
+      "mixed": 8,
+      "opportunities": 24,
+      "parent": "spring",
+      "sha": "259953799288d071003443c492b8a3e014895904f965f0588273a4073c047d97"
+    },
+    {
+      "body": "biped",
+      "eligible": false,
+      "file": "e87134eff48cacb9035b9db6bc6f8c754f96593577b73114499358d19cfed524",
+      "fraction": 0.9375,
+      "index": 1,
+      "legal": [
+        24,
+        16,
+        24,
+        23,
+        24,
+        24
+      ],
+      "mixed": 8,
+      "opportunities": 24,
+      "parent": "spring",
+      "sha": "259953799288d071003443c492b8a3e014895904f965f0588273a4073c047d97"
+    },
+    {
+      "body": "biped",
+      "eligible": true,
+      "file": "500238fe10eb969303ff5e7d36c9f5181049e75a768a9be7e17a60215463241b",
+      "fraction": 0.9166666666666666,
+      "index": 2,
+      "legal": [
+        19,
+        17,
+        24,
+        24,
+        24,
+        24
+      ],
+      "mixed": 9,
+      "opportunities": 24,
+      "parent": "spring",
+      "sha": "259953799288d071003443c492b8a3e014895904f965f0588273a4073c047d97"
+    },
+    {
+      "body": "biped",
+      "eligible": true,
+      "file": "c01ba8c8d0cf5e35fb12e80eb29d34a2691b8641d92e38a09328aaf7a802dd9f",
+      "fraction": 0.4097222222222222,
+      "index": 3,
+      "legal": [
+        4,
+        6,
+        9,
+        10,
+        13,
+        17
+      ],
+      "mixed": 20,
+      "opportunities": 24,
+      "parent": "spring",
+      "sha": "259953799288d071003443c492b8a3e014895904f965f0588273a4073c047d97"
+    },
+    {
+      "body": "biped",
+      "eligible": true,
+      "file": "9cee761aa95459e96e2ccf70c09f9e2c3a8979184b5b8f1f90500b6601fbf993",
+      "fraction": 0.5069444444444444,
+      "index": 4,
+      "legal": [
+        12,
+        13,
+        7,
+        8,
+        16,
+        17
+      ],
+      "mixed": 19,
+      "opportunities": 24,
+      "parent": "spring",
+      "sha": "259953799288d071003443c492b8a3e014895904f965f0588273a4073c047d97"
+    },
+    {
+      "body": "biped",
+      "eligible": true,
+      "file": "b60d2979f668b8ff434ab976d64cd63e1db2a7eb34b692d0bc6dfec76dc75c6e",
+      "fraction": 0.3472222222222222,
+      "index": 5,
+      "legal": [
+        4,
+        4,
+        10,
+        11,
+        11,
+        10
+      ],
+      "mixed": 20,
+      "opportunities": 24,
+      "parent": "spring",
+      "sha": "259953799288d071003443c492b8a3e014895904f965f0588273a4073c047d97"
+    }
+  ],
+  "seconds": 227.09481312798744,
+  "selected": {
+    "body": "biped",
+    "eligible": true,
+    "file": "c01ba8c8d0cf5e35fb12e80eb29d34a2691b8641d92e38a09328aaf7a802dd9f",
+    "fraction": 0.4097222222222222,
+    "index": 3,
+    "legal": [
+      4,
+      6,
+      9,
+      10,
+      13,
+      17
+    ],
+    "mixed": 20,
+    "opportunities": 24,
+    "parent": "spring",
+    "sha": "259953799288d071003443c492b8a3e014895904f965f0588273a4073c047d97"
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "code": "eef4f85ca26ba91bb4cce650b59854d208261f0c3c19119ea947e464c4aa5145",
+  "commands": 283399,
+  "engine": "92c6e1d12bfeac06335243d5e7277b553be3e5d5bd9d787c027202faabcb3f67",
+  "races": 864,
+  "rules": "9a19cf7ca64cad7f383d0bbba85163eab1a8784312f80942306de32a60457493",
+  "screened": [
+    {
+      "body": "cat",
+      "eligible": true,
+      "file": "8a725217accebb59ef47156a6d294ef8cf9fed7e5fbf15b082e8a57c51a86365",
+      "fraction": 0.5833333333333334,
+      "index": 0,
+      "legal": [
+        15,
+        14,
+        12,
+        16,
+        12,
+        15
+      ],
+      "mixed": 18,
+      "opportunities": 24,
+      "parent": "vault",
+      "sha": "29067f77e7b09f3a243499bf344ae61be005b382cbf8914b0393fb52070d1c0c"
+    },
+    {
+      "body": "cat",
+      "eligible": true,
+      "file": "0c5ce8c599148d5d26f99da9d361b45a754a9049950bc7a73d8aab3dba3fba76",
+      "fraction": 0.6319444444444444,
+      "index": 1,
+      "legal": [
+        20,
+        15,
+        12,
+        13,
+        15,
+        16
+      ],
+      "mixed": 21,
+      "opportunities": 24,
+      "parent": "vault",
+      "sha": "29067f77e7b09f3a243499bf344ae61be005b382cbf8914b0393fb52070d1c0c"
+    },
+    {
+      "body": "cat",
+      "eligible": true,
+      "file": "6409e0d3a3c286fa92f094fe2ea94869232795d84f38eeb346f60dfd1e8f0678",
+      "fraction": 0.6666666666666666,
+      "index": 2,
+      "legal": [
+        14,
+        16,
+        16,
+        18,
+        15,
+        17
+      ],
+      "mixed": 20,
+      "opportunities": 24,
+      "parent": "vault",
+      "sha": "29067f77e7b09f3a243499bf344ae61be005b382cbf8914b0393fb52070d1c0c"
+    },
+    {
+      "body": "cat",
+      "eligible": true,
+      "file": "37c5db1c3ca3236dcd7c508e79013b2112e366a41bd678c2667419fa56a6cbdc",
+      "fraction": 0.6736111111111112,
+      "index": 3,
+      "legal": [
+        17,
+        16,
+        15,
+        19,
+        16,
+        14
+      ],
+      "mixed": 21,
+      "opportunities": 24,
+      "parent": "vault",
+      "sha": "29067f77e7b09f3a243499bf344ae61be005b382cbf8914b0393fb52070d1c0c"
+    },
+    {
+      "body": "cat",
+      "eligible": true,
+      "file": "eb50fd6988b3debe807d13d3ca359112f40d8636e3c8c0ec009e312ea878d9b1",
+      "fraction": 0.625,
+      "index": 4,
+      "legal": [
+        14,
+        16,
+        18,
+        17,
+        13,
+        12
+      ],
+      "mixed": 23,
+      "opportunities": 24,
+      "parent": "vault",
+      "sha": "29067f77e7b09f3a243499bf344ae61be005b382cbf8914b0393fb52070d1c0c"
+    },
+    {
+      "body": "cat",
+      "eligible": true,
+      "file": "ca4475d2ddefeafd09ae69778a3215d53c3da0815da795e6ff8aafd3ca12a417",
+      "fraction": 0.6319444444444444,
+      "index": 5,
+      "legal": [
+        15,
+        15,
+        17,
+        17,
+        13,
+        14
+      ],
+      "mixed": 22,
+      "opportunities": 24,
+      "parent": "vault",
+      "sha": "29067f77e7b09f3a243499bf344ae61be005b382cbf8914b0393fb52070d1c0c"
+    }
+  ],
+  "seconds": 144.98203389899572,
+  "selected": {
+    "body": "cat",
+    "eligible": true,
+    "file": "eb50fd6988b3debe807d13d3ca359112f40d8636e3c8c0ec009e312ea878d9b1",
+    "fraction": 0.625,
+    "index": 4,
+    "legal": [
+      14,
+      16,
+      18,
+      17,
+      13,
+      12
+    ],
+    "mixed": 23,
+    "opportunities": 24,
+    "parent": "vault",
+    "sha": "29067f77e7b09f3a243499bf344ae61be005b382cbf8914b0393fb52070d1c0c"
+  }
+}
