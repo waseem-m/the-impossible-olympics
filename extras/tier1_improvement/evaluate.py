@@ -193,6 +193,7 @@ def check_ppo():
         model.env.step(delivered)
         np.testing.assert_array_equal(lane.data.ctrl, delivered[0])
         lane.t = lane.n - 1
+        lane.counts[:] = [lane.t, 0, 0, 0]
         _, _, done, info = model.env.step(np.zeros_like(delivered))
         assert done[0] and not info[0]["TimeLimit.truncated"] and "terminal_observation" in info[0]
         lane.data.qpos[1] = .5
