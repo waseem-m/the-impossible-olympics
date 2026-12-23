@@ -155,7 +155,7 @@ class TimeLimit(Exception):
     pass
 
 
-def fit(job, *, factory=CorrectionLane, ages=AGE, rate=.00003):
+def fit(job, *, factory=CorrectionLane, ages=AGE, rate=.00003, gamma=None):
     spec,path,cutoff=job
     seed,variant,name,record,scales=(spec[k] for k in ("seed","variant","parent","record","scales"))
     path.mkdir()
@@ -190,7 +190,10 @@ def fit(job, *, factory=CorrectionLane, ages=AGE, rate=.00003):
              opened=sum(e.opened for e in vec.envs)))
         print(stamp(),path.name,age,monotonic()-begin,flush=True)
     try:
-        model=ResidualPPO("MlpPolicy",vec,learning_rate=rate,**settings("biped",seed),
+        opts=settings("biped",seed)
+        if gamma is not None:
+            opts["gamma"]=gamma
+        model=ResidualPPO("MlpPolicy",vec,learning_rate=rate,**opts,
               policy_kwargs=dict(net_arch=dict(pi=[32,32],vf=[32,32]),activation_fn=torch.nn.Tanh,
                                  log_std_init=float(np.log(.08)),optimizer_kwargs=dict(eps=1e-5)))
         with torch.no_grad():
