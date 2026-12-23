@@ -22,7 +22,10 @@ def score(entry):
     if path is not None:
         assert sha(Path(path))==digest
     policy=actor(Path(path)) if path is not None else None
-    runs=[trial(spec["record"],spec["parent"],k,event,act=policy,arm=spec["variant"],measure=measure)
+    # The athlete uses the same ungated command map in both Earth treatments.
+    # Deployment scoring never uses either training reward.
+    arm="baseline" if spec["variant"]=="economy" else spec["variant"]
+    runs=[trial(spec["record"],spec["parent"],k,event,act=policy,arm=arm,measure=measure)
           for event in events for k in keys]
     return dict(name=spec["name"],seed=spec.get("seed"),variant=spec["variant"],age=age,
                 checkpoint=digest,rows=runs)
