@@ -1,0 +1,14 @@
+{
+  "kind": "paired",
+  "source": "0eacb561157cf1050a1d3929aea68ff078eedd1199d7bf901b934896f05d7ec7",
+  "rules": "5c08629e6f1be5b9ed416e12d927ed23f13193a669c1b4b8fa13bd8885ab46df",
+  "files": {
+    "ledger.csv": "7d2c655ba92c258eba9e1e22c4617d8412d92fb5c7f4e0c86271f2133113aff3",
+    "lineages.json": "66fb251bf7f2386d8b96d5454c5726909cd5f7c802b2a3f872fa639842a91d9b",
+    "receipt.json": "398f05e65d7fa88d5173c671d7dd6981c0ff4f336298b4568e8927a4992a09a2",
+    "roster.csv": "bd97f10ef5506c73a2bc915e7ae9ac5b2c67fd09581a287136a11f805d8c6d2d",
+    "starts.csv.gz": "703333c61aef01fe55c1809652811c6574f55b942f5e1cc94e5c187124268b8d",
+    "students.npz": "f9cb3db6678decdb9f7e9e50f64cb1292a3617f63e74cacb045829acdc1aeed9",
+    "summary.csv": "5c7726b24acde4d34cbb5a516ae0ee36d18d88408ce763412cdeceaf8dbdf9e0"
+  }
+}

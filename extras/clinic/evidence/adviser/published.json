@@ -1,0 +1,14 @@
+{
+  "kind": "adviser",
+  "source": "0eacb561157cf1050a1d3929aea68ff078eedd1199d7bf901b934896f05d7ec7",
+  "rules": "a421d39c24ee4390c8ced0372f1685f15b088d5b515f15771d188e0447dcf2aa",
+  "files": {
+    "ledger.csv": "111de0eba9395d302b5ea19b7111e7b0b6c410ba9f552739daf726fd75d6a6a2",
+    "lineages.json": "3ce79280097e61727e4c7fdb3865403894b2125c3b44181bc707dcdb93065311",
+    "receipt.json": "47240a97ff1fdc36a2eec65ae2c3b94ec122479e70fa07552861f1b205ec1fc2",
+    "roster.csv": "cacd1268791ea474868177952100d13118751f77d409424cb96581a27ebc824e",
+    "starts.csv.gz": "987e27cfd88071de719dd0e4c4936f166769ec69f85101a1cd9daa367c2301d1",
+    "students.npz": "b3b1591e375832a57cbeadcba7896ec66dea25c8ef1a7b804fa769e9207dfc1e",
+    "summary.csv": "39078763fe8fc659c840e9f2d148ff4255b3a2056bd20db6addc59792a290440"
+  }
+}

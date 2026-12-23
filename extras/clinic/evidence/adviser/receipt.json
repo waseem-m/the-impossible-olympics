@@ -1,0 +1,55 @@
+{
+  "keys": [
+    425004,
+    425005,
+    425006,
+    425007,
+    425008,
+    425009,
+    425010,
+    425011,
+    425012,
+    425013,
+    425014,
+    425015,
+    425016,
+    425017,
+    425018,
+    425019,
+    425020,
+    425021,
+    425022,
+    425023,
+    425024,
+    425025,
+    425026,
+    425027
+  ],
+  "study": "adviser",
+  "parents": [
+    3301,
+    3302
+  ],
+  "arms": [
+    "demo-original",
+    "query-original",
+    "demo-preview",
+    "query-preview",
+    "demo-full",
+    "query-full"
+  ],
+  "marks": [
+    0,
+    4,
+    8,
+    16,
+    32
+  ],
+  "files": {
+    "lineages.json": "3ce79280097e61727e4c7fdb3865403894b2125c3b44181bc707dcdb93065311",
+    "progress.csv": "c3d1517c974664dda365932256851e29e6a686c3c5669fb08861bd4b6c128910",
+    "starts.csv": "078698c94856d3a9afb39995507bef2e02874f7e501cb52aee804b5b6d5635a3",
+    "summary.csv": "39078763fe8fc659c840e9f2d148ff4255b3a2056bd20db6addc59792a290440"
+  },
+  "referee": "9914a3d3d650d9153b23ea1dfea094c3673a340a57170930a3e5be0fe90d16cd"
+}

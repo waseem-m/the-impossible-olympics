@@ -1,0 +1,17 @@
+visitor,denominator,masked,starts,legal,one,two,all_three,fell,contact,later_loss,later_gain,ever_changed,sensitive
+Stride,12,none,48,0,0,0,0,48,48,0,0,0,0
+Stride,20,none,48,0,0,0,0,48,48,0,0,0,0
+Leap,12,none,48,1,48,11,1,37,32,0,0,0,0
+Leap,20,none,48,2,48,4,3,44,35,1,2,0,0
+Leap,12,phase,48,5,48,9,5,28,28,1,5,48,0
+Leap,12,landing,48,1,48,8,1,41,30,1,1,48,0
+Leap,12,phase+landing,48,11,48,33,11,15,29,0,10,48,0
+Spring,12,none,48,46,48,48,46,1,2,0,0,0,0
+Spring,20,none,48,17,48,46,17,25,24,29,0,0,0
+Spring,12,range_preview,48,29,48,41,29,11,17,17,0,48,0
+Spring,12,phase,48,46,48,48,47,2,0,2,2,48,0
+Spring,12,landing,48,35,48,45,35,11,13,11,0,48,0
+Spring,12,range_preview+phase,48,21,48,45,21,22,24,25,0,48,0
+Spring,12,range_preview+landing,48,6,48,21,6,28,40,40,0,48,0
+Spring,12,phase+landing,48,32,48,43,32,13,8,16,2,48,0
+Spring,12,range_preview+phase+landing,48,24,48,39,24,17,23,22,0,48,0

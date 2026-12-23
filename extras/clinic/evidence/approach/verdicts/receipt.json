@@ -1,0 +1,10 @@
+{
+  "source": "0eacb561157cf1050a1d3929aea68ff078eedd1199d7bf901b934896f05d7ec7",
+  "actors": "3b038319487623ad0b5ee37650da29faa96354548bf2b9e179cbf16e35c76ebc",
+  "rows": 96,
+  "kind": "approach",
+  "seconds": 66.3649019020013,
+  "cpu": 27.035483998000007,
+  "native": "3a9cc1c0ff03d8cc66d3f92dc56c3b6fbf332c7dc8e6416b992b5dfe9ef826fd",
+  "steps": 61220
+}

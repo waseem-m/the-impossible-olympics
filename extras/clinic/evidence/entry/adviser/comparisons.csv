@@ -1,0 +1,3 @@
+source,reference,diff_pp,lower,upper,better,same,worse,wins,losses,tie,both_failed,joint,mean_s,median_s
+academy,fresh,-6.25,-25.0,12.5,0,0,2,22,25,0,1,38,0.00694737,0.001
+academy,direct,16.66666667,-12.5,45.83333333,2,0,0,17,30,0,1,27,0.06607407,0.052
