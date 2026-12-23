@@ -37,6 +37,44 @@
       "old": 48
     }
   },
+  "higher_lambda_archives": {
+    "A-cell2-190451": {
+      "gae_lambda": 0.995,
+      "gamma": 0.99,
+      "parity": "not replayed in this audit",
+      "recovery_sha256": {
+        "675000": "b33af87779129ce051a66efc60a464b0b52f838193d99fa370def950b74baa3a",
+        "900000": "dabd3cfaa2c8278da1b4885c6c23e09b046e1cac538b3e68d25ee170af7852c1"
+      }
+    },
+    "A-cell2-190452": {
+      "gae_lambda": 0.995,
+      "gamma": 0.99,
+      "parity": "not replayed in this audit",
+      "recovery_sha256": {
+        "675000": "23c62371174156dba3a31cc5f7752ff340fee7016598ea5eafd8f4779cfceeed",
+        "900000": "805e147c7fec366299b5d4ac397034ffd640002fe285480a3f6a12355852bcc1"
+      }
+    },
+    "A-cell3-190451": {
+      "gae_lambda": 0.995,
+      "gamma": 0.998,
+      "parity": "not replayed in this audit",
+      "recovery_sha256": {
+        "675000": "0b312a580b50f521306a140507e4253c23228f9a22e2b64e3559b25396e38955",
+        "900000": "1c8efb2926b22e6248d9ff8a996a40ba6c769dca0ca1a2f416d3dd8e6dfa5e9a"
+      }
+    },
+    "A-cell3-190452": {
+      "gae_lambda": 0.995,
+      "gamma": 0.998,
+      "parity": "not replayed in this audit",
+      "recovery_sha256": {
+        "675000": "a8f6b1b074f54ca9d079b8f2f38573cf72b258a2adfbabdea17a301e80e0bf79",
+        "900000": "3bcf0c387c249f89025a796debb8f189e661d8c089fe4a09c3b2305f285e9440"
+      }
+    }
+  },
   "historical_ranges": {
     "cat": {
       "decisions": 113770496,

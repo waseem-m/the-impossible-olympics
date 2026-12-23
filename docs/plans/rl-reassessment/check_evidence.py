@@ -74,6 +74,25 @@ def audit(workspace, repo):
                          ("gained", not a[field] and b[field]), ("lost", a[field] and not b[field])]:
                 match_counts[study, arm, k] += x
 
+    initial = workspace / "tier1-initial-tranche/extras/results/artifacts/tier1-improvement-initial-v1/motor"
+    missing_long_cells = {}
+    for cell in (2, 3):
+        for seed in (190451, 190452):
+            n = f"A-cell{cell}-{seed}"
+            run = initial / n
+            origin = read(run / "origin.json")
+            assert origin["seed"] == seed and origin["lambda"] == .995
+            receipts = {}
+            for age in (225, 300):
+                slot = run / f"age-{age:03}"
+                r = read(slot / "complete.json")
+                assert r["age"] == age
+                assert digest(slot / "resume.pt") == r["resume"]
+                assert digest(slot / "policy.pt") == r["policy"]
+                receipts[str(age * 3000)] = r["resume"]
+            missing_long_cells[n] = dict(gamma=origin["gamma"], gae_lambda=origin["lambda"],
+                                         recovery_sha256=receipts, parity="not replayed in this audit")
+
     # Quantify development-peak selection optimism without proposing new candidates.
     validation_gap = {}
     for kind in ("a", "b", "leap"):
@@ -96,7 +115,7 @@ def audit(workspace, repo):
                 verified_endpoint_checkpoint_pairs=len(source["pairs"]),
                 endpoint_totals={f"{s}/{arm}":{k:match_counts[s,arm,k] for k in ("n","old","new","gained","lost")}
                                  for s,arm in sorted({(s,arm) for s,arm,k in match_counts})},
-                selected_validation_gap=validation_gap)
+                selected_validation_gap=validation_gap, higher_lambda_archives=missing_long_cells)
 
 
 if __name__ == "__main__":
