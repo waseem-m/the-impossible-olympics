@@ -8,7 +8,7 @@ from tier1.readout import HOME, unpack, motor, P, E
 TEMPLATE = """<!-- LAB OPEN -->
 <article class="experiment">
 <h3 id="try-geometry">Which change costs more legal finishes?</h3>
-<p>Give Spring the same 96 starting poses. Three bars stand at 6, 13 and 20 m. All six orders of 12, 22 and 32 cm appear equally often. Predict the outcome before changing one thing at a time.</p>
+<p>Start with Spring. Three bars stand at 6, 13 and 20 m. All six orders of 12, 22 and 32 cm appear equally often. Predict the outcome before changing one thing at a time. Then switch to Vault and try the seven-bar Cat race. Each course comparison uses the same 96 starts.</p>
 <div class="controls">
 <label>Hurdler <select id="whobars"></select></label>
 <label><input type="checkbox" id="lift"> Change heights</label>
@@ -18,14 +18,15 @@ TEMPLATE = """<!-- LAB OPEN -->
 <p class="answer" id="saybars" aria-live="polite"></p>
 <details><summary>What should I notice?</summary>
 <p>On its original course Spring qualified 92/96 times. Raising every bar by 2 cm gave 93/96. Shifting only the middle bar by half a metre gave 69/96. Doing both gave 65/96. The spacing change cost 23 finishes. One more finish with taller bars is weak evidence for a benefit.</p>
-<p>Changing spacing can disturb the run-up to the next jump. We measured the loss, but this test cannot tell us which joint or phase caused it. The direction of the shift is tied to the order of heights. These results describe a particular runner and set of changes.</p></details>
+<p>Changing spacing can disturb the run-up to the next jump. We measured the loss, but this test cannot tell us which joint or phase caused it. The direction of the shift is tied to the order of heights. These results describe a particular runner and set of changes.</p>
+<p>Vault scored 62, 62, 61 and 64 on its four layouts. Both scores and shifts depend on the athlete, the course and how much we move the obstacles. The Cat’s seven altered heights include increases and decreases. Its result cannot settle a species comparison.</p></details>
 </article>
 <!-- LAB CLOSE -->"""
 
 RUN = """<!-- TRACK OPEN -->
 <article class="experiment">
 <h3 id="try-laws">Does the answer change with the score?</h3>
-<p>Keep one body and a pair of training seeds together. Compare switching practice with static practice, then change which races count. The Earth-only school gives a reference.</p>
+<p>Keep one body and all three training blocks together. Compare switching practice with static practice, then change which races count. The Earth-only school gives a reference.</p>
 <div class="controls">
 <label>Runner <select id="who"><option value="cat">Cat</option><option value="biped">Biped</option></select></label>
 <label>Races <select id="laws"></select></label>

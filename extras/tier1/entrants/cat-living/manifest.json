@@ -1,0 +1,51 @@
+{
+  "74101-adversarial": [
+    "entrants/cat-living/74101-adversarial.pt",
+    "7bd23f241a78af77f1a130575e182391bfaabb0eb1a0c3ec1d6e7bc30015f9cd"
+  ],
+  "74101-layout": [
+    "entrants/cat-living/74101-layout/policy.pt",
+    "b5dd8d90071202e2625946b795f01c8627bf992c290bde14459684f00469396b"
+  ],
+  "74101-ordinary": [
+    "entrants/cat-living/74101-ordinary.pt",
+    "f13e0c3d4ca5ea1c9e70700619cc4024835e19e62a843cc508edc76ebbce6467"
+  ],
+  "74101-randomized": [
+    "entrants/cat-living/74101-randomized.pt",
+    "8697dae9090423eae0247268f5bf7264677a3a3be3ecfc0967a57285b135629f"
+  ],
+  "74102-adversarial": [
+    "entrants/cat-living/74102-adversarial.pt",
+    "2fde9925954453b69039944e76269f270392b42ff669e72670e050c411f21567"
+  ],
+  "74102-layout": [
+    "entrants/cat-living/74102-layout/policy.pt",
+    "315e678d4708b309d92fdff1b9cefa1d08fcb4ebcab110c97fd94cc723287a1b"
+  ],
+  "74102-ordinary": [
+    "entrants/cat-living/74102-ordinary.pt",
+    "c1bb1e4c8bd8b86c6d7486187346c4c465079bbc66905811a89fd279638ede29"
+  ],
+  "74102-randomized": [
+    "entrants/cat-living/74102-randomized.pt",
+    "d524c00643061e5625cc9fd5273214cbcd272ded6beff5473b2d0a35a6520d82"
+  ],
+  "74103-adversarial": [
+    "entrants/cat-living/74103-adversarial.pt",
+    "5f41e0bf7784d59622120e16ea7f03d314a5a7591d6f45114ef33a1377c46217"
+  ],
+  "74103-layout": [
+    "entrants/cat-living/74103-layout/policy.pt",
+    "45167a1b385fb7d6be7732e22b45eac9aad35b6d24ec1996f0d26be203964b8a"
+  ],
+  "74103-ordinary": [
+    "entrants/cat-living/74103-ordinary.pt",
+    "6ba248eb5db0fd01e3026b9fc29fdde8900a23adb69d5e8468db5d1401b0ad4e"
+  ],
+  "74103-randomized": [
+    "entrants/cat-living/74103-randomized.pt",
+    "4441917c3bd5dab2bc3f5d50eb26f21517965460510a332fab6beedf0fa07a4b"
+  ],
+  "index": 4
+}

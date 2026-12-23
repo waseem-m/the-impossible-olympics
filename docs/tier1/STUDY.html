@@ -14,7 +14,7 @@ strong{color:#142945}table{border-collapse:collapse;width:100%;font-size:.93em}t
 aside{background:#0b1e39;color:white;padding:16px 20px;border-radius:12px;margin:24px 0}aside a{color:#6be4ff}code{overflow-wrap:anywhere;font-size:.9em}
 @media print{body{font-size:11pt;background:white}header,aside,header p,header .two,aside a,small{color:black;background:none}nav{display:none}article,tr,h2,h3{break-inside:avoid}h2,h3{break-after:avoid}}
 </style>
-<header><div><small>Study 06 &nbsp; / &nbsp; 23 December 2026</small>
+<header><div><small>Study 07 &nbsp; / &nbsp; 23 December 2026</small>
 <h1>Robust reinforcement learning</h1>
 <p class="two">Running under changing physics<br>Hurdles of varying height and spacing</p>
 <p>The Impossible Olympics · Waseem Mousa &amp; Doaa Kaadan<br>31 December · 09:45–09:55 Israel time · Rehearsal copy</p></div></header>
@@ -28,14 +28,14 @@ aside{background:#0b1e39;color:white;padding:16px 20px;border-radius:12px;margin
 <details><summary>Try both predictions before reading on</summary>
 <p><strong>Running.</strong> Would switching during practice make an athlete faster on changing tracks, or simply faster everywhere? What fixed-law comparison could tell these apart?</p>
 <p><strong>Hurdles.</strong> Would raising three bars by 2 cm or moving the middle one by 50 cm cause more failed races? What does a clean clearance tell you about the next landing?</p></details>
-<p>The early findings below are labelled by their evidence. The first new Cat recovery comparison is complete. The Biped hurdle opponent is complete. Its Cat counterpart and the new runners are in progress.</p>
+<p>The early findings below are labelled by their evidence. The new hurdle comparisons are complete for both bodies. The running comparisons are still in progress.</p>
 <h2 id="race">01 &nbsp; Running under changing physics</h2>
 <p>The athlete is a feedback controller. Pause one frame. Given its joint angles and velocities, how hard should it drive each joint next? MuJoCo applies the commands, resolves gravity, friction and contact, and produces another observation. The same push can propel a runner forward or send a foot sliding.</p>
 <section><article><h3>What can it know?</h3>Physical state includes pose, velocities and the active law. The clock matters in a finite race. The new runners observe eight pose values, nine velocities, the current physics and time remaining. We omit absolute track position. A hidden future schedule makes prediction uncertain.</article>
 <article><h3>What can it do?</h3>Six real motor commands per decision. A Cat acts 20 times a second, a Biped 125. During 20 seconds that is 400 or 2,500 decisions. No scripted jump, gait or correction. Switching gravity preserves the body's incoming pose and momentum.</article>
 <article><h3>What pays?</h3>In a Cat sprint, add each change in horizontal position. The undiscounted sum telescopes to final displacement. A Biped learns with speed, survival and effort terms. The common sprint score is metres. An early fall stops Biped progress. A tumbling Cat can keep scoring.</article></section>
 <p><strong>Three schools.</strong> T1 rehearses Earth. T5 changes the law between races. T6 also experiences changes within a race. To isolate timing, match T5 and T6 practice opportunities under each law. Compare matched starts, law sequences and scoring. T1 measures the price or benefit of specialization. Test Cat and Biped separately.</p>
-<article><strong>Pending in this edition.</strong> New 20-second training at 25% gravity, 5% friction or 35% drive on the affected leg. Four fixed races, three single disruptions and two medleys. Average the five changing races equally first. We will also ask whether an opponent can time a legal surprise, and whether practising against it helps in ordinary races. Living Hurdles uses ordinary physics.</article>
+<article><strong>Pending in this edition.</strong> New 20-second training at 25% gravity, 5% friction or 35% drive on the affected leg. Four fixed races, three single disruptions and two medleys. Average the five changing races equally first. We will also ask whether an opponent can time a legal surprise, and whether practising against it helps in ordinary races. We tested four ages of each switching runner before training a timing rival. All three Cats qualified. No Biped reached the required 11 seconds on 12 of 24 Earth starts. The closest reached it on ten. Timing would often become irrelevant after an early fall, so this branch stops for the Biped. Keep all runners in the ordinary comparisons.</article>
 <article>
 <h3 id="pair">A running result can change sign when you change the question</h3>
 <p>In the original 12.8-second Cat experiment, Atlas practised one law per race. Jolt switched during practice. The test paired a surprise with its reverse and compared that pair with two fixed races. That way the two pairs spent the same total time under each law at every step.</p>
@@ -56,7 +56,7 @@ aside{background:#0b1e39;color:white;padding:16px 20px;border-radius:12px;margin
 <!-- LAB OPEN -->
 <article class="experiment">
 <h3 id="try-geometry">Which change costs more legal finishes?</h3>
-<p>Give Spring the same 96 starting poses. Three bars stand at 6, 13 and 20 m. All six orders of 12, 22 and 32 cm appear equally often. Predict the outcome before changing one thing at a time.</p>
+<p>Start with Spring. Three bars stand at 6, 13 and 20 m. All six orders of 12, 22 and 32 cm appear equally often. Predict the outcome before changing one thing at a time. Then switch to Vault and try the seven-bar Cat race. Each course comparison uses the same 96 starts.</p>
 <div class="controls">
 <label>Hurdler <select id="whobars"></select></label>
 <label><input type="checkbox" id="lift"> Change heights</label>
@@ -66,13 +66,15 @@ aside{background:#0b1e39;color:white;padding:16px 20px;border-radius:12px;margin
 <p class="answer" id="saybars" aria-live="polite"></p>
 <details><summary>What should I notice?</summary>
 <p>On its original course Spring qualified 92/96 times. Raising every bar by 2 cm gave 93/96. Shifting only the middle bar by half a metre gave 69/96. Doing both gave 65/96. The spacing change cost 23 finishes. One more finish with taller bars is weak evidence for a benefit.</p>
-<p>Changing spacing can disturb the run-up to the next jump. We measured the loss, but this test cannot tell us which joint or phase caused it. The direction of the shift is tied to the order of heights. These results describe a particular runner and set of changes.</p></details>
+<p>Changing spacing can disturb the run-up to the next jump. We measured the loss, but this test cannot tell us which joint or phase caused it. The direction of the shift is tied to the order of heights. These results describe a particular runner and set of changes.</p>
+<p>Vault scored 62, 62, 61 and 64 on its four layouts. Both scores and shifts depend on the athlete, the course and how much we move the obstacles. The Cat’s seven altered heights include increases and decreases. Its result cannot settle a species comparison.</p></details>
 </article>
 <!-- LAB CLOSE -->
 <h2 id="rivals">How could we improve robustness?</h2>
 <p><strong>Make the environment an opponent.</strong> A running rival can time a change. A hurdle rival can choose from legal challenges under a common difficulty budget. Freeze the athlete first. Does matching a choice to the observed gait beat both a strong fixed choice and shuffled decisions? Then freeze the rival and train the athlete. Does it improve on fresh ordinary races with the opponent removed? Success at the first step does not answer the second. Judge attack and training separately.</p>
 <p><strong>Did the hurdle rival read Spring?</strong> On six legal orders the Biped rival left Spring with a 25.0% finish rate. A fixed order chosen on practice left 37.5%. Reassigning the rival’s choices among starts left 33.0%. Both gaps looked promising when considered together within this test. Both wider intervals across the full set of rival tests included zero. We cannot call it a demonstrated advantage. A simple ascending layout also left only 27.1%.</p>
 <p><strong>Did rival practice help?</strong> Start from the same Spring checkpoint. Give it 98,304 decisions in each of three practice conditions. Remove the rival and grade on familiar courses. Rival practice finished 248/288, random-order practice 276/288 and ordinary practice 254/288. The gaps vary across three practice blocks from one parent. A difficult opponent need not make a good coach.</p>
+<p><strong>Did the Cat follow the same pattern?</strong> Vault finished 63.2% against the learned rival, 61.5% against the best practice order, and 62.5% after reassignment. A stronger rival should reduce the runner’s score. On ordinary courses its descendants scored 175/288 after opponent practice and 181/288 after each alternative. We found no reliable advantage for rival practice in either hurdle study.</p>
 <p><strong>Let an athlete teach itself.</strong> Freeze a strong past checkpoint. At states visited by the current runner, compare the old and new motor distributions. In the KL arm, the student has two incentives, earn reward and keep the distributions close. Copy removes the actor's reward term. Rollback simply enters the older runner. A teacher from another career is an external expert.</p>
 <p><a href="../../extras/teacher/films/The_Comeback.mp4">Watch Spring recover</a>. Name the intended improvement before interpreting a result. <strong>Retention</strong> keeps an acquired skill. <strong>Recovery</strong> regains a lost one. <strong>Acquisition</strong> passes a previously unmet threshold. <strong>Improvement</strong> beats a previous best on a fair test. <strong>Consolidation</strong> asks one deployed policy to handle several skills.</p>
 <article><small style="color:#805000">First new findings · Development only</small>
@@ -125,7 +127,7 @@ aside{background:#0b1e39;color:white;padding:16px 20px;border-radius:12px;margin
 <p><strong>Why can’t Spring prove the best curriculum?</strong> Different sensors, rewards, training history and checkpoint selection. A head-to-head race compares contestants. An algorithm comparison changes one factor with matched opportunities.</p>
 <p><strong>How can a rival prove it reads the runner?</strong> Beat a strong fixed plan and beat the same decisions legally reassigned to different starts. A useful clock trick can win against a random rival without reading a single joint.</p>
 <p><strong>What would overturn our story?</strong> If a survival boost comes entirely from walking slowly, show the speed cost. If a simpler method ties the teacher, give the simpler method credit.</p>
-<p><small style="color:#805000">Since Study 05</small> Start with the two predictions. Work out <a href="#pair">why Jolt’s gap shrank</a>, then use the <a href="#try-geometry">height and spacing controls</a> to compare Spring on the same starts. Rehearse one conclusion and one limitation for each sport.</p><!-- INTERACTIVE OPEN -->
+<p><small style="color:#805000">Since Study 06</small> Compare Spring and Vault in the <a href="#try-geometry">height and spacing exercise</a>. Read why only the Cat qualified for the timing rival, then <a href="#pair">work out why Jolt’s gap shrank</a>. Rehearse one conclusion and one limitation per sport.</p><!-- INTERACTIVE OPEN -->
 <style>
 .experiment{background:#edf6f6;border-color:#14657b}
 .controls{display:flex;gap:.5rem 1.15rem;align-items:center;flex-wrap:wrap}
@@ -142,7 +144,7 @@ summary{font-weight:700;color:#005d73;cursor:pointer}
 </style>
 <script>
 (()=>{
-const data={"hurdles":[{"body":"biped","label":"Biped / Spring","count":96,"scores":[92,93,69,65]},{"body":"biped","label":"Biped / Ordinary","count":288,"scores":[254,251,183,183]},{"body":"biped","label":"Biped / Random order","count":288,"scores":[276,283,187,189]},{"body":"biped","label":"Biped / Rival order","count":288,"scores":[248,251,180,177]}],"running":null,"events":{"dynamic":"Five changing races","fixed":"Four fixed laws","nine":"All nine","earth":"Earth","moon":"Moon","ice":"Ice","leg":"Weak leg","to_moon":"Moon surprise","to_ice":"Ice surprise","to_leg":"Motor surprise","moon_ice":"Moon then ice","ice_moon":"Ice then Moon"}};
+const data={"hurdles":[{"body":"biped","label":"Biped / Spring","count":96,"scores":[92,93,69,65]},{"body":"biped","label":"Biped / Ordinary","count":288,"scores":[254,251,183,183]},{"body":"biped","label":"Biped / Random order","count":288,"scores":[276,283,187,189]},{"body":"biped","label":"Biped / Rival order","count":288,"scores":[248,251,180,177]},{"body":"cat","label":"Cat / Vault","count":96,"scores":[62,62,61,64]},{"body":"cat","label":"Cat / Ordinary","count":288,"scores":[181,180,190,197]},{"body":"cat","label":"Cat / Random order","count":288,"scores":[181,196,196,184]},{"body":"cat","label":"Cat / Rival order","count":288,"scores":[175,178,179,201]}],"running":null,"events":{"dynamic":"Five changing races","fixed":"Four fixed laws","nine":"All nine","earth":"Earth","moon":"Moon","ice":"Ice","leg":"Weak leg","to_moon":"Moon surprise","to_ice":"Ice surprise","to_leg":"Motor surprise","moon_ice":"Moon then ice","ice_moon":"Ice then Moon"}};
 const el=id=>document.getElementById(id);
 const choices=(id,obj)=>{for(const [k,txt] of Object.entries(obj)) el(id).add(new Option(txt,k));};
 const signed=(x,n=1)=>(x>0?'+':'')+x.toFixed(n).replace('-','−');
