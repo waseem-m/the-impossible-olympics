@@ -182,7 +182,7 @@ def world_inputs(cfg):
     return tuple(sorted(columns))
 
 
-def train(job,*,archive=OUT,first_only=False):
+def train(job,*,archive=OUT,first_only=False,stop_after=None,checkpoints=()):
     name,cfg=job
     if first_only and archive.resolve()==OUT.resolve():
         raise ValueError("Use a scratch directory to reproduce one rollout")
@@ -193,6 +193,11 @@ def train(job,*,archive=OUT,first_only=False):
     folder.mkdir(parents=True,exist_ok=False)
     torch.set_num_threads(1)
     rounds=cfg["rounds"]
+    limit=rounds if stop_after is None else stop_after
+    if not 1 <= limit <= rounds or (first_only and stop_after is not None):
+        raise ValueError("Invalid fit limit")
+    if any(not 0 < age <= limit for age in checkpoints):
+        raise ValueError("Checkpoint is outside the fit")
     interval=cfg.get("interval",128)
     streams=cfg.get("streams",16)
     width=cfg.get("width",64)
@@ -205,6 +210,9 @@ def train(job,*,archive=OUT,first_only=False):
               device="cpu",seed=cfg["seed"])
     assert size%args['batch_size']==0
     metrics=("value_loss","policy_gradient_loss","clip_fraction","std","explained_variance","approx_kl")
+
+    class FitBudgetReached(Exception):
+        """Stop after the last authorized update without compressing the schedule."""
 
     class Specialist(sb.PPO):
         def train(self):
@@ -224,9 +232,10 @@ def train(job,*,archive=OUT,first_only=False):
             log.writerow([i,self.num_timesteps,time.monotonic()-start,b.rewards.mean(),b.episode_starts.sum(),
                           (np.abs(b.actions)>1).mean(),rate,*stats,
                           *(np.sum([e.unwrapped.tallies for e in vec.envs],axis=0) if cfg.get("tallies") else [])])
-            if i%interval==0 or i==rounds:
+            if i in checkpoints or i%interval==0 or i==limit:
                 path=folder/f"{i}.pt"
                 torch.save(self.policy.state_dict(),path)
+            if i%interval==0 or i==limit:
                 rows=list(small_check(path,cfg))
                 nonlocal checks
                 if checks is None:
@@ -235,6 +244,8 @@ def train(job,*,archive=OUT,first_only=False):
                 checks.writerows(dict(round=i,**r) for r in rows)
                 means=[np.mean([r[k] for r in rows]) for k in ("seconds","finish","metres","clean")]
                 print(name,i,"time, finish, m, clean",np.round(means,3),"wall",round(time.monotonic()-start),flush=True)
+            if i==limit and limit<rounds:
+                raise FitBudgetReached
 
     vec=DummyVecEnv([lambda:training_env(cfg) for _ in range(streams)])
     options=args.copy()
@@ -302,13 +313,18 @@ def train(job,*,archive=OUT,first_only=False):
               parent=sha(origin(cfg["init"])) if cfg.get("init") else None,
               torch=torch.__version__,mujoco=mujoco.__version__,sb3=sb.__version__,
               numpy=np.__version__,gym=gym.__version__,screen=episodes(cfg),steps=rounds*size)
+    if stop_after is not None:
+        meta.update(executed_steps=limit*size, checkpoint_ages=list(checkpoints))
     save(folder/"config.json",meta)
     start=time.monotonic()
     checks=None
     with (folder/"progress.csv").open("x",buffering=1) as f,(folder/"screen.csv").open("x",buffering=1) as checkfile:
         log=csv.writer(f)
         log.writerow(["round","steps","wall","reward","resets","saturation","learning_rate",*metrics,*(["earth","moon","ice","leg","episodes","falls","hits","clean"] if cfg.get("tallies") else [])])
-        model.learn(size if first_only else rounds*size,log_interval=None)
+        try:
+            model.learn(size if first_only else rounds*size,log_interval=None)
+        except FitBudgetReached:
+            assert model.num_timesteps==limit*size
     if cfg.get("bar_order") and not first_only:
         from running import HEIGHT_BANDS
         totals=np.sum([e.unwrapped.exposure for e in vec.envs],axis=0)
@@ -327,8 +343,9 @@ def train(job,*,archive=OUT,first_only=False):
         assert torch.equal(matrix[:,:frozen_inputs],fixed)
     if cfg.get("only_worlds"):
         assert torch.equal(matrix[mask==0],fixed)
+    assert model.num_timesteps==limit*size and model._n_updates==limit*args["n_epochs"]
     save(folder/"done.json",dict(wall=time.monotonic()-start,steps=model.num_timesteps,
-                                final=sha(folder/f"{rounds}.pt")))
+                                final=sha(folder/f"{limit}.pt")))
 
 
 def batch(jobs,workers):

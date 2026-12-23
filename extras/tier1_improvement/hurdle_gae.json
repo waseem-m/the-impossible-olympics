@@ -1,0 +1,16 @@
+{
+  "plan_commit": "c3c02262b929857a88afecd372c8206375bde605",
+  "training_seeds": [190501, 190502, 190503],
+  "development_keys": [98451000, 98451001, 98451002, 98451003, 98451004, 98451005, 98451006, 98451007, 98451008, 98451009, 98451010, 98451011],
+  "panels": ["ordinary", "height", "spacing", "both"],
+  "ages": [0, 96, 192, 288, 384],
+  "lambda": {"wide": 0.995, "wideShort": 0.95},
+  "original_schedule_updates": 1536,
+  "rollout_commands": 4096,
+  "maximum_fitting_commands": 9437184,
+  "primary": "Wide minus WideShort legal finish percentage at update 384, equally weighting seeds and all four panels. No start exclusions.",
+  "advancement": "At least +8 percentage points pooled, positive in at least two seed pairs, and no worse than -5 points on the combined panel.",
+  "racing": "Any legal finish beats a failure. When both finish, lower official 2 ms finish tick wins, with tied ticks a tie. When both fail report no winner. Compare times on joint finishers.",
+  "failure_modes": "Exclusive priority: contact, fall during the judge's 200 ms landing window, other fall, timeout, missed legal clearance. Also retain the unmodified judge reason and bar-level evidence.",
+  "stop": "No confirmation, C2, Tier 2, or other fitting. Keep frozen Leap as the Earth benchmark."
+}

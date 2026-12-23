@@ -1,0 +1,52 @@
+{
+  "advance": false,
+  "combined": {
+    "delta_pp": -27.77777777777778,
+    "joint_finishers": 12,
+    "legal_short": 22,
+    "legal_wide": 12,
+    "mean_time_delta": 0.26133333333333336,
+    "median_time_delta": 0.052999999999999936,
+    "n": 36,
+    "no_winner": 14,
+    "panel": "both",
+    "seed": "all",
+    "short_win": 16,
+    "tie": 0,
+    "wide_win": 6
+  },
+  "evaluation_commands": 1292878,
+  "evaluation_races": 1584,
+  "fit_commands": 9437184,
+  "gate": {
+    "combined": false,
+    "overall": false,
+    "seeds": false
+  },
+  "overall": {
+    "delta_pp": -15.972222222222221,
+    "joint_finishers": 41,
+    "legal_short": 83,
+    "legal_wide": 60,
+    "mean_time_delta": 0.14721951219512197,
+    "median_time_delta": 0.02800000000000047,
+    "n": 144,
+    "no_winner": 42,
+    "panel": "all",
+    "seed": "all",
+    "short_win": 63,
+    "tie": 0,
+    "wide_win": 39
+  },
+  "receipt_hashes": {
+    "fits.json": "7ddf22706a437ee26951d214936af308b5bdf9e5e040c2a8017d13f660872e76",
+    "registration.json": "3dea1b772e1de6d82ab7d4a89508032cc083ebc3bc73d37a281bd620b5e326ac",
+    "scoring.json": "e68eb82b800470f950635f44391a04fd41f50549d091ced99e018e53bab0b79f"
+  },
+  "seed_effects": [
+    -4.166666666666667,
+    -4.166666666666667,
+    -39.583333333333336
+  ],
+  "worker_seconds": 3674.5520287029503
+}
