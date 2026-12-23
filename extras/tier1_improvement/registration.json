@@ -1,0 +1,16 @@
+{
+  "scope": ["preflight", "A", "C"],
+  "plan_revision": "c3c02262b929857a88afecd372c8206375bde605",
+  "preflight_keys": [98441000, 98441001, 98441002, 98441003, 98441004, 98441005, 98441006, 98441007],
+  "earth_keys": [98442000, 98442001, 98442002, 98442003, 98442004, 98442005, 98442006, 98442007, 98442008, 98442009, 98442010, 98442011],
+  "A_seeds": [190451, 190452],
+  "C_seeds": [190461, 190462],
+  "A_cells": [[0.99, 0.95], [0.998, 0.95], [0.99, 0.995], [0.998, 0.995]],
+  "ages": [0, 75, 150, 225, 300],
+  "evaluation": "Deterministic CPU actor, official Tier 1 Earth Biped judge, full paired starts without survival filtering. Warm and fresh C use the candidate native Earth reader. Frozen references are evaluated once and shared across all checkpoint ages.",
+  "selection": "A candidate needs pooled 15 percentage points more 20 s finishes or 2 s more mean time to fall at mandatory final, with positive effect on the qualifying endpoint in both seeds and at most 5% lower pooled distance. Prefer an eligible single-factor change over two; prefer higher pooled finish rate then longer time then distance, with listed order resolving exact ties. If none qualifies, use the Tier 1 baseline for C.",
+  "C_gate": "On both seeds, warm at halfway has 80% Earth finishes. At mandatory final it beats fresh by 15 points of finish or 2 s of mean time, in each paired seed, and stays within 5 points of frozen-parent finish and 5% of parent distance. Improvement over frozen parent requires at least 5% more distance at retained finish on both seeds. Transfer is outside this tranche.",
+  "C_parent": "Leap, with its native 0.5 clock floor, else Switch only if exact Leap reader/action transfer cannot be reproduced.",
+  "budget": {"fitting_decisions": 10800000, "preflight_commands": 600000, "updates_per_job": 300, "decisions_per_update": 3000},
+  "stop": "After A and C development results. No confirmation fitting, B, C2, D, E, F, Tier 2 or protected-bank access."
+}
