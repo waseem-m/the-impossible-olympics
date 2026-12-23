@@ -10,7 +10,7 @@ from archive_store import artifacts
 from tier1.common import read, save, sha, write_csv
 
 FIT_NAMES=("a","gae","leap","rate","rate-long","reuse","clip","anchor","switch","joint-target",
-           "hurdle-access-v4","cat-v3","cat-timing","finalists","position","cat","cat-v2","hurdle-access",
+           "hurdle-access-v4","cat-v3","cat-timing","pace","hardware","finalists","position","cat","cat-v2","hurdle-access",
            "hurdle-access-v2","hurdle-access-v3")
 POOL_NAMES=("a","gae","leap","rate","rate-long","reuse","clip","anchor")
 
@@ -58,7 +58,7 @@ def worker_rows(name,root):
         yield dict(study=name,job=path.name,done=complete.is_file(),registered=d.get("complete",None),
                    age=d.get("age",max((x[0] for x in check),default=None)),
                    train_commands=d.get("new_commands",d.get("commands",
-                                   3000*d["age"] if name in ("switch","joint-target") and d else None)),
+                                   3000*d["age"] if name in ("switch","joint-target","pace") and d else None)),
                    verification_commands=d.get("verification_commands",0),
                    prefix_replay_commands=d.get("replay_cost",0),teacher_rows=d.get("teacher_rows",0),
                    worker_seconds=d.get("seconds"),optimizer_seconds=d.get("optimizer_seconds",d.get("optimizer_s")),

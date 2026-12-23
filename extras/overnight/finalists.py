@@ -55,7 +55,7 @@ def manifest(base):
             group={str(r["item"]["sha256"]):r["item"] for r in read(ev/"development.json")}
             item=group[hit["checkpoint"]]
             selected.append(dict(**item,study=k,category="hurdle" if k=="gae" else "earth"))
-    for k,category in (("joint-target","earth"),("hurdle-access-v4","hurdle"),
+    for k,category in (("joint-target","earth"),("pace","earth"),("hurdle-access-v4","hurdle"),
                        ("switch","switch"),("cat-v3","cat")):
         p=base/f"overnight-{k}"
         if not (p/"complete.json").is_file() or not (p/"registration.json").is_file():
@@ -80,7 +80,7 @@ def manifest(base):
                               -int(g[0]["age"])))[0]]
         for row in selected_rows:
             age=int(row["age"])
-            if k=="joint-target":
+            if k in ("joint-target","pace"):
                 name=row["name"]+"-"+row["variant"]
                 rec=reg["jobs"][0]["record"]
             elif k=="switch":
@@ -112,9 +112,10 @@ def score(job):
     p,rec=Path(item["path"]),item["record"]
     action=contestant(rec) if item["age"] is None else actor(p)
     if kind=="earth":
-        if item["study"]=="joint-target":
+        if item["study"] in ("joint-target","pace"):
             variant=item["name"].split("-",1)[-1]
-            rows=[trial(rec,hybrid.EARTH_PARENT,k,"earth",action,variant,factory=hybrid.JointLane) for k in keys]
+            factory = hybrid.JointLane if item["study"]=="joint-target" else control.CorrectionLane
+            rows=[trial(rec,hybrid.EARTH_PARENT,k,"earth",action,variant,factory=factory) for k in keys]
             for r in rows:
                 r["physics"]=earth_trial(contestant(rec),rec,r["key"])["physics"]
         else:
