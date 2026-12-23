@@ -1,0 +1,104 @@
+{
+  "academy_mean": [
+    64,
+    64,
+    8710
+  ],
+  "archive": {
+    "by_course": {
+      "early": {
+        "race": 45,
+        "tour": 28
+      },
+      "early-anchor": {
+        "race": 357,
+        "tour": 294
+      },
+      "early-copy": {
+        "race": 360,
+        "tour": 224
+      },
+      "early-ppd": {
+        "race": 366,
+        "tour": 300
+      },
+      "early-ppo": {
+        "race": 336,
+        "tour": 292
+      },
+      "late": {
+        "race": 24,
+        "tour": 36
+      },
+      "late-anchor": {
+        "race": 358,
+        "tour": 319
+      },
+      "late-copy": {
+        "race": 363,
+        "tour": 296
+      },
+      "late-ppd": {
+        "race": 350,
+        "tour": 311
+      },
+      "late-ppo": {
+        "race": 189,
+        "tour": 295
+      }
+    },
+    "extra": {
+      "coach": 0.25214943278516455,
+      "zero": 0.24843666468848546
+    },
+    "masks96": {
+      "landing": 67,
+      "none": 91,
+      "range_preview": 51,
+      "range_preview+landing": 14
+    },
+    "ppd_minus_ppo": {
+      "net_shifted": 16,
+      "net_standard": 161,
+      "paired_gained": 243,
+      "paired_lost": 66,
+      "standard_share_net": 0.9096045197740112
+    },
+    "rows": {
+      "athlete-teacher/extras/teacher/evidence/rematch-exam/attempts.csv.gz": "3ab5cfe023a57afdf3d9ac92d3a635a916f36c658c488e67ce7e145ce155fbe3",
+      "hurdle-clinic/extras/clinic/evidence/budget/specialist.csv.gz": "250fedbca9378b2ef87793128fce27cc2d983c36a14d3f618ea78882e191eca2",
+      "hurdle-clinic/extras/clinic/evidence/visitors/fresh.csv": "f637745d93f04e0333799d63a94ee36c756e2f03f1ffe72739ead7406904de6e",
+      "memory-release/extras/memory/evidence/pilots/overhead.json": "e18fdfcb4e867af01a6240c63ffe67d79b78366e492422a1c3f4092bf13d80ab"
+    },
+    "standard144": {
+      "0": 70,
+      "128": 50,
+      "256": 27,
+      "384": 48,
+      "512": 15,
+      "640": 7,
+      "768": 73,
+      "896": 47,
+      "960": 11,
+      "1024": 54,
+      "1152": 101,
+      "1280": 137,
+      "1408": 116,
+      "1536": 97,
+      "1664": 115,
+      "1792": 75
+    },
+    "update_milliseconds": {
+      "coach": 255.302,
+      "off": 203.89100000000002,
+      "zero": 254.54500000000002
+    },
+    "updates": 56
+  },
+  "matched_sha": "299ba9bb625618ca8f382a060ae7af28a8dfafd8c0f2ac9563c28c7cd4078ccd",
+  "specialist_mean": [
+    413,
+    64,
+    31046
+  ]
+}

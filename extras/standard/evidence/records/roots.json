@@ -1,0 +1,18 @@
+{
+  "all_roots": {
+    "Walker": 84,
+    "adaptive2/double-11542": 1,
+    "adaptive2/step-11541": 1,
+    "bound/common-11824": 1,
+    "bound/flat-11825": 1,
+    "bound/six-11821": 79,
+    "bound/sync-11823": 1,
+    "bound/track-11826": 1,
+    "feet/fresh-11586": 1
+  },
+  "eligible": {
+    "bound/six-11821": 15
+  },
+  "index": "cb52bd3cce1ec1d9d52ae81c8de6d8845e3b68888383a428a382754483a98e9f",
+  "ledger": "d1646f71189ab76f4f83c750aa489658c0c7b3f4228bbe920480e1e3661ae0b1"
+}

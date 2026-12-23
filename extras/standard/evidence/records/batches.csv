@@ -1,0 +1,8 @@
+block,phase,actors,attempts,commands
+main,validation,4401,105624,66116532
+main,final,779,224352,148784650
+controls,validation,33,792,698941
+controls,final,33,9504,8339308
+replication,validation,170,4080,2841244
+replication,final,180,51840,35761353
+controls,noise,90,12960,11350539

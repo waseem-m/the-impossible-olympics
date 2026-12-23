@@ -1,0 +1,27 @@
+{
+  "aggregate": "29e450f8b8975819a3a488462fd7d96a5eff5279ebf54906e9b1f72327cafbc3",
+  "attempts": "419bd429ef899ffd1f9030a48bcf8e432520974061d2df5a0590b38c2683f18b",
+  "extra_training": 0,
+  "gate": "0bf2cb025e3e565b57b2beaa45ee3a68f2cf8626257c9ab0783c4d38b62addb3",
+  "graded": {
+    "5201-direct-full": "08c0ded811416b0a47f5f7ea5ddee4f06011e1b7f06e207fc6a940a1a896c9da"
+  },
+  "implementation": "1ce62da3e5f99f37f446106bfe533b8d647243163b2a9e184a10ba0f7373502c",
+  "initial_cache": {
+    "5201-direct-full": {
+      "actor": "79240f74b3d3b58e19dd9edb7ef32baac3c9be85bd18d87c1aa61aca8c00ef42",
+      "payload": "24af37c904564e90898644f14eb5398dbabb96a9083002c8ca8eeca5e12cd39f"
+    }
+  },
+  "new_trials": 240,
+  "preserved": {
+    "5201-direct-original": "2e0cbc3d2bf7f3579d4ad91524bfab89074850952a58025f7759ebb36095bea0",
+    "5201-sequential-full": "deb5670d466a2f9ac67e9f4a5ebdcf45fbec2f796988d8ab7a90027500aa90e7",
+    "5201-sequential-original": "a55a0f2680581f629a99ca31c70313ad09b85f543fc817c945308883dfcc023b",
+    "5202-direct-full": "436a21655705bd6474c3c543b5553a50b200b4a8c612f8ac4fa2b1de52a7641a",
+    "5202-direct-original": "f97eda82c55206d514f2801206dba98e1e1eef7c3c3b84fdd4a396b5b05c620f",
+    "5202-sequential-full": "af592e32fa059594ec66c88c20bb7320b4161c08bebba4ccb6f954c8e8a3aec4",
+    "5202-sequential-original": "548402348aa678650218409940ad33f88d5db1cdeb6ea793c1753044692513e5"
+  },
+  "seconds": 38.463703312998405
+}
