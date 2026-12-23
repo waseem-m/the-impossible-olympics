@@ -33,11 +33,37 @@ On the unchanged PR #32 development courses, the normalized legal-finish curve a
 
 The counterfactual Medley ablation evaluates all three gated heads on fresh starts and keeps the base trajectories. Early-only and both share the same integration state at the second intervention. Late-only and neither share another integration state. The resulting paired contrasts separate immediate late control from carry-over effects of earlier correction. The interaction describes their joint dependence in this deployment test. On Moon→Ice, early-only correction increased the three finish counts from a shared 13/24 baseline to 14/24, 15/24 and 17/24. Applying the full correction produced 18/24, 13/24 and 17/24. On Ice→Moon the earlier full-correction gains did not repeat. The baseline finished 18/24, and both phases active finished 16/24, 18/24 and 14/24. This supports a role for early control in the Moon-first sequence and shows sensitivity to starting phase and sequence. No policy was fitted or selected from these ablation results.
 
+## Fixed endpoints on the same independent starts
+
+This comparison holds the reset keys, physics and race judge fixed between PR #32 and PR #33. It pairs the same training careers at their mandatory endpoints. Two 3M checkpoints from Experiment A already had matching independent receipts because validation had selected them. We reused those evaluations at their fixed age. The other ten PR #32 endpoints needed 606,585 new inference commands. These comparisons evaluate the effect of advancing along each recorded training trajectory under its continuation schedule. The separate checkpoint-selection results above answer which checkpoint can be chosen for deployment.
+
+| Career group | PR #32 → PR #33 finishes | Finish-rate change | Newly finished / newly failed starts | Change in mean distance |
+| --- | ---: | ---: | ---: | ---: |
+| B · Wide, 1,536 → 3,072 | 192/288 → 174/288 | −6.25 pp | 58 / 76 | −1.08 m |
+| B · WideShort, 1,536 → 3,072 | 135/288 → 185/288 | +17.36 pp | 82 / 32 | +0.77 m |
+| A · γ=.990, 3M → 9M | 3/48 → 0/48 | −6.25 pp | 0 / 3 | −1.22 m |
+| A · γ=.998, 3M → 9M | 24/48 → 24/48 | 0 pp | 14 / 14 | +5.15 m |
+| Leap · native noise, 900k → 3M | 48/48 → 47/48 | −2.08 pp | 0 / 1 | −33.58 m |
+
+The earlier Wide advantage was visible on these independent starts at 1,536. It disappeared and reversed by 3,072 as WideShort improved and Wide regressed overall. Wide's finish-count changes were −22, +27 and −23 across seeds. WideShort's were −1, +43 and +8. The longer budget helped the shorter trace on aggregate, with a large contribution from one continuation seed.
+
+In Experiment A, higher discount led the matched baseline at both ages. Extending training yielded a first finish-capable policy in the higher-discount seed that previously finished 0/24. Its partner lost 14 finishes. The pooled finishing gain over the baseline therefore does not mean that longer higher-discount training improved overall completion. Leap's earlier endpoints finished every matched start. At 3M the respective distance losses were 43.92 m and 23.24 m. The pace regression is visible without choosing an earlier checkpoint on validation.
+
+[Per-seed paired results and pooled comparisons](refinement-evidence/fixed-endpoint-review.csv) · [Checkpoint identities, raw hashes and reuse accounting](refinement-evidence/fixed-endpoint-review.json)
+
 ## Cost and evidence
 
 The session fitted 79,448,736 new decisions and repeated 6,595,728 decisions for exact resumption checks. Independent workers overlapped. B's 77.7 minutes of fitting includes about seven minutes of exact replay. A took 48.5 minutes to fit and Leap took 22.0 minutes. The protected Earth, Switch and launch-only experiments fitted their registered 900k endpoints. The remaining evaluation and ablation used frozen deployment throughout. The [fixed endpoints and costs](refinement-evidence/TABLES.md) report both wall and worker times. [Per-career hashes and decision totals](refinement-evidence/workers.csv) cover optimizer and simulator receipts where available. Raw receipts, including the initial evaluator failure, remain in the local execution archive.
 
 ![Biped finish and distance curves by method across fixed development panels](refinement-evidence/learning.png)
+
+## Session accounting and remaining opportunities
+
+The four-hour allocation was a ceiling. The session ran from 17:24:36 to roughly 18:51 Israel time, about 87 minutes, leaving approximately 153 minutes unused. By then the matched long runs, fixed-budget protected-controller fits, independent scoring, and frozen Medley diagnostic were complete. We stopped for independent review because the next steps would have required separate protocols, and the current results gave no clear basis for immediately scaling the Earth reward or extending Leap further. This was a decision about the value of more experiments during this session. It was feasible to do additional work within the remaining time.
+
+Potential follow-ups include repeating the GAE result across independent specialist lineages, comparing joint-target control with direct motor commands for speed, applying an explicit preservation loss during Earth fine-tuning, and testing Moon-first correction across new timings and strengths. The time reserve also left room for further independent evaluation of the faster Earth candidates. These are opportunities left open by this session.
+
+The [expanded provenance manifest](refinement-evidence/provenance.json) records training and prior-training registration hashes, source revisions, calibrated reward coefficients, checkpoint identities and raw receipt hashes. B verified exact replay from update 1,152 to 1,280 and used the tested recovery path with the archived 1,536 packets. There was no archived continuation beyond 1,536 for direct replay comparison. A and Leap reproduced their prior training boundary including optimizer and RNG state. The final recovery packets and the protected-controller recovery packets were saved and checksum-verified. Their restart behavior remains unverified. The correction scorers' original registrations omitted the revision, so the manifest identifies their source from commit and launch chronology.
 
 ## Reproduction
 

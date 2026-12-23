@@ -10,6 +10,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from tier1.common import read, rows, save, sha, write_csv
+from refinement import endpoint_review, provenance
 
 STUDIES=(
     ("B","three-hour-hurdles","three-hour-eval-b",13_369_344),
@@ -235,6 +236,10 @@ def run(raw,out):
         write_csv(out/"workers.csv",workers)
         write_csv(out/"cost.csv",account)
     save(out/"receipts.json",receipts)
+    provenance.publish(raw,out,STUDIES,workers)
+    review=raw/"pr33-fixed-endpoint-review/raw.json"
+    if review.is_file():
+        endpoint_review.publish(review,out)
     table(out,account,endpoints)
     if available:
         plot_curves(available,out)
