@@ -14,8 +14,8 @@ strong{color:#142945}table{border-collapse:collapse;width:100%;font-size:.93em}t
 aside{background:#0b1e39;color:white;padding:16px 20px;border-radius:12px;margin:24px 0}aside a{color:#6be4ff}code{overflow-wrap:anywhere;font-size:.9em}
 @media print{body{font-size:11pt;background:white}header,aside,header p,aside a,small{color:black;background:none}nav{display:none}article,tr,h2,h3{break-inside:avoid}h2,h3{break-after:avoid}}
 </style>
-<header><div><small>Study 04 &nbsp; / &nbsp; 23 December 2026</small>
-<h1>Robust reinforcement learning<br>Who can race when the rules change?</h1>
+<header><div><small>Study 05 &nbsp; / &nbsp; 23 December 2026</small>
+<h1>Robust reinforcement learning<br>Can the athlete adapt in time?</h1>
 <p>The Impossible Olympics · Waseem Mousa &amp; Doaa Kaadan<br>31 December · 09:45–09:55 Israel time · Rehearsal copy</p></div></header>
 <nav><div><a href="#race">Running</a><a href="#hurdles">Hurdles</a><a href="#rivals">Rivals &amp; self-teaching</a><a href="#ppo">PPO</a><a href="#evidence">Evidence</a><a href="#talk">10 minutes</a><a href="#questions">Questions</a></div></nav>
 <main>
@@ -23,7 +23,7 @@ aside{background:#0b1e39;color:white;padding:16px 20px;border-radius:12px;margin
 <section><article><h3>Running · changing physics</h3>What happens mid-stride when gravity, grip or motor power changes? Compare distance and survival under fixed and changing laws. <a href="../../extras/surprise/films/The_Blind_Medley.mp4">Watch the switch</a>.</article>
 <article><h3>Hurdles · changing geometry</h3>Can a racer adjust takeoff and landing to different heights and distances between bars? Score legal completion, clean jumps and pace. <a href="../../extras/sprint80/films/The_Cost_of_a_Jump.mp4">See the cost of a jump</a>.</article></section>
 <p>In both sports we ask whether a rival can expose a weakness and whether practising against it helps. In hurdles we also ask whether an athlete can learn from earlier versions of itself. These are empirical tests over courses we specify. They provide no mathematical worst-case guarantee.</p>
-<p><strong>Prediction.</strong> <a href="../../extras/surprise/films/The_Blind_Medley.mp4">Watch the Blind Medley</a>. Ask which athlete you would hire if the rule were “stay upright”, then change it to “go farthest”. The two answers can differ. The early findings below are labelled by their evidence. The first new Cat recovery comparison is complete. The two opponent studies and the new running comparison are in progress.</p>
+<p><strong>Prediction.</strong> <a href="../../extras/surprise/films/The_Blind_Medley.mp4">Watch the Blind Medley</a>. Ask which athlete you would hire if the rule were “stay upright”, then change it to “go farthest”. The two answers can differ. The early findings below are labelled by their evidence. The first new Cat recovery comparison is complete. The Biped hurdle opponent is complete. Its Cat counterpart and the new runners are in progress.</p>
 <h2 id="race">01 &nbsp; Running under changing physics</h2>
 <p>The athlete is a feedback controller. Pause one frame. Given its joint angles and velocities, how hard should it drive each joint next? MuJoCo applies the commands, resolves gravity, friction and contact, and produces another observation. The same push can propel a runner forward or send a foot sliding.</p>
 <section><article><h3>What can it know?</h3>Physical state includes pose, velocities and the active law. The clock matters in a finite race. The new runners observe eight pose values, nine velocities, the current physics and time remaining. We omit absolute track position. A hidden future schedule makes prediction uncertain.</article>
@@ -38,8 +38,26 @@ aside{background:#0b1e39;color:white;padding:16px 20px;border-radius:12px;margin
 <article><h3>Choose a reward</h3>In the older Cat event we compared rewards for finishing safely, finishing quickly and beating a randomly drawn frozen rival. Failure pays zero in the win arm. A fast lap can lose after a single clipped bar. Do we want reliability or the chance of first place?</article></section>
 <p><strong>Try reading a shift.</strong> In the common Biped exam Direct PPO finished 279/1,536 on familiar geometry, 54/1,536 on the shifted course and 143/1,536 under randomized heights and spacing. Coach scored 219, 67 and 132. The smaller drop for Coach coexists with fewer total finishes. The shifted test changes several features together. It cannot tell us which one hurt.</p>
 <p><strong>Try reading a trade-off.</strong> On seven families of 80 m courses, original Vault qualified 69.43% of the time and won 42.89% against the panel. Holding the height reading at 40 cm raised qualification to 88.14% but reduced wins to 29.71%. This compares deployments of one runner. In separate training, Win versus Fast differed by just one result in 22,400 matchups per arm across eight seed pairs. <a href="../../extras/sprint80/README.md">Inspect the comparison</a>.</p>
+<!-- LAB OPEN -->
+<article class="experiment">
+<h3 id="try-geometry">Which change costs more legal finishes?</h3>
+<p>Give Spring the same 96 starting poses. Three bars stand at 6, 13 and 20 m. All six orders of 12, 22 and 32 cm appear equally often. Predict the outcome before changing one thing at a time.</p>
+<div class="controls">
+<label>Hurdler <select id="whobars"></select></label>
+<label><input type="checkbox" id="lift"> Change heights</label>
+<label><input type="checkbox" id="gap"> Change spacing</label>
+</div>
+<p id="whichbars"></p><div class="tally" id="bartally" aria-hidden="true"></div>
+<p class="answer" id="saybars" aria-live="polite"></p>
+<details><summary>What should I notice?</summary>
+<p>On its original course Spring qualified 92/96 times. Raising every bar by 2 cm gave 93/96. Shifting only the middle bar by half a metre gave 69/96. Doing both gave 65/96. The spacing change cost 23 finishes. One more finish with taller bars is weak evidence for a benefit.</p>
+<p>Changing spacing can disturb the run-up to the next jump. We measured the loss, but this test cannot tell us which joint or phase caused it. The direction of the shift is tied to the order of heights. These results describe a particular runner and set of changes.</p></details>
+</article>
+<!-- LAB CLOSE -->
 <h2 id="rivals">How could we improve robustness?</h2>
-<p><strong>Make the environment an opponent.</strong> A running rival can time a change. A hurdle rival can choose from legal challenges under a common difficulty budget. Freeze the athlete first. Does matching a choice to the observed gait beat both a strong fixed choice and shuffled decisions? Then freeze the rival and train the athlete. Does it improve on fresh ordinary races with the opponent removed? Success at the first step does not answer the second. Both new tests are pending.</p>
+<p><strong>Make the environment an opponent.</strong> A running rival can time a change. A hurdle rival can choose from legal challenges under a common difficulty budget. Freeze the athlete first. Does matching a choice to the observed gait beat both a strong fixed choice and shuffled decisions? Then freeze the rival and train the athlete. Does it improve on fresh ordinary races with the opponent removed? Success at the first step does not answer the second. Judge attack and training separately.</p>
+<p><strong>Did the hurdle rival read Spring?</strong> On six legal orders the Biped rival left Spring with a 25.0% finish rate. A fixed order chosen on practice left 37.5%. Reassigning the rival’s choices among starts left 33.0%. Both gaps looked promising when considered together within this test. Both wider intervals across the full set of rival tests included zero. We cannot call it a demonstrated advantage. A simple ascending layout also left only 27.1%.</p>
+<p><strong>Did rival practice help?</strong> Start from the same Spring checkpoint. Give it 98,304 decisions in each of three practice conditions. Remove the rival and grade on familiar courses. Rival practice finished 248/288, random-order practice 276/288 and ordinary practice 254/288. The gaps vary across three practice blocks from one parent. A difficult opponent need not make a good coach.</p>
 <p><strong>Let an athlete teach itself.</strong> Freeze a strong past checkpoint. At states visited by the current runner, compare the old and new motor distributions. In the KL arm, the student has two incentives, earn reward and keep the distributions close. Copy removes the actor's reward term. Rollback simply enters the older runner. A teacher from another career is an external expert.</p>
 <p><a href="../../extras/teacher/films/The_Comeback.mp4">Watch Spring recover</a>. Name the intended improvement before interpreting a result. <strong>Retention</strong> keeps an acquired skill. <strong>Recovery</strong> regains a lost one. <strong>Acquisition</strong> passes a previously unmet threshold. <strong>Improvement</strong> beats a previous best on a fair test. <strong>Consolidation</strong> asks one deployed policy to handle several skills.</p>
 <article><small style="color:#805000">First new findings · Development only</small>
@@ -90,4 +108,56 @@ aside{background:#0b1e39;color:white;padding:16px 20px;border-radius:12px;margin
 <p><strong>Why can’t Spring prove the best curriculum?</strong> Different sensors, rewards, training history and checkpoint selection. A head-to-head race compares contestants. An algorithm comparison changes one factor with matched opportunities.</p>
 <p><strong>How can a rival prove it reads the runner?</strong> Beat a strong fixed plan and beat the same decisions legally reassigned to different starts. A useful clock trick can win against a random rival without reading a single joint.</p>
 <p><strong>What would overturn our story?</strong> If a survival boost comes entirely from walking slowly, show the speed cost. If a simpler method ties the teacher, give the simpler method credit.</p>
-<p><small style="color:#805000">Since Study 03</small> Added the <a href="#comeback">complete Cat recovery comparison</a>. Both sports remain central. The opponent and changing-physics results are pending.</p></main></html>
+<p><small style="color:#805000">Since Study 04</small> Try the <a href="#try-geometry">height and spacing controls</a>. Read the Biped rival result. The Cat course rival and new runners are still under study.</p><!-- INTERACTIVE OPEN -->
+<style>
+.experiment{background:#edf6f6;border-color:#14657b}
+.controls{display:flex;gap:.5rem 1.15rem;align-items:center;flex-wrap:wrap}
+.controls label{font-weight:650;display:flex;gap:.38em;align-items:center;flex-wrap:wrap}
+.controls select{font:inherit;font-size:.93em;max-width:100%;padding:6px 8px;color:#12243a;border:1px solid #8bacb8;background:white;border-radius:5px}
+.controls input{width:20px;height:20px;accent-color:#005d73}
+.answer{font-weight:600}.tally{margin:18px 0}.tally div{display:grid;grid-template-columns:minmax(5rem,1.1fr) 4fr minmax(5.3rem,1fr);gap:10px;align-items:center;margin:9px 0}
+.tally i{display:block;height:1em;background:#d7e5e7}
+.tally b{display:block;height:100%;background:#17576f}.tally div+div b{background:#ba531f}.tally div+div+div b{background:#784ba3}
+.tally em{font-style:normal;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+summary{font-weight:700;color:#005d73;cursor:pointer}
+@media(max-width:560px){.tally div{font-size:.85em;gap:4px}table{font-size:.78em}th,td{padding:7px 3px;overflow-wrap:anywhere}td:first-child{min-width:3em}h1{overflow-wrap:anywhere}.tally{line-height:1.25}}
+@media print{.controls{display:none}.tally i,.tally b{print-color-adjust:exact}}
+</style>
+<script>
+(()=>{
+const data={"hurdles":[{"body":"biped","label":"Biped / Spring","count":96,"scores":[92,93,69,65]},{"body":"biped","label":"Biped / Ordinary","count":288,"scores":[254,251,183,183]},{"body":"biped","label":"Biped / Random order","count":288,"scores":[276,283,187,189]},{"body":"biped","label":"Biped / Rival order","count":288,"scores":[248,251,180,177]}],"running":null,"events":{"dynamic":"Five changing races","fixed":"Four fixed laws","nine":"All nine","earth":"Earth","moon":"Moon","ice":"Ice","leg":"Weak leg","to_moon":"Moon surprise","to_ice":"Ice surprise","to_leg":"Motor surprise","moon_ice":"Moon then ice","ice_moon":"Ice then Moon"}};
+const el=id=>document.getElementById(id);
+const choices=(id,obj)=>{for(const [k,txt] of Object.entries(obj)) el(id).add(new Option(txt,k));};
+const signed=(x,n=1)=>(x>0?'+':'')+x.toFixed(n).replace('-','−');
+const row=(label,txt,val)=>'<div><span>'+label+'</span><i><b style="width:'+Math.min(100,Math.max(0,100*val))+'%"></b></i><em>'+txt+'</em></div>';
+choices('whobars',Object.fromEntries(data.hurdles.map((v,i)=>[i,v.label])));
+function obstacles(){
+ const athlete=data.hurdles[Number(el('whobars').value)];
+ const idx=Number(el('lift').checked)+2*Number(el('gap').checked);
+ const n=athlete.count, a=athlete.scores[0], b=athlete.scores[idx];
+ el('whichbars').textContent=(athlete.body==='cat'?'Seven bars in 80 m. The alternate set changes the seven heights by 1 to 3 cm. The five interior bars shift by 35 cm in alternating directions.':'Three bars in 24 m. The alternate set raises each by 2 cm. The middle bar shifts by 50 cm either way.')+' The comparison always keeps the starts paired.';
+ const note=['Familiar','Heights','Spacing','Both'][idx];
+ el('bartally').innerHTML=row('Original',a+'/'+n,a/n)+row(note,b+'/'+n,b/n);
+ el('saybars').textContent=athlete.label+' finished '+b+' of '+n+'. Change from familiar conditions '+signed(100*(b-a)/n)+' percentage points. '+(n===96?'One frozen policy.':'Three continuations of one parent, 96 starts each.');
+}
+for(const id of ['whobars','lift','gap'])el(id).addEventListener('change',obstacles);
+obstacles();
+if(!data.running)return;
+choices('laws',data.events);
+function run(){
+ const b=el('who').value, g=el('laws').value, v=el('metric').value;
+ const y=data.running[b], k=v==='survive'?100:1;
+ const unit=v==='survive'?'%':v==='inverted'?' s':' m';
+ const raw=['T1','T5','T6'].map(a=>y[a][g][v]);
+ const mean=x=>x.reduce((a,b)=>a+b,0)/x.length;
+ const vals=raw.map(x=>k*mean(x)), limit=Math.max(1,...vals.map(Math.abs));
+ const delta=raw[2].map((q,i)=>k*(q-raw[1][i]));
+ el('runtally').innerHTML=vals.map((q,i)=>row(['Earth','Static','Switches'][i],q.toFixed(2)+unit,q/limit)).join('');
+ el('saylaws').textContent='Switches minus static averaged '+signed(mean(delta),2)+(unit==='%'?' percentage points':unit)+'. The three paired gaps were '+delta.map(x=>signed(x,2)).join(', ')+'. '+(v==='inverted'?'Less time inverted is preferable.':'')+' Bars use this selection’s largest absolute value. Signed labels give the actual averages.';
+}
+for(const id of ['who','laws','metric'])el(id).addEventListener('change',run);
+run();
+})();
+</script>
+<!-- INTERACTIVE CLOSE -->
+</main></html>
