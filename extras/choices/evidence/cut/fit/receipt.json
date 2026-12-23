@@ -1,0 +1,18 @@
+{
+  "versions": {
+    "CUT.md": "0b83543ae9006b40fb5e6191d015946709f50d221283466f3cb0e1b5585658bf",
+    "cut.py": "fdd46c3fc6d39113fd3f2a150cc8d7a737b89e2cb3ec179b5af275b169f708ef",
+    "core.py": "0444ada234a907f241fcf8db0296e3284c2d4d630545002896e82b6e1de39c79",
+    "second.py": "918edce0794606afd81fa41b99084131b8b491b66ce1ce695e423d57745f1a6a",
+    "outcomes.py": "0f6a97ff7fd8613d265a3bcde0bcfcf9d818bfccee3a017fda08e12febda90b0",
+    "leg-practice.npz": "3219f0d4120d2d0c3bdddce355d00c1c33ddb9fa19466a93e1a7d2bfcbcf3394",
+    "selection.json": "fc754c075219507015701cc176670d704ab06af91abe1696f63586f5922bc702"
+  },
+  "values": "9e5df72bd0f6298f6b7786d7664d82d05daee697848e63f7a56d5239e8638f61",
+  "choices": {
+    "parent": 0.65,
+    "extra320": 0.8,
+    "reached": 0.5,
+    "exact": 0.05
+  }
+}

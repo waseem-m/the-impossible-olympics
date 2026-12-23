@@ -1,0 +1,46 @@
+{
+  "tiny": false,
+  "seeds": [
+    7101,
+    7102,
+    7103,
+    7104,
+    7105,
+    7106,
+    7107,
+    7108,
+    7109,
+    7110,
+    7111,
+    7112
+  ],
+  "ages": [
+    0,
+    64,
+    256
+  ],
+  "cut": 128,
+  "device": "cuda",
+  "hardware": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "no_tilt": 0.0,
+  "staged": 24,
+  "split_seconds": 3.608132925000973,
+  "total_seconds": 20.809333873003197,
+  "torch": "2.11.0+cu130",
+  "max_bytes": 607207936,
+  "locks": {
+    "core.py": "0444ada234a907f241fcf8db0296e3284c2d4d630545002896e82b6e1de39c79",
+    "refine.py": "3f7ced9509cadede1d83bed35c4174a978fc0491cd84b90a99158dd8ad805400",
+    "combine.py": "16d88b1dc16d40e600cfaf008b3d906ccc2be0c5ce2659896266c3f5c5a3a0c7",
+    "PROTOCOL.md": "aed5ce47f71f39f0a879a3879bd360c8c63389d75098279e710c9de2d065396c",
+    "candidates.py": "8c71807dab2bb0996e3af25f33681809fc2f92459a3199a674804932d884564a"
+  },
+  "source": "0802fa7dce242e6b267d7dc64da9d5dfb2c0a8b345f9897846bd986717947399",
+  "files": {
+    "single/policies.npz": "dba62d38cd84a96629aebb7c13fb68868ba97fc169b121dff5e31e8b2712bc93",
+    "single/practice.csv": "7a019517a9dcd15455c3c7da0ac161dc0453e142f611f582448c644416ac4f88",
+    "single/receipt.json": "ec57e7e8b387d92fe9b1bff24455113293f5782410fccee05a1d93e497471e37",
+    "staged.csv": "bacf8d1236ce88638505d40532ae96f2d861777389fe3c46b4030cf0c49f3ed0",
+    "staged.npz": "87d9ed9a547275ba99cb0a512f07c5c01e26589aa81e462a5af87e58b163d75b"
+  }
+}

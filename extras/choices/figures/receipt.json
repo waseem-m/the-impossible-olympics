@@ -1,0 +1,13 @@
+{
+  "sources": {
+    "summary/primary": "9fa4c0813369594d89a3728bebb3775248d42bc4769eba91870625c3ce98287f",
+    "summary/games": "782d5b384c3a879ea375198adc8f3de693cd8130d0305d56f7865c5d23739eeb",
+    "summary/seeds": "17249655bc9fe12992d63e8b69852d51f50cd82e1641c7f350570e0b57668ed5",
+    "summary/summary": "0d39e96fa568c5229b40e7b89ebe622a3994e9cd63eefae0c08eb54f5e292f03",
+    "cut/exam/scores": "9a246aae918ffade4d28510c3dbaf3898f0dacbebe236381ba3dd0c6706f03b9"
+  },
+  "figures": {
+    "deployment.png": "581ac1ffd141c9f1a358d383a9e7eb27bebb4bfc77e542c06e646f6c7b6f5953",
+    "gains.png": "5e493a68f66c17a155bb0030936a03abd347e2974c306566b57f8dd383bafe71"
+  }
+}

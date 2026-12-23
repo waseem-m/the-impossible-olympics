@@ -1,0 +1,11 @@
+# Can a student turn sharper advice into a better policy distribution?
+
+**Exploratory refinement on school and practice only.** Do not access a new challenge yet. Use the unchanged parent readings, costs and initialization in [the previous screen](REFINE.md). The state-aware PPO parent had mean 37.545 m deterministic and 37.822 m stochastic. At 256 steps, rate 0.003, the student weighting advice by the probability of reaching a decision produced 36.166 m deterministic but 40.390 m stochastic. Directly optimizing expected distance produced 36.943 and 36.979 m. The two metrics give different rankings.
+
+Investigate the trade-off in the same first four parent seeds. Keep 256 full actor passes, the same 8 m teacher, and the same constant rate 0.003 for both phases. Do the following without looking up new races.
+
+* Use 64, 128, 192 or 224 passes of reached advice followed by direct expected distance for all remaining passes. Count a new Adam state at the switch. Include restarted exact-only and advice-only controls at the same boundary and the reverse order. Keep endpoints separate.
+* Test a continuous mixture with the advice coefficient 0.25, 0.5 or 0.75. Mix **unscaled weighted cross entropy** (normalized by total visitation weight) and **distance / 20** under a single fresh optimizer. Individual gradients can have different sizes.
+* As a diagnostic for calibration, divide the advice policy logits by a positive temperature in {0.1, 0.25, 0.5, 1, 2}. This leaves every deterministic action identical. An advantage achieved by adjusting the sharpness of the deployment distribution needs no new actor training. Choose one global temperature per model family on practice if retained, never on a new test set. Include both the parent and direct optimizer.
+
+Use exact stochastic expectations and deterministic outcomes. A candidate is Pareto dominated if another performs at least as well on both and strictly better on one. Treat any apparent gains as exploratory, publish all cells, and register the final choice before collecting an independent development block. A student may beat its PPO parent yet fail to improve on a simpler use of the same counterfactuals. Preserve that possibility.

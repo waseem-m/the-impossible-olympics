@@ -1,0 +1,227 @@
+{
+  "name": "The_Rival_Rewinds",
+  "frames": 3039,
+  "fps": 50,
+  "sha256": "a02b012f9714199973f4417cb855652b8a18b440976cd56556fc02fde8195fd4",
+  "beats": [
+    [
+      0,
+      "intro"
+    ],
+    [
+      290,
+      "go"
+    ],
+    [
+      393,
+      "tick"
+    ],
+    [
+      493,
+      2
+    ],
+    [
+      673,
+      "tick"
+    ],
+    [
+      773,
+      2
+    ],
+    [
+      903,
+      3
+    ],
+    [
+      1211,
+      "tick"
+    ],
+    [
+      1639,
+      "go"
+    ],
+    [
+      1802,
+      "tick"
+    ],
+    [
+      1902,
+      2
+    ],
+    [
+      1961,
+      "tick"
+    ],
+    [
+      2019,
+      3
+    ],
+    [
+      2073,
+      2
+    ],
+    [
+      2414,
+      "tick"
+    ],
+    [
+      2707,
+      "end"
+    ]
+  ],
+  "data": {
+    "cast": [
+      376106,
+      376123
+    ],
+    "branches": {
+      "actual.csv": "3bc919635cbd937c1f514e5beb65fadaec131bb29ac11e9748d389362d18717c",
+      "branches.npz": "1eb9a7feafd00c7914789b1ca97c609d38e2d450f234429a1bab6d697c69f4c8"
+    },
+    "advantage": [
+      0.0,
+      6.037497629271005,
+      0.0,
+      -3.9512736558589694,
+      0.0,
+      0.0,
+      24.10781638650131,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      25.403147034339995,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -3.5040271946256496,
+      0.0,
+      0.0,
+      0.0,
+      -30.06089676227585
+    ],
+    "program": "be982ba46c4d44cbb8184697d50ddcf7ba9073b922584e015aa7a0dc8ca11deb",
+    "example": [
+      [
+        {
+          "key": "376106",
+          "method": "parent",
+          "seed": "7101",
+          "index": "20",
+          "announce": "9.0",
+          "metres": "54.626390125968555",
+          "steps": "2500",
+          "recovery": "6.780560489410291",
+          "survive": "1",
+          "trace": "e75a4ebddc1b935449afd3cf0c5901c8edc22879644e9d40b089a1eac6ecc755"
+        },
+        {
+          "key": "376106",
+          "method": "reached",
+          "seed": "7101",
+          "index": "6",
+          "announce": "3.4",
+          "metres": "30.518573739467246",
+          "steps": "1581",
+          "recovery": "0.7663531229013678",
+          "survive": "0",
+          "trace": "47dc9a0e57c8c5c5cf41f55afef09615129a2ab97ad537a968b3e423619cc7e0"
+        },
+        {
+          "key": "376106",
+          "method": "extra320",
+          "seed": "7101",
+          "index": "20",
+          "announce": "9.0",
+          "metres": "54.626390125968555",
+          "steps": "2500",
+          "recovery": "6.780560489410291",
+          "survive": "1",
+          "trace": "e75a4ebddc1b935449afd3cf0c5901c8edc22879644e9d40b089a1eac6ecc755"
+        },
+        {
+          "key": "376106",
+          "method": "exact",
+          "seed": "7101",
+          "index": "20",
+          "announce": "9.0",
+          "metres": "54.626390125968555",
+          "steps": "2500",
+          "recovery": "6.780560489410291",
+          "survive": "1",
+          "trace": "e75a4ebddc1b935449afd3cf0c5901c8edc22879644e9d40b089a1eac6ecc755"
+        }
+      ],
+      [
+        {
+          "key": "376123",
+          "method": "parent",
+          "seed": "7101",
+          "index": "12",
+          "announce": "5.8",
+          "metres": "25.959279034048468",
+          "steps": "1148",
+          "recovery": "0.0",
+          "survive": "0",
+          "trace": "648bf8b624fe9314a16a248a7f05d62299a69617b9d6e008f01aa0518bc6978a"
+        },
+        {
+          "key": "376123",
+          "method": "reached",
+          "seed": "7101",
+          "index": "19",
+          "announce": "8.6",
+          "metres": "56.02017579632432",
+          "steps": "2500",
+          "recovery": "6.5094709520350875",
+          "survive": "1",
+          "trace": "d6a01e57ce210962c74dc25ae9017e77a6da2dd9894ed0afead3014f82d81d6d"
+        },
+        {
+          "key": "376123",
+          "method": "extra320",
+          "seed": "7101",
+          "index": "19",
+          "announce": "8.6",
+          "metres": "56.02017579632432",
+          "steps": "2500",
+          "recovery": "6.5094709520350875",
+          "survive": "1",
+          "trace": "d6a01e57ce210962c74dc25ae9017e77a6da2dd9894ed0afead3014f82d81d6d"
+        },
+        {
+          "key": "376123",
+          "method": "exact",
+          "seed": "7101",
+          "index": "19",
+          "announce": "8.6",
+          "metres": "56.02017579632432",
+          "steps": "2500",
+          "recovery": "6.5094709520350875",
+          "survive": "1",
+          "trace": "d6a01e57ce210962c74dc25ae9017e77a6da2dd9894ed0afead3014f82d81d6d"
+        }
+      ]
+    ]
+  },
+  "video": [
+    "h264_nvenc",
+    "-preset",
+    "p6",
+    "-tune",
+    "hq",
+    "-rc",
+    "vbr",
+    "-cq",
+    "17",
+    "-b:v",
+    "0",
+    "-pix_fmt",
+    "yuv420p"
+  ],
+  "seconds": 252.666
+}

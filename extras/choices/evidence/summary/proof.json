@@ -1,0 +1,17 @@
+{
+  "source": "0f6a97ff7fd8613d265a3bcde0bcfcf9d818bfccee3a017fda08e12febda90b0",
+  "locked": "fc754c075219507015701cc176670d704ab06af91abe1696f63586f5922bc702",
+  "data": {
+    "leg": "b8464b9b19cab8f59d10ba65290f3d9a6c6090d16c92a340fcc8d00991d9f532",
+    "all": "70355a15e22558d619cfcfa965a6e8fb748dfdccb5fb64f925f88a2f770640fc"
+  },
+  "tiny": false,
+  "files": {
+    "assignments.npz": "060d75f167c89f037bc3ea5d60365b480495eaa4299e978749a47adb7e13206f",
+    "counts.csv": "c5f0d669a52884fae38bcef4d4892b17ff8643703a0cc8de7ac7ec7e12b0c94f",
+    "games.csv": "782d5b384c3a879ea375198adc8f3de693cd8130d0305d56f7865c5d23739eeb",
+    "primary.csv": "9fa4c0813369594d89a3728bebb3775248d42bc4769eba91870625c3ce98287f",
+    "seeds.csv": "17249655bc9fe12992d63e8b69852d51f50cd82e1641c7f350570e0b57668ed5",
+    "summary.csv": "0d39e96fa568c5229b40e7b89ebe622a3994e9cd63eefae0c08eb54f5e292f03"
+  }
+}

@@ -1,0 +1,30 @@
+# What if the rival cannot afford every replay?
+
+**Additional test fixed on 22 December 2026.** The [main comparison](PROTOCOL.md) already froze 192 actors. Its 1,024 Relay starts have been simulated and its transfer table is still running. We have examined training coverage, practice performance and the separate classroom illustrations. We have not scored the research field. Commit this question and freeze every new policy before reading any results for the first comparison. Do not change the original hypotheses, choices, earlier actors, timing study or [two-opponent extension](BOTH.md).
+
+## Count new information
+
+The PPO parent received **2,429 distinct terminal scores** on average, out of 16,128 possible pairs of training reset and warning time. Another 320 rollouts of 2,048 decisions gave a mean of 39,889 terminal results. They added only **318 previously unseen pairs per parent**, ranging from 154 to 487. Count the absorbing deadline when the athlete falls before its next action. A unique pair need not mean a distinct physical trajectory. These counts are observed in the archived [initial practice](https://github.com/waseem-m/the-impossible-olympics/blob/4d40da1552f8ee99976be9ea8ee2032a421149f2/extras/rival/EXPLORATION.md) and [continuations](evidence/locked/costs.csv).
+
+Ask whether a previous policy can teach its next self with limited feedback. Treat the committed choices as fixed. Give the refinements each of four menus, independently per parent.
+
+* **Notebook** sees only pairs already scored by the original PPO actor, with one copy per distinct pair. It asks for no new terminal outcome.
+* **Continued** adds exactly the previously unseen pairs from the corresponding 320-rollout PPO extension. Compare the final PPO actor that generated those observations, including its real repeated decisions. This is a retrospective information control. Simulating the extension to learn where it went costs extra work.
+* **Random** adds the same number of pairs, sampled without replacement uniformly from all remaining cells. Use NumPy default_rng with seed 302000 + parent seed.
+* **Neighbour** spends the identical budget. On each start take the most frequent previously returned warning index, breaking ties early. For unvisited starts prefer the deadline. Rank all unseen pairs first by absolute grid distance to this index, then by independent uniform random jitter from seed 303000 + parent seed, generated for the full 768 × 21 array in row-major order. Select the first pairs up to the budget. No scores inform this rule.
+
+Both new allocations borrow only the number of unique additional pairs. They do not know the extension's scores, choices, which episodes fell, or later poses. Every requested outcome is charged even if the athlete has stopped. All experiments reuse an already computed practice table. This measures the information used in fitting. It cannot retroactively lower the project’s simulation bill. Report new pairs, observed outcome totals, presentations, updates and compute separately.
+
+## Teaching with a partial menu
+
+For one reset, sort available times. If fewer than two are known there is no comparison. The last observed time supplies the fallback distance. At each earlier observed, eligible time compare announcing to the expected distance under the student's continuation through later **observed choices only**, ending at the fallback. Suppress unobserved sensor frames, scores and gradients. The fallback needs just a distance. This is a deliberately restricted training game. It changes the waiting distribution and can introduce selection bias. At deployment the learned rival acts at every ordinary opportunity without a menu, score, teacher or reset key.
+
+Apply the original [reach-weighted advice](PROTOCOL.md) at scale 8 with detached targets refreshed every eight steps, and direct optimization of the same restricted expected distance divided by 20. Use all 768 rows at each of 256 updates. Normalize teacher loss over eligible weighted comparisons. The costs of starts without comparisons have zero gradient. Keep the architecture, original 12 PPO parents, weights, Adam settings and per-fit gradient clipping. Use uncalibrated, deterministic deployment. Test that poisoning hidden measurements and outcomes leaves inputs, losses and gradients unchanged. Check a hand calculation on sparse choices and recover the full-menu calculation. Show exact controls even when they win.
+
+## Decisions
+
+Use the same Relay grid (375000–376023) as a **secondary analysis** independent of all practice choices. Use the separate 192 new Relay resets (387500–387691) for a frozen repetition. The latter also serve a different opponent-learning question. Restrict this test to Relay. No tuning or claim of independent replication across training tables. An independent live audit must agree on timings, recovery and position hashes for the first two keys for each of 96 policies on the larger block. Record deterministic distance, the stochastic expectation and matching to the runner. Use the same parent and restart pairing at each budget.
+
+Test three contrasts of **reach-weighted** students, positive in metres when beneficial. Compare Notebook against its PPO parent, Continued against 320 additional PPO rollouts, and Neighbour against Random. For each use the original paired crossed 24,000 draws and the same 1/120 and 119/120 percentiles with independent random seed 302222. Report all three together, including negative results. Compare each to its own direct-gradient control descriptively. Also show all parent-level means and full-information reference outcomes. The fresh 192-key repetition uses the same contrasts descriptively. The additional family is exploratory and has its own correction. It cannot replace the main study.
+
+This is our own limited-observation experiment. The finite return and PPO parents use the course material. Distillation, counterfactual replay and masked feedback are separately identified [external research extensions](https://github.com/waseem-m/the-impossible-olympics/blob/athlete-teacher/extras/teacher/LITERATURE.md).

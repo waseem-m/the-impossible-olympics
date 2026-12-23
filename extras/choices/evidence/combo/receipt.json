@@ -1,0 +1,28 @@
+{
+  "times": 84,
+  "steps": 256,
+  "rate": 0.003,
+  "seeds": [
+    7101,
+    7102,
+    7103,
+    7104
+  ],
+  "hardware": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "seconds": 19.7643197590005,
+  "device": "cuda",
+  "torch": "2.11.0+cu130",
+  "memory": 214204928,
+  "hash": {
+    "combine.py": "16d88b1dc16d40e600cfaf008b3d906ccc2be0c5ce2659896266c3f5c5a3a0c7",
+    "refine.py": "3f7ced9509cadede1d83bed35c4174a978fc0491cd84b90a99158dd8ad805400",
+    "core.py": "0444ada234a907f241fcf8db0296e3284c2d4d630545002896e82b6e1de39c79",
+    "FOLLOWUP.md": "f912416c856cd427be6b3baf4a30c1bd93d913c62d95e47c2cb7a9d0ad346856"
+  },
+  "parents": "0802fa7dce242e6b267d7dc64da9d5dfb2c0a8b345f9897846bd986717947399",
+  "files": {
+    "policies.npz": "1bd8f66132bad4ef8d0127a3ae3ff28170b4f04310a9aa74416efce33dd7f876",
+    "practice.csv": "1d5a2961ebf0620aba845c4a9cf9bc965aac94ecdfa112e955888662d19f2aa5",
+    "summary.csv": "8e0c7034ddad5daf223eadb67c706960c75903b1561c8c54b6526b5cd31e9ece"
+  }
+}
