@@ -174,6 +174,9 @@ class Lane(gym.Env):
         self.fallen = False
         return self.obs(), {}
 
+    def integrate(self):
+        mj.mj_step(self.model, self.data, nstep=self.skip)
+
     def step(self, u):
         assert not self.fallen and self.t < self.n
         d = self.data
@@ -181,7 +184,7 @@ class Lane(gym.Env):
         if self.training:
             self.counts[self.w] += 1
         d.ctrl[:] = self.drive[self.w]*u
-        mj.mj_step(self.model, d, nstep=self.skip)
+        self.integrate()
         self.t += 1
         dx = float(d.qpos[0])-x
         r = dx

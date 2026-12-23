@@ -1,7 +1,8 @@
 {
   "start": "2026-12-23T17:24:36+02:00",
-  "stop": "2026-12-23T20:24:36+02:00",
-  "training_cutoff": "2026-12-23T20:00:00+02:00",
+  "stop": "2026-12-23T21:24:36+02:00",
+  "original_training_cutoff": "2026-12-23T20:00:00+02:00",
+  "training_cutoff": "2026-12-23T21:00:00+02:00",
   "validation_keys": {"start": 98471000, "count": 12},
   "independent_keys": {"start": 98473000, "count": 24},
   "selection_grid": {
