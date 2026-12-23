@@ -35,7 +35,8 @@ class NativeLane(Lane):
 class Learner(sb.PPO):
     def train(self):
         age, remainder = divmod(self.num_timesteps, 3000)
-        assert not remainder and age <= AGES[-1]
+        ages = getattr(self, "checkpoint_ages", AGES)
+        assert not remainder and age <= ages[-1]
         if age % 5 == 0:
             account(self)
         buffer = self.rollout_buffer
@@ -54,7 +55,7 @@ class Learner(sb.PPO):
         self.logs.append(dict(age=age, decisions=self.num_timesteps, reward=float(buffer.rewards.mean()),
                               raw_clip=float((np.abs(buffer.actions) > 1).mean()),
                               resets=int(buffer.episode_starts.sum()), **metrics))
-        if age in AGES:
+        if age in ages:
             assert self.audit["used"] == [self.num_timesteps, 0, 0, 0]
             self.persist(age)
 
