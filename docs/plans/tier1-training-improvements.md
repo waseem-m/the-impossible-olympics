@@ -11,8 +11,7 @@ The original short-budget gates and findings remain part of the historical studi
 
 Finish each authorized budget even if performance degrades, unless a technical or scientific validity problem invalidates the run. Report summed worker time, actual wall time, repeated and additional decisions, and all paired results. Preserve the original short-budget reports. C2, confirmation, new mechanism fitting, and Tier 2 remain deferred.
 
-
-**Proposal for review.** The evidence cutoff is [PR #26](https://github.com/waseem-m/the-impossible-olympics/pull/26), merged at `c261f9a`. This is a new development study alongside the locked Tier 1 running and hurdle studies. The initial tranche is PPO preflight, Biped credit assignment and Biped warm-starting. The short hurdle GAE replication starts only if the frozen archive establishes a useful early signal. A qualifying warm start can continue into changing physics. All gates share the existing compute ceiling. No training is authorized by this plan.
+**Original proposal, prior to approval.** The evidence cutoff is [PR #26](https://github.com/waseem-m/the-impossible-olympics/pull/26), merged at `c261f9a`. This is a new development study alongside the locked Tier 1 running and hurdle studies. The initial tranche is PPO preflight, Biped credit assignment and Biped warm-starting. The short hurdle GAE replication starts only if the frozen archive establishes a useful early signal. A qualifying warm start can continue into changing physics. The original gate and budget language documents the basis for the short pilots.
 
 ## Why start here
 
