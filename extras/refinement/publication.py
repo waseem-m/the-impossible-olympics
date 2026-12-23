@@ -171,6 +171,18 @@ def run(raw,out):
         receipts[ev]={f.name:sha(f) for f in sorted(scoring.glob("*.json"))}
         available.append((name,scoring))
         endpoints.append((name,rows(scoring/"summary.csv")))
+    medley=raw/"three-hour-medley-ablation"
+    if (medley/"complete.json").is_file():
+        timing=read(medley/"complete.json")
+        block=out/"medley-ablation"
+        block.mkdir()
+        for f in ("summary.csv","complete.json","registration.json"):
+            copyfile(medley/f,block/f)
+        account.append(dict(study="Medley ablation",fit_wall_seconds=0,
+                            evaluation_seconds=timing["seconds"],scoring_commands=timing["commands"],
+                            new_commands=0,repeated_commands=0,summed_worker_seconds=0,fit_receipt=None,
+                            evaluation_receipt=sha(medley/"complete.json")))
+        receipts["three-hour-medley-ablation"]=timing["hashes"]
     if workers:
         write_csv(out/"workers.csv",workers)
         write_csv(out/"cost.csv",account)
