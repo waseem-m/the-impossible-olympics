@@ -1,0 +1,19 @@
+{
+  "source": "a3fd71ecae292aac280479c9ac5dd07e36d57e0d08e5425fd4b1006cd11f5768",
+  "reference": "742af40df51af1b1eab269dbee63f1bffe0ffafdbf71bf6739d7e1fb3a9085ab",
+  "inputs": [
+    "5a20200fcc66cb6076cc640713b0e20eedb4f52f10589d55e33b40f3ded90418",
+    "b840bfc0c58e731dd5509dfad85acad15997735c8615e8d0e9203424a67df639",
+    "26f51df1935241c7a39842aa97091263d8a4610cad02d93ccc483087f5e16b42"
+  ],
+  "tables": {
+    "contact.csv": "abad212241a57d2c8360259cb668b4eced26f2ce3377ae11ccf47642b17e908f",
+    "history.csv": "30ac2356458c41122ea7b294ba213dced2aa875efd42f37072840e47daab2d13",
+    "original.csv": "72d82f301892a0246514c2a608f2be6f303dae546a4fd4445b232ca876722ff6",
+    "results.csv": "ba2fb2c7f0709c5f622d9a17f31ccb15f1e41ce7ab31e19e3e75e9c40f0763db"
+  },
+  "cpu": 260.52024854399997,
+  "jobs": 960,
+  "moves": 682833,
+  "additional_native_replays": 6
+}

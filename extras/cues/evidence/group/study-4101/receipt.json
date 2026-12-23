@@ -1,0 +1,169 @@
+{
+  "sources": {
+    "collect.py": "52ac91b9a33526eb9a6868686178511066fc09eb37149cf218498ea48479daaa",
+    "testbed.py": "6a92d673e50c19ac5c13e6221e64f32e44fac906169ed7bc7cfd93770c5256e9",
+    "PROTOCOL.md": "54b6723fb5814d19f432e4c683aaaedf848a716fc4d3402aa2dfa1a8bd7b5f6f",
+    "exam.py": "800e404a5a54ed6301a36ff8478343ebd7b1da3b9f2b402e2bc3e4c96c7e6d11",
+    "environment.py": "f5aca84975c2a17cd387f94ee5c972fd67f945c6fc829324e2265a8b558fca15",
+    "export.py": "85ef14ad7caa88b0194ac2a3eb7470eb90c3b60c10a0b7be2765b9d0f09cb432",
+    "actors.py": "bfe0a4c481e33df4262b3ec628fc602d8c1a9558ef486448c39a948b8523da44",
+    "geometry.py": "e280031623c96203f35a8bbca87778c4a46d195c1d209793251f5f21cbc50a4a",
+    "measure.py": "c14a58f78c213e9c6a1b6bb312ebd92c2e8eb5a996789cab4cca57482a3901a2",
+    "walker2d.xml": "ac13373c7ac9003a5311c4704b314ed11149b3dd7600bbc02770487300f9ad2d"
+  },
+  "part": "group",
+  "seeds": [
+    4101,
+    4102,
+    4109,
+    4110
+  ],
+  "methods": [
+    "plain",
+    "coach",
+    "recent",
+    "review",
+    "late"
+  ],
+  "parents": [
+    {
+      "seed": 4101,
+      "method": "plain",
+      "unit": 128,
+      "mean": "bfb26065fc2264e136c1eba9432257b6012672832a488b68f57c92fea14f4d52",
+      "source": "24bc58fbbb79e1ae84cd178c03365211194e29719ceee36d23d34140620f9c9c"
+    },
+    {
+      "seed": 4101,
+      "method": "recent",
+      "unit": 128,
+      "mean": "a1d0a68b84dfc839e7781016922618e1b719ae5ce61ccd7cfe18370b0ee38455",
+      "source": "71685e94bc806c6fc15fb6a456dbb717183bc7b082a16612aed6861e4f65f782"
+    },
+    {
+      "seed": 4101,
+      "method": "review",
+      "unit": 128,
+      "mean": "c77969b81916f58659c541f4d583b660a453e359f2d0d9f3aa40645b6d7286b0",
+      "source": "f6ff68b9f52356aeff565a7588f1fea10197b3b8fb244b12a70a16685592ac87"
+    },
+    {
+      "seed": 4101,
+      "method": "late",
+      "unit": 128,
+      "mean": "ff3f205618cf1e008a3731ba2c8a76c224aac770e45690545f11c1501c4b944e",
+      "source": "81c52b969bb036641fe8b19e23772f684057a488697ebae340b4bf0becdbebd3"
+    },
+    {
+      "seed": 4102,
+      "method": "plain",
+      "unit": 128,
+      "mean": "deac579b9558de9be39c283098adc27590b305e2c8cd9faff71d0af627606716",
+      "source": "cb110a5b9b3e6a33b86ff7e5c80dbbc74e61f9546a34bbd1befaf1423f8d9249"
+    },
+    {
+      "seed": 4102,
+      "method": "coach",
+      "unit": 128,
+      "mean": "763622cb47ebf10d90cbf161ab79b14f6f47ca0bd31ae5bee40c3e0ae19d553d",
+      "source": "788c0ff18c01dadb8a9339672ff491f625c55ad03421476496ea2a550fa23cef"
+    },
+    {
+      "seed": 4102,
+      "method": "recent",
+      "unit": 128,
+      "mean": "12cd1d826214086a03e15d4a8f6aa41b741fb723a25ba1e4c3f21223a25329fc",
+      "source": "7989d61a8c087d45e5fa465cf90f10a8f81a5f4342170ed5bd93cbc1a9e35ad9"
+    },
+    {
+      "seed": 4102,
+      "method": "review",
+      "unit": 128,
+      "mean": "8beca3d3100e57c50bef747e34ca163b30edf19cf480567aaa879260a0fd3535",
+      "source": "767147c0df82ec1c11b720bdb11b93fc66758e1901e54b8ce0a41b5523c1d602"
+    },
+    {
+      "seed": 4102,
+      "method": "late",
+      "unit": 128,
+      "mean": "00813c724b001535abded47c5c72b872c0ab854995e1e970c66168cfdee2c77e",
+      "source": "d774229d813d6a26585e0673b9ac56d7ed3c720b80a91da97eda5f74fe101288"
+    },
+    {
+      "seed": 4109,
+      "method": "plain",
+      "unit": 128,
+      "mean": "2a52b4c42c43237907370c112ec3fedffa88b83aff5000ec4f004267cb76808e",
+      "source": "b507da7a8e84260a97f7a362e1d6395d6162bdf877528dec58a0929ad07c0946"
+    },
+    {
+      "seed": 4109,
+      "method": "coach",
+      "unit": 128,
+      "mean": "dfb36e411205ad7ae74bb7a942f8fef0e3564fcbc16dd6e8461876c51abacd12",
+      "source": "a86b37ff7b76b4621301e36789002cc473c4624dc0909c6213800b06da4b3832"
+    },
+    {
+      "seed": 4109,
+      "method": "recent",
+      "unit": 128,
+      "mean": "541978d246e9767aed1f8df4fb8428d4e75bc8d082bbc72551c8ed6bb91aad99",
+      "source": "64be3121fcd8e34132ff9980c7b75d2d7d93a1030288c9cdc34c4d7450fe59c1"
+    },
+    {
+      "seed": 4109,
+      "method": "review",
+      "unit": 128,
+      "mean": "5a6d7123203f14dc464b73f7d023cef508e318b7ed7cd959fa87317443999d87",
+      "source": "6e429eed02440f9e9e11fa0b31102c5b7449e3839e6c827776142fb61d96613f"
+    },
+    {
+      "seed": 4109,
+      "method": "late",
+      "unit": 128,
+      "mean": "9b0a0cc3e1d4dc68b64a79359d43e764888d199657de0890ef188ad832ff55c4",
+      "source": "bfe3863a0d0269fdd56a5ec532a4059fbde29bae719d4f6dcb820cdb693daedf"
+    },
+    {
+      "seed": 4110,
+      "method": "plain",
+      "unit": 128,
+      "mean": "f7e2b5ce1af512575ae10b809dc2f7dc608e8715228359a0ef6fd04169ab34b8",
+      "source": "93821f91de75d6216f812ec8118211d174347fde52cb805dad5bd3109465be6b"
+    },
+    {
+      "seed": 4110,
+      "method": "coach",
+      "unit": 128,
+      "mean": "812bf35d3b567afd5554cd1512942a5e48e8556bc2533a069fc7465193743034",
+      "source": "d3a87996c7fb9cf1429d3b4b9017ad145b61f4556ddbbde9dee2d4806828b36a"
+    },
+    {
+      "seed": 4110,
+      "method": "recent",
+      "unit": 128,
+      "mean": "8c70e17de3f7b3babcddb68097ed36d60e8b37b1cd74f47136647df55eba6ab4",
+      "source": "fcfa3a0f70514ada7848fe99c2c9f2f8709dc7a69f68b18bec3c7e5c5dd85b91"
+    },
+    {
+      "seed": 4110,
+      "method": "review",
+      "unit": 128,
+      "mean": "bbad553cadd7692c79af6639b4ac796259257be769a979adb4e3546cdc271ba4",
+      "source": "7035e629d6c7e88c8aa50b3f83f20d5bf4c2660b8dece7a8944686a5b1f8d265"
+    },
+    {
+      "seed": 4110,
+      "method": "late",
+      "unit": 128,
+      "mean": "ef924a7eb40f531ddf6268510baf76557be409a63016a7dcf102c759b710e15f",
+      "source": "19cd9488b8295f0aaeb51438e0e1fbf0857f6ed0c32bf6f04e04a63aaf81f21b"
+    }
+  ],
+  "cpu": 132.054318131,
+  "wall": 474.9389119049956,
+  "workers": 1,
+  "rows": 456,
+  "commands": 349352,
+  "digest": "d917dc9d188456b7ae2a758e711bd93828631ec0dfcf265d7de976bc22c9df0b"
+}

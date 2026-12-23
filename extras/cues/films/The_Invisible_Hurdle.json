@@ -1,0 +1,86 @@
+{
+  "name": "The_Invisible_Hurdle",
+  "frames": 1435,
+  "fps": 50,
+  "sha256": "cf8788bc60f9a6787d350ccea1d5dee99118dc29353f5268ea8e7e6ef282629f",
+  "beats": [
+    [
+      0,
+      "intro"
+    ],
+    [
+      165,
+      "tick"
+    ],
+    [
+      215,
+      "go"
+    ],
+    [
+      615,
+      "end"
+    ],
+    [
+      683,
+      "intro"
+    ],
+    [
+      728,
+      "tick"
+    ],
+    [
+      1108,
+      "intro"
+    ],
+    [
+      1253,
+      "end"
+    ]
+  ],
+  "data": {
+    "seed": 4101,
+    "start": 411000,
+    "unit": 128,
+    "physical_bars": 0,
+    "results": "ba2fb2c7f0709c5f622d9a17f31ccb15f1e41ce7ab31e19e3e75e9c40f0763db",
+    "cases": [
+      {
+        "mode": "flat8",
+        "poses": "28d7956626278b7cbb2bebd5ad02d692c42212027d7161a5c6059b8b09c92ccb",
+        "inputs": "8579c7a5a1d6ef76647f7ffdead1517bca5877cfe9eaef52e24870d9bbf145d1",
+        "actions": "58ac391973a25df166d1e53ec637db5e63c4f1e21d43c38f5d033644bc87c34f",
+        "weights": "b069a1c9fffc932decebfd10195c141749aa582aba23fdf2e7bb1f482c57b3e3"
+      },
+      {
+        "mode": "flat12",
+        "poses": "ba5a6913819efd2485ae1fefc5c0d4f9654d15869cb97709ea4d516c57a9ffb9",
+        "inputs": "b033654316ba71c010ab61fe791955360c23655fc28154327b0e9fea0e6028f8",
+        "actions": "9278d38ed1821c004790cf770ef2eca27d8c0fa6a8c6d8980f428ae19234eb73",
+        "weights": "b069a1c9fffc932decebfd10195c141749aa582aba23fdf2e7bb1f482c57b3e3"
+      },
+      {
+        "mode": "cue12",
+        "poses": "12c20ce6a671bed1d540b47d3d927d1766c20ac5cf01dab55b58486b18ee7f36",
+        "inputs": "8aa81e6a624fd6cd74d1f08565173a357c12c4688ebc392430c497a3e1424023",
+        "actions": "dbb6fd2e603c05052fe7e39b540ef5f2a9717218d6569bfd704c583879fae9bf",
+        "weights": "b069a1c9fffc932decebfd10195c141749aa582aba23fdf2e7bb1f482c57b3e3"
+      }
+    ]
+  },
+  "video": [
+    "h264_nvenc",
+    "-preset",
+    "p6",
+    "-tune",
+    "hq",
+    "-rc",
+    "vbr",
+    "-cq",
+    "17",
+    "-b:v",
+    "0",
+    "-pix_fmt",
+    "yuv420p"
+  ],
+  "seconds": 123.622
+}
