@@ -55,8 +55,8 @@ def manifest(base):
             group={str(r["item"]["sha256"]):r["item"] for r in read(ev/"development.json")}
             item=group[hit["checkpoint"]]
             selected.append(dict(**item,study=k,category="hurdle" if k.startswith("gae") else "earth"))
-    for k,category in (("joint-target","earth"),("pace","earth"),("pace-long-v2","earth"),("hurdle-access-v4","hurdle"),("academy-access","hurdle"),
-                       ("switch","switch"),("headroom","switch"),("cat-v3","cat")):
+    for k,category in (("joint-target","earth"),("pace","earth"),("pace-long-v2","earth"),("hurdle-access-v4","hurdle"),("self-starts","hurdle"),("academy-access","hurdle"),
+                       ("switch","switch"),("headroom","switch"),("cat-v3","cat"),("cat-timing","cat")):
         p=base/f"overnight-{k}"
         if not (p/"complete.json").is_file() or not (p/"registration.json").is_file():
             continue
@@ -68,7 +68,7 @@ def manifest(base):
             rows=[r for r in table(p/"development.csv") if r["age"] and int(r["age"])>0 and r["panel"]=="pooled"]
             selected_rows=[max(rows,key=lambda r:(int(r["finishes"]),-float(r["seconds"] or "inf"),-int(r["age"])))]
         else:
-            rows=table(p/("dev.csv" if category=="cat" else "development.csv"))
+            rows=table(p/("dev.csv" if k=="cat-v3" else "development.csv"))
             groups={}
             for r in rows:
                 if r["age"] and int(r["age"])>0 and r["event"]!="earth":
@@ -86,6 +86,9 @@ def manifest(base):
             elif k in ("switch","headroom"):
                 name=row["seed"]+"-"+row["variant"]
                 rec=reg["jobs"][0]["record"]
+            elif k=="self-starts":
+                name=row["name"]
+                rec=reg["parent"]
             elif k in ("hurdle-access-v4","academy-access"):
                 name=row["name"]
                 rec=next(j["parent"] for j in reg["jobs"] if str(j["seed"])==name.split("-",1)[0])
@@ -94,7 +97,15 @@ def manifest(base):
                 rec=reg["parents"][cat.PARENTS[cat.SEEDS.index(int(name.split("-",1)[0]))]]
             storage=f"age-{age:04}" if category=="hurdle" else f"age-{age:03}"
             source=(base/"overnight-switch") if k=="headroom" and name.endswith("-uniform") else p
-            weights=source/name/storage/"policy.pt"
+            suffix=name
+            if k=="self-starts":
+                seed,tag=name.split("-",1)
+                source=base/"overnight-hurdle-access-v4" if tag=="whole" else p/tag
+                suffix=f"{seed}-{'whole' if tag=='whole' else 'mixed'}"
+            if k=="cat-timing" and name.endswith("-school"):
+                source=base/"overnight-cat-v3"
+                suffix=name.replace("-school","-"+reg["rule"])
+            weights=source/suffix/storage/"policy.pt"
             selected.append(dict(name=name,category=category,study=k,path=str(weights),record=rec,age=age,sha256=sha(weights)))
     for category, names in (("earth", bench.EARTH),("hurdle",bench.HURDLE),("switch",("Switch","Flux")),
                             ("cat",cat.PARENTS)):
