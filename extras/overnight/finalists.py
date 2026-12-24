@@ -13,7 +13,7 @@ from archive_store import artifacts
 from athlete_audit.benchmark import ROOT, contestant
 from refinement.evaluation import check_physics, earth_trial, records
 from refinement.residual import trial
-from overnight import bench, cat, control, hybrid
+from overnight import bench, cat, control, headroom, hybrid
 from tier1.common import read, save, sha, stamp, write_csv
 from tier1_improvement.hurdle_gae import judge
 
@@ -56,7 +56,7 @@ def manifest(base):
             item=group[hit["checkpoint"]]
             selected.append(dict(**item,study=k,category="hurdle" if k=="gae" else "earth"))
     for k,category in (("joint-target","earth"),("pace","earth"),("hurdle-access-v4","hurdle"),
-                       ("switch","switch"),("cat-v3","cat")):
+                       ("switch","switch"),("headroom","switch"),("cat-v3","cat")):
         p=base/f"overnight-{k}"
         if not (p/"complete.json").is_file() or not (p/"registration.json").is_file():
             continue
@@ -83,7 +83,7 @@ def manifest(base):
             if k in ("joint-target","pace"):
                 name=row["name"]+"-"+row["variant"]
                 rec=reg["jobs"][0]["record"]
-            elif k=="switch":
+            elif k in ("switch","headroom"):
                 name=row["seed"]+"-"+row["variant"]
                 rec=reg["jobs"][0]["record"]
             elif k=="hurdle-access-v4":
@@ -93,7 +93,8 @@ def manifest(base):
                 name=row["name"]
                 rec=reg["parents"][cat.PARENTS[cat.SEEDS.index(int(name.split("-",1)[0]))]]
             storage=f"age-{age:04}" if category=="hurdle" else f"age-{age:03}"
-            weights=p/name/storage/"policy.pt"
+            source=(base/"overnight-switch") if k=="headroom" and name.endswith("-uniform") else p
+            weights=source/name/storage/"policy.pt"
             selected.append(dict(name=name,category=category,study=k,path=str(weights),record=rec,age=age,sha256=sha(weights)))
     for category, names in (("earth", bench.EARTH),("hurdle",bench.HURDLE),("switch",("Switch","Flux")),
                             ("cat",cat.PARENTS)):
@@ -123,9 +124,10 @@ def score(job):
     elif kind=="hurdle":
         rows=[judge(p,rec["recipe"],k,panel) for panel in bench.PANELS for k in keys]
     elif kind=="switch":
-        if item["study"]=="switch":
+        if item["study"] in ("switch","headroom"):
             variant=item["name"].split("-",1)[-1]
-            rows=[trial(rec,control.SWITCH_PARENT,k,event,action,variant,factory=control.TimingLane)
+            factory=headroom.HeadroomLane if variant=="wide" else control.TimingLane
+            rows=[trial(rec,control.SWITCH_PARENT,k,event,action,variant,factory=factory)
                   for event in control.SWITCH_EVENTS for k in keys]
         else:
             rows=[earth_trial(action,rec,k,event) for event in control.SWITCH_EVENTS for k in keys]

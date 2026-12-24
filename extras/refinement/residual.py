@@ -97,6 +97,9 @@ class CorrectionLane(Lane):
                 vx=self.velocity[3]+self.velocity[1]*z-self.velocity[2]*y
                 self.slip+=self.force[0]*abs(vx)*m.opt.timestep
 
+    def adjust(self, u):
+        return combine(self.nominal,u)
+
     def step(self, u):
         available=True
         if self.variant=="launch":
@@ -106,7 +109,7 @@ class CorrectionLane(Lane):
             available=self.w!=0 or self.t < self.last_disturbance+2*self.hz+1
         if self.w:
             self.last_disturbance=self.t
-        cmd=combine(self.nominal,u) if available else self.nominal
+        cmd=self.adjust(u) if available else self.nominal
         self.opened+=available
         self.exposure[self.w]+=1
         self.previous[:]=self.drive[self.w]*cmd
