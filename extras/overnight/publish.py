@@ -10,7 +10,7 @@ from archive_store import artifacts
 from tier1.common import read, save, sha, write_csv
 
 FIT_NAMES=("a","gae","gae-long","leap","rate","rate-long","reuse","clip","anchor","switch","headroom","switch-stress","joint-target",
-           "hurdle-access-v4","academy-access","cat-v3","cat-timing","pace","pace-long","pace-long-v2","hardware","finalists","position","cat","cat-v2","hurdle-access",
+           "hurdle-access-v4","self-starts","academy-access","cat-v3","cat-timing","pace","pace-long","pace-long-v2","hardware","finalists","position","cat","cat-v2","hurdle-access",
            "hurdle-access-v2","hurdle-access-v3")
 POOL_NAMES=("a","gae","gae-long","leap","rate","rate-long","reuse","clip","anchor")
 
@@ -43,7 +43,8 @@ def fit_checkpoints(path):
 
 
 def worker_rows(name,root):
-    for path in sorted(root.iterdir()):
+    paths = list(root.iterdir()) if name!="self-starts" else [p for mode in ("self","borrowed") for p in (root/mode).glob("*")]
+    for path in sorted(paths):
         if not path.is_dir():
             continue
         complete,d=path/"done.json",{}
@@ -55,7 +56,7 @@ def worker_rows(name,root):
         registration=next((p for p in (path/"origin.json",path/"config.json") if p.is_file()),None)
         res=path/"resume-validation.json"
         r=read(res) if res.is_file() else {}
-        yield dict(study=name,job=path.name,done=complete.is_file(),registered=d.get("complete",None),
+        yield dict(study=name,job=(str(path.relative_to(root)) if name=="self-starts" else path.name),done=complete.is_file(),registered=d.get("complete",None),
                    age=d.get("age",max((x[0] for x in check),default=None)),
                    train_commands=d.get("new_commands",d.get("commands",
                                    3000*d["age"] if name in ("switch","headroom","joint-target","pace") and d else None)),

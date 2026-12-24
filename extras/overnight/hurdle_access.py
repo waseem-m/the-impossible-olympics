@@ -174,7 +174,7 @@ class Cutoff(Exception):
     pass
 
 
-def fit(job):
+def fit(job, *, ages=AGES):
     out,spec,bank,cutoff=job
     name=f'{spec["seed"]}-{spec["arm"]}'
     path=out/name
@@ -201,9 +201,9 @@ def fit(job):
                              fit_reward=float(self.rollout_buffer.rewards.mean()),
                              clip=float(self.logger.name_to_value["train/clip_fraction"])))
             stop=time()>=cutoff
-            if age in AGES or stop:
+            if age in ages or stop:
                 persist(age)
-            if stop and age<AGES[-1]:
+            if stop and age<ages[-1]:
                 raise Cutoff
 
     def persist(age):
@@ -240,7 +240,7 @@ def fit(job):
     try:
         persist(0)
         try:
-            m.learn(AGES[-1]*STRIDE,log_interval=None)
+            m.learn(ages[-1]*STRIDE,log_interval=None)
         except Cutoff:
             pass
         save(path/"updates.json",data)
