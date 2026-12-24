@@ -13,7 +13,7 @@ from archive_store import artifacts
 from athlete_audit.benchmark import ROOT, contestant
 from refinement.evaluation import check_physics, earth_trial, records
 from refinement.residual import trial
-from overnight import bench, cat, control, headroom, hybrid
+from overnight import academy_access, bench, cat, control, headroom, hybrid
 from tier1.common import read, save, sha, stamp, write_csv
 from tier1_improvement.hurdle_gae import judge
 
@@ -55,7 +55,7 @@ def manifest(base):
             group={str(r["item"]["sha256"]):r["item"] for r in read(ev/"development.json")}
             item=group[hit["checkpoint"]]
             selected.append(dict(**item,study=k,category="hurdle" if k=="gae" else "earth"))
-    for k,category in (("joint-target","earth"),("pace","earth"),("hurdle-access-v4","hurdle"),
+    for k,category in (("joint-target","earth"),("pace","earth"),("hurdle-access-v4","hurdle"),("academy-access","hurdle"),
                        ("switch","switch"),("headroom","switch"),("cat-v3","cat")):
         p=base/f"overnight-{k}"
         if not (p/"complete.json").is_file() or not (p/"registration.json").is_file():
@@ -86,9 +86,9 @@ def manifest(base):
             elif k in ("switch","headroom"):
                 name=row["seed"]+"-"+row["variant"]
                 rec=reg["jobs"][0]["record"]
-            elif k=="hurdle-access-v4":
+            elif k in ("hurdle-access-v4","academy-access"):
                 name=row["name"]
-                rec=reg["jobs"][0]["parent"]
+                rec=next(j["parent"] for j in reg["jobs"] if str(j["seed"])==name.split("-",1)[0])
             else:
                 name=row["name"]
                 rec=reg["parents"][cat.PARENTS[cat.SEEDS.index(int(name.split("-",1)[0]))]]
@@ -122,6 +122,9 @@ def score(job):
         else:
             rows=[earth_trial(action,rec,k) for k in keys]
     elif kind=="hurdle":
+        if item["study"]=="academy-access":
+            result=academy_access.score((item["name"],item["age"],rec,p,keys))
+            return dict(item=item,rows=result["rows"],seconds=result["worker_seconds"])
         rows=[judge(p,rec["recipe"],k,panel) for panel in bench.PANELS for k in keys]
     elif kind=="switch":
         if item["study"] in ("switch","headroom"):
