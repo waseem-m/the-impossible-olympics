@@ -11,7 +11,7 @@ This follow-up to the [engineering reassessment](rl-reassessment/README.md) test
 | Speed parent (`length/usual0/4096`) | +2.76 m [1.58, 3.80] | 185 | 91.48 vs 88.46 m | +3.02 m [2.93, 3.10] |
 | Progressive 4114 | +3.36 m [−0.51, 7.43] | 162 | 91.50 vs 98.10 m | −6.60 m [−6.73, −6.45] |
 
-Joint finishes last 20 seconds for both athletes, so distance on those starts directly compares average pace. The Biped ran faster than its speed parent on joint finishes. Against Progressive 4114, it finished 26 races that Progressive failed, while Progressive finished three that the Biped failed. Those discordant finishes contributed a net +8.59 m to the all-start mean difference and outweighed the −5.57 m contribution from joint finishes. The observed all-start advantage over Progressive 4114 came from reliability; Progressive ran faster when both finished. These conditional means describe starts on which both fixed policies finished. [Matched confirmation pairs](overnight-evidence/confirm-paired-distance.csv)
+Joint finishes last 20 seconds for both athletes, so distance on those starts directly compares average pace. The Biped ran faster than its speed parent on joint finishes. Against Progressive 4114, it finished 26 races that Progressive failed, while Progressive finished three that the Biped failed. Those discordant finishes contributed a net +8.59 m to the all-start mean difference and outweighed the −5.57 m contribution from joint finishes. The observed all-start advantage over Progressive 4114 came from higher reliability. Progressive ran faster when both finished. These conditional means describe starts on which both fixed policies finished. [Matched confirmation pairs](overnight-evidence/confirm-paired-distance.csv)
 
 ### Earth promotion audit
 

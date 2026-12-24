@@ -11,4 +11,4 @@
 
 Large recovery files, complete evaluation receipts, logs of unsuccessful launches and the 20-second replays stay in the owner’s archive. Checkpoint SHA-256 values are file hashes. A policy tensor digest can match even when serialization metadata gives different file hashes. Only replay validations marked exact verify continuity. Scoring a checkpoint does not verify restarting its trainer.
 
-Regenerate the three review tables with `./extras/run -m overnight.review_evidence extras/results/artifacts /absolute/new/output-directory`. They supplement the original confirmation and training receipts.
+Regenerate the three review tables with `./extras/run -m overnight.review_evidence "$PWD/extras/results/artifacts" /absolute/new/output-directory` from the checkout root. They supplement the original confirmation and training receipts.
