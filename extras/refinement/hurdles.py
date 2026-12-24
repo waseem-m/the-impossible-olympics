@@ -135,9 +135,14 @@ def run_piece(source, start, end, target, cutoff, validation=False, *, schedule=
                 assert sha(archive_state)==read(archive_state.with_suffix(".json"))["sha256"]
                 recovered=torch.load(archive_state,weights_only=False,map_location="cpu")
                 actual=packet(model)
-                for field in ("policy","optimizer","torch_rng","numpy_rng","python_rng","obs",
-                              "episode_starts","decisions","updates","progress","total","collector_seed"):
+                for field in ("policy","optimizer","torch_rng","python_rng","decisions","updates",
+                              "progress","total","collector_seed"):
                     assert equal(actual[field],recovered[field]),(target.name,field)
+                for field in ("obs","episode_starts"):
+                    np.testing.assert_array_equal(actual[field],recovered[field])
+                a_rng,b_rng=actual["numpy_rng"],recovered["numpy_rng"]
+                np.testing.assert_array_equal(a_rng[1],b_rng[1])
+                assert a_rng[0]==b_rng[0] and a_rng[2:]==b_rng[2:]
                 expected_lanes=cloudpickle.loads(recovered["states"])
                 from approach_states import state
                 for current,expected in zip(model.env.envs,expected_lanes,strict=True):
