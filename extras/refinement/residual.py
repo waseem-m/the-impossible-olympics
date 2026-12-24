@@ -12,7 +12,7 @@ from stable_baselines3 import PPO
 from stable_baselines3.common.vec_env import DummyVecEnv
 
 from archive_store import artifacts
-from athlete_audit.benchmark import contestant, reader
+from athlete_audit.benchmark import contestant, geometry_hash, reader
 from tier1.common import read, safe_write, save, sha, stamp, store_state
 from tier1.lane import Lane, schedule
 from tier1.sprint import heat
@@ -128,11 +128,19 @@ def trial(record,name,key,event,act=None,arm="baseline",measure=False,*,factory=
     if act is None:
         def act(_):
             return np.zeros(6,dtype="f")
+    physical=None
+
+    def sample(o):
+        nonlocal physical
+        if physical is None:
+            physical=geometry_hash(env)
+        return act(o)
+
     try:
-        row,poses,_=heat(env,act,key,event,record=True)
+        row,poses,_=heat(env,sample,key,event,record=True)
         x=poses[:,0]-poses[0,0]
         cuts=[float(x[min(i*125,len(x)-1)]) for i in (2,5,15,20)]
-        return dict(**row,work=float(env.totals[0]),loaded_slip=float(env.totals[1]),
+        return dict(**row,physics=physical,work=float(env.totals[0]),loaded_slip=float(env.totals[1]),
                     old_effort=float(env.totals[2]),mid_speed=(cuts[2]-cuts[1])/10,
                     late_speed=(cuts[3]-cuts[2])/5,d2=cuts[0],
                     pitch_rms=float(np.sqrt(np.mean(poses[:,2]**2))))

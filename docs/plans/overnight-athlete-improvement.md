@@ -21,6 +21,8 @@ The native Academy follow-up compares the same replayed practice against whole s
 
 The separate Cat timing comparison holds the selected fall/reward rule fixed and reuses exactly corresponding T6 controls. It changes only the draw from 3–11 s to 3–5 s within the same paired 7-second exposures. Development chooses one reward rule before this follow-up.
 
+The late GAE reheat learning curves justified a longer matched follow-through at .000009 for both schedules. The final block replays 2,816→3,072 and verifies exact weights, optimizer, random state and live physics before continuing toward 4,096. The velocity-target comparison likewise follows both arms to 6M from a validated 3M boundary. Its frozen reference and previously selected checkpoints remain in the separate confirmation.
+
 For the primary screens, score both the mandatory common endpoint and the checkpoint selected on the equal-sized shared development grid. Each is reported separately. The finalist selection uses development results only and gets another fresh common set of 96 starts. An athlete's paired interval across starts describes its fixed policy. Method comparisons use original training seeds, and the B continuations still share a specialist ancestor.
 
 Most training uses single-threaded CPU workers because every PPO collector uses CPU MuJoCo and small networks with frequent inference. Wall time, worker time, training decisions, replay decisions, teacher rows and evaluation costs answer different questions. The fit safeguard checkpoints work by 07:55. Resource samples and failed preflights stay in the local execution ledger.

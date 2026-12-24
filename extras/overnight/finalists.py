@@ -117,8 +117,6 @@ def score(job):
             variant=item["name"].split("-",1)[-1]
             factory = hybrid.JointLane if item["study"]=="joint-target" else control.CorrectionLane
             rows=[trial(rec,hybrid.EARTH_PARENT,k,"earth",action,variant,factory=factory) for k in keys]
-            for r in rows:
-                r["physics"]=earth_trial(contestant(rec),rec,r["key"])["physics"]
         else:
             rows=[earth_trial(action,rec,k) for k in keys]
     elif kind=="hurdle":
@@ -166,8 +164,7 @@ def result(raw):
             rows=sorted((r for r in g["rows"] if r.get("panel",r.get("event"))==axis),key=lambda r:r["key"])
             control_rows=sorted((r for r in ref["rows"] if r.get("panel",r.get("event"))==axis),key=lambda r:r["key"])
             assert [(r["key"],r["start"]) for r in rows]==[(r["key"],r["start"]) for r in control_rows]
-            if kind!="switch":
-                assert [r["physics"] for r in rows]==[r["physics"] for r in control_rows]
+            assert [r["physics"] for r in rows]==[r["physics"] for r in control_rows]
             f,l,h=interval([legal(r) for r in rows],[legal(r) for r in control_rows])
             d,dl,dh=interval([r[metric] for r in rows],[r[metric] for r in control_rows])
             dual=[(x["time"],y["time"]) for x,y in zip(rows,control_rows) if legal(x) and legal(y)] if kind=="hurdle" else []
