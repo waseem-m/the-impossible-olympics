@@ -99,7 +99,7 @@ def csv_manifest(name,path,dev,out):
                 registration_sha256=sha(path/"registration.json") if (path/"registration.json").is_file() else None)
 
 
-def paired_tables(out,fit_regs):
+def paired_tables(out,fit_regs,eval_roots):
     results=[]
     for kind in POOL_NAMES:
         path=out/f"{kind}-summary.csv"
@@ -107,6 +107,9 @@ def paired_tables(out,fit_regs):
             continue
         rows=csvs(path)
         group={(r["name"],r["age"]):r for r in rows if r["split"]=="independent"}
+        checked=read(eval_roots[kind]/"independent.json")
+        raw={(r["item"]["name"],str(r["item"]["age"])):r["rows"] for r in checked}
+        legal="legal" if kind.startswith("gae") else "survive"
         reference=lambda x: None
         if kind=="a":
             reference=lambda x: x.replace("cell2","cell0").replace("cell3","cell1") if "cell2" in x or "cell3" in x else None
@@ -134,12 +137,17 @@ def paired_tables(out,fit_regs):
             if match is None or "last" not in match["role"]:
                 continue
             assert row["n"]==match["n"]
+            pair=list(zip(raw[row["name"],age],raw[control,age],strict=True))
+            assert all((x["key"],x.get("panel"),x["start"])==(y["key"],y.get("panel"),y["start"]) for x,y in pair)
+            joint=[(x,y) for x,y in pair if x[legal] and y[legal]]
             results.append(dict(study=kind,arm=row["name"],control=control,age=age,n=row["n"],
                   finishes=row["finishes"],control_finishes=match["finishes"],
                   finish_delta=int(row["finishes"])-int(match["finishes"]),
-                  metres_delta=round(float(row["distance"])-float(match["distance"]),3),
-                  conditional_seconds_delta=(round(float(row["seconds"])-float(match["seconds"]),4)
-                                             if row["seconds"] and match["seconds"] else None),
+                  arm_only=sum(x[legal] and not y[legal] for x,y in pair),
+                  control_only=sum(y[legal] and not x[legal] for x,y in pair),joint_finishes=len(joint),
+                  metres_delta=round(fmean(x["metres"]-y["metres"] for x,y in pair),3),
+                  jointly_legal_seconds_delta=(round(fmean(x["time"]-y["time"] for x,y in joint),4)
+                                               if joint and legal=="legal" else None),
                   checkpoint=row["checkpoint"],control_checkpoint=match["checkpoint"]))
     if results:
         write_csv(out/"fixed-matched-pairs.csv",results)
@@ -275,7 +283,10 @@ def run(out):
                           workflow_wall_seconds=fs.get("seconds"),separate_scoring_wall_seconds=es.get("seconds")))
     if costs:
         write_csv(out/"costs.csv",costs)
-    paired_tables(out,{n:str(p/"registration.json") for n,p in roots.items()})
+    hardware=roots.get("hardware")
+    if hardware and (hardware/"complete.json").is_file():
+        shutil.copyfile(hardware/"complete.json",out/"hardware.json")
+    paired_tables(out,{n:p/"registration.json" for n,p in roots.items()},soups)
     curves(out)
     physical_curves(out)
     save(out/"provenance.json",info)
