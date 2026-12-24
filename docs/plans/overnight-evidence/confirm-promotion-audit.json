@@ -1,0 +1,31 @@
+{
+  "candidate": "193202-direct",
+  "confirmation_sha256": "e88646d8d2c7ae680434e5c374b356a999a0210f92624e7c518bfe53c2e39e27",
+  "finish_difference_ci_pp": [
+    -4.166666666666666,
+    -0.5208333333333333
+  ],
+  "finish_difference_pp": -2.083333333333333,
+  "finish_pct": 97.91666666666666,
+  "finishes": 188,
+  "leap_finishes": 192,
+  "n": 192,
+  "observed_95pct_finishes": true,
+  "observed_within_3pp_of_leap": true,
+  "registered_rule": "Compare both frozen speed references. Target >=3% distance advantage with a 95% paired distance interval above zero and <=3 pp loss versus frozen Leap's 20s finish.",
+  "registration_sha256": "a4e25cef38bbdfeefa5ac38db2ccfb0854581db993919bac199c7f9d0ed92ee0",
+  "speed": [
+    {
+      "gain_pct": 3.135721915525347,
+      "observed_above_3pct": true,
+      "paired_distance_interval_above_zero": true,
+      "reference": "length/usual0/4096"
+    },
+    {
+      "gain_pct": 3.843855703369098,
+      "observed_above_3pct": true,
+      "paired_distance_interval_above_zero": false,
+      "reference": "memory.progressive.4114@384"
+    }
+  ]
+}
