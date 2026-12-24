@@ -42,7 +42,12 @@ class Campaign:
                 sobol={f:list(design.sobol(f,48)) for f in design.BASE},package=design.PACKAGE,
                 cutoff=design.CUTOFF,floors=design.FLOORS,share="one quarter of training slots for first-time settings"))
         self.reg=read(registration)
-        assert self.reg["commit"]==revision and self.reg["versions"]==versions(), "Use the registered commit and environment"
+        assert self.reg["versions"] == versions(), "Use the registered environment"
+        amendment = None
+        if self.reg["commit"] != revision:
+            amendment = read(root/"wide-recovery.json")
+            assert amendment["registration_sha"] == sha(registration)
+            assert amendment["revision"] == revision, "Use the registered commit or verified Wide repair"
         self.parents=self.reg["parents"]
         self.path=root/"queue.json"
         default=dict(blocks=design.initial_blocks()+self.reg["probes"],admitted=[],failed={},nominations={},
@@ -54,6 +59,13 @@ class Campaign:
         self.pause=local/"pause-workers"
         self.failed=self.state["failed"]
         self.started=time()
+        if amendment is not None and self.state.get("wide_recovery") != revision:
+            for task, attempts in amendment["failed_attempts"].items():
+                assert task.startswith("fit-wide-whole-") and attempts == 2
+                assert self.failed[task] == attempts
+                del self.failed[task]
+            self.state["wide_recovery"] = revision
+            self.persist()
 
     def persist(self):
         save(self.path,self.state,replace=True)

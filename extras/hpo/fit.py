@@ -109,7 +109,9 @@ def underlying(vec):
 
 def physics_state(env):
     e = env.env
-    return state(e.space.e if isinstance(e,WholeHurdle) else e)
+    # Workers launched with -m may pickle WholeHurdle from __main__ by value.
+    # The imported base class retains its identity when old packets are loaded.
+    return state(e.space.e if isinstance(e, Hurdle) else e)
 
 
 def packet(model):
@@ -261,6 +263,8 @@ def fit(path, end, cutoff, pause):
         archived=torch.load(source,weights_only=False,map_location="cpu")
         assert archived["job_sha"]==digest(job)
         restore(m,archived)
+        if job["family"] == "wide":
+            print(f"Restored Wide at {age} decisions from {source.name}", flush=True)
     def publish_policy(steps, data):
         weights=path/f"policy-{steps}.pt"
         if weights.with_suffix(".json").is_file():
