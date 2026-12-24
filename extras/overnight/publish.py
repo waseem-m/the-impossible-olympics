@@ -10,7 +10,7 @@ from archive_store import artifacts
 from tier1.common import read, save, sha, write_csv
 
 FIT_NAMES=("a","gae","gae-long","leap","rate","rate-long","reuse","clip","anchor","switch","headroom","switch-stress","joint-target",
-           "hurdle-access-v4","academy-access","cat-v3","cat-timing","pace","pace-long","hardware","finalists","position","cat","cat-v2","hurdle-access",
+           "hurdle-access-v4","academy-access","cat-v3","cat-timing","pace","pace-long","pace-long-v2","hardware","finalists","position","cat","cat-v2","hurdle-access",
            "hurdle-access-v2","hurdle-access-v3")
 POOL_NAMES=("a","gae","gae-long","leap","rate","rate-long","reuse","clip","anchor")
 

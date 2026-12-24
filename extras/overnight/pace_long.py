@@ -159,11 +159,11 @@ def compare(out,registry,fits,specs,pool):
 
 def main(workers,cutoff):
     src=artifacts("overnight-pace")
-    out=artifacts("overnight-pace-long",expected=512<<20)
+    out=artifacts("overnight-pace-long-v2",expected=512<<20)
     out.mkdir()
     began=monotonic()
     reg=read(src/"registration.json")
-    specs=reg["jobs"]
+    specs=[dict(s,scales=tuple(s["scales"])) for s in reg["jobs"]]
     with (src/"development.csv").open(newline="") as f:
         selected=list(csv.DictReader(f))
     tail=[dict(seed=s,variant=v,observations=[(r["age"],r["finishes"],r["metres"]) for r in selected

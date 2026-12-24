@@ -70,6 +70,7 @@ def fit(job):
     save(path/"origin.json",spec)
     m.body,m.arm,m.path,m.origin,m.logs="biped","T1",path,spec,[]
     m.checkpoint_ages,m.cutoff=AGES,float("inf")
+    optimizer_start=before["totals"]["optimizer_s"]
     restore(m,before)
     m.before,m.started=m.audit["elapsed_s"],monotonic()
     lr=spec["rate"]
@@ -95,7 +96,7 @@ def fit(job):
         age=m.num_timesteps//3000
         result=dict(name=name,age=age,complete=age==AGES[-1],new_commands=(age-BRANCH)*3000,
                     verification_commands=replay,verification_seconds=checked,seconds=monotonic()-begin,
-                    optimizer_seconds=m.audit["optimizer_s"]-before["totals"]["optimizer_s"])
+                    optimizer_seconds=m.audit["optimizer_s"]-optimizer_start)
         save(path/"done.json",result)
         print(stamp(),name,result,flush=True)
         return result
