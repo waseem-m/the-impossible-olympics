@@ -1,0 +1,57 @@
+{
+  "baselines": [
+    {
+      "key": 98521000,
+      "matched_nominal": "3f9f5f5c9f3c94a7a00afd8794201ff5f7bb5bb045380881d6f6f40d900f9dc6",
+      "target_excursion_clips": 204,
+      "target_limited": 52
+    },
+    {
+      "key": 98521001,
+      "matched_nominal": "a80e6d56ed33c4e004572c0d04116720166442217c154f1f77750b62af08ee0a",
+      "target_excursion_clips": 229,
+      "target_limited": 55
+    },
+    {
+      "key": 98521002,
+      "matched_nominal": "069d43535cc210becfdaeb48869c57f253e96a0778afa2b91f07a41ae969f502",
+      "target_excursion_clips": 197,
+      "target_limited": 60
+    },
+    {
+      "key": 98521003,
+      "matched_nominal": "0f6eef7825c42742cf8b8af08291a1fa11215b471c5ee51b2230994dee57051b",
+      "target_excursion_clips": 191,
+      "target_limited": 69
+    },
+    {
+      "key": 98521004,
+      "matched_nominal": "20e8497a4d7cc9495c58550f93dccaa659ba276145afaee0533b837cad132df6",
+      "target_excursion_clips": 212,
+      "target_limited": 66
+    },
+    {
+      "key": 98521005,
+      "matched_nominal": "73ce8540f2d464587ffe88c85e38ca0825cd4cdc2f9d05f6ff6431fc5e61fbde",
+      "target_excursion_clips": 273,
+      "target_limited": 60
+    },
+    {
+      "key": 98521006,
+      "matched_nominal": "fa5687faa04beb88e54ec102e09c943e731b250a63e79d05ed2534576f21320e",
+      "target_excursion_clips": 272,
+      "target_limited": 61
+    },
+    {
+      "key": 98521007,
+      "matched_nominal": "241fbea4c87424f3e5f26e6a28dc80e30d076331634b9372c388e3f6be47b9e9",
+      "target_excursion_clips": 252,
+      "target_limited": 58
+    }
+  ],
+  "delivered_exploration_rms": [
+    0.017997833284581568,
+    0.016463450701657122
+  ],
+  "simulator_control_slots_sampled": 9216
+}

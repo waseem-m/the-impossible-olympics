@@ -1,0 +1,42 @@
+[
+  {
+    "age": 1000,
+    "name": "rate-3e-05-0-190451",
+    "sha256": "3426431d900c3cf4f861f0a04d7d0a389e46a8b89165a2b1264852d3676ab9c4"
+  },
+  {
+    "age": 750,
+    "name": "rate-3e-05-0-190452",
+    "sha256": "96c77ec9ca788b3da4909a9b20c3d87898d898820d613a6dcc252dfac5b4115e"
+  },
+  {
+    "age": 1000,
+    "name": "rate-3e-05-1-190451",
+    "sha256": "ab0f59ac49cae1c4689fe89fa9f99eead514e09790eb864be796d02c3c8200c6"
+  },
+  {
+    "age": 1000,
+    "name": "rate-3e-05-1-190452",
+    "sha256": "f43baf8bc3661b08771fd11731dfd6af864c0ba3ec8c96036e5e80d5023b970c"
+  },
+  {
+    "age": 750,
+    "name": "rate-0.0001-0-190451",
+    "sha256": "4595dbc468bc4f4537270a33eab443f3b5afae79ed7f660621051e29b31030b7"
+  },
+  {
+    "age": 1000,
+    "name": "rate-0.0001-0-190452",
+    "sha256": "8bb1abed169542213bfec4fca16277344b63b67ef8a1d130811f13a4b1563598"
+  },
+  {
+    "age": 750,
+    "name": "rate-0.0001-1-190451",
+    "sha256": "dddaf9b9be9355c87c2e511d12fb7074e181141e245c22e0af2847fe428e7abc"
+  },
+  {
+    "age": 750,
+    "name": "rate-0.0001-1-190452",
+    "sha256": "7401a06d2a09dc03db477c795f2b2e4b8378d064abb1bbc69be0c98790be56bc"
+  }
+]

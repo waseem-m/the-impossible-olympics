@@ -1,0 +1,62 @@
+[
+  {
+    "age": 3072,
+    "name": "190501-wide",
+    "sha256": "3b108661fa57b6348b1c5dbeb1e30af5d357aa54131d7b15934688d07fffe460"
+  },
+  {
+    "age": 2560,
+    "name": "fixed-190501-wide",
+    "sha256": "71a515fd997d13c3ea1fab1c53e9150e7e17ea9c407b8a29012dbfc4d09336dd"
+  },
+  {
+    "age": 1792,
+    "name": "190501-wideShort",
+    "sha256": "dce31c282a69fb920f8ebcdb4b285a1b02cdfbf1054029cf075b5521dbc6260b"
+  },
+  {
+    "age": 1536,
+    "name": "fixed-190501-wideShort",
+    "sha256": "1adc060ffa7a03c6aca1d81213f6213aa68db5f7f4043093745ba909ac3059d4"
+  },
+  {
+    "age": 2048,
+    "name": "190502-wide",
+    "sha256": "8c8fe8b1ed27ebd4359afd2562e63182664a0b452c4f764048c06ae6b6f5ee27"
+  },
+  {
+    "age": 3072,
+    "name": "fixed-190502-wide",
+    "sha256": "95a87b0a05463c631050463973e2e749b6d8002e15fffb38ad9dac3ff82be248"
+  },
+  {
+    "age": 3072,
+    "name": "190502-wideShort",
+    "sha256": "29752c931ac6b3e69a204c350da2d0a69e945e73603de716d5262020218b0c23"
+  },
+  {
+    "age": 2304,
+    "name": "fixed-190502-wideShort",
+    "sha256": "64910cfbf64411ec5300b219443c2b1d76b461e470006565a8800671d60a6328"
+  },
+  {
+    "age": 1536,
+    "name": "190503-wide",
+    "sha256": "6b8b086392fecdffa60d21e648f94eb6a9f035442d3cbb6520e688438e687ac3"
+  },
+  {
+    "age": 1536,
+    "name": "fixed-190503-wide",
+    "sha256": "6b8b086392fecdffa60d21e648f94eb6a9f035442d3cbb6520e688438e687ac3"
+  },
+  {
+    "age": 3072,
+    "name": "190503-wideShort",
+    "sha256": "6a36a1b83e432e232d8c0953215839440a0e67ba8bc9ca08c5bb143b8fbfa4af"
+  },
+  {
+    "age": 1792,
+    "name": "fixed-190503-wideShort",
+    "sha256": "f6510fed5bbea512f66efdc59080286bd6ba90d124e1dfd0ef4d7dd5d788056c"
+  }
+]

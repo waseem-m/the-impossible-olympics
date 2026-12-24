@@ -1,0 +1,42 @@
+[
+  {
+    "age": 500,
+    "name": "batch-150-epochs-10-190451",
+    "sha256": "645237cf73bb9241973d25827625a3267d3c80c8cf38f9037f3c21d8d166b420"
+  },
+  {
+    "age": 500,
+    "name": "batch-150-epochs-10-190452",
+    "sha256": "a7dfcfdfaf264da4414d9c64ba44e121e1a90263eaae32d41c66b87baa19264d"
+  },
+  {
+    "age": 500,
+    "name": "batch-300-epochs-10-190451",
+    "sha256": "9615222ef6b0da3c59e4d14447b3dd6f2af63bab2f0f0ed5ee517724cc3b9f12"
+  },
+  {
+    "age": 500,
+    "name": "batch-300-epochs-10-190452",
+    "sha256": "ffbba80393dc9cb84bde4dc7b1b432b14d55b8644328b9196acbe952acfc0743"
+  },
+  {
+    "age": 500,
+    "name": "batch-150-epochs-5-190451",
+    "sha256": "a0552a3012b5a59bef9b76b3ac0a462edfa122df81d24c30c269347f1dfd04d9"
+  },
+  {
+    "age": 75,
+    "name": "batch-150-epochs-5-190452",
+    "sha256": "d86e978b45177f65c58ca3a64da7d0d2ce6b15c0d1552efbaad2f15d49ae4928"
+  },
+  {
+    "age": 500,
+    "name": "batch-300-epochs-20-190451",
+    "sha256": "26584902e21e62e98ab361a75bdc7f7d28affb3e029c611842af7cf899051d7b"
+  },
+  {
+    "age": 500,
+    "name": "batch-300-epochs-20-190452",
+    "sha256": "fa6a31da5a3bdf78abddef29ce5218812fcb5e37ea38352319ac6b507bb0d27e"
+  }
+]

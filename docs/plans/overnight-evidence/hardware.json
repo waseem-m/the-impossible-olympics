@@ -1,0 +1,51 @@
+{
+  "benchmarks": [
+    {
+      "decisions": 9000,
+      "device": "cpu",
+      "optimizer": 2.294088016002206,
+      "rollout": 3.490814289980335,
+      "seconds": 5.787569920998067,
+      "seed": 198851,
+      "setup_seconds": 1.7733549670083448
+    },
+    {
+      "decisions": 9000,
+      "device": "cuda",
+      "optimizer": 5.7606220340239815,
+      "rollout": 7.621060912992107,
+      "seconds": 13.388664483994944,
+      "seed": 198851,
+      "setup_seconds": 0.2832807660161052
+    },
+    {
+      "decisions": 9000,
+      "device": "cuda",
+      "optimizer": 4.4533801049983595,
+      "rollout": 6.001807810011087,
+      "seconds": 10.468252229999052,
+      "seed": 198852,
+      "setup_seconds": 0.07118226299644448
+    },
+    {
+      "decisions": 9000,
+      "device": "cpu",
+      "optimizer": 2.4207217390357982,
+      "rollout": 3.66005932103144,
+      "seconds": 6.089014152006712,
+      "seed": 198852,
+      "setup_seconds": 0.08114950501476415
+    }
+  ],
+  "finished": "2026-12-23T23:23:11+00:00",
+  "gpu": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "software": {
+    "gymnasium": "1.3.0",
+    "mujoco": "3.12.0",
+    "numpy": "2.3.1",
+    "python": "3.12.15",
+    "sb3": "2.9.2",
+    "torch": "2.11.0+cu130"
+  },
+  "started": "2026-12-23T23:22:33+00:00"
+}

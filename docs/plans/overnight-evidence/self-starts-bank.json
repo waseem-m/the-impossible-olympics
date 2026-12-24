@@ -1,0 +1,9 @@
+{
+  "checkpoint": "650a32c4320cda4745e8bdb0d0ebfa4b459a81820cd925457972300b2eb443c7",
+  "collection_and_replay_commands": 279722,
+  "counts": {
+    "approach": 56,
+    "landing": 56
+  },
+  "verification_commands": 4096
+}

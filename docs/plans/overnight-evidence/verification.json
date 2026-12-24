@@ -1,0 +1,602 @@
+[
+  {
+    "job": "mean-0.0-190461",
+    "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-anchor/mean-0.0-190461/calibration.json",
+    "receipt": {
+      "comparison_initial_sha256": "83db698949d45640f78255b7efd18a93b97c10521cd35859d8b2e773bd99ffe0",
+      "first_teacher_mae": 0.0,
+      "init_tensor_hash": "310c99bb020f44927800bedc387a2352dc9e2e7c085a06df7721e84779b2a6f7",
+      "native_std": [
+        0.04050823673605919,
+        0.041202761232852936,
+        0.04291320964694023,
+        0.04612026736140251,
+        0.041089121252298355,
+        0.04467663913965225
+      ],
+      "policy_norm": 2842.968505859375,
+      "ratio": 0.0,
+      "reference_norm": 23.343093872070312,
+      "weight": 0.0
+    },
+    "sha256": "1befa0a4b832ffa28332d8867258c4d73d1938879afde680cce2f05a1ed5ef88",
+    "study": "anchor",
+    "type": "calibration"
+  },
+  {
+    "job": "mean-0.0-190462",
+    "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-anchor/mean-0.0-190462/calibration.json",
+    "receipt": {
+      "comparison_initial_sha256": "cdce38286e203956e5e43e42c791294aeda41178fa9991425ce2ee20f055b93f",
+      "first_teacher_mae": 0.0,
+      "init_tensor_hash": "b1589d0638d7c423be56dc76994a106e79db40eaca41d476fc1e9e0e61c7f3c8",
+      "native_std": [
+        0.04050823673605919,
+        0.041202761232852936,
+        0.04291320964694023,
+        0.04612026736140251,
+        0.041089121252298355,
+        0.04467663913965225
+      ],
+      "policy_norm": 2077.612548828125,
+      "ratio": 0.0,
+      "reference_norm": 19.864788055419922,
+      "weight": 0.0
+    },
+    "sha256": "86eabe5424f5c43bb75b8abe285dc16af58a7a79f4766261c972e7227b2db361",
+    "study": "anchor",
+    "type": "calibration"
+  },
+  {
+    "job": "mean-0.1-190461",
+    "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-anchor/mean-0.1-190461/calibration.json",
+    "receipt": {
+      "comparison_initial_sha256": "83db698949d45640f78255b7efd18a93b97c10521cd35859d8b2e773bd99ffe0",
+      "first_teacher_mae": 0.0,
+      "init_tensor_hash": "310c99bb020f44927800bedc387a2352dc9e2e7c085a06df7721e84779b2a6f7",
+      "native_std": [
+        0.04050823673605919,
+        0.041202761232852936,
+        0.04291320964694023,
+        0.04612026736140251,
+        0.041089121252298355,
+        0.04467663913965225
+      ],
+      "policy_norm": 2842.968505859375,
+      "ratio": 0.1,
+      "reference_norm": 23.343093872070312,
+      "weight": 12.179056133004494
+    },
+    "sha256": "5f96d5b80ea8a4dbdf323e5213d2e1657bc7f08376492b868cdd2b707fc6096b",
+    "study": "anchor",
+    "type": "calibration"
+  },
+  {
+    "job": "mean-0.1-190462",
+    "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-anchor/mean-0.1-190462/calibration.json",
+    "receipt": {
+      "comparison_initial_sha256": "cdce38286e203956e5e43e42c791294aeda41178fa9991425ce2ee20f055b93f",
+      "first_teacher_mae": 0.0,
+      "init_tensor_hash": "b1589d0638d7c423be56dc76994a106e79db40eaca41d476fc1e9e0e61c7f3c8",
+      "native_std": [
+        0.04050823673605919,
+        0.041202761232852936,
+        0.04291320964694023,
+        0.04612026736140251,
+        0.041089121252298355,
+        0.04467663913965225
+      ],
+      "policy_norm": 2077.612548828125,
+      "ratio": 0.1,
+      "reference_norm": 19.864788055419922,
+      "weight": 10.458770277497464
+    },
+    "sha256": "3b774d8d60c31cf9a07dc4249b644c4dde51137de34fea7383e7702a7344e10b",
+    "study": "anchor",
+    "type": "calibration"
+  },
+  {
+    "job": "mean-0.3-190461",
+    "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-anchor/mean-0.3-190461/calibration.json",
+    "receipt": {
+      "comparison_initial_sha256": "83db698949d45640f78255b7efd18a93b97c10521cd35859d8b2e773bd99ffe0",
+      "first_teacher_mae": 0.0,
+      "init_tensor_hash": "310c99bb020f44927800bedc387a2352dc9e2e7c085a06df7721e84779b2a6f7",
+      "native_std": [
+        0.04050823673605919,
+        0.041202761232852936,
+        0.04291320964694023,
+        0.04612026736140251,
+        0.041089121252298355,
+        0.04467663913965225
+      ],
+      "policy_norm": 2842.968505859375,
+      "ratio": 0.3,
+      "reference_norm": 23.343093872070312,
+      "weight": 36.537168399013474
+    },
+    "sha256": "999ba0b4489bd96a5947b116a565e4e2e1a3dcdf62c5f4c79f672c83ee61003c",
+    "study": "anchor",
+    "type": "calibration"
+  },
+  {
+    "job": "mean-0.3-190462",
+    "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-anchor/mean-0.3-190462/calibration.json",
+    "receipt": {
+      "comparison_initial_sha256": "cdce38286e203956e5e43e42c791294aeda41178fa9991425ce2ee20f055b93f",
+      "first_teacher_mae": 0.0,
+      "init_tensor_hash": "b1589d0638d7c423be56dc76994a106e79db40eaca41d476fc1e9e0e61c7f3c8",
+      "native_std": [
+        0.04050823673605919,
+        0.041202761232852936,
+        0.04291320964694023,
+        0.04612026736140251,
+        0.041089121252298355,
+        0.04467663913965225
+      ],
+      "policy_norm": 2077.612548828125,
+      "ratio": 0.3,
+      "reference_norm": 19.864788055419922,
+      "weight": 31.376310832492386
+    },
+    "sha256": "e131be0cfdda4d87fe811bfc84e030924ae079906d6f8615e98842d537660cc0",
+    "study": "anchor",
+    "type": "calibration"
+  },
+  {
+    "job": "A-cell2-190451",
+    "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-a/A-cell2-190451/resume-validation.json",
+    "receipt": {
+      "decisions": 225000,
+      "exact": true,
+      "seconds": 64.78118409198942,
+      "source": "b33af87779129ce051a66efc60a464b0b52f838193d99fa370def950b74baa3a",
+      "target": "dabd3cfaa2c8278da1b4885c6c23e09b046e1cac538b3e68d25ee170af7852c1"
+    },
+    "sha256": "ee8ca58244e822cec4ae36710a88348c916d6d4f3561135baaa5d78e61f10d95",
+    "study": "a",
+    "type": "resume-validation"
+  },
+  {
+    "job": "A-cell2-190452",
+    "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-a/A-cell2-190452/resume-validation.json",
+    "receipt": {
+      "decisions": 225000,
+      "exact": true,
+      "seconds": 62.467342030024156,
+      "source": "23c62371174156dba3a31cc5f7752ff340fee7016598ea5eafd8f4779cfceeed",
+      "target": "805e147c7fec366299b5d4ac397034ffd640002fe285480a3f6a12355852bcc1"
+    },
+    "sha256": "42c9eda05e305c1b9ffc1331492b183fc1220199cbed35dae3bf69a0da5db651",
+    "study": "a",
+    "type": "resume-validation"
+  },
+  {
+    "job": "A-cell3-190451",
+    "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-a/A-cell3-190451/resume-validation.json",
+    "receipt": {
+      "decisions": 225000,
+      "exact": true,
+      "seconds": 63.78946251099114,
+      "source": "0b312a580b50f521306a140507e4253c23228f9a22e2b64e3559b25396e38955",
+      "target": "1c8efb2926b22e6248d9ff8a996a40ba6c769dca0ca1a2f416d3dd8e6dfa5e9a"
+    },
+    "sha256": "1c5893649549916fc24794a5a5b56b43458cbb1f2ad8940f830a6a39896ba7d6",
+    "study": "a",
+    "type": "resume-validation"
+  },
+  {
+    "job": "A-cell3-190452",
+    "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-a/A-cell3-190452/resume-validation.json",
+    "receipt": {
+      "decisions": 225000,
+      "exact": true,
+      "seconds": 66.43392063098145,
+      "source": "a8f6b1b074f54ca9d079b8f2f38573cf72b258a2adfbabdea17a301e80e0bf79",
+      "target": "3bcf0c387c249f89025a796debb8f189e661d8c089fe4a09c3b2305f285e9440"
+    },
+    "sha256": "28680ba31e49b08fc41ecd0f99f24ccbbcadee029f87219f935f27ebca19e27d",
+    "study": "a",
+    "type": "resume-validation"
+  },
+  {
+    "job": "190501-wide",
+    "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-gae/190501-wide/resume-validation.json",
+    "receipt": {
+      "age": 1280,
+      "commands": 524288,
+      "exact": true,
+      "seconds": 531.2234601200034,
+      "source": "792d1fa719c32c6080114d43c36e74c5d03bb63790fc10064b2dfb66c5568fb1"
+    },
+    "sha256": "1b6ab47d03d3802a005d6d4009bf750492bbcd140bc86c79e017842f011137db",
+    "study": "gae",
+    "type": "resume-validation"
+  },
+  {
+    "job": "190501-wideShort",
+    "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-gae/190501-wideShort/resume-validation.json",
+    "receipt": {
+      "age": 1280,
+      "commands": 524288,
+      "exact": true,
+      "seconds": 528.0630857209908,
+      "source": "261e3447ac61aaba630925a701bfa67f685880c783f132820716ee029440d0fa"
+    },
+    "sha256": "52aa4165f04d528898e7c4a40ebcfc5825d40328aa2bd84c48391c580adb61e6",
+    "study": "gae",
+    "type": "resume-validation"
+  },
+  {
+    "job": "190502-wide",
+    "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-gae/190502-wide/resume-validation.json",
+    "receipt": {
+      "age": 1280,
+      "commands": 524288,
+      "exact": true,
+      "seconds": 529.586670780991,
+      "source": "60b8e5dc604bca403825c6298f421215a5f1076294f6043614f2cc769dfc707f"
+    },
+    "sha256": "aed8ad1876df94b41d33c96c2afcee844ab597faab14c4f92d37dde2cf7cf763",
+    "study": "gae",
+    "type": "resume-validation"
+  },
+  {
+    "job": "190502-wideShort",
+    "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-gae/190502-wideShort/resume-validation.json",
+    "receipt": {
+      "age": 1280,
+      "commands": 524288,
+      "exact": true,
+      "seconds": 526.948111026024,
+      "source": "a84166b1285745bcc2482fe695755eb1108fe9bc9033dee42689cf43836124dc"
+    },
+    "sha256": "b927d33ce4b805171229a139133a41900fc42011966bec40d47e05bc8b275959",
+    "study": "gae",
+    "type": "resume-validation"
+  },
+  {
+    "job": "190503-wide",
+    "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-gae/190503-wide/resume-validation.json",
+    "receipt": {
+      "age": 1280,
+      "commands": 524288,
+      "exact": true,
+      "seconds": 531.2645548409782,
+      "source": "6dd843fc9c0af65e3c7c72f66ffdffc0190e561dddbc3b7b3bfc7ed1b4a928f3"
+    },
+    "sha256": "d1b09e1aba6466f751b74702c6b33ccfacacfec86190d1373631cc091df5871f",
+    "study": "gae",
+    "type": "resume-validation"
+  },
+  {
+    "job": "190503-wideShort",
+    "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-gae/190503-wideShort/resume-validation.json",
+    "receipt": {
+      "age": 1280,
+      "commands": 524288,
+      "exact": true,
+      "seconds": 525.1777957390004,
+      "source": "453c282eaa09293bca870bb1c895396bfc0fef560dcf704da76b9cee1da72cb0"
+    },
+    "sha256": "9e6fd97cfa2e1dd795383a8feb2cea8721df6f1dace44bfcd185bfb3aa2e7214",
+    "study": "gae",
+    "type": "resume-validation"
+  },
+  {
+    "job": "190501-wide",
+    "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-gae-long/190501-wide/resume-validation.json",
+    "receipt": {
+      "age": 3072,
+      "commands": 1048576,
+      "exact": true,
+      "seconds": 936.7129132740083,
+      "source": "794a58d3bd3fcc42521eeedb12013f0d4c097683e44fa6d8a79d1ca9ac574caa"
+    },
+    "sha256": "33eebaf42a655f30f507135a131212ab18fb00c723795b2e9d28341a95a86025",
+    "study": "gae-long",
+    "type": "resume-validation"
+  },
+  {
+    "job": "190501-wideShort",
+    "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-gae-long/190501-wideShort/resume-validation.json",
+    "receipt": {
+      "age": 3072,
+      "commands": 1048576,
+      "exact": true,
+      "seconds": 865.0166509519913,
+      "source": "f631ded6e0d7d6daa8f44f89e0ba11b6f6dfad8a5b70c7c2ed21271b2e2fb030"
+    },
+    "sha256": "ce97a92898d5b607fada3b29f747fe5297dc33cc549f715f764d0d28b6b36781",
+    "study": "gae-long",
+    "type": "resume-validation"
+  },
+  {
+    "job": "190502-wide",
+    "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-gae-long/190502-wide/resume-validation.json",
+    "receipt": {
+      "age": 3072,
+      "commands": 1048576,
+      "exact": true,
+      "seconds": 913.9906086990086,
+      "source": "0a661c4898211911cac86bd45261824b13af842619e54bc6904f996abf48d3f8"
+    },
+    "sha256": "86e1de73e81186a399b9c846f6bd49eba96ab862742d486ed233a533b066868e",
+    "study": "gae-long",
+    "type": "resume-validation"
+  },
+  {
+    "job": "190502-wideShort",
+    "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-gae-long/190502-wideShort/resume-validation.json",
+    "receipt": {
+      "age": 3072,
+      "commands": 1048576,
+      "exact": true,
+      "seconds": 876.5514013479988,
+      "source": "a1d4386e10ae8c9a994cf287f05ab12e6338685cba0983f1b92b0d79cd361849"
+    },
+    "sha256": "4f3fe840430ffc01e1a7ef653e2df6dd2cb992690cab989c953f1eeb6cdf8cee",
+    "study": "gae-long",
+    "type": "resume-validation"
+  },
+  {
+    "job": "190503-wide",
+    "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-gae-long/190503-wide/resume-validation.json",
+    "receipt": {
+      "age": 3072,
+      "commands": 1048576,
+      "exact": true,
+      "seconds": 925.9862531390099,
+      "source": "31e9630cf6947eec2ecfda0917bb65609a9785d62ebf2d857bf83c75cb22d426"
+    },
+    "sha256": "c83d84c5fcabd2375636da30384102330a49f417f0fdb0e754dccdd75d648031",
+    "study": "gae-long",
+    "type": "resume-validation"
+  },
+  {
+    "job": "190503-wideShort",
+    "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-gae-long/190503-wideShort/resume-validation.json",
+    "receipt": {
+      "age": 3072,
+      "commands": 1048576,
+      "exact": true,
+      "seconds": 883.8461394319893,
+      "source": "248082ec59698cc6d20c83018da1c14b98b751afc1e5eec249edfa7066fa4dfa"
+    },
+    "sha256": "d0d27a26be57ead8ee003f4cd0e987728476b495e5daaeccdb6ef552dc498b7a",
+    "study": "gae-long",
+    "type": "resume-validation"
+  },
+  {
+    "job": "fixed-190501-wide",
+    "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-gae-long/fixed-190501-wide/resume-validation.json",
+    "receipt": {
+      "age": 3072,
+      "commands": 1048576,
+      "exact": true,
+      "seconds": 919.8118571240047,
+      "source": "a5c103cb34d0520e5ea8b4159b4529fbefa94fae40d94971cd6c75743c40adff"
+    },
+    "sha256": "95687fb21f98c59ff088f06c1a2a28d0c3984460bbb06cca2961f2c9b2e57198",
+    "study": "gae-long",
+    "type": "resume-validation"
+  },
+  {
+    "job": "fixed-190501-wideShort",
+    "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-gae-long/fixed-190501-wideShort/resume-validation.json",
+    "receipt": {
+      "age": 3072,
+      "commands": 1048576,
+      "exact": true,
+      "seconds": 911.1465850310051,
+      "source": "038dd4f4fbd0c725fd63dd87416e54d5947b701d222ea096b19144ec75f87811"
+    },
+    "sha256": "631477bf86f14cbaff136223b8177de4e422c16f781ce58f4ef5edceb9259da8",
+    "study": "gae-long",
+    "type": "resume-validation"
+  },
+  {
+    "job": "fixed-190502-wide",
+    "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-gae-long/fixed-190502-wide/resume-validation.json",
+    "receipt": {
+      "age": 3072,
+      "commands": 1048576,
+      "exact": true,
+      "seconds": 917.4170004850021,
+      "source": "62b73d61760e19e1126fd47287ec62f5568258c030ea2c5dbd31579a585a8ddb"
+    },
+    "sha256": "bbf16db80322b560726e5b8d0334ffbcf43c0934a8f97a008bda2212884152e5",
+    "study": "gae-long",
+    "type": "resume-validation"
+  },
+  {
+    "job": "fixed-190502-wideShort",
+    "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-gae-long/fixed-190502-wideShort/resume-validation.json",
+    "receipt": {
+      "age": 3072,
+      "commands": 1048576,
+      "exact": true,
+      "seconds": 883.61197859401,
+      "source": "3ae6cdd7d8516f5fcc63591e211727f8eaa6aaa2bb0cd551cad6e635a68293b2"
+    },
+    "sha256": "0ccab4a9b8cbd1877abed8eb508846e235921717c69391e650ad7e4e106963d3",
+    "study": "gae-long",
+    "type": "resume-validation"
+  },
+  {
+    "job": "fixed-190503-wide",
+    "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-gae-long/fixed-190503-wide/resume-validation.json",
+    "receipt": {
+      "age": 3072,
+      "commands": 1048576,
+      "exact": true,
+      "seconds": 885.8536307110044,
+      "source": "3b91160dee8f9eae15ffb5da8a7cc84d5878d8cdc76bd20a76fc55361b16f530"
+    },
+    "sha256": "b8b2ec7d9ac694bbb06ea4feaad7ec75ec99ba2501c05a872beb60b4c2bf8125",
+    "study": "gae-long",
+    "type": "resume-validation"
+  },
+  {
+    "job": "fixed-190503-wideShort",
+    "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-gae-long/fixed-190503-wideShort/resume-validation.json",
+    "receipt": {
+      "age": 3072,
+      "commands": 1048576,
+      "exact": true,
+      "seconds": 884.3272563049977,
+      "source": "500b6f98dc0b2d83231c27cc30e9f7cb72794c179ecd73d15338faf4266c350d"
+    },
+    "sha256": "107e9d5d0cafbf28cc12b90799e11222715e73fdfde6525a72a91de6dd410f46",
+    "study": "gae-long",
+    "type": "resume-validation"
+  },
+  {
+    "job": "rate-0.0001-1-190451",
+    "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-rate-long/rate-0.0001-1-190451/resume-validation.json",
+    "receipt": {
+      "commands": 750000,
+      "from_age": 750,
+      "seconds": 955.5140388130094,
+      "source": "20b68e3726d9170445944fcc57960bc647021b7226cb59920022b0d33b9112a6",
+      "target": "0194afb049e040ca1ab5ee8944cd3237e93b0a3278c336c4166d2536e562705f",
+      "to_age": 1000,
+      "verified": true
+    },
+    "sha256": "9c541ef58ead937d2764a50eedff10e7087387685afda6799bd5713acea39b23",
+    "study": "rate-long",
+    "type": "resume-validation"
+  },
+  {
+    "job": "rate-0.0001-1-190452",
+    "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-rate-long/rate-0.0001-1-190452/resume-validation.json",
+    "receipt": {
+      "commands": 750000,
+      "from_age": 750,
+      "seconds": 938.880309006985,
+      "source": "15387681a82be7d55432d84e789adcb117c918beda80c8f5acd85da839ee1f3c",
+      "target": "071c682b2646af05d0e6826c7416083a5d7f86562174f613f0f06c6a60393eec",
+      "to_age": 1000,
+      "verified": true
+    },
+    "sha256": "2a41b1e4c717b13b402bb9b7e1918aecc02cdd4f4ff284225d881a5f5dd05bb5",
+    "study": "rate-long",
+    "type": "resume-validation"
+  },
+  {
+    "job": "rate-3e-05-1-190451",
+    "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-rate-long/rate-3e-05-1-190451/resume-validation.json",
+    "receipt": {
+      "commands": 750000,
+      "from_age": 750,
+      "seconds": 890.0454847550136,
+      "source": "7d097d8165773a0c396e48b9a995059deac447457c98aa6f7c25501f90c5be07",
+      "target": "51f27ec82a33f22a722a3d5e1ee94a059784d4b9af46906e37163e0b825e9ba6",
+      "to_age": 1000,
+      "verified": true
+    },
+    "sha256": "6112a522df028532db8ccb2231834727b597d0980e8f38c3343f97e9d893a59a",
+    "study": "rate-long",
+    "type": "resume-validation"
+  },
+  {
+    "job": "rate-3e-05-1-190452",
+    "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-rate-long/rate-3e-05-1-190452/resume-validation.json",
+    "receipt": {
+      "commands": 750000,
+      "from_age": 750,
+      "seconds": 912.2536516640102,
+      "source": "5672c14a86bb2431275188b1e735c77d73f0fa75e11da89e68d75f74ff63d9be",
+      "target": "a22c92260d124630dd59de89436fe47b58dbe55335bc131a936d1c21a77abde6",
+      "to_age": 1000,
+      "verified": true
+    },
+    "sha256": "4e17f211d22cf166772acc38be3d748866cf36488ebb7737879eb46023685199",
+    "study": "rate-long",
+    "type": "resume-validation"
+  },
+  {
+    "job": "193801-direct",
+    "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-pace-long-v2/193801-direct/resume-validation.json",
+    "receipt": {
+      "commands": 750000,
+      "exact": true,
+      "seconds": 556.1520542159851,
+      "source": "446c9f01fa19432fe17dda7ecac6cd362512b75eb7ca253404f28e75e2f2a627",
+      "target": "fbc06b52e107b0409ceff45b9e37c0a2cc0e68baa947da11300e0a1d8f40e25d"
+    },
+    "sha256": "1d99d46af99f4f9e7843debd795d60a4339d89c29c677df5568bc891b9a22b2f",
+    "study": "pace-long-v2",
+    "type": "resume-validation"
+  },
+  {
+    "job": "193801-target",
+    "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-pace-long-v2/193801-target/resume-validation.json",
+    "receipt": {
+      "commands": 750000,
+      "exact": true,
+      "seconds": 596.9328711509879,
+      "source": "b44b01875d8da66c9c1330a213e9c5c86575544c255b5d3e198ed5a4153aec1b",
+      "target": "6df3269ac6a73f86709a27a5f4deaa6afae4c888d085521f7057b089e88a4c24"
+    },
+    "sha256": "d4eb351f8d817a601a992f629ce4d4af286ca1e14ee20f80bfea65b8d0e27dad",
+    "study": "pace-long-v2",
+    "type": "resume-validation"
+  },
+  {
+    "job": "193802-direct",
+    "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-pace-long-v2/193802-direct/resume-validation.json",
+    "receipt": {
+      "commands": 750000,
+      "exact": true,
+      "seconds": 556.3397490310017,
+      "source": "5f73acee4195a75ed294d2f43fc39411e0e5d7f81b892354c13ccc80c0e6767c",
+      "target": "00086ed602b7b9e573ccc864520268ff2d2c301c629f3c3978b0e77cc37dd8ca"
+    },
+    "sha256": "6352014a7b45244921566501fdbe47fd8faeb0134fbe617244cc6ffdc86862f8",
+    "study": "pace-long-v2",
+    "type": "resume-validation"
+  },
+  {
+    "job": "193802-target",
+    "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-pace-long-v2/193802-target/resume-validation.json",
+    "receipt": {
+      "commands": 750000,
+      "exact": true,
+      "seconds": 563.4653202079935,
+      "source": "86419be1b3669c365658651e7d14430844b996e5077d5f079d2bd80321ce6875",
+      "target": "d850eed02f102f1128e1ec2f5b16973d6dc577de3d76078cf3710c45817bc8ce"
+    },
+    "sha256": "c7069894a4eb9cd15905c9e2b9550dd0311599b7d3eb817aec493396e715ee5f",
+    "study": "pace-long-v2",
+    "type": "resume-validation"
+  },
+  {
+    "job": "193803-direct",
+    "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-pace-long-v2/193803-direct/resume-validation.json",
+    "receipt": {
+      "commands": 750000,
+      "exact": true,
+      "seconds": 560.7232724319911,
+      "source": "10cbd3ae6ee2a528970006f052b1dc2c3c72d6baa1c2010e2e401a3d79eff7ad",
+      "target": "8c1fdf7f89ec64f79fc9b9484fecfd3223bdeb6d744f8ab3930b2378630596fa"
+    },
+    "sha256": "a29e87d721fb065985c2c2a6223561f1d8f9e5978f42311c2358f1d516a657d2",
+    "study": "pace-long-v2",
+    "type": "resume-validation"
+  },
+  {
+    "job": "193803-target",
+    "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-pace-long-v2/193803-target/resume-validation.json",
+    "receipt": {
+      "commands": 750000,
+      "exact": true,
+      "seconds": 567.8409771820006,
+      "source": "c12c16d6ad93dcda0dcc997cdf6c9fde449f200f0c1c2571453f61a35179e2e1",
+      "target": "773a2bbd3492e0875e0b986f1c2b23f6d5c9c7461ced3144a03f70612fcd52da"
+    },
+    "sha256": "20c643301aeebe90545a69546f3be303f236fb4d953914936d5f8e08e72bf185",
+    "study": "pace-long-v2",
+    "type": "resume-validation"
+  }
+]

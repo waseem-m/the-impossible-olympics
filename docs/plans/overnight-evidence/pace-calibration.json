@@ -1,0 +1,84 @@
+{
+  "coefficients": [
+    5.121061607562982,
+    6.121061607562982,
+    1.5,
+    1.7545764348076283,
+    0.6411803884299546
+  ],
+  "commands": 30000,
+  "rows": [
+    {
+      "finish": 1,
+      "key": 98581000,
+      "metres": 88.8265590645289,
+      "trajectory": "893ad5a264a53d210a4bd85ab31bcb523f5b8450415b09914f2abe479ab77add"
+    },
+    {
+      "finish": 1,
+      "key": 98581001,
+      "metres": 87.99884290805532,
+      "trajectory": "045f9d13e33f7c2df161f2a817ea0e6e1bbfe3b1bb5a6e1e07b9293fafbf93f8"
+    },
+    {
+      "finish": 1,
+      "key": 98581002,
+      "metres": 88.79536596519836,
+      "trajectory": "ee478240f75b5a8004f9d63a87922f6043daf0217c83f8ed94dbb513febee423"
+    },
+    {
+      "finish": 1,
+      "key": 98581003,
+      "metres": 88.58676089284977,
+      "trajectory": "45ee433309497e890a546a3afdf1123518dbbd6a3dd2c25cf7086026b8e1e766"
+    },
+    {
+      "finish": 1,
+      "key": 98581004,
+      "metres": 88.28772219648144,
+      "trajectory": "f68b1253464a2f9096aa4ec9c2fdc0c5f54d8c3562df0185acefed55a2956113"
+    },
+    {
+      "finish": 1,
+      "key": 98581005,
+      "metres": 87.95186646532423,
+      "trajectory": "7bb5b1e855cd7cd8854565e4b6d7ada68166cddc2c7ed174a78be4667e1a1395"
+    },
+    {
+      "finish": 1,
+      "key": 98581006,
+      "metres": 88.58482925548537,
+      "trajectory": "ffa2dbd8b0af37d9828492cccbca84fb41deec3415af127d961a8c22e44329b3"
+    },
+    {
+      "finish": 1,
+      "key": 98581007,
+      "metres": 87.68944537035664,
+      "trajectory": "9c69766a0dc894d68f2ae3e6f78be67bf3bee32f0ae8507923231474d46b5b06"
+    },
+    {
+      "finish": 1,
+      "key": 98581008,
+      "metres": 87.9604268391158,
+      "trajectory": "ddbb63c957d995e26796837116614aa9f536d1879481f9face4c6d524df7ef66"
+    },
+    {
+      "finish": 1,
+      "key": 98581009,
+      "metres": 88.93865508936521,
+      "trajectory": "d77776fdb1d1d7dcadc476dd4df2fa8982eb17fbe33b5640b6986111238ee2f6"
+    },
+    {
+      "finish": 1,
+      "key": 98581010,
+      "metres": 88.23067015354272,
+      "trajectory": "719ce1a76361f0ee3aef386705aab3a858ad63d9a2d03c9dd970aeb6a420fffa"
+    },
+    {
+      "finish": 1,
+      "key": 98581011,
+      "metres": 88.03485786877037,
+      "trajectory": "6160c7b330f43ba1cb90c661f15b3f68bdd58bf2b23d77330cdb94b0421c961f"
+    }
+  ]
+}
