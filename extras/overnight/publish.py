@@ -10,7 +10,7 @@ from archive_store import artifacts
 from tier1.common import read, save, sha, write_csv
 
 FIT_NAMES=("a","gae","gae-long","leap","rate","rate-long","reuse","clip","anchor","switch","headroom","switch-stress","joint-target",
-           "hurdle-access-v4","self-starts","academy-access","cat-v3","cat-timing","pace","pace-long","pace-long-v2","hardware","finalists","position","cat","cat-v2","hurdle-access",
+           "hurdle-access-v4","self-starts","academy-access","cat-v3","cat-timing","pace","pace-long","pace-long-v2","hardware","finalists","hurdle-stress","position","cat","cat-v2","hurdle-access",
            "hurdle-access-v2","hurdle-access-v3")
 POOL_NAMES=("a","gae","gae-long","leap","rate","rate-long","reuse","clip","anchor")
 
@@ -311,6 +311,22 @@ def run(out):
                 if f.is_file():
                     calibration.append(dict(study=n,job=p.name,type=name,receipt=read(f),path=str(f),sha256=sha(f)))
     save(out/"verification.json",calibration)
+    if "leap" in roots and "anchor" in roots:
+        import torch
+        from tier1.common import of_state
+        parity=[]
+        for seed in (190461,190462):
+            plain=roots["leap"]/f"low-{seed}"
+            padding=roots["anchor"]/f"mean-0.0-{seed}"
+            for p in sorted(plain.glob("age-*")):
+                a,b=p/"policy.pt",padding/p.name/"policy.pt"
+                if a.is_file() and b.is_file():
+                    x,y=(of_state(torch.load(f,weights_only=True)) for f in (a,b))
+                    assert x==y
+                    parity.append(dict(seed=seed,age=int(p.name[4:]),tensors=x,
+                                       plain=sha(a),equal_work_control=sha(b)))
+        if parity:
+            write_csv(out/"zero-anchor-parity.csv",parity)
     hardware=roots.get("hardware")
     if hardware and (hardware/"complete.json").is_file():
         shutil.copyfile(hardware/"complete.json",out/"hardware.json")

@@ -113,9 +113,9 @@ def train_batch(out, jobs, workers, *, ages=None, checkpoint_hook=None):
     save(out/"fits.json", fits)
 
 
-def judge(path, cfg, key, panel):
+def judge(path, cfg, key, panel, *, plan=None):
     t = Track("biped",card("spring")["cfg"])
-    t.begin(key,ordinary("biped",key,panel))
+    t.begin(key,ordinary("biped",key,panel) if plan is None else plan)
     e = t.e
     stamp = geometry_hash(e)
     sense,sensor = reader(dict(recipe=cfg,schema="legacy",view="",body="biped"),
