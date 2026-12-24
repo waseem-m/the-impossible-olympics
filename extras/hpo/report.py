@@ -96,7 +96,6 @@ def publish(c, mode, usage):
     if mode=="status":
         if previous is not None and previous[0]==sig and time()-previous[1]<6*3600:
             return
-        c.previous_report=(sig,time())
     out=c.root/"reports"/(mode if mode!="status" else f"progress-{int(time())}")
     if out.exists():
         out=c.root/"reports"/f"{mode}-{int(time())}"
@@ -166,9 +165,9 @@ def publish(c, mode, usage):
                 continue
             results=[read(p)["rows"] for p in paths]
             f=seal["participants"][0]["family"]
-            for i,(label,ref) in enumerate(zip(seal["labels"][1:],results[1:]),start=1):
+            for label,ref in zip(seal["labels"][1:],results[1:],strict=True):
                 effect,low,high=interval(f,results[0],ref)
-                finalists.append(dict(athlete=d.name,age=seal["age"],panel=split,reference=label,
+                finalists.append(dict(athlete=d.name,age=seal["age"],panel=split,reference_label=label,
                        effect=effect,ci_low=low,ci_high=high,**comparison(f,results[0],ref)))
     if finalists:
         write_csv(out/"fixed-athletes.csv",finalists)
@@ -219,7 +218,7 @@ def publish(c, mode, usage):
     lines.extend(["","## Presentation evidence",""])
     for x in finalists:
         if x["panel"]=="independent":
-            lines.append(f"- {x['athlete']} vs {x['reference']}: paired gain {x['effect']:.3f} "
+            lines.append(f"- {x['athlete']} vs {x['reference_label']}: paired gain {x['effect']:.3f} "
                          f"[{x['ci_low']:.3f}, {x['ci_high']:.3f}]. See all-start finishes and joint pace in fixed-athletes.csv.")
     if not finalists:
         lines.append("Use the completed matched comparisons. Fixed-athlete confirmation has not closed in this snapshot.")
@@ -227,3 +226,5 @@ def publish(c, mode, usage):
                   "Keep original archives and protected evaluation panels in place.",""])
     save_text(out/"README.md","\n".join(lines))
     save_text(c.local/"LATEST.md",str(out)+"\n\n"+"\n".join(lines))
+    if mode == "status":
+        c.previous_report = (sig, time())

@@ -9,6 +9,7 @@ from pathlib import Path
 from shutil import disk_usage
 import subprocess
 import sys
+import traceback
 from time import sleep, time
 
 from archive_store import artifacts, workspace
@@ -47,7 +48,11 @@ class Campaign:
         if self.reg["commit"] != revision:
             amendment = read(root/"wide-recovery.json")
             assert amendment["registration_sha"] == sha(registration)
-            assert amendment["revision"] == revision, "Use the registered commit or verified Wide repair"
+            if amendment["revision"] != revision:
+                repair = read(root/"report-recovery.json")
+                assert repair["registration_sha"] == sha(registration)
+                assert repair["previous_revision"] == amendment["revision"]
+                assert repair["revision"] == revision, "Use a verified recovery revision"
         self.parents=self.reg["parents"]
         self.path=root/"queue.json"
         default=dict(blocks=design.initial_blocks()+self.reg["probes"],admitted=[],failed={},nominations={},
@@ -59,12 +64,13 @@ class Campaign:
         self.pause=local/"pause-workers"
         self.failed=self.state["failed"]
         self.started=time()
-        if amendment is not None and self.state.get("wide_recovery") != revision:
+        self.report_retry = {}
+        if amendment is not None and self.state.get("wide_recovery") != amendment["revision"]:
             for task, attempts in amendment["failed_attempts"].items():
                 assert task.startswith("fit-wide-whole-") and attempts == 2
                 assert self.failed[task] == attempts
                 del self.failed[task]
-            self.state["wide_recovery"] = revision
+            self.state["wide_recovery"] = amendment["revision"]
             self.persist()
 
     def persist(self):
@@ -372,8 +378,22 @@ class Campaign:
             self.launch(f"fit-{i}-{age}","hpo.fit",(path,age,cutoff,self.pause),b["id"],b["exploration"])
             return
 
+    def report(self, mode, usage):
+        now = time()
+        if now < self.report_retry.get(mode, 0):
+            return False
+        try:
+            from hpo.report import publish
+            publish(self, mode, usage)
+        except Exception:
+            self.report_retry[mode] = now + 300
+            print(f"{stamp()} {mode} report failed", file=sys.stderr, flush=True)
+            traceback.print_exc()
+            return False
+        self.report_retry.pop(mode, None)
+        return True
+
     def loop(self):
-        from hpo.report import publish
         while True:
             self.progress_cache.clear()
             self.collect()
@@ -386,11 +406,11 @@ class Campaign:
                 self.collect()
                 for process,_,_,_ in self.active.values():
                     process.terminate()
-                publish(self,"final",usage)
+                self.report("final",usage)
                 return
             if now>=design.PACKAGE and "main" not in self.state["packages"]:
-                publish(self,"main",usage)
-                self.state["packages"].append("main")
+                if self.report("main",usage):
+                    self.state["packages"].append("main")
             self.validation(now)
             if ok:
                 while len(self.active)<self.workers:
@@ -404,8 +424,8 @@ class Campaign:
                         self.training(now)
                         if len(self.active)==count:
                             break
-            publish(self,"status",usage)
             self.persist()
+            self.report("status",usage)
             sleep(12 if self.active else 45)
 
 
