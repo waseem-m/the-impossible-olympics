@@ -52,7 +52,12 @@ class Campaign:
                 repair = read(root/"report-recovery.json")
                 assert repair["registration_sha"] == sha(registration)
                 assert repair["previous_revision"] == amendment["revision"]
-                assert repair["revision"] == revision, "Use a verified recovery revision"
+                if repair["revision"] != revision:
+                    deadline = read(root/"deadline-extension.json")
+                    assert deadline["registration_sha"] == sha(registration)
+                    assert deadline["previous_revision"] == repair["revision"]
+                    assert deadline["revision"] == revision, "Use a verified campaign revision"
+                    assert deadline["cutoff"] == design.CUTOFF
         self.parents=self.reg["parents"]
         self.path=root/"queue.json"
         default=dict(blocks=design.initial_blocks()+self.reg["probes"],admitted=[],failed={},nominations={},

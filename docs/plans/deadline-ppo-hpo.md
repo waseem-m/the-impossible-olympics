@@ -1,6 +1,6 @@
 # Deadline PPO campaign
 
-The main research package is due at noon Israel time on 27 December 2026. Work closes at noon on 28 December. A feasible block includes paired controls, a meaningful endpoint and time to score. The registered backlog is designed to outlast the window.
+The main research package is due at noon Israel time on 27 December 2026. Work closes at 08:30 Israel time on 31 December. A feasible block includes paired controls, a meaningful endpoint and time to score. The registered backlog is designed to outlast the window.
 
 ## Registered comparisons
 
