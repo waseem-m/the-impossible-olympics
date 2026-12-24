@@ -54,6 +54,21 @@ def worker_rows(name,root):
         if not check and not (path/"origin.json").is_file():
             continue
         registration=next((p for p in (path/"origin.json",path/"config.json") if p.is_file()),None)
+        rng_clock=d.get("optimizer_seconds",d.get("optimizer_s"))
+        # Earlier calculation subtracted through a mutable restored dictionary.
+        # Recompute from immutable snapshots without editing the raw receipt.
+        if name in ("a","rate-long") and check and d:
+            import torch
+            last=max(check,key=lambda r:r[0])[-1]
+            if name=="a":
+                from tier1_improvement.earth_extensions import INITIAL
+                origin=INITIAL/"motor"/path.name/"age-225/resume.pt"
+            else:
+                origin=root.parent/"overnight-rate"/path.name/"age-750/resume.pt"
+            x,y=(torch.load(p,weights_only=True,map_location="cpu")["totals"]["optimizer_s"]
+                 for p in (last,origin))
+            rng_clock=x-y
+            assert rng_clock>0
         res=path/"resume-validation.json"
         r=read(res) if res.is_file() else {}
         yield dict(study=name,job=(str(path.relative_to(root)) if name=="self-starts" else path.name),done=complete.is_file(),registered=d.get("complete",None),
@@ -62,7 +77,7 @@ def worker_rows(name,root):
                                    3000*d["age"] if name in ("switch","headroom","joint-target","pace") and d else None)),
                    verification_commands=d.get("verification_commands",0),
                    prefix_replay_commands=d.get("replay_cost",0),teacher_rows=d.get("teacher_rows",0),
-                   worker_seconds=d.get("seconds"),optimizer_seconds=d.get("optimizer_seconds",d.get("optimizer_s")),
+                   worker_seconds=d.get("seconds"),optimizer_seconds=rng_clock,
                    verification_seconds=d.get("verification_seconds",r.get("seconds")),
                    registration_sha256=sha(registration) if registration else None,
                    receipt_sha256=sha(complete) if complete.is_file() else None,
@@ -94,6 +109,8 @@ def csv_manifest(name,path,dev,out):
         p=path/filename
         if p.is_file():
             extra[filename]=sha(p)
+            if filename in ("preflight.json","calibration.json","bank.json") and p.stat().st_size<=65536:
+                shutil.copyfile(p,out/f"{name}-{filename}")
     keys={k:src[k] for k in ("kind","code","started","development","independent","age","ages","common")
           if k in src}
     return dict(path=str(path),descriptors=keys,receipt_files=extra,raw=receipts,exports=artifacts,
@@ -284,6 +301,16 @@ def run(out):
                           workflow_wall_seconds=fs.get("seconds"),separate_scoring_wall_seconds=es.get("seconds")))
     if costs:
         write_csv(out/"costs.csv",costs)
+    calibration=[]
+    for n in ("anchor","a","gae","gae-long","rate-long","pace-long-v2"):
+        if n not in roots:
+            continue
+        for p in sorted(roots[n].iterdir()):
+            for name in ("calibration","resume-validation"):
+                f=p/(name+".json")
+                if f.is_file():
+                    calibration.append(dict(study=n,job=p.name,type=name,receipt=read(f),path=str(f),sha256=sha(f)))
+    save(out/"verification.json",calibration)
     hardware=roots.get("hardware")
     if hardware and (hardware/"complete.json").is_file():
         shutil.copyfile(hardware/"complete.json",out/"hardware.json")
