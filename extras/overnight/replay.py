@@ -55,7 +55,7 @@ def capture(group,key):
 
 
 def main():
-    repo=artifacts("overnight-finalists")
+    repo=artifacts("overnight-finalists-v2")
     base=artifacts("overnight-replay",expected=64<<20)
     base.mkdir()
     key=read(repo/"registration.json")["keys"][0]

@@ -2,6 +2,7 @@
 import argparse
 from concurrent.futures import ProcessPoolExecutor
 import csv
+from pathlib import Path
 from statistics import fmean
 import subprocess
 from time import monotonic
@@ -190,7 +191,7 @@ def result(raw):
 
 
 def main(workers):
-    out=artifacts("overnight-finalists",expected=512<<20)
+    out=artifacts("overnight-finalists-v2",expected=512<<20)
     out.mkdir()
     started=monotonic()
     players=manifest(out.parent)

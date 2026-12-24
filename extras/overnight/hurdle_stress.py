@@ -45,7 +45,7 @@ def score(work):
 
 
 def main(workers):
-    root=artifacts("overnight-finalists")
+    root=artifacts("overnight-finalists-v2")
     out=artifacts("overnight-hurdle-stress",expected=128<<20)
     out.mkdir()
     clock=monotonic()
