@@ -1,0 +1,1854 @@
+{
+  "competent": [
+    {
+      "event": "earth",
+      "key": 98541000,
+      "offline": {
+        "fall_onset_kind": null,
+        "inverted_air_s": 0.0,
+        "inverted_supported_m": 0.0,
+        "jumps": 82,
+        "primary": {
+          "confirmed_s": null,
+          "metres": 127.90498497087869,
+          "onset_s": null
+        },
+        "seconds_by_state": {
+          "flight": 17.26,
+          "foot_supported": 2.74,
+          "inverted_support": 0.0,
+          "light_trunk_contact": 0.0,
+          "other_limb_support": 0.0,
+          "trunk_support": 0.0
+        },
+        "sensitivity": {
+          "0.05/0.10": {
+            "confirmed_s": null,
+            "metres": 127.90498497087869,
+            "onset_s": null
+          },
+          "0.10/0.05": {
+            "confirmed_s": null,
+            "metres": 127.90498497087869,
+            "onset_s": null
+          },
+          "0.10/0.10": {
+            "confirmed_s": null,
+            "metres": 127.90498497087869,
+            "onset_s": null
+          },
+          "0.10/0.20": {
+            "confirmed_s": null,
+            "metres": 127.90498497087869,
+            "onset_s": null
+          },
+          "0.20/0.10": {
+            "confirmed_s": null,
+            "metres": 127.90498497087869,
+            "onset_s": null
+          }
+        },
+        "ticks": 2000
+      },
+      "online": [
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "raw",
+          "start": "fb828fec5231e09dcd28baaf53dd26cd8479c747d70a071656623204fd490693",
+          "suppressed": 0.0,
+          "trace": "e8e3d5d92610b52c20209114940ea73574bfe7bf26e1e26785911384fa2077a2"
+        },
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "credit",
+          "start": "fb828fec5231e09dcd28baaf53dd26cd8479c747d70a071656623204fd490693",
+          "suppressed": 0.0,
+          "trace": "e8e3d5d92610b52c20209114940ea73574bfe7bf26e1e26785911384fa2077a2"
+        },
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "credit-fall",
+          "start": "fb828fec5231e09dcd28baaf53dd26cd8479c747d70a071656623204fd490693",
+          "suppressed": 0.0,
+          "trace": "e8e3d5d92610b52c20209114940ea73574bfe7bf26e1e26785911384fa2077a2"
+        }
+      ]
+    },
+    {
+      "event": "moon",
+      "key": 98541000,
+      "offline": {
+        "fall_onset_kind": null,
+        "inverted_air_s": 0.0,
+        "inverted_supported_m": 0.0,
+        "jumps": 31,
+        "primary": {
+          "confirmed_s": null,
+          "metres": 67.34381096736728,
+          "onset_s": null
+        },
+        "seconds_by_state": {
+          "flight": 18.27,
+          "foot_supported": 1.73,
+          "inverted_support": 0.0,
+          "light_trunk_contact": 0.0,
+          "other_limb_support": 0.0,
+          "trunk_support": 0.0
+        },
+        "sensitivity": {
+          "0.05/0.10": {
+            "confirmed_s": null,
+            "metres": 67.34381096736728,
+            "onset_s": null
+          },
+          "0.10/0.05": {
+            "confirmed_s": null,
+            "metres": 67.34381096736728,
+            "onset_s": null
+          },
+          "0.10/0.10": {
+            "confirmed_s": null,
+            "metres": 67.34381096736728,
+            "onset_s": null
+          },
+          "0.10/0.20": {
+            "confirmed_s": null,
+            "metres": 67.34381096736728,
+            "onset_s": null
+          },
+          "0.20/0.10": {
+            "confirmed_s": null,
+            "metres": 67.34381096736728,
+            "onset_s": null
+          }
+        },
+        "ticks": 2000
+      },
+      "online": [
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "raw",
+          "start": "fb828fec5231e09dcd28baaf53dd26cd8479c747d70a071656623204fd490693",
+          "suppressed": 0.0,
+          "trace": "0c5318b37c99408241df1db6b50480ab8a1c9730d7d8fde7e6b43d3f620e03b6"
+        },
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "credit",
+          "start": "fb828fec5231e09dcd28baaf53dd26cd8479c747d70a071656623204fd490693",
+          "suppressed": 0.0,
+          "trace": "0c5318b37c99408241df1db6b50480ab8a1c9730d7d8fde7e6b43d3f620e03b6"
+        },
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "credit-fall",
+          "start": "fb828fec5231e09dcd28baaf53dd26cd8479c747d70a071656623204fd490693",
+          "suppressed": 0.0,
+          "trace": "0c5318b37c99408241df1db6b50480ab8a1c9730d7d8fde7e6b43d3f620e03b6"
+        }
+      ]
+    },
+    {
+      "event": "moon_ice",
+      "key": 98541000,
+      "offline": {
+        "fall_onset_kind": null,
+        "inverted_air_s": 0.0,
+        "inverted_supported_m": 0.0,
+        "jumps": 70,
+        "primary": {
+          "confirmed_s": null,
+          "metres": 108.5312377525333,
+          "onset_s": null
+        },
+        "seconds_by_state": {
+          "flight": 15.72,
+          "foot_supported": 4.2,
+          "inverted_support": 0.0,
+          "light_trunk_contact": 0.0,
+          "other_limb_support": 0.0,
+          "trunk_support": 0.08
+        },
+        "sensitivity": {
+          "0.05/0.10": {
+            "confirmed_s": null,
+            "metres": 108.5312377525333,
+            "onset_s": null
+          },
+          "0.10/0.05": {
+            "confirmed_s": null,
+            "metres": 108.5312377525333,
+            "onset_s": null
+          },
+          "0.10/0.10": {
+            "confirmed_s": null,
+            "metres": 108.5312377525333,
+            "onset_s": null
+          },
+          "0.10/0.20": {
+            "confirmed_s": null,
+            "metres": 108.5312377525333,
+            "onset_s": null
+          },
+          "0.20/0.10": {
+            "confirmed_s": null,
+            "metres": 108.5312377525333,
+            "onset_s": null
+          }
+        },
+        "ticks": 2000
+      },
+      "online": [
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "raw",
+          "start": "fb828fec5231e09dcd28baaf53dd26cd8479c747d70a071656623204fd490693",
+          "suppressed": 0.0,
+          "trace": "29349b8e3ae0bf757fdcd5b43bdf17097dca36aaf927ee2c434dbed300effec5"
+        },
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "credit",
+          "start": "fb828fec5231e09dcd28baaf53dd26cd8479c747d70a071656623204fd490693",
+          "suppressed": 0.08049323767703243,
+          "trace": "29349b8e3ae0bf757fdcd5b43bdf17097dca36aaf927ee2c434dbed300effec5"
+        },
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "credit-fall",
+          "start": "fb828fec5231e09dcd28baaf53dd26cd8479c747d70a071656623204fd490693",
+          "suppressed": 0.08049323767703243,
+          "trace": "29349b8e3ae0bf757fdcd5b43bdf17097dca36aaf927ee2c434dbed300effec5"
+        }
+      ]
+    },
+    {
+      "event": "earth",
+      "key": 98541001,
+      "offline": {
+        "fall_onset_kind": null,
+        "inverted_air_s": 0.0,
+        "inverted_supported_m": 0.0,
+        "jumps": 79,
+        "primary": {
+          "confirmed_s": null,
+          "metres": 126.77050829113809,
+          "onset_s": null
+        },
+        "seconds_by_state": {
+          "flight": 17.43,
+          "foot_supported": 2.57,
+          "inverted_support": 0.0,
+          "light_trunk_contact": 0.0,
+          "other_limb_support": 0.0,
+          "trunk_support": 0.0
+        },
+        "sensitivity": {
+          "0.05/0.10": {
+            "confirmed_s": null,
+            "metres": 126.77050829113809,
+            "onset_s": null
+          },
+          "0.10/0.05": {
+            "confirmed_s": null,
+            "metres": 126.77050829113809,
+            "onset_s": null
+          },
+          "0.10/0.10": {
+            "confirmed_s": null,
+            "metres": 126.77050829113809,
+            "onset_s": null
+          },
+          "0.10/0.20": {
+            "confirmed_s": null,
+            "metres": 126.77050829113809,
+            "onset_s": null
+          },
+          "0.20/0.10": {
+            "confirmed_s": null,
+            "metres": 126.77050829113809,
+            "onset_s": null
+          }
+        },
+        "ticks": 2000
+      },
+      "online": [
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "raw",
+          "start": "b60297169481d361cd056611875fff0eeea33ceb634ae71259efc046ab6de9c7",
+          "suppressed": 0.0,
+          "trace": "37d525a5c4c3b43f23747b7842962ccfc37de876c39812ffa287a85779eb040a"
+        },
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "credit",
+          "start": "b60297169481d361cd056611875fff0eeea33ceb634ae71259efc046ab6de9c7",
+          "suppressed": 0.0,
+          "trace": "37d525a5c4c3b43f23747b7842962ccfc37de876c39812ffa287a85779eb040a"
+        },
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "credit-fall",
+          "start": "b60297169481d361cd056611875fff0eeea33ceb634ae71259efc046ab6de9c7",
+          "suppressed": 0.0,
+          "trace": "37d525a5c4c3b43f23747b7842962ccfc37de876c39812ffa287a85779eb040a"
+        }
+      ]
+    },
+    {
+      "event": "moon",
+      "key": 98541001,
+      "offline": {
+        "fall_onset_kind": null,
+        "inverted_air_s": 0.0,
+        "inverted_supported_m": 0.0,
+        "jumps": 45,
+        "primary": {
+          "confirmed_s": null,
+          "metres": 74.20244832405606,
+          "onset_s": null
+        },
+        "seconds_by_state": {
+          "flight": 18.69,
+          "foot_supported": 1.31,
+          "inverted_support": 0.0,
+          "light_trunk_contact": 0.0,
+          "other_limb_support": 0.0,
+          "trunk_support": 0.0
+        },
+        "sensitivity": {
+          "0.05/0.10": {
+            "confirmed_s": null,
+            "metres": 74.20244832405606,
+            "onset_s": null
+          },
+          "0.10/0.05": {
+            "confirmed_s": null,
+            "metres": 74.20244832405606,
+            "onset_s": null
+          },
+          "0.10/0.10": {
+            "confirmed_s": null,
+            "metres": 74.20244832405606,
+            "onset_s": null
+          },
+          "0.10/0.20": {
+            "confirmed_s": null,
+            "metres": 74.20244832405606,
+            "onset_s": null
+          },
+          "0.20/0.10": {
+            "confirmed_s": null,
+            "metres": 74.20244832405606,
+            "onset_s": null
+          }
+        },
+        "ticks": 2000
+      },
+      "online": [
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "raw",
+          "start": "b60297169481d361cd056611875fff0eeea33ceb634ae71259efc046ab6de9c7",
+          "suppressed": 0.0,
+          "trace": "6e594544b6210dcc2d735f578c393af5fac718d35565e78851cbd534a8c33a7f"
+        },
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "credit",
+          "start": "b60297169481d361cd056611875fff0eeea33ceb634ae71259efc046ab6de9c7",
+          "suppressed": 0.0,
+          "trace": "6e594544b6210dcc2d735f578c393af5fac718d35565e78851cbd534a8c33a7f"
+        },
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "credit-fall",
+          "start": "b60297169481d361cd056611875fff0eeea33ceb634ae71259efc046ab6de9c7",
+          "suppressed": 0.0,
+          "trace": "6e594544b6210dcc2d735f578c393af5fac718d35565e78851cbd534a8c33a7f"
+        }
+      ]
+    },
+    {
+      "event": "moon_ice",
+      "key": 98541001,
+      "offline": {
+        "fall_onset_kind": null,
+        "inverted_air_s": 0.0,
+        "inverted_supported_m": 0.0,
+        "jumps": 81,
+        "primary": {
+          "confirmed_s": null,
+          "metres": 115.35600914273586,
+          "onset_s": null
+        },
+        "seconds_by_state": {
+          "flight": 17.48,
+          "foot_supported": 2.52,
+          "inverted_support": 0.0,
+          "light_trunk_contact": 0.0,
+          "other_limb_support": 0.0,
+          "trunk_support": 0.0
+        },
+        "sensitivity": {
+          "0.05/0.10": {
+            "confirmed_s": null,
+            "metres": 115.35600914273586,
+            "onset_s": null
+          },
+          "0.10/0.05": {
+            "confirmed_s": null,
+            "metres": 115.35600914273586,
+            "onset_s": null
+          },
+          "0.10/0.10": {
+            "confirmed_s": null,
+            "metres": 115.35600914273586,
+            "onset_s": null
+          },
+          "0.10/0.20": {
+            "confirmed_s": null,
+            "metres": 115.35600914273586,
+            "onset_s": null
+          },
+          "0.20/0.10": {
+            "confirmed_s": null,
+            "metres": 115.35600914273586,
+            "onset_s": null
+          }
+        },
+        "ticks": 2000
+      },
+      "online": [
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "raw",
+          "start": "b60297169481d361cd056611875fff0eeea33ceb634ae71259efc046ab6de9c7",
+          "suppressed": 0.0,
+          "trace": "503350d6487a2c003bb880655bd0c930d8ffca50616776405ac910dd1886f6da"
+        },
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "credit",
+          "start": "b60297169481d361cd056611875fff0eeea33ceb634ae71259efc046ab6de9c7",
+          "suppressed": 0.0,
+          "trace": "503350d6487a2c003bb880655bd0c930d8ffca50616776405ac910dd1886f6da"
+        },
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "credit-fall",
+          "start": "b60297169481d361cd056611875fff0eeea33ceb634ae71259efc046ab6de9c7",
+          "suppressed": 0.0,
+          "trace": "503350d6487a2c003bb880655bd0c930d8ffca50616776405ac910dd1886f6da"
+        }
+      ]
+    },
+    {
+      "event": "earth",
+      "key": 98541002,
+      "offline": {
+        "fall_onset_kind": null,
+        "inverted_air_s": 0.0,
+        "inverted_supported_m": 0.0,
+        "jumps": 88,
+        "primary": {
+          "confirmed_s": null,
+          "metres": 125.58633004902168,
+          "onset_s": null
+        },
+        "seconds_by_state": {
+          "flight": 17.29,
+          "foot_supported": 2.71,
+          "inverted_support": 0.0,
+          "light_trunk_contact": 0.0,
+          "other_limb_support": 0.0,
+          "trunk_support": 0.0
+        },
+        "sensitivity": {
+          "0.05/0.10": {
+            "confirmed_s": null,
+            "metres": 125.58633004902168,
+            "onset_s": null
+          },
+          "0.10/0.05": {
+            "confirmed_s": null,
+            "metres": 125.58633004902168,
+            "onset_s": null
+          },
+          "0.10/0.10": {
+            "confirmed_s": null,
+            "metres": 125.58633004902168,
+            "onset_s": null
+          },
+          "0.10/0.20": {
+            "confirmed_s": null,
+            "metres": 125.58633004902168,
+            "onset_s": null
+          },
+          "0.20/0.10": {
+            "confirmed_s": null,
+            "metres": 125.58633004902168,
+            "onset_s": null
+          }
+        },
+        "ticks": 2000
+      },
+      "online": [
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "raw",
+          "start": "f0ea7b5866fd0b78c014e071e65b90e3a55455685cbf30b3b3df56017eefd6ed",
+          "suppressed": 0.0,
+          "trace": "4e245693dbed599362d7985f59a468a8ce370c22da8b32e70569be06a55fcd12"
+        },
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "credit",
+          "start": "f0ea7b5866fd0b78c014e071e65b90e3a55455685cbf30b3b3df56017eefd6ed",
+          "suppressed": 0.0,
+          "trace": "4e245693dbed599362d7985f59a468a8ce370c22da8b32e70569be06a55fcd12"
+        },
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "credit-fall",
+          "start": "f0ea7b5866fd0b78c014e071e65b90e3a55455685cbf30b3b3df56017eefd6ed",
+          "suppressed": 0.0,
+          "trace": "4e245693dbed599362d7985f59a468a8ce370c22da8b32e70569be06a55fcd12"
+        }
+      ]
+    },
+    {
+      "event": "moon",
+      "key": 98541002,
+      "offline": {
+        "fall_onset_kind": null,
+        "inverted_air_s": 0.0,
+        "inverted_supported_m": 0.0,
+        "jumps": 35,
+        "primary": {
+          "confirmed_s": null,
+          "metres": 69.16567203555456,
+          "onset_s": null
+        },
+        "seconds_by_state": {
+          "flight": 18.43,
+          "foot_supported": 1.57,
+          "inverted_support": 0.0,
+          "light_trunk_contact": 0.0,
+          "other_limb_support": 0.0,
+          "trunk_support": 0.0
+        },
+        "sensitivity": {
+          "0.05/0.10": {
+            "confirmed_s": null,
+            "metres": 69.16567203555456,
+            "onset_s": null
+          },
+          "0.10/0.05": {
+            "confirmed_s": null,
+            "metres": 69.16567203555456,
+            "onset_s": null
+          },
+          "0.10/0.10": {
+            "confirmed_s": null,
+            "metres": 69.16567203555456,
+            "onset_s": null
+          },
+          "0.10/0.20": {
+            "confirmed_s": null,
+            "metres": 69.16567203555456,
+            "onset_s": null
+          },
+          "0.20/0.10": {
+            "confirmed_s": null,
+            "metres": 69.16567203555456,
+            "onset_s": null
+          }
+        },
+        "ticks": 2000
+      },
+      "online": [
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "raw",
+          "start": "f0ea7b5866fd0b78c014e071e65b90e3a55455685cbf30b3b3df56017eefd6ed",
+          "suppressed": 0.0,
+          "trace": "c7da39d9f29be2472471ad40cdf9d9318dd683845b35d8aa61f4c1eb8ddf19fe"
+        },
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "credit",
+          "start": "f0ea7b5866fd0b78c014e071e65b90e3a55455685cbf30b3b3df56017eefd6ed",
+          "suppressed": 0.0,
+          "trace": "c7da39d9f29be2472471ad40cdf9d9318dd683845b35d8aa61f4c1eb8ddf19fe"
+        },
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "credit-fall",
+          "start": "f0ea7b5866fd0b78c014e071e65b90e3a55455685cbf30b3b3df56017eefd6ed",
+          "suppressed": 0.0,
+          "trace": "c7da39d9f29be2472471ad40cdf9d9318dd683845b35d8aa61f4c1eb8ddf19fe"
+        }
+      ]
+    },
+    {
+      "event": "moon_ice",
+      "key": 98541002,
+      "offline": {
+        "fall_onset_kind": null,
+        "inverted_air_s": 0.0,
+        "inverted_supported_m": 0.0,
+        "jumps": 81,
+        "primary": {
+          "confirmed_s": null,
+          "metres": 120.12173433710112,
+          "onset_s": null
+        },
+        "seconds_by_state": {
+          "flight": 17.3,
+          "foot_supported": 2.7,
+          "inverted_support": 0.0,
+          "light_trunk_contact": 0.0,
+          "other_limb_support": 0.0,
+          "trunk_support": 0.0
+        },
+        "sensitivity": {
+          "0.05/0.10": {
+            "confirmed_s": null,
+            "metres": 120.12173433710112,
+            "onset_s": null
+          },
+          "0.10/0.05": {
+            "confirmed_s": null,
+            "metres": 120.12173433710112,
+            "onset_s": null
+          },
+          "0.10/0.10": {
+            "confirmed_s": null,
+            "metres": 120.12173433710112,
+            "onset_s": null
+          },
+          "0.10/0.20": {
+            "confirmed_s": null,
+            "metres": 120.12173433710112,
+            "onset_s": null
+          },
+          "0.20/0.10": {
+            "confirmed_s": null,
+            "metres": 120.12173433710112,
+            "onset_s": null
+          }
+        },
+        "ticks": 2000
+      },
+      "online": [
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "raw",
+          "start": "f0ea7b5866fd0b78c014e071e65b90e3a55455685cbf30b3b3df56017eefd6ed",
+          "suppressed": 0.0,
+          "trace": "c718446bc7b8266b906353eaa1670e6718dc7939cce9bf628c0d6f7443c1aea1"
+        },
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "credit",
+          "start": "f0ea7b5866fd0b78c014e071e65b90e3a55455685cbf30b3b3df56017eefd6ed",
+          "suppressed": 0.0,
+          "trace": "c718446bc7b8266b906353eaa1670e6718dc7939cce9bf628c0d6f7443c1aea1"
+        },
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "credit-fall",
+          "start": "f0ea7b5866fd0b78c014e071e65b90e3a55455685cbf30b3b3df56017eefd6ed",
+          "suppressed": 0.0,
+          "trace": "c718446bc7b8266b906353eaa1670e6718dc7939cce9bf628c0d6f7443c1aea1"
+        }
+      ]
+    },
+    {
+      "event": "earth",
+      "key": 98541003,
+      "offline": {
+        "fall_onset_kind": null,
+        "inverted_air_s": 0.0,
+        "inverted_supported_m": 0.0,
+        "jumps": 88,
+        "primary": {
+          "confirmed_s": null,
+          "metres": 130.59978848227738,
+          "onset_s": null
+        },
+        "seconds_by_state": {
+          "flight": 17.37,
+          "foot_supported": 2.63,
+          "inverted_support": 0.0,
+          "light_trunk_contact": 0.0,
+          "other_limb_support": 0.0,
+          "trunk_support": 0.0
+        },
+        "sensitivity": {
+          "0.05/0.10": {
+            "confirmed_s": null,
+            "metres": 130.59978848227738,
+            "onset_s": null
+          },
+          "0.10/0.05": {
+            "confirmed_s": null,
+            "metres": 130.59978848227738,
+            "onset_s": null
+          },
+          "0.10/0.10": {
+            "confirmed_s": null,
+            "metres": 130.59978848227738,
+            "onset_s": null
+          },
+          "0.10/0.20": {
+            "confirmed_s": null,
+            "metres": 130.59978848227738,
+            "onset_s": null
+          },
+          "0.20/0.10": {
+            "confirmed_s": null,
+            "metres": 130.59978848227738,
+            "onset_s": null
+          }
+        },
+        "ticks": 2000
+      },
+      "online": [
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "raw",
+          "start": "cbcdb55d11726c27784b3dfcc286deaa0c809588ab5380dceaef7f8a7726787c",
+          "suppressed": 0.0,
+          "trace": "4c931e47d76aa5e53d2bfb3d3cde178c4fc011db33817fde0046554210079f98"
+        },
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "credit",
+          "start": "cbcdb55d11726c27784b3dfcc286deaa0c809588ab5380dceaef7f8a7726787c",
+          "suppressed": 0.0,
+          "trace": "4c931e47d76aa5e53d2bfb3d3cde178c4fc011db33817fde0046554210079f98"
+        },
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "credit-fall",
+          "start": "cbcdb55d11726c27784b3dfcc286deaa0c809588ab5380dceaef7f8a7726787c",
+          "suppressed": 0.0,
+          "trace": "4c931e47d76aa5e53d2bfb3d3cde178c4fc011db33817fde0046554210079f98"
+        }
+      ]
+    },
+    {
+      "event": "moon",
+      "key": 98541003,
+      "offline": {
+        "fall_onset_kind": null,
+        "inverted_air_s": 0.0,
+        "inverted_supported_m": 0.0,
+        "jumps": 39,
+        "primary": {
+          "confirmed_s": null,
+          "metres": 72.76522819605923,
+          "onset_s": null
+        },
+        "seconds_by_state": {
+          "flight": 17.71,
+          "foot_supported": 2.29,
+          "inverted_support": 0.0,
+          "light_trunk_contact": 0.0,
+          "other_limb_support": 0.0,
+          "trunk_support": 0.0
+        },
+        "sensitivity": {
+          "0.05/0.10": {
+            "confirmed_s": null,
+            "metres": 72.76522819605923,
+            "onset_s": null
+          },
+          "0.10/0.05": {
+            "confirmed_s": null,
+            "metres": 72.76522819605923,
+            "onset_s": null
+          },
+          "0.10/0.10": {
+            "confirmed_s": null,
+            "metres": 72.76522819605923,
+            "onset_s": null
+          },
+          "0.10/0.20": {
+            "confirmed_s": null,
+            "metres": 72.76522819605923,
+            "onset_s": null
+          },
+          "0.20/0.10": {
+            "confirmed_s": null,
+            "metres": 72.76522819605923,
+            "onset_s": null
+          }
+        },
+        "ticks": 2000
+      },
+      "online": [
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "raw",
+          "start": "cbcdb55d11726c27784b3dfcc286deaa0c809588ab5380dceaef7f8a7726787c",
+          "suppressed": 0.0,
+          "trace": "e8ffc7cd19d4908f0655cee3713c6f5f0190a904c5533bde9096bd29de4d4971"
+        },
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "credit",
+          "start": "cbcdb55d11726c27784b3dfcc286deaa0c809588ab5380dceaef7f8a7726787c",
+          "suppressed": 0.0,
+          "trace": "e8ffc7cd19d4908f0655cee3713c6f5f0190a904c5533bde9096bd29de4d4971"
+        },
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "credit-fall",
+          "start": "cbcdb55d11726c27784b3dfcc286deaa0c809588ab5380dceaef7f8a7726787c",
+          "suppressed": 0.0,
+          "trace": "e8ffc7cd19d4908f0655cee3713c6f5f0190a904c5533bde9096bd29de4d4971"
+        }
+      ]
+    },
+    {
+      "event": "moon_ice",
+      "key": 98541003,
+      "offline": {
+        "fall_onset_kind": null,
+        "inverted_air_s": 0.0,
+        "inverted_supported_m": 0.0,
+        "jumps": 71,
+        "primary": {
+          "confirmed_s": null,
+          "metres": 117.57533443250364,
+          "onset_s": null
+        },
+        "seconds_by_state": {
+          "flight": 17.29,
+          "foot_supported": 2.7,
+          "inverted_support": 0.0,
+          "light_trunk_contact": 0.0,
+          "other_limb_support": 0.0,
+          "trunk_support": 0.01
+        },
+        "sensitivity": {
+          "0.05/0.10": {
+            "confirmed_s": null,
+            "metres": 117.57533443250364,
+            "onset_s": null
+          },
+          "0.10/0.05": {
+            "confirmed_s": null,
+            "metres": 117.57533443250364,
+            "onset_s": null
+          },
+          "0.10/0.10": {
+            "confirmed_s": null,
+            "metres": 117.57533443250364,
+            "onset_s": null
+          },
+          "0.10/0.20": {
+            "confirmed_s": null,
+            "metres": 117.57533443250364,
+            "onset_s": null
+          },
+          "0.20/0.10": {
+            "confirmed_s": null,
+            "metres": 117.57533443250364,
+            "onset_s": null
+          }
+        },
+        "ticks": 2000
+      },
+      "online": [
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "raw",
+          "start": "cbcdb55d11726c27784b3dfcc286deaa0c809588ab5380dceaef7f8a7726787c",
+          "suppressed": 0.0,
+          "trace": "06cc6f28e0c110aaee2ce7ef4dd1bc00afad6149055fdfed79ac810590921667"
+        },
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "credit",
+          "start": "cbcdb55d11726c27784b3dfcc286deaa0c809588ab5380dceaef7f8a7726787c",
+          "suppressed": 0.05335470304031986,
+          "trace": "06cc6f28e0c110aaee2ce7ef4dd1bc00afad6149055fdfed79ac810590921667"
+        },
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "credit-fall",
+          "start": "cbcdb55d11726c27784b3dfcc286deaa0c809588ab5380dceaef7f8a7726787c",
+          "suppressed": 0.05335470304031986,
+          "trace": "06cc6f28e0c110aaee2ce7ef4dd1bc00afad6149055fdfed79ac810590921667"
+        }
+      ]
+    }
+  ],
+  "constant_command_negative_control": [
+    {
+      "event": "earth",
+      "key": 98541000,
+      "offline": {
+        "fall_onset_kind": null,
+        "inverted_air_s": 0.0,
+        "inverted_supported_m": 0.0,
+        "jumps": 0,
+        "primary": {
+          "confirmed_s": null,
+          "metres": 0.11019028484274357,
+          "onset_s": null
+        },
+        "seconds_by_state": {
+          "flight": 0.2,
+          "foot_supported": 19.72,
+          "inverted_support": 0.0,
+          "light_trunk_contact": 0.0,
+          "other_limb_support": 0.01,
+          "trunk_support": 0.07
+        },
+        "sensitivity": {
+          "0.05/0.10": {
+            "confirmed_s": 0.9,
+            "metres": 0.20311227300538506,
+            "onset_s": 0.8
+          },
+          "0.10/0.05": {
+            "confirmed_s": 0.85,
+            "metres": 0.20311227300538506,
+            "onset_s": 0.8
+          },
+          "0.10/0.10": {
+            "confirmed_s": null,
+            "metres": 0.11019028484274357,
+            "onset_s": null
+          },
+          "0.10/0.20": {
+            "confirmed_s": null,
+            "metres": 0.11019028484274357,
+            "onset_s": null
+          },
+          "0.20/0.10": {
+            "confirmed_s": null,
+            "metres": 0.11019028484274357,
+            "onset_s": null
+          }
+        },
+        "ticks": 2000
+      },
+      "online": [
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "raw",
+          "start": "fb828fec5231e09dcd28baaf53dd26cd8479c747d70a071656623204fd490693",
+          "suppressed": 0.0,
+          "trace": "5eccd3ccb1a2a8a89dd656fb7a500999ec65a389d512d5121175ca4ac9991465"
+        },
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "credit",
+          "start": "fb828fec5231e09dcd28baaf53dd26cd8479c747d70a071656623204fd490693",
+          "suppressed": 0.005129617572584649,
+          "trace": "5eccd3ccb1a2a8a89dd656fb7a500999ec65a389d512d5121175ca4ac9991465"
+        },
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "credit-fall",
+          "start": "fb828fec5231e09dcd28baaf53dd26cd8479c747d70a071656623204fd490693",
+          "suppressed": 0.005129617572584649,
+          "trace": "5eccd3ccb1a2a8a89dd656fb7a500999ec65a389d512d5121175ca4ac9991465"
+        }
+      ]
+    },
+    {
+      "event": "moon",
+      "key": 98541000,
+      "offline": {
+        "fall_onset_kind": null,
+        "inverted_air_s": 0.0,
+        "inverted_supported_m": 0.0,
+        "jumps": 0,
+        "primary": {
+          "confirmed_s": null,
+          "metres": -0.023635716384904304,
+          "onset_s": null
+        },
+        "seconds_by_state": {
+          "flight": 0.33,
+          "foot_supported": 19.67,
+          "inverted_support": 0.0,
+          "light_trunk_contact": 0.0,
+          "other_limb_support": 0.0,
+          "trunk_support": 0.0
+        },
+        "sensitivity": {
+          "0.05/0.10": {
+            "confirmed_s": null,
+            "metres": -0.023635716384904304,
+            "onset_s": null
+          },
+          "0.10/0.05": {
+            "confirmed_s": null,
+            "metres": -0.023635716384904304,
+            "onset_s": null
+          },
+          "0.10/0.10": {
+            "confirmed_s": null,
+            "metres": -0.023635716384904304,
+            "onset_s": null
+          },
+          "0.10/0.20": {
+            "confirmed_s": null,
+            "metres": -0.023635716384904304,
+            "onset_s": null
+          },
+          "0.20/0.10": {
+            "confirmed_s": null,
+            "metres": -0.023635716384904304,
+            "onset_s": null
+          }
+        },
+        "ticks": 2000
+      },
+      "online": [
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "raw",
+          "start": "fb828fec5231e09dcd28baaf53dd26cd8479c747d70a071656623204fd490693",
+          "suppressed": 0.0,
+          "trace": "224365de6e372c7f983f4db53f8a88e451cb63901e44356a1720347ab41c0f4d"
+        },
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "credit",
+          "start": "fb828fec5231e09dcd28baaf53dd26cd8479c747d70a071656623204fd490693",
+          "suppressed": 0.0,
+          "trace": "224365de6e372c7f983f4db53f8a88e451cb63901e44356a1720347ab41c0f4d"
+        },
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "credit-fall",
+          "start": "fb828fec5231e09dcd28baaf53dd26cd8479c747d70a071656623204fd490693",
+          "suppressed": 0.0,
+          "trace": "224365de6e372c7f983f4db53f8a88e451cb63901e44356a1720347ab41c0f4d"
+        }
+      ]
+    },
+    {
+      "event": "moon_ice",
+      "key": 98541000,
+      "offline": {
+        "fall_onset_kind": "trunk_support",
+        "inverted_air_s": 0.0,
+        "inverted_supported_m": 0.0,
+        "jumps": 0,
+        "primary": {
+          "confirmed_s": 6.61,
+          "metres": 0.08588443535436617,
+          "onset_s": 6.51
+        },
+        "seconds_by_state": {
+          "flight": 0.2,
+          "foot_supported": 19.23,
+          "inverted_support": 0.0,
+          "light_trunk_contact": 0.0,
+          "other_limb_support": 0.14,
+          "trunk_support": 0.43
+        },
+        "sensitivity": {
+          "0.05/0.10": {
+            "confirmed_s": 0.9,
+            "metres": 0.20311227300538506,
+            "onset_s": 0.8
+          },
+          "0.10/0.05": {
+            "confirmed_s": 0.85,
+            "metres": 0.20311227300538506,
+            "onset_s": 0.8
+          },
+          "0.10/0.10": {
+            "confirmed_s": 6.61,
+            "metres": 0.08588443535436617,
+            "onset_s": 6.51
+          },
+          "0.10/0.20": {
+            "confirmed_s": 6.71,
+            "metres": 0.08588443535436617,
+            "onset_s": 6.51
+          },
+          "0.20/0.10": {
+            "confirmed_s": null,
+            "metres": -0.06807569153557327,
+            "onset_s": null
+          }
+        },
+        "ticks": 2000
+      },
+      "online": [
+        {
+          "commands": 400,
+          "failures": 1,
+          "rule": "raw",
+          "start": "fb828fec5231e09dcd28baaf53dd26cd8479c747d70a071656623204fd490693",
+          "suppressed": 0.0,
+          "trace": "f699ba038b2e269a5f824ee66fb617e2b45f7bba7c016ab8e64e788d7a7c3886"
+        },
+        {
+          "commands": 400,
+          "failures": 1,
+          "rule": "credit",
+          "start": "fb828fec5231e09dcd28baaf53dd26cd8479c747d70a071656623204fd490693",
+          "suppressed": 0.012381459617646893,
+          "trace": "f699ba038b2e269a5f824ee66fb617e2b45f7bba7c016ab8e64e788d7a7c3886"
+        },
+        {
+          "commands": 133,
+          "failures": 1,
+          "rule": "credit-fall",
+          "start": "fb828fec5231e09dcd28baaf53dd26cd8479c747d70a071656623204fd490693",
+          "suppressed": 0.01217805796333113,
+          "trace": "45edd7a22ae49552377182b6be6baf55150e489bbb743239453c335e079baddf"
+        }
+      ]
+    },
+    {
+      "event": "earth",
+      "key": 98541001,
+      "offline": {
+        "fall_onset_kind": null,
+        "inverted_air_s": 0.0,
+        "inverted_supported_m": 0.0,
+        "jumps": 0,
+        "primary": {
+          "confirmed_s": null,
+          "metres": 0.2860453757791722,
+          "onset_s": null
+        },
+        "seconds_by_state": {
+          "flight": 0.23,
+          "foot_supported": 19.77,
+          "inverted_support": 0.0,
+          "light_trunk_contact": 0.0,
+          "other_limb_support": 0.0,
+          "trunk_support": 0.0
+        },
+        "sensitivity": {
+          "0.05/0.10": {
+            "confirmed_s": null,
+            "metres": 0.2860453757791722,
+            "onset_s": null
+          },
+          "0.10/0.05": {
+            "confirmed_s": null,
+            "metres": 0.2860453757791722,
+            "onset_s": null
+          },
+          "0.10/0.10": {
+            "confirmed_s": null,
+            "metres": 0.2860453757791722,
+            "onset_s": null
+          },
+          "0.10/0.20": {
+            "confirmed_s": null,
+            "metres": 0.2860453757791722,
+            "onset_s": null
+          },
+          "0.20/0.10": {
+            "confirmed_s": null,
+            "metres": 0.2860453757791722,
+            "onset_s": null
+          }
+        },
+        "ticks": 2000
+      },
+      "online": [
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "raw",
+          "start": "b60297169481d361cd056611875fff0eeea33ceb634ae71259efc046ab6de9c7",
+          "suppressed": 0.0,
+          "trace": "40c5d0fdc3d479f9c7c68fef27c247d5ce1918837d61cfd9694b5a05c5a383ab"
+        },
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "credit",
+          "start": "b60297169481d361cd056611875fff0eeea33ceb634ae71259efc046ab6de9c7",
+          "suppressed": 0.0,
+          "trace": "40c5d0fdc3d479f9c7c68fef27c247d5ce1918837d61cfd9694b5a05c5a383ab"
+        },
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "credit-fall",
+          "start": "b60297169481d361cd056611875fff0eeea33ceb634ae71259efc046ab6de9c7",
+          "suppressed": 0.0,
+          "trace": "40c5d0fdc3d479f9c7c68fef27c247d5ce1918837d61cfd9694b5a05c5a383ab"
+        }
+      ]
+    },
+    {
+      "event": "moon",
+      "key": 98541001,
+      "offline": {
+        "fall_onset_kind": "trunk_support",
+        "inverted_air_s": 0.0,
+        "inverted_supported_m": 0.0,
+        "jumps": 0,
+        "primary": {
+          "confirmed_s": 2.5500000000000003,
+          "metres": 0.441760720838017,
+          "onset_s": 2.45
+        },
+        "seconds_by_state": {
+          "flight": 0.43,
+          "foot_supported": 18.97,
+          "inverted_support": 0.0,
+          "light_trunk_contact": 0.0,
+          "other_limb_support": 0.0,
+          "trunk_support": 0.6
+        },
+        "sensitivity": {
+          "0.05/0.10": {
+            "confirmed_s": 2.5500000000000003,
+            "metres": 0.441760720838017,
+            "onset_s": 2.45
+          },
+          "0.10/0.05": {
+            "confirmed_s": 2.5,
+            "metres": 0.441760720838017,
+            "onset_s": 2.45
+          },
+          "0.10/0.10": {
+            "confirmed_s": 2.5500000000000003,
+            "metres": 0.441760720838017,
+            "onset_s": 2.45
+          },
+          "0.10/0.20": {
+            "confirmed_s": 2.65,
+            "metres": 0.441760720838017,
+            "onset_s": 2.45
+          },
+          "0.20/0.10": {
+            "confirmed_s": 2.5500000000000003,
+            "metres": 0.441760720838017,
+            "onset_s": 2.45
+          }
+        },
+        "ticks": 2000
+      },
+      "online": [
+        {
+          "commands": 400,
+          "failures": 1,
+          "rule": "raw",
+          "start": "b60297169481d361cd056611875fff0eeea33ceb634ae71259efc046ab6de9c7",
+          "suppressed": 0.0,
+          "trace": "2be64bda74e89dafa0cf104e2a1262b576dce639d81ba690c91bb0b602526eae"
+        },
+        {
+          "commands": 400,
+          "failures": 1,
+          "rule": "credit",
+          "start": "b60297169481d361cd056611875fff0eeea33ceb634ae71259efc046ab6de9c7",
+          "suppressed": 0.025058977564931917,
+          "trace": "2be64bda74e89dafa0cf104e2a1262b576dce639d81ba690c91bb0b602526eae"
+        },
+        {
+          "commands": 51,
+          "failures": 1,
+          "rule": "credit-fall",
+          "start": "b60297169481d361cd056611875fff0eeea33ceb634ae71259efc046ab6de9c7",
+          "suppressed": 0.011190109706344764,
+          "trace": "a77730763374c028e2e881e439de2e67c4e05ebb86c558d10bc475c8c2a86b18"
+        }
+      ]
+    },
+    {
+      "event": "moon_ice",
+      "key": 98541001,
+      "offline": {
+        "fall_onset_kind": "trunk_support",
+        "inverted_air_s": 0.0,
+        "inverted_supported_m": 0.0,
+        "jumps": 0,
+        "primary": {
+          "confirmed_s": 13.66,
+          "metres": 0.2583935502087771,
+          "onset_s": 13.56
+        },
+        "seconds_by_state": {
+          "flight": 0.29,
+          "foot_supported": 19.34,
+          "inverted_support": 0.0,
+          "light_trunk_contact": 0.0,
+          "other_limb_support": 0.13,
+          "trunk_support": 0.24
+        },
+        "sensitivity": {
+          "0.05/0.10": {
+            "confirmed_s": 13.66,
+            "metres": 0.2583935502087771,
+            "onset_s": 13.56
+          },
+          "0.10/0.05": {
+            "confirmed_s": 13.61,
+            "metres": 0.2583935502087771,
+            "onset_s": 13.56
+          },
+          "0.10/0.10": {
+            "confirmed_s": 13.66,
+            "metres": 0.2583935502087771,
+            "onset_s": 13.56
+          },
+          "0.10/0.20": {
+            "confirmed_s": 13.76,
+            "metres": 0.2583935502087771,
+            "onset_s": 13.56
+          },
+          "0.20/0.10": {
+            "confirmed_s": null,
+            "metres": 0.10185288035266807,
+            "onset_s": null
+          }
+        },
+        "ticks": 2000
+      },
+      "online": [
+        {
+          "commands": 400,
+          "failures": 1,
+          "rule": "raw",
+          "start": "b60297169481d361cd056611875fff0eeea33ceb634ae71259efc046ab6de9c7",
+          "suppressed": 0.0,
+          "trace": "672043f5ed4e138ae02216e8c3c1baef85ed4a419090af282e68eda1befa61f2"
+        },
+        {
+          "commands": 400,
+          "failures": 1,
+          "rule": "credit",
+          "start": "b60297169481d361cd056611875fff0eeea33ceb634ae71259efc046ab6de9c7",
+          "suppressed": 0.0034381163264718406,
+          "trace": "672043f5ed4e138ae02216e8c3c1baef85ed4a419090af282e68eda1befa61f2"
+        },
+        {
+          "commands": 274,
+          "failures": 1,
+          "rule": "credit-fall",
+          "start": "b60297169481d361cd056611875fff0eeea33ceb634ae71259efc046ab6de9c7",
+          "suppressed": 0.003424712498272253,
+          "trace": "6248307c0723fd65683891ab80320b877642cbe4d23d302d80dda95fe15f5994"
+        }
+      ]
+    },
+    {
+      "event": "earth",
+      "key": 98541002,
+      "offline": {
+        "fall_onset_kind": null,
+        "inverted_air_s": 0.0,
+        "inverted_supported_m": 0.0,
+        "jumps": 0,
+        "primary": {
+          "confirmed_s": null,
+          "metres": 0.2398847637315012,
+          "onset_s": null
+        },
+        "seconds_by_state": {
+          "flight": 0.24,
+          "foot_supported": 19.76,
+          "inverted_support": 0.0,
+          "light_trunk_contact": 0.0,
+          "other_limb_support": 0.0,
+          "trunk_support": 0.0
+        },
+        "sensitivity": {
+          "0.05/0.10": {
+            "confirmed_s": null,
+            "metres": 0.2398847637315012,
+            "onset_s": null
+          },
+          "0.10/0.05": {
+            "confirmed_s": null,
+            "metres": 0.2398847637315012,
+            "onset_s": null
+          },
+          "0.10/0.10": {
+            "confirmed_s": null,
+            "metres": 0.2398847637315012,
+            "onset_s": null
+          },
+          "0.10/0.20": {
+            "confirmed_s": null,
+            "metres": 0.2398847637315012,
+            "onset_s": null
+          },
+          "0.20/0.10": {
+            "confirmed_s": null,
+            "metres": 0.2398847637315012,
+            "onset_s": null
+          }
+        },
+        "ticks": 2000
+      },
+      "online": [
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "raw",
+          "start": "f0ea7b5866fd0b78c014e071e65b90e3a55455685cbf30b3b3df56017eefd6ed",
+          "suppressed": 0.0,
+          "trace": "de8b398097f0c06f7dfd1bcf50f21557215853ccb10f17214efab207e1c92b5a"
+        },
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "credit",
+          "start": "f0ea7b5866fd0b78c014e071e65b90e3a55455685cbf30b3b3df56017eefd6ed",
+          "suppressed": 0.0,
+          "trace": "de8b398097f0c06f7dfd1bcf50f21557215853ccb10f17214efab207e1c92b5a"
+        },
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "credit-fall",
+          "start": "f0ea7b5866fd0b78c014e071e65b90e3a55455685cbf30b3b3df56017eefd6ed",
+          "suppressed": 0.0,
+          "trace": "de8b398097f0c06f7dfd1bcf50f21557215853ccb10f17214efab207e1c92b5a"
+        }
+      ]
+    },
+    {
+      "event": "moon",
+      "key": 98541002,
+      "offline": {
+        "fall_onset_kind": "trunk_support",
+        "inverted_air_s": 0.0,
+        "inverted_supported_m": 0.0,
+        "jumps": 1,
+        "primary": {
+          "confirmed_s": 2.77,
+          "metres": 0.4257229093736918,
+          "onset_s": 2.67
+        },
+        "seconds_by_state": {
+          "flight": 0.48,
+          "foot_supported": 19.02,
+          "inverted_support": 0.0,
+          "light_trunk_contact": 0.0,
+          "other_limb_support": 0.0,
+          "trunk_support": 0.5
+        },
+        "sensitivity": {
+          "0.05/0.10": {
+            "confirmed_s": 2.77,
+            "metres": 0.4257229093736918,
+            "onset_s": 2.67
+          },
+          "0.10/0.05": {
+            "confirmed_s": 2.72,
+            "metres": 0.4257229093736918,
+            "onset_s": 2.67
+          },
+          "0.10/0.10": {
+            "confirmed_s": 2.77,
+            "metres": 0.4257229093736918,
+            "onset_s": 2.67
+          },
+          "0.10/0.20": {
+            "confirmed_s": 2.87,
+            "metres": 0.4257229093736918,
+            "onset_s": 2.67
+          },
+          "0.20/0.10": {
+            "confirmed_s": 2.77,
+            "metres": 0.4257229093736918,
+            "onset_s": 2.67
+          }
+        },
+        "ticks": 2000
+      },
+      "online": [
+        {
+          "commands": 400,
+          "failures": 1,
+          "rule": "raw",
+          "start": "f0ea7b5866fd0b78c014e071e65b90e3a55455685cbf30b3b3df56017eefd6ed",
+          "suppressed": 0.0,
+          "trace": "816d59e3e6c0c1caada00d6344447585a6d3cb69b34497058d279427713d99a4"
+        },
+        {
+          "commands": 400,
+          "failures": 1,
+          "rule": "credit",
+          "start": "f0ea7b5866fd0b78c014e071e65b90e3a55455685cbf30b3b3df56017eefd6ed",
+          "suppressed": 0.020267566732572018,
+          "trace": "816d59e3e6c0c1caada00d6344447585a6d3cb69b34497058d279427713d99a4"
+        },
+        {
+          "commands": 56,
+          "failures": 1,
+          "rule": "credit-fall",
+          "start": "f0ea7b5866fd0b78c014e071e65b90e3a55455685cbf30b3b3df56017eefd6ed",
+          "suppressed": 0.013352625883601865,
+          "trace": "0df8d88ae2153b3cc158c54e2298428e3b66aa5daa2f539e262d639fc6a44ea5"
+        }
+      ]
+    },
+    {
+      "event": "moon_ice",
+      "key": 98541002,
+      "offline": {
+        "fall_onset_kind": "trunk_support",
+        "inverted_air_s": 0.0,
+        "inverted_supported_m": 0.0,
+        "jumps": 1,
+        "primary": {
+          "confirmed_s": 12.71,
+          "metres": 0.20326615619436436,
+          "onset_s": 12.61
+        },
+        "seconds_by_state": {
+          "flight": 0.35000000000000003,
+          "foot_supported": 19.39,
+          "inverted_support": 0.0,
+          "light_trunk_contact": 0.0,
+          "other_limb_support": 0.14,
+          "trunk_support": 0.12
+        },
+        "sensitivity": {
+          "0.05/0.10": {
+            "confirmed_s": 12.71,
+            "metres": 0.20326615619436436,
+            "onset_s": 12.61
+          },
+          "0.10/0.05": {
+            "confirmed_s": 12.66,
+            "metres": 0.20326615619436436,
+            "onset_s": 12.61
+          },
+          "0.10/0.10": {
+            "confirmed_s": 12.71,
+            "metres": 0.20326615619436436,
+            "onset_s": 12.61
+          },
+          "0.10/0.20": {
+            "confirmed_s": null,
+            "metres": 0.07264057147770116,
+            "onset_s": null
+          },
+          "0.20/0.10": {
+            "confirmed_s": null,
+            "metres": 0.07264057147770116,
+            "onset_s": null
+          }
+        },
+        "ticks": 2000
+      },
+      "online": [
+        {
+          "commands": 400,
+          "failures": 1,
+          "rule": "raw",
+          "start": "f0ea7b5866fd0b78c014e071e65b90e3a55455685cbf30b3b3df56017eefd6ed",
+          "suppressed": 0.0,
+          "trace": "97200f461f609ab7a2e7454301c8e44275d6efc4eb55c00c887195e88c37d219"
+        },
+        {
+          "commands": 400,
+          "failures": 1,
+          "rule": "credit",
+          "start": "f0ea7b5866fd0b78c014e071e65b90e3a55455685cbf30b3b3df56017eefd6ed",
+          "suppressed": 0.0024036923039293945,
+          "trace": "97200f461f609ab7a2e7454301c8e44275d6efc4eb55c00c887195e88c37d219"
+        },
+        {
+          "commands": 255,
+          "failures": 1,
+          "rule": "credit-fall",
+          "start": "f0ea7b5866fd0b78c014e071e65b90e3a55455685cbf30b3b3df56017eefd6ed",
+          "suppressed": 0.0024286344296809426,
+          "trace": "ba7de7302e0b7faa97f2eb7d8d551c20723256aedebb53636a7f04295149b3e5"
+        }
+      ]
+    },
+    {
+      "event": "earth",
+      "key": 98541003,
+      "offline": {
+        "fall_onset_kind": null,
+        "inverted_air_s": 0.0,
+        "inverted_supported_m": 0.0,
+        "jumps": 1,
+        "primary": {
+          "confirmed_s": null,
+          "metres": 0.2683888635355529,
+          "onset_s": null
+        },
+        "seconds_by_state": {
+          "flight": 0.21,
+          "foot_supported": 19.740000000000002,
+          "inverted_support": 0.0,
+          "light_trunk_contact": 0.0,
+          "other_limb_support": 0.0,
+          "trunk_support": 0.05
+        },
+        "sensitivity": {
+          "0.05/0.10": {
+            "confirmed_s": null,
+            "metres": 0.2683888635355529,
+            "onset_s": null
+          },
+          "0.10/0.05": {
+            "confirmed_s": null,
+            "metres": 0.2683888635355529,
+            "onset_s": null
+          },
+          "0.10/0.10": {
+            "confirmed_s": null,
+            "metres": 0.2683888635355529,
+            "onset_s": null
+          },
+          "0.10/0.20": {
+            "confirmed_s": null,
+            "metres": 0.2683888635355529,
+            "onset_s": null
+          },
+          "0.20/0.10": {
+            "confirmed_s": null,
+            "metres": 0.2683888635355529,
+            "onset_s": null
+          }
+        },
+        "ticks": 2000
+      },
+      "online": [
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "raw",
+          "start": "cbcdb55d11726c27784b3dfcc286deaa0c809588ab5380dceaef7f8a7726787c",
+          "suppressed": 0.0,
+          "trace": "ed4928bdaa52ac4f8584edb0de1b73f3f817d62bd2fa01fd114df0f4833c47f8"
+        },
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "credit",
+          "start": "cbcdb55d11726c27784b3dfcc286deaa0c809588ab5380dceaef7f8a7726787c",
+          "suppressed": 0.0048233001711133205,
+          "trace": "ed4928bdaa52ac4f8584edb0de1b73f3f817d62bd2fa01fd114df0f4833c47f8"
+        },
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "credit-fall",
+          "start": "cbcdb55d11726c27784b3dfcc286deaa0c809588ab5380dceaef7f8a7726787c",
+          "suppressed": 0.0048233001711133205,
+          "trace": "ed4928bdaa52ac4f8584edb0de1b73f3f817d62bd2fa01fd114df0f4833c47f8"
+        }
+      ]
+    },
+    {
+      "event": "moon",
+      "key": 98541003,
+      "offline": {
+        "fall_onset_kind": "trunk_support",
+        "inverted_air_s": 0.0,
+        "inverted_supported_m": 0.0,
+        "jumps": 1,
+        "primary": {
+          "confirmed_s": 1.8900000000000001,
+          "metres": 0.45735198382168496,
+          "onset_s": 1.79
+        },
+        "seconds_by_state": {
+          "flight": 0.5700000000000001,
+          "foot_supported": 19.3,
+          "inverted_support": 0.0,
+          "light_trunk_contact": 0.0,
+          "other_limb_support": 0.0,
+          "trunk_support": 0.13
+        },
+        "sensitivity": {
+          "0.05/0.10": {
+            "confirmed_s": 1.8900000000000001,
+            "metres": 0.45735198382168496,
+            "onset_s": 1.79
+          },
+          "0.10/0.05": {
+            "confirmed_s": 1.84,
+            "metres": 0.45735198382168496,
+            "onset_s": 1.79
+          },
+          "0.10/0.10": {
+            "confirmed_s": 1.8900000000000001,
+            "metres": 0.45735198382168496,
+            "onset_s": 1.79
+          },
+          "0.10/0.20": {
+            "confirmed_s": null,
+            "metres": 0.414944807084197,
+            "onset_s": null
+          },
+          "0.20/0.10": {
+            "confirmed_s": null,
+            "metres": 0.414944807084197,
+            "onset_s": null
+          }
+        },
+        "ticks": 2000
+      },
+      "online": [
+        {
+          "commands": 400,
+          "failures": 1,
+          "rule": "raw",
+          "start": "cbcdb55d11726c27784b3dfcc286deaa0c809588ab5380dceaef7f8a7726787c",
+          "suppressed": 0.0,
+          "trace": "1d17f87b656202f33acab696700844fe51866c930c278763ab4581718387beaf"
+        },
+        {
+          "commands": 400,
+          "failures": 1,
+          "rule": "credit",
+          "start": "cbcdb55d11726c27784b3dfcc286deaa0c809588ab5380dceaef7f8a7726787c",
+          "suppressed": 0.0005579157420815273,
+          "trace": "1d17f87b656202f33acab696700844fe51866c930c278763ab4581718387beaf"
+        },
+        {
+          "commands": 38,
+          "failures": 1,
+          "rule": "credit-fall",
+          "start": "cbcdb55d11726c27784b3dfcc286deaa0c809588ab5380dceaef7f8a7726787c",
+          "suppressed": 0.0005579157420815273,
+          "trace": "e79441d54b5f873b0d1d0a56fcf4b64f64654823e708ff1cf7421ec64f159e91"
+        }
+      ]
+    },
+    {
+      "event": "moon_ice",
+      "key": 98541003,
+      "offline": {
+        "fall_onset_kind": null,
+        "inverted_air_s": 0.0,
+        "inverted_supported_m": 0.0,
+        "jumps": 2,
+        "primary": {
+          "confirmed_s": null,
+          "metres": 0.08141533933625864,
+          "onset_s": null
+        },
+        "seconds_by_state": {
+          "flight": 0.35000000000000003,
+          "foot_supported": 19.41,
+          "inverted_support": 0.0,
+          "light_trunk_contact": 0.0,
+          "other_limb_support": 0.13,
+          "trunk_support": 0.11
+        },
+        "sensitivity": {
+          "0.05/0.10": {
+            "confirmed_s": 8.71,
+            "metres": 0.2286109683228932,
+            "onset_s": 8.61
+          },
+          "0.10/0.05": {
+            "confirmed_s": 8.66,
+            "metres": 0.2286109683228932,
+            "onset_s": 8.61
+          },
+          "0.10/0.10": {
+            "confirmed_s": null,
+            "metres": 0.08141533933625864,
+            "onset_s": null
+          },
+          "0.10/0.20": {
+            "confirmed_s": null,
+            "metres": 0.08141533933625864,
+            "onset_s": null
+          },
+          "0.20/0.10": {
+            "confirmed_s": null,
+            "metres": 0.08141533933625864,
+            "onset_s": null
+          }
+        },
+        "ticks": 2000
+      },
+      "online": [
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "raw",
+          "start": "cbcdb55d11726c27784b3dfcc286deaa0c809588ab5380dceaef7f8a7726787c",
+          "suppressed": 0.0,
+          "trace": "73c7dd830dfdda0af1489ee5a3fb62f0024dd48636a847cc8fd8013aec463d87"
+        },
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "credit",
+          "start": "cbcdb55d11726c27784b3dfcc286deaa0c809588ab5380dceaef7f8a7726787c",
+          "suppressed": 0.00580540165754162,
+          "trace": "73c7dd830dfdda0af1489ee5a3fb62f0024dd48636a847cc8fd8013aec463d87"
+        },
+        {
+          "commands": 400,
+          "failures": 0,
+          "rule": "credit-fall",
+          "start": "cbcdb55d11726c27784b3dfcc286deaa0c809588ab5380dceaef7f8a7726787c",
+          "suppressed": 0.00580540165754162,
+          "trace": "73c7dd830dfdda0af1489ee5a3fb62f0024dd48636a847cc8fd8013aec463d87"
+        }
+      ]
+    }
+  ]
+}

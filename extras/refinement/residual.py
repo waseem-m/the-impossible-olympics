@@ -12,7 +12,7 @@ from stable_baselines3 import PPO
 from stable_baselines3.common.vec_env import DummyVecEnv
 
 from archive_store import artifacts
-from athlete_audit.benchmark import contestant, reader
+from athlete_audit.benchmark import contestant, geometry_hash, reader
 from tier1.common import read, safe_write, save, sha, stamp, store_state
 from tier1.lane import Lane, schedule
 from tier1.sprint import heat
@@ -97,6 +97,9 @@ class CorrectionLane(Lane):
                 vx=self.velocity[3]+self.velocity[1]*z-self.velocity[2]*y
                 self.slip+=self.force[0]*abs(vx)*m.opt.timestep
 
+    def adjust(self, u):
+        return combine(self.nominal,u)
+
     def step(self, u):
         available=True
         if self.variant=="launch":
@@ -106,7 +109,7 @@ class CorrectionLane(Lane):
             available=self.w!=0 or self.t < self.last_disturbance+2*self.hz+1
         if self.w:
             self.last_disturbance=self.t
-        cmd=combine(self.nominal,u) if available else self.nominal
+        cmd=self.adjust(u) if available else self.nominal
         self.opened+=available
         self.exposure[self.w]+=1
         self.previous[:]=self.drive[self.w]*cmd
@@ -120,16 +123,24 @@ class CorrectionLane(Lane):
     last_disturbance=-10_000
 
 
-def trial(record,name,key,event,act=None,arm="baseline",measure=False):
-    env=CorrectionLane(record,name,arm=arm,measure=measure)
+def trial(record,name,key,event,act=None,arm="baseline",measure=False,*,factory=CorrectionLane):
+    env=factory(record,name,arm=arm,measure=measure)
     if act is None:
         def act(_):
             return np.zeros(6,dtype="f")
+    physical=None
+
+    def sample(o):
+        nonlocal physical
+        if physical is None:
+            physical=geometry_hash(env)
+        return act(o)
+
     try:
-        row,poses,_=heat(env,act,key,event,record=True)
+        row,poses,_=heat(env,sample,key,event,record=True)
         x=poses[:,0]-poses[0,0]
         cuts=[float(x[min(i*125,len(x)-1)]) for i in (2,5,15,20)]
-        return dict(**row,work=float(env.totals[0]),loaded_slip=float(env.totals[1]),
+        return dict(**row,physics=physical,work=float(env.totals[0]),loaded_slip=float(env.totals[1]),
                     old_effort=float(env.totals[2]),mid_speed=(cuts[2]-cuts[1])/10,
                     late_speed=(cuts[3]-cuts[2])/5,d2=cuts[0],
                     pitch_rms=float(np.sqrt(np.mean(poses[:,2]**2))))
@@ -155,14 +166,14 @@ class TimeLimit(Exception):
     pass
 
 
-def fit(job):
+def fit(job, *, factory=CorrectionLane, ages=AGE, rate=.00003, gamma=None):
     spec,path,cutoff=job
     seed,variant,name,record,scales=(spec[k] for k in ("seed","variant","parent","record","scales"))
     path.mkdir()
     save(path/"origin.json",spec)
     begin=monotonic()
     updates=[]
-    vec=DummyVecEnv([lambda i=i: CorrectionLane(record,name,seed,i,arm=variant,
+    vec=DummyVecEnv([lambda i=i: factory(record,name,seed,i,arm=variant,
                                  measure=name==EARTH_PARENT,scales=scales) for i in range(6)])
     class ResidualPPO(PPO):
         def train(self):
@@ -172,7 +183,7 @@ def fit(job):
                            scale=float(self.policy.log_std.exp().mean().detach()),
                            approx_kl=float(self.logger.name_to_value["train/approx_kl"])))
             stop=time()>=cutoff and age%5==0
-            if age in AGE or stop:
+            if age in ages or stop:
                 persist(self,age)
             if stop:
                 raise TimeLimit
@@ -190,7 +201,10 @@ def fit(job):
              opened=sum(e.opened for e in vec.envs)))
         print(stamp(),path.name,age,monotonic()-begin,flush=True)
     try:
-        model=ResidualPPO("MlpPolicy",vec,learning_rate=.00003,**settings("biped",seed),
+        opts=settings("biped",seed)
+        if gamma is not None:
+            opts["gamma"]=gamma
+        model=ResidualPPO("MlpPolicy",vec,learning_rate=rate,**opts,
               policy_kwargs=dict(net_arch=dict(pi=[32,32],vf=[32,32]),activation_fn=torch.nn.Tanh,
                                  log_std_init=float(np.log(.08)),optimizer_kwargs=dict(eps=1e-5)))
         with torch.no_grad():
@@ -199,7 +213,7 @@ def fit(job):
         model.audit,model.origin={},spec
         persist(model,0)
         try:
-            model.learn(900000,log_interval=None)
+            model.learn(3000*max(ages),log_interval=None)
         except TimeLimit:
             pass
         info=dict(**spec,age=model.num_timesteps//3000,seconds=monotonic()-begin)

@@ -1,0 +1,9 @@
+{
+  "collection_and_replay_commands": 145402,
+  "counts": {
+    "approach": 72,
+    "landing": 71
+  },
+  "sha256": "f816ea9f8822116344eb6ed05c3b733d1a4631356ddeb62cbd9595ae1831d232",
+  "verification_commands": 2304
+}

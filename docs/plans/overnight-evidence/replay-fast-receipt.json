@@ -1,0 +1,31 @@
+{
+  "duration_seconds": 20.0,
+  "finished": "2026-12-24T03:34:55+00:00",
+  "fps": 25,
+  "key": 98599000,
+  "panel": "1bb7ac3f706a948ec4f82e83570e1356f5cda44c2b52046fc5e6c6dc0a0b282f",
+  "played": [
+    {
+      "checkpoint": "bcfa81a69f05ba2d67e680993d9ce1f724ecc776347700d682b311f37255a8f5",
+      "distance": 91.22249538079444,
+      "finish": 1,
+      "label": "Fastest finalist",
+      "trace": "79b9dab43b7d065c8b07750b7ba296a1a91f0c82a402f5fe3d95e4f937b7d516"
+    },
+    {
+      "checkpoint": "39668baac400eccbf8c8626b065bc0a9e5eed21dc5105f25867d84d69f4c6931",
+      "distance": 88.54848109380649,
+      "finish": 1,
+      "label": "Frozen speed benchmark",
+      "trace": "b9f52c15958cb752b07ef8817446f65ff69977b1ba393e0652dddb25e626e8b2"
+    },
+    {
+      "checkpoint": "97441c5f9508dc7ee5feb30b5eeaede73e86d95c1e8f0ceb1bf62c2ca7b28578",
+      "distance": 72.88347853169086,
+      "finish": 1,
+      "label": "Leap \u2022 stability benchmark",
+      "trace": "79e53ae4757c89df01fa1488328d00d9cdc68954c806c965d02659be2ff73cb2"
+    }
+  ],
+  "video": "42dedb504a6553b468e3d6adb8ec5d5abb36dd46edc6bb08cc2a87dc2dfc4f46"
+}

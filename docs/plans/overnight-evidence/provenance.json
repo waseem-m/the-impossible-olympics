@@ -1,0 +1,2369 @@
+{
+  "a": {
+    "evaluation": {
+      "descriptors": {
+        "code": "22bd6d5669c7e3ed40ff8b87e1ec41979317319b",
+        "common": [
+          300,
+          500,
+          750,
+          1000,
+          1500,
+          2000,
+          2500,
+          3000
+        ],
+        "development": [
+          98481000,
+          98481001,
+          98481002,
+          98481003,
+          98481004,
+          98481005,
+          98481006,
+          98481007,
+          98481008,
+          98481009,
+          98481010,
+          98481011
+        ],
+        "independent": [
+          98482000,
+          98482001,
+          98482002,
+          98482003,
+          98482004,
+          98482005,
+          98482006,
+          98482007,
+          98482008,
+          98482009,
+          98482010,
+          98482011,
+          98482012,
+          98482013,
+          98482014,
+          98482015,
+          98482016,
+          98482017,
+          98482018,
+          98482019,
+          98482020,
+          98482021,
+          98482022,
+          98482023
+        ],
+        "kind": "a",
+        "started": "2026-12-24T00:46:07+00:00"
+      },
+      "exports": [
+        {
+          "export": "a-summary.csv",
+          "sha256": "1ba4187c846a57b78bd5ba212885ee6209f45881e5c7265123141e2a385f7892"
+        }
+      ],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-eval-a-v2",
+      "raw": [
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-eval-a-v2/development.json",
+          "sha256": "392f2d59df854412100efe3a40a32a12f54d6660ea977c4b90cbfc501b5e6866"
+        },
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-eval-a-v2/independent.json",
+          "sha256": "8b43238784af1f1af5eb9482a8a8657f98baf2ab4d52d6dcf7c098485949e20e"
+        }
+      ],
+      "receipt_files": {
+        "complete.json": "6b29632d4520cbd44299b26bd83d60aa202c4b30ded158fb5fc41e3109dc0b89"
+      },
+      "registration_sha256": "d5c29b77f6cfd693cf7200e7a6ef5ea463b17b08f76e87beeb1ec2a212bca687",
+      "scored_worker_seconds": null
+    },
+    "fit": {
+      "descriptors": {
+        "ages": [
+          300,
+          500,
+          750,
+          1000,
+          1500,
+          2000,
+          2500,
+          3000
+        ],
+        "code": "bb79db5b90daf5c5e09739d84f4541fe92708d7d",
+        "kind": "A",
+        "started": "2026-12-23T22:36:00+00:00"
+      },
+      "exports": [],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-a",
+      "raw": [],
+      "receipt_files": {
+        "complete.json": "f07a105d17ccf5b8cde64bdb6d858364c397a9dfcd777785049d08687c385ee2"
+      },
+      "registration_sha256": "bd3f635585c453fd3be2e2437f6ac4c9046409f078b7cfb2bc5707c054d3a426",
+      "scored_worker_seconds": null
+    }
+  },
+  "academy-access": {
+    "fit": {
+      "descriptors": {
+        "ages": [
+          0,
+          128,
+          384,
+          768
+        ],
+        "code": "c6f71a3f7537a3fd39f877a717a9c79eaa073d82",
+        "development": [
+          98571100,
+          98571101,
+          98571102,
+          98571103,
+          98571104,
+          98571105,
+          98571106,
+          98571107,
+          98571108,
+          98571109,
+          98571110,
+          98571111
+        ],
+        "independent": [
+          98571200,
+          98571201,
+          98571202,
+          98571203,
+          98571204,
+          98571205,
+          98571206,
+          98571207,
+          98571208,
+          98571209,
+          98571210,
+          98571211,
+          98571212,
+          98571213,
+          98571214,
+          98571215,
+          98571216,
+          98571217,
+          98571218,
+          98571219,
+          98571220,
+          98571221,
+          98571222,
+          98571223
+        ],
+        "started": "2026-12-24T01:23:31+00:00"
+      },
+      "exports": [
+        {
+          "export": "academy-access-development.csv",
+          "sha256": "0ee926843ce14c330ccbdde2fab76fce18af195e567fb3822e70370b52771fc5"
+        },
+        {
+          "export": "academy-access-independent.csv",
+          "sha256": "fd38576b73271ae12b42ba13a8696265f390d0aa0901b4849018a0665f862505"
+        }
+      ],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-academy-access",
+      "raw": [
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-academy-access/development.json",
+          "sha256": "3288cb447eea600dee73bf59b7342fce6dbdc2c151f44e726ca16428b4156b4f"
+        },
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-academy-access/independent.json",
+          "sha256": "ca65edbc9aa724a8d382055662d9d52b436b85b743038ad94b64ca6b62b62d64"
+        }
+      ],
+      "receipt_files": {
+        "complete.json": "69dff43bd47191965543c8a804dc99b841aaba49643b7f6714bac91e95de8e4f",
+        "sealed-tests.json": "52f13116017f0c2ec7d8b8a790219a15c5f5cf2b290628b6423a183e7b51269d"
+      },
+      "registration_sha256": "b50ab901efdda55d6bf7b94d171e88fe74264460880dac38318032f545fd96c9",
+      "scored_worker_seconds": 515.45
+    }
+  },
+  "anchor": {
+    "evaluation": {
+      "descriptors": {
+        "code": "c6f71a3f7537a3fd39f877a717a9c79eaa073d82",
+        "common": [
+          0,
+          75,
+          150,
+          225,
+          300,
+          400,
+          500,
+          700,
+          1000
+        ],
+        "development": [
+          98481000,
+          98481001,
+          98481002,
+          98481003,
+          98481004,
+          98481005,
+          98481006,
+          98481007,
+          98481008,
+          98481009,
+          98481010,
+          98481011
+        ],
+        "independent": [
+          98482000,
+          98482001,
+          98482002,
+          98482003,
+          98482004,
+          98482005,
+          98482006,
+          98482007,
+          98482008,
+          98482009,
+          98482010,
+          98482011,
+          98482012,
+          98482013,
+          98482014,
+          98482015,
+          98482016,
+          98482017,
+          98482018,
+          98482019,
+          98482020,
+          98482021,
+          98482022,
+          98482023
+        ],
+        "kind": "anchor",
+        "started": "2026-12-24T01:21:28+00:00"
+      },
+      "exports": [
+        {
+          "export": "anchor-summary.csv",
+          "sha256": "33354380f0815b54d5be52b9c5112e1d5e37bdb926f1bae17b736612b2950c4f"
+        }
+      ],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-eval-anchor",
+      "raw": [
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-eval-anchor/development.json",
+          "sha256": "9ebc1de895516533a77a9b486f4fc3e1dbf0a71054a7e1d7fda21423b3df3d17"
+        },
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-eval-anchor/independent.json",
+          "sha256": "b366b016cdcb8c6e20149456ec65e3eef3f5f1e387bfcd4f39af9c47a3e9a5bc"
+        }
+      ],
+      "receipt_files": {
+        "complete.json": "80c5c530373c978d58aea1d71003a8bd1347f8b8e442a98e9f1eaf0cd97c4a21"
+      },
+      "registration_sha256": "6e45aa3bd66568f4c198ec0048a7fc3ad5ba589255b7e95773ff3e2fb02fc32b",
+      "scored_worker_seconds": null
+    },
+    "fit": {
+      "descriptors": {
+        "ages": [
+          0,
+          75,
+          150,
+          225,
+          300,
+          400,
+          500,
+          700,
+          1000
+        ],
+        "code": "5fa946261188f8782df57d1ff01be454665072e8",
+        "kind": "anchor",
+        "started": "2026-12-23T23:21:28+00:00"
+      },
+      "exports": [],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-anchor",
+      "raw": [],
+      "receipt_files": {
+        "bank.json": "721beab88156033bc7bb6abc8f139068ff2dd32b657387c80c838cf73e75ebc0",
+        "complete.json": "a90563d1ce68e8c68443a999524636d8abc68993462f8d8cc2d6b36110a89291"
+      },
+      "registration_sha256": "f4e3cc30e5303bb0aee4851c981bac076616c439aa028cceead70e18e4ffb8f7",
+      "scored_worker_seconds": null
+    }
+  },
+  "cat": {
+    "fit": {
+      "descriptors": {
+        "ages": [
+          0,
+          128,
+          256,
+          512,
+          768
+        ],
+        "code": "518ee49c6485b75f106e5b890c4f2302e2758ec1",
+        "independent": [
+          98541200,
+          98541201,
+          98541202,
+          98541203,
+          98541204,
+          98541205,
+          98541206,
+          98541207,
+          98541208,
+          98541209,
+          98541210,
+          98541211,
+          98541212,
+          98541213,
+          98541214,
+          98541215,
+          98541216,
+          98541217,
+          98541218,
+          98541219,
+          98541220,
+          98541221,
+          98541222,
+          98541223
+        ],
+        "started": "2026-12-23T22:43:43+00:00"
+      },
+      "exports": [],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-cat",
+      "raw": [],
+      "receipt_files": {},
+      "registration_sha256": "29d0040518366a6bb31b9bf457b0cc0c45e38c62cc358fa2e0261a5e0575bfb8",
+      "scored_worker_seconds": null
+    }
+  },
+  "cat-timing": {
+    "fit": {
+      "descriptors": {
+        "ages": [
+          0,
+          128,
+          256,
+          512,
+          768
+        ],
+        "code": "706956dba2a6fdf122c89684e93b77c5bde0b7b1",
+        "development": [
+          98542100,
+          98542101,
+          98542102,
+          98542103,
+          98542104,
+          98542105,
+          98542106,
+          98542107,
+          98542108,
+          98542109,
+          98542110,
+          98542111
+        ],
+        "independent": [
+          98542200,
+          98542201,
+          98542202,
+          98542203,
+          98542204,
+          98542205,
+          98542206,
+          98542207,
+          98542208,
+          98542209,
+          98542210,
+          98542211,
+          98542212,
+          98542213,
+          98542214,
+          98542215,
+          98542216,
+          98542217,
+          98542218,
+          98542219,
+          98542220,
+          98542221,
+          98542222,
+          98542223,
+          98542224,
+          98542225,
+          98542226,
+          98542227,
+          98542228,
+          98542229,
+          98542230,
+          98542231
+        ],
+        "started": "2026-12-24T00:03:58+00:00"
+      },
+      "exports": [
+        {
+          "export": "cat-timing-development.csv",
+          "sha256": "a6a15eee80b42e385e902a7fbf57335868dafd2f2e9278bcd1d520df0ce3273f"
+        },
+        {
+          "export": "cat-timing-independent.csv",
+          "sha256": "13e279317ef29191babd106c0ec8743e0d5123865c6e4cee6842eb50b4f11b76"
+        }
+      ],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-cat-timing",
+      "raw": [
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-cat-timing/development.json",
+          "sha256": "bcf42c62b9cc5c8d67e94a4ca105fdfeb9bef3c01c501e6d68d84abfd59c78b6"
+        },
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-cat-timing/independent.json",
+          "sha256": "e4087c4d2b105870977f0ab33e93f7acca7d72e77f8bba07e094af165eaa7e46"
+        }
+      ],
+      "receipt_files": {
+        "complete.json": "c0babfe406e5cc39ac84add564ed4ec7b1cb8a81aff2e5624a040748a6d6eb18",
+        "sealed-tests.json": "55da573ba0406fb7addd716f4e542c6356618f60d4f8a47978660c72e4499fb7"
+      },
+      "registration_sha256": "610affe85e326f609fece5757604503657267e2ad06c6647e5e00189c739dc6f",
+      "scored_worker_seconds": 351.27
+    }
+  },
+  "cat-v2": {
+    "fit": {
+      "descriptors": {
+        "ages": [
+          0,
+          128,
+          256,
+          512,
+          768
+        ],
+        "code": "89d43803d9bfc77821285581965f1910feab6083",
+        "independent": [
+          98541200,
+          98541201,
+          98541202,
+          98541203,
+          98541204,
+          98541205,
+          98541206,
+          98541207,
+          98541208,
+          98541209,
+          98541210,
+          98541211,
+          98541212,
+          98541213,
+          98541214,
+          98541215,
+          98541216,
+          98541217,
+          98541218,
+          98541219,
+          98541220,
+          98541221,
+          98541222,
+          98541223
+        ],
+        "started": "2026-12-23T22:46:02+00:00"
+      },
+      "exports": [],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-cat-v2",
+      "raw": [],
+      "receipt_files": {},
+      "registration_sha256": "3803cf62cbaff3eca46b5c433b714db751933e37ec61eeaeebf8e0524bf565ae",
+      "scored_worker_seconds": null
+    }
+  },
+  "cat-v3": {
+    "fit": {
+      "descriptors": {
+        "ages": [
+          0,
+          128,
+          256,
+          512,
+          768
+        ],
+        "code": "e171db1a85664b8838fee184a34fb58f6309eed5",
+        "independent": [
+          98541200,
+          98541201,
+          98541202,
+          98541203,
+          98541204,
+          98541205,
+          98541206,
+          98541207,
+          98541208,
+          98541209,
+          98541210,
+          98541211,
+          98541212,
+          98541213,
+          98541214,
+          98541215,
+          98541216,
+          98541217,
+          98541218,
+          98541219,
+          98541220,
+          98541221,
+          98541222,
+          98541223
+        ],
+        "started": "2026-12-23T22:46:31+00:00"
+      },
+      "exports": [
+        {
+          "export": "cat-v3-dev.csv",
+          "sha256": "95ded3a3010e9bbbb88c0b996a770f377bfe031cdf43151b293c44eac4c4b39f"
+        },
+        {
+          "export": "cat-v3-test.csv",
+          "sha256": "1bfd79eaa393c73df7451bd6cd01e4084455670be5c0a6c14f1b97334ccb8144"
+        }
+      ],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-cat-v3",
+      "raw": [
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-cat-v3/dev.json",
+          "sha256": "373f1ed05cfd0a64e6356c0b8266e591ef4b1950011de04c73d8828de652da43"
+        },
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-cat-v3/test.json",
+          "sha256": "42f323628c55bc6cc87e32835c532dcd2b73c082734ee22d73f09cfe29c37289"
+        }
+      ],
+      "receipt_files": {
+        "complete.json": "efe28370d198fe8a0d244f08ea6a9fea60db11556756c4c84231d8f40c5c5f9c",
+        "preflight.json": "52afcb7f5b4d4d020d2dcc0ad24f5c671b6fb04aa8c90ca2c73d09068b4761b4",
+        "sealed-tests.json": "fc0116b1d0ceacd1d1387e7aac7087464e5ed02bc7abcba5249f1e7ac31aee9f"
+      },
+      "registration_sha256": "6488d840ceead61665cc11f6629bc710a46a781393aff6479490d6fee861382b",
+      "scored_worker_seconds": 506.61
+    }
+  },
+  "clip": {
+    "evaluation": {
+      "descriptors": {
+        "code": "c6f71a3f7537a3fd39f877a717a9c79eaa073d82",
+        "common": [
+          0,
+          75,
+          150,
+          225,
+          300,
+          400,
+          500
+        ],
+        "development": [
+          98481000,
+          98481001,
+          98481002,
+          98481003,
+          98481004,
+          98481005,
+          98481006,
+          98481007,
+          98481008,
+          98481009,
+          98481010,
+          98481011
+        ],
+        "independent": [
+          98482000,
+          98482001,
+          98482002,
+          98482003,
+          98482004,
+          98482005,
+          98482006,
+          98482007,
+          98482008,
+          98482009,
+          98482010,
+          98482011,
+          98482012,
+          98482013,
+          98482014,
+          98482015,
+          98482016,
+          98482017,
+          98482018,
+          98482019,
+          98482020,
+          98482021,
+          98482022,
+          98482023
+        ],
+        "kind": "clip",
+        "started": "2026-12-24T01:17:49+00:00"
+      },
+      "exports": [
+        {
+          "export": "clip-summary.csv",
+          "sha256": "d82f0f51ab4f523a78471a557a16b14d5e3e164bf42ad99f19bc29a311a158fc"
+        }
+      ],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-eval-clip",
+      "raw": [
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-eval-clip/development.json",
+          "sha256": "d534883742a7ec36a7e0a8a9d50cc6e49785a4c4dcee181eb22ab058b4027d1f"
+        },
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-eval-clip/independent.json",
+          "sha256": "8db791ae826638e5da717313f9307b8d2b6d1d12141d07baccf93b2eaee8b83b"
+        }
+      ],
+      "receipt_files": {
+        "complete.json": "053794646b41a466c0141538df19077491b44e8d9e9a93c7c9ae5704d7fbd606"
+      },
+      "registration_sha256": "62d8dc08c30f74c3792013bd777f4e86cab53bd025e73adb4e4c6a48682ad72c",
+      "scored_worker_seconds": null
+    },
+    "fit": {
+      "descriptors": {
+        "ages": [
+          0,
+          75,
+          150,
+          225,
+          300,
+          400,
+          500
+        ],
+        "code": "ac66c1ad68b2aceb8ef6b4bbbc89d48a95254722",
+        "kind": "clip",
+        "started": "2026-12-24T00:55:18+00:00"
+      },
+      "exports": [],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-clip",
+      "raw": [],
+      "receipt_files": {
+        "complete.json": "35b86ab37e2b75134b22bd6c35feff006262d75b1d9524cd22f5e8883d3104ee"
+      },
+      "registration_sha256": "ecefec2155296aff2b18f7969d616b218e9bd2419ad78d45fb281cf8aa662a53",
+      "scored_worker_seconds": null
+    }
+  },
+  "confirm": {
+    "fit": {
+      "descriptors": {
+        "code": "838faf1f1a473755eccd0387f6edeb11f0d4c8ef",
+        "started": "2026-12-24T03:34:38+00:00"
+      },
+      "exports": [
+        {
+          "export": "confirm-independent.csv",
+          "sha256": "f5fea7bd130bd44b12e6cf17955d1952e0f1558d86133bbb0cc7be01acfa87da"
+        },
+        {
+          "export": "confirm-alternate-speed-reference.csv",
+          "sha256": "aca0d63f51a4b432aa3732e6f6607fb3d92195ed5dff9c00dc43fda23768a757"
+        }
+      ],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-confirm",
+      "raw": [
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-confirm/independent.json",
+          "sha256": "e88646d8d2c7ae680434e5c374b356a999a0210f92624e7c518bfe53c2e39e27"
+        }
+      ],
+      "receipt_files": {
+        "complete.json": "869435df5d99c0fbc7003f927f14ca6c1e53635205622463de8d3989a0506de9"
+      },
+      "registration_sha256": "a4e25cef38bbdfeefa5ac38db2ccfb0854581db993919bac199c7f9d0ed92ee0",
+      "scored_worker_seconds": 664.45
+    }
+  },
+  "endpoint-bridge": {
+    "fit": {
+      "descriptors": {
+        "code": "41f292cbbb127034ca200743af832d3866175a5d",
+        "started": "2026-12-24T03:20:47+00:00"
+      },
+      "exports": [
+        {
+          "export": "endpoint-bridge-gae.csv",
+          "sha256": "d08799291c737769c126efdec588ff72d681185e934787f19d2332edf2af84d9"
+        },
+        {
+          "export": "endpoint-bridge-pace.csv",
+          "sha256": "e7562f024825cd6c19642a435b1f40de404a8890d6b085721005e43aca167f01"
+        }
+      ],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-endpoint-bridge",
+      "raw": [
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-endpoint-bridge/gae-new-scores.json",
+          "sha256": "2bee09cedbde3425ef861e1ed73e05b75c9cf80b85cf26046be09b34ceff907c"
+        },
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-endpoint-bridge/pace-new-scores.json",
+          "sha256": "c6ba8822648f142c605a19d2a1a61a0a37e25158a6ed7d6e6e6df875f585060f"
+        }
+      ],
+      "receipt_files": {
+        "complete.json": "e2d55810ea1d467b71cc098c931d3373e2b730f13f304c0c780cd477ff685aba"
+      },
+      "registration_sha256": "fdc4c2914d48cce4ca123606beded38dda947f741700358802d270ce024793ac",
+      "scored_worker_seconds": 279.48
+    }
+  },
+  "finalists": {
+    "fit": {
+      "descriptors": {},
+      "exports": [],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-finalists",
+      "raw": [],
+      "receipt_files": {},
+      "registration_sha256": null,
+      "scored_worker_seconds": null
+    }
+  },
+  "finalists-v2": {
+    "fit": {
+      "descriptors": {
+        "code": "aecbd41b3d0a0dff53122dac5ccfa5c11b37fd57",
+        "started": "2026-12-24T03:19:42+00:00"
+      },
+      "exports": [
+        {
+          "export": "finalists-v2-independent.csv",
+          "sha256": "edd289edf77a3bcf57e57e9444c2c254db701cdcc34099611bb8c0b1c66c6efa"
+        }
+      ],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-finalists-v2",
+      "raw": [
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-finalists-v2/independent.json",
+          "sha256": "4d100b79666de84eaf3ad6bf5668977b440cfd814e1b915dd20c34ae9175328e"
+        }
+      ],
+      "receipt_files": {
+        "complete.json": "68b41ff04cbe03c80ed6d666c72ef8ecbc8d8e74599edf8bbc3c97cce70f84cf"
+      },
+      "registration_sha256": "1bb7ac3f706a948ec4f82e83570e1356f5cda44c2b52046fc5e6c6dc0a0b282f",
+      "scored_worker_seconds": 2728.6
+    }
+  },
+  "gae": {
+    "evaluation": {
+      "descriptors": {
+        "code": "ac66c1ad68b2aceb8ef6b4bbbc89d48a95254722",
+        "common": [
+          1536,
+          1792,
+          2048,
+          2304,
+          2560,
+          2816,
+          3072
+        ],
+        "development": [
+          98481000,
+          98481001,
+          98481002,
+          98481003,
+          98481004,
+          98481005,
+          98481006,
+          98481007,
+          98481008,
+          98481009,
+          98481010,
+          98481011
+        ],
+        "independent": [
+          98482000,
+          98482001,
+          98482002,
+          98482003,
+          98482004,
+          98482005,
+          98482006,
+          98482007,
+          98482008,
+          98482009,
+          98482010,
+          98482011,
+          98482012,
+          98482013,
+          98482014,
+          98482015,
+          98482016,
+          98482017,
+          98482018,
+          98482019,
+          98482020,
+          98482021,
+          98482022,
+          98482023
+        ],
+        "kind": "gae",
+        "started": "2026-12-24T01:09:34+00:00"
+      },
+      "exports": [
+        {
+          "export": "gae-summary.csv",
+          "sha256": "4556b160eab0ed30dbee628d21f4fe80680cc78e08caa7fa106f5345ee684018"
+        },
+        {
+          "export": "gae-panels.csv",
+          "sha256": "12a8fd4043a735aab1137be0ab5d1ec954ddf287ee08b406462a6b8f3efb85ab"
+        }
+      ],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-eval-gae",
+      "raw": [
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-eval-gae/development.json",
+          "sha256": "bdf9e6b1e8e3d7c0a5cb50e5fea11c4d4607bf9e942c35149ee7ce61de1c1a0d"
+        },
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-eval-gae/independent.json",
+          "sha256": "ea64b0266be986690fee3dffd0d61fdf8cb4dd908fcdbba35f3980bc25229c6a"
+        }
+      ],
+      "receipt_files": {
+        "complete.json": "035432964ce662ec42bd1d66d9e5a2d5f50d094a69b88feb30e5e840388cf80e"
+      },
+      "registration_sha256": "c5ed614d6f4952625afd0aff34d7fcdedd3ac5ad7d5321f0ceab4e22611427fe",
+      "scored_worker_seconds": null
+    },
+    "fit": {
+      "descriptors": {
+        "ages": [
+          1536,
+          1664,
+          1792,
+          1920,
+          2048,
+          2304,
+          2560,
+          2816,
+          3072
+        ],
+        "code": "b57708fee1dab3d972417162ccf12dda3adfaf92",
+        "kind": "gae",
+        "started": "2026-12-23T22:37:11+00:00"
+      },
+      "exports": [],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-gae",
+      "raw": [],
+      "receipt_files": {
+        "complete.json": "90805fed7bbb5207723f855bf538721081d1c89b90c39a367eef508b465ae27f"
+      },
+      "registration_sha256": "46eb77c0363df5a8130299acb25cad3fb7376563fb597db1b3c9dfdba99202e9",
+      "scored_worker_seconds": null
+    }
+  },
+  "gae-long": {
+    "evaluation": {
+      "descriptors": {
+        "code": "5384d71d9260c3ac6e7f24287a591d8e075d78af",
+        "common": [
+          3072,
+          3328,
+          3584,
+          3840,
+          4096
+        ],
+        "development": [
+          98591000,
+          98591001,
+          98591002,
+          98591003,
+          98591004,
+          98591005,
+          98591006,
+          98591007,
+          98591008,
+          98591009,
+          98591010,
+          98591011
+        ],
+        "independent": [
+          98591200,
+          98591201,
+          98591202,
+          98591203,
+          98591204,
+          98591205,
+          98591206,
+          98591207,
+          98591208,
+          98591209,
+          98591210,
+          98591211,
+          98591212,
+          98591213,
+          98591214,
+          98591215,
+          98591216,
+          98591217,
+          98591218,
+          98591219,
+          98591220,
+          98591221,
+          98591222,
+          98591223
+        ],
+        "kind": "gae-long",
+        "started": "2026-12-24T03:02:57+00:00"
+      },
+      "exports": [
+        {
+          "export": "gae-long-summary.csv",
+          "sha256": "a5eb6d9bdcb18ae2e014bee877d10951fafea53d2690ba362a4a0f46f1e1ce2e"
+        },
+        {
+          "export": "gae-long-panels.csv",
+          "sha256": "eae58596c0cc31f4f1d819cf8e325fe1ea12f223b09e120f80bf13cc9fbb83d7"
+        }
+      ],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-eval-gae-long",
+      "raw": [
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-eval-gae-long/development.json",
+          "sha256": "c2406b4a7abe763c40a4881519c359fa72596a361d9153d780ac836bc953e282"
+        },
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-eval-gae-long/independent.json",
+          "sha256": "ec8e94c3ab59b883631560d649fe100eaa6b7045ff06ef444a6585c6875be4e0"
+        }
+      ],
+      "receipt_files": {
+        "complete.json": "f901297d3793f7731a3ddc31f5d60e2a2fa7f314e133f02a49f6a2778f21d883"
+      },
+      "registration_sha256": "d690128b01b2e954d2eea468b62e6c01fdf2989543c3ce5bde02e72657963e91",
+      "scored_worker_seconds": null
+    },
+    "fit": {
+      "descriptors": {
+        "ages": [
+          3072,
+          3328,
+          3584,
+          3840,
+          4096
+        ],
+        "code": "0a3d7cf83ab18437ee7ff874bfeafc59d2071144",
+        "started": "2026-12-24T01:44:14+00:00"
+      },
+      "exports": [],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-gae-long",
+      "raw": [],
+      "receipt_files": {
+        "complete.json": "96c405321aebefa660baf27cb3a93177beca326986e741e2b2c50a378f1600bf"
+      },
+      "registration_sha256": "0ad73660e72e952a7c5014e0512950c60dba3d3fbed4f7fdb7dce79855fbce80",
+      "scored_worker_seconds": null
+    }
+  },
+  "hardware": {
+    "fit": {
+      "descriptors": {},
+      "exports": [],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-hardware",
+      "raw": [],
+      "receipt_files": {
+        "complete.json": "5e47f8368c5a2cf5d923f24cde551072d1a1c4f0cd3a0a9e13379851255fbf72"
+      },
+      "registration_sha256": null,
+      "scored_worker_seconds": null
+    }
+  },
+  "headroom": {
+    "fit": {
+      "descriptors": {
+        "ages": [
+          0,
+          75,
+          150,
+          300,
+          500
+        ],
+        "code": "ac66c1ad68b2aceb8ef6b4bbbc89d48a95254722",
+        "development": [
+          98533100,
+          98533101,
+          98533102,
+          98533103,
+          98533104,
+          98533105,
+          98533106,
+          98533107,
+          98533108,
+          98533109,
+          98533110,
+          98533111
+        ],
+        "independent": [
+          98533200,
+          98533201,
+          98533202,
+          98533203,
+          98533204,
+          98533205,
+          98533206,
+          98533207,
+          98533208,
+          98533209,
+          98533210,
+          98533211,
+          98533212,
+          98533213,
+          98533214,
+          98533215,
+          98533216,
+          98533217,
+          98533218,
+          98533219,
+          98533220,
+          98533221,
+          98533222,
+          98533223,
+          98533224,
+          98533225,
+          98533226,
+          98533227,
+          98533228,
+          98533229,
+          98533230,
+          98533231
+        ],
+        "started": "2026-12-24T00:50:17+00:00"
+      },
+      "exports": [
+        {
+          "export": "headroom-development.csv",
+          "sha256": "12c9d052b533b84c6d89f41c4b5a81b849c95c171e05b5513915e36240765b93"
+        },
+        {
+          "export": "headroom-independent.csv",
+          "sha256": "1755c9679146fe46eb44c1aab8f1babbbc048c07847886dd728b2da852e66d30"
+        }
+      ],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-headroom",
+      "raw": [
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-headroom/development.json",
+          "sha256": "66abdb477018570540c2c6d006edc6d0eca53d7bf3e4fc36f168cea066da5118"
+        },
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-headroom/independent.json",
+          "sha256": "8ef256bf58a7d9decbcfd45f67d875de922873f4e2de476536124fca1a878afb"
+        }
+      ],
+      "receipt_files": {
+        "complete.json": "56be767326e4ee3e97bd63ad47024a6c185afbbb72ecb1f9e79aa5a7c2eff747",
+        "preflight.json": "af290e24e81aa9bf9ed9e6cb6ef73ee411599ff4c085dbc0d4ae7c0750750f7f",
+        "sealed-tests.json": "3296b15f0703ef23d8aa60263f480061020c7b1b86f70b46e43de4cdccb60cc9"
+      },
+      "registration_sha256": "7c933a8ad5cfc4fd234f55506674c78b798bb3306f4e5e51ead88c30b49415b1",
+      "scored_worker_seconds": 4278.32
+    }
+  },
+  "hurdle-access": {
+    "fit": {
+      "descriptors": {},
+      "exports": [],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-hurdle-access",
+      "raw": [],
+      "receipt_files": {},
+      "registration_sha256": null,
+      "scored_worker_seconds": null
+    }
+  },
+  "hurdle-access-v2": {
+    "fit": {
+      "descriptors": {
+        "ages": [
+          0,
+          128,
+          384,
+          768,
+          1536
+        ],
+        "code": "e171db1a85664b8838fee184a34fb58f6309eed5",
+        "development": [
+          98561100,
+          98561101,
+          98561102,
+          98561103,
+          98561104,
+          98561105,
+          98561106,
+          98561107,
+          98561108,
+          98561109,
+          98561110,
+          98561111
+        ],
+        "independent": [
+          98561200,
+          98561201,
+          98561202,
+          98561203,
+          98561204,
+          98561205,
+          98561206,
+          98561207,
+          98561208,
+          98561209,
+          98561210,
+          98561211,
+          98561212,
+          98561213,
+          98561214,
+          98561215,
+          98561216,
+          98561217,
+          98561218,
+          98561219,
+          98561220,
+          98561221,
+          98561222,
+          98561223
+        ],
+        "started": "2026-12-23T22:46:31+00:00"
+      },
+      "exports": [],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-hurdle-access-v2",
+      "raw": [],
+      "receipt_files": {},
+      "registration_sha256": "0e92a9c68979ead8d4b1b4e3e1eb6d3b5d9ee289fb202b328e713a4526fa7f8c",
+      "scored_worker_seconds": null
+    }
+  },
+  "hurdle-access-v3": {
+    "fit": {
+      "descriptors": {
+        "ages": [
+          0,
+          128,
+          384,
+          768,
+          1536
+        ],
+        "code": "b9ac9c3c5d05b1d86287212779ddf746a29aef03",
+        "development": [
+          98561100,
+          98561101,
+          98561102,
+          98561103,
+          98561104,
+          98561105,
+          98561106,
+          98561107,
+          98561108,
+          98561109,
+          98561110,
+          98561111
+        ],
+        "independent": [
+          98561200,
+          98561201,
+          98561202,
+          98561203,
+          98561204,
+          98561205,
+          98561206,
+          98561207,
+          98561208,
+          98561209,
+          98561210,
+          98561211,
+          98561212,
+          98561213,
+          98561214,
+          98561215,
+          98561216,
+          98561217,
+          98561218,
+          98561219,
+          98561220,
+          98561221,
+          98561222,
+          98561223
+        ],
+        "started": "2026-12-23T22:47:50+00:00"
+      },
+      "exports": [],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-hurdle-access-v3",
+      "raw": [],
+      "receipt_files": {},
+      "registration_sha256": "2e57591cdd9d7215878ad491758b9d30b9a4dff9040413461cbbfc38ea2d84cd",
+      "scored_worker_seconds": null
+    }
+  },
+  "hurdle-access-v4": {
+    "fit": {
+      "descriptors": {
+        "ages": [
+          0,
+          128,
+          384,
+          768,
+          1536
+        ],
+        "code": "8f456a8bdbdbdb2a42d25b337c3d2486c22bacdd",
+        "development": [
+          98561100,
+          98561101,
+          98561102,
+          98561103,
+          98561104,
+          98561105,
+          98561106,
+          98561107,
+          98561108,
+          98561109,
+          98561110,
+          98561111
+        ],
+        "independent": [
+          98561200,
+          98561201,
+          98561202,
+          98561203,
+          98561204,
+          98561205,
+          98561206,
+          98561207,
+          98561208,
+          98561209,
+          98561210,
+          98561211,
+          98561212,
+          98561213,
+          98561214,
+          98561215,
+          98561216,
+          98561217,
+          98561218,
+          98561219,
+          98561220,
+          98561221,
+          98561222,
+          98561223
+        ],
+        "started": "2026-12-23T22:49:13+00:00"
+      },
+      "exports": [
+        {
+          "export": "hurdle-access-v4-development.csv",
+          "sha256": "c7f0174b4febb4e57e7f1c662aaa514e4aa0ab54623089c7a6dd0e4ddae6d532"
+        },
+        {
+          "export": "hurdle-access-v4-independent.csv",
+          "sha256": "c744f9f9c6861c2c50eb890bdc1dcdf37fbad27cd2f475b10a7a799c64b3a696"
+        }
+      ],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-hurdle-access-v4",
+      "raw": [
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-hurdle-access-v4/development.json",
+          "sha256": "f1ef000a2f114618615305ec99e369c3a53a07518733bf26d03f1853c64b2a71"
+        },
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-hurdle-access-v4/independent.json",
+          "sha256": "74e8d630638f8df7ca9077c06286e9ba10049966ceaac15fd8228f46c5fde1a0"
+        }
+      ],
+      "receipt_files": {
+        "bank.json": "b5aa6d4a7f1c2e5f7d715490299d3da62ab72616570c10ca63aa63b725c36750",
+        "complete.json": "456cb1790ab05c8a3ec53d158895ef274217e15f3e3518231d579eb9116699db",
+        "sealed-tests.json": "bd46a247e13166121b16f3c320a6a4fdb882f4350959c88b4088a3d0adc24d28"
+      },
+      "registration_sha256": "8d32bb7ce5b91fd2b200c37e575f194881dfb317725dacefc5a9428bc67f6d50",
+      "scored_worker_seconds": 788.26
+    }
+  },
+  "hurdle-stress": {
+    "fit": {
+      "descriptors": {
+        "code": "1f580629240d292c791aa989e6a771a846c78981",
+        "started": "2026-12-24T03:25:42+00:00"
+      },
+      "exports": [],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-hurdle-stress",
+      "raw": [],
+      "receipt_files": {},
+      "registration_sha256": "382b9cf60b9678efaa12f6e05fc6c56fac984c4c056de4e2d429f18d6f31ae13",
+      "scored_worker_seconds": null
+    }
+  },
+  "hurdle-stress-v2": {
+    "fit": {
+      "descriptors": {
+        "code": "62385fb47ecf21e2aa2bcfd2c7f7ebad13a2c7ca",
+        "started": "2026-12-24T03:33:51+00:00"
+      },
+      "exports": [
+        {
+          "export": "hurdle-stress-v2-independent.csv",
+          "sha256": "580cebe38ba6fdc5681df78463d0dab40942407eb3aced072009a9a764a2efda"
+        }
+      ],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-hurdle-stress-v2",
+      "raw": [
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-hurdle-stress-v2/independent.json",
+          "sha256": "1c3227548400afa445c537963129088e7e2380205e246d482c3b8442f70b90af"
+        }
+      ],
+      "receipt_files": {
+        "complete.json": "4dceb4697a0ff4b84e87c1ff9452f866b1f8d47cf9d5b7b743c9937eb3316dc0"
+      },
+      "registration_sha256": "56e1e6df1a78c95c6220cfb508ad5ecec1acdc02fd33ce2548dad98f7ff2f86d",
+      "scored_worker_seconds": 147.73
+    }
+  },
+  "joint-target": {
+    "fit": {
+      "descriptors": {
+        "ages": [
+          0,
+          75,
+          150,
+          300,
+          500
+        ],
+        "code": "730f5ba927f58a29ce89e4cdddfc2d8639b285aa",
+        "development": [
+          98521100,
+          98521101,
+          98521102,
+          98521103,
+          98521104,
+          98521105,
+          98521106,
+          98521107,
+          98521108,
+          98521109,
+          98521110,
+          98521111
+        ],
+        "independent": [
+          98521200,
+          98521201,
+          98521202,
+          98521203,
+          98521204,
+          98521205,
+          98521206,
+          98521207,
+          98521208,
+          98521209,
+          98521210,
+          98521211,
+          98521212,
+          98521213,
+          98521214,
+          98521215,
+          98521216,
+          98521217,
+          98521218,
+          98521219,
+          98521220,
+          98521221,
+          98521222,
+          98521223,
+          98521224,
+          98521225,
+          98521226,
+          98521227,
+          98521228,
+          98521229,
+          98521230,
+          98521231
+        ],
+        "started": "2026-12-23T22:47:28+00:00"
+      },
+      "exports": [
+        {
+          "export": "joint-target-development.csv",
+          "sha256": "3b55fc74c71c2143accd582c5de423d690d82bfce94b41492997f4d1cef8ddf5"
+        },
+        {
+          "export": "joint-target-independent.csv",
+          "sha256": "c5fea74ed10194cfc87e1530cc967025f75fb9ca00a7d1eb457a770764803642"
+        }
+      ],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-joint-target",
+      "raw": [
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-joint-target/development.json",
+          "sha256": "6efa49d0ef7f85dcddc7fd8cd41f96d45adb5352749384664579663d29676bfc"
+        },
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-joint-target/independent.json",
+          "sha256": "6ee3c06408df17836c2c5f71da18b3d489dbc4cbcb65cb0bdfd149aabc96781b"
+        }
+      ],
+      "receipt_files": {
+        "complete.json": "0169ea1a16082236d9eaa2ebc3b38bf001cc638776ead3023c3a328f6a6902bf",
+        "preflight.json": "869842ce4d558d3c2a6292f06f3ee498b376215a78d8d529dc4ede0ebe1bf37d",
+        "sealed-tests.json": "446fee6178153c761054c299a23dece607f3096eb5a6d7bd601dab26fe3867f1"
+      },
+      "registration_sha256": "d39bccdc2fc1afd98a862d0bf1a93c35c81adf5b72235d132d5ba41ba5c5a56b",
+      "scored_worker_seconds": 1900.07
+    }
+  },
+  "leap": {
+    "evaluation": {
+      "descriptors": {
+        "code": "5fa946261188f8782df57d1ff01be454665072e8",
+        "common": [
+          0,
+          75,
+          150,
+          225,
+          300,
+          400,
+          500,
+          700,
+          1000
+        ],
+        "development": [
+          98481000,
+          98481001,
+          98481002,
+          98481003,
+          98481004,
+          98481005,
+          98481006,
+          98481007,
+          98481008,
+          98481009,
+          98481010,
+          98481011
+        ],
+        "independent": [
+          98482000,
+          98482001,
+          98482002,
+          98482003,
+          98482004,
+          98482005,
+          98482006,
+          98482007,
+          98482008,
+          98482009,
+          98482010,
+          98482011,
+          98482012,
+          98482013,
+          98482014,
+          98482015,
+          98482016,
+          98482017,
+          98482018,
+          98482019,
+          98482020,
+          98482021,
+          98482022,
+          98482023
+        ],
+        "kind": "leap",
+        "started": "2026-12-23T23:21:33+00:00"
+      },
+      "exports": [
+        {
+          "export": "leap-summary.csv",
+          "sha256": "e7671d901f990e73c284fccfcba8e022931943077b2cb785481556d8c8d1eda8"
+        }
+      ],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-eval-leap",
+      "raw": [
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-eval-leap/development.json",
+          "sha256": "c95973ef2bc981558f7d9ca1641aaed05e8b71886e2b05dad9c794da5029574d"
+        },
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-eval-leap/independent.json",
+          "sha256": "6e9824e21a71f0a3abea20694b81b1abf391ad309ea7269a70f939793230efaf"
+        }
+      ],
+      "receipt_files": {
+        "complete.json": "7d2aa3fcc71e1d3320aebb5a2f6e363f7ac2a770c808b67bde62dcaf2d62e047"
+      },
+      "registration_sha256": "61b746ae2dc51f1d1fde43e0952d781412c416dc53c5d32ccf01222e4b0e964f",
+      "scored_worker_seconds": null
+    },
+    "fit": {
+      "descriptors": {
+        "ages": [
+          0,
+          75,
+          150,
+          225,
+          300,
+          400,
+          500,
+          700,
+          1000
+        ],
+        "code": "5965126d9a2c358793898e223cc61315b7853b8c",
+        "kind": "leap",
+        "started": "2026-12-23T22:36:44+00:00"
+      },
+      "exports": [],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-leap",
+      "raw": [],
+      "receipt_files": {
+        "complete.json": "3856f2feaf4468cf9bd0505ec030f5a76df89ef8dd3bc28fb09b2ec6e0da09fc"
+      },
+      "registration_sha256": "f54dc3e26ccf17573f79ead65938ed769c9a2906bd085bc91c87315c6c41dd57",
+      "scored_worker_seconds": null
+    }
+  },
+  "pace": {
+    "fit": {
+      "descriptors": {
+        "ages": [
+          0,
+          75,
+          150,
+          300,
+          500,
+          750,
+          1000
+        ],
+        "code": "706956dba2a6fdf122c89684e93b77c5bde0b7b1",
+        "independent": [
+          98581200,
+          98581201,
+          98581202,
+          98581203,
+          98581204,
+          98581205,
+          98581206,
+          98581207,
+          98581208,
+          98581209,
+          98581210,
+          98581211,
+          98581212,
+          98581213,
+          98581214,
+          98581215,
+          98581216,
+          98581217,
+          98581218,
+          98581219,
+          98581220,
+          98581221,
+          98581222,
+          98581223,
+          98581224,
+          98581225,
+          98581226,
+          98581227,
+          98581228,
+          98581229,
+          98581230,
+          98581231,
+          98581232,
+          98581233,
+          98581234,
+          98581235,
+          98581236,
+          98581237,
+          98581238,
+          98581239,
+          98581240,
+          98581241,
+          98581242,
+          98581243,
+          98581244,
+          98581245,
+          98581246,
+          98581247
+        ],
+        "started": "2026-12-24T00:06:27+00:00"
+      },
+      "exports": [
+        {
+          "export": "pace-development.csv",
+          "sha256": "2c921775b2ebb1054929526e0952213547cd69736dabcd35b552e5061e028624"
+        },
+        {
+          "export": "pace-independent.csv",
+          "sha256": "038d06bc8877276a999e4f92b25b4d42e0f2ffe76037275be139aaa254ee8ebb"
+        }
+      ],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-pace",
+      "raw": [
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-pace/development.json",
+          "sha256": "7026fdd6bdbdb0f412bde2a3a9d740b8431694eab63868db897949ad7f291470"
+        },
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-pace/independent.json",
+          "sha256": "31b046a0dcfabd3bf518392c7cb3a9954de7ada371066df1d79492db8a4b9bd2"
+        }
+      ],
+      "receipt_files": {
+        "calibration.json": "6eba98cb60f7329b446d23eb55128ccdf2a2de3e20bbfe97e14994fbe244929a",
+        "complete.json": "ffd6e49d51293266aef62316ae5edeb9db99add7b4d329ffbe0fea79ec2b33e7",
+        "sealed-tests.json": "83371458b0ad5ed9da5b8605a4abc425b723af64392160168be579ef68634b20"
+      },
+      "registration_sha256": "8dfc3145ca36e19cf96505153b0425192ddaddce5c9d11b8fc1fdd940bdfbfc0",
+      "scored_worker_seconds": 1000.51
+    }
+  },
+  "pace-long": {
+    "fit": {
+      "descriptors": {
+        "ages": [
+          1000,
+          1250,
+          1500,
+          1750,
+          2000
+        ],
+        "code": "5922cea0bcc87f7c78c21ccecabec482b88d3604",
+        "development": [
+          98582100,
+          98582101,
+          98582102,
+          98582103,
+          98582104,
+          98582105,
+          98582106,
+          98582107,
+          98582108,
+          98582109,
+          98582110,
+          98582111
+        ],
+        "independent": [
+          98582200,
+          98582201,
+          98582202,
+          98582203,
+          98582204,
+          98582205,
+          98582206,
+          98582207,
+          98582208,
+          98582209,
+          98582210,
+          98582211,
+          98582212,
+          98582213,
+          98582214,
+          98582215,
+          98582216,
+          98582217,
+          98582218,
+          98582219,
+          98582220,
+          98582221,
+          98582222,
+          98582223,
+          98582224,
+          98582225,
+          98582226,
+          98582227,
+          98582228,
+          98582229,
+          98582230,
+          98582231,
+          98582232,
+          98582233,
+          98582234,
+          98582235,
+          98582236,
+          98582237,
+          98582238,
+          98582239,
+          98582240,
+          98582241,
+          98582242,
+          98582243,
+          98582244,
+          98582245,
+          98582246,
+          98582247
+        ],
+        "started": "2026-12-24T01:54:36+00:00"
+      },
+      "exports": [],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-pace-long",
+      "raw": [],
+      "receipt_files": {},
+      "registration_sha256": "ee95a44f88ea6c1e4cd153f1d35b3f6293500d835a72a905ce73eb28de77b3f9",
+      "scored_worker_seconds": null
+    }
+  },
+  "pace-long-v2": {
+    "fit": {
+      "descriptors": {
+        "ages": [
+          1000,
+          1250,
+          1500,
+          1750,
+          2000
+        ],
+        "code": "9ae80dc2819be30f2181002ff0bf21b12bab13e5",
+        "development": [
+          98582100,
+          98582101,
+          98582102,
+          98582103,
+          98582104,
+          98582105,
+          98582106,
+          98582107,
+          98582108,
+          98582109,
+          98582110,
+          98582111
+        ],
+        "independent": [
+          98582200,
+          98582201,
+          98582202,
+          98582203,
+          98582204,
+          98582205,
+          98582206,
+          98582207,
+          98582208,
+          98582209,
+          98582210,
+          98582211,
+          98582212,
+          98582213,
+          98582214,
+          98582215,
+          98582216,
+          98582217,
+          98582218,
+          98582219,
+          98582220,
+          98582221,
+          98582222,
+          98582223,
+          98582224,
+          98582225,
+          98582226,
+          98582227,
+          98582228,
+          98582229,
+          98582230,
+          98582231,
+          98582232,
+          98582233,
+          98582234,
+          98582235,
+          98582236,
+          98582237,
+          98582238,
+          98582239,
+          98582240,
+          98582241,
+          98582242,
+          98582243,
+          98582244,
+          98582245,
+          98582246,
+          98582247
+        ],
+        "started": "2026-12-24T01:54:58+00:00"
+      },
+      "exports": [
+        {
+          "export": "pace-long-v2-development.csv",
+          "sha256": "3d12a4d1badbaefd4025684b3e5d4221f03a1cb9762c837f85a5941988d95b21"
+        },
+        {
+          "export": "pace-long-v2-independent.csv",
+          "sha256": "907992db77ff59721af8af3e372126239e890cd4e681648801603a68ceae3500"
+        }
+      ],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-pace-long-v2",
+      "raw": [
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-pace-long-v2/development.json",
+          "sha256": "e553a9874c200942b2516a3763f91ded8c226d36c5a25914a4fd4f99fc654fb1"
+        },
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-pace-long-v2/independent.json",
+          "sha256": "6090ec31b08c467ca30f63f51536cbd92b7136c3e056d21ad2dbe5032870a096"
+        }
+      ],
+      "receipt_files": {
+        "complete.json": "e5bff334676bcff3e9a71122371e75c3db846b823a40981034b31c4839fc9d7b",
+        "sealed-tests.json": "983f3a491e7a3d7305c7a46d4e4337042dc4003b24e90a92353ec6eb976d1820"
+      },
+      "registration_sha256": "84b67284ab4e10cda10742ceccd7cb113ec614e52f0d95b81cec49069b72e5a5",
+      "scored_worker_seconds": 1158.19
+    }
+  },
+  "position": {
+    "fit": {
+      "descriptors": {},
+      "exports": [],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-position",
+      "raw": [],
+      "receipt_files": {
+        "calibration.json": "ab241878357d9e68adc400952cea1c4c5de9ecc5751604d96fdb7164372d0d51",
+        "complete.json": "8f0cac8a18a3c9b5142d7f5179f0b7a0964882149d6b4c9a4661efd7ef511179",
+        "preflight-registration.json": "fc5d9f734b717eebfb3a170d44ff42d54ed064819b33dcfb6cbc201da327fe28"
+      },
+      "registration_sha256": null,
+      "scored_worker_seconds": null
+    }
+  },
+  "rate": {
+    "evaluation": {
+      "descriptors": {
+        "code": "706956dba2a6fdf122c89684e93b77c5bde0b7b1",
+        "common": [
+          0,
+          75,
+          150,
+          225,
+          300,
+          400,
+          500,
+          750,
+          1000
+        ],
+        "development": [
+          98481000,
+          98481001,
+          98481002,
+          98481003,
+          98481004,
+          98481005,
+          98481006,
+          98481007,
+          98481008,
+          98481009,
+          98481010,
+          98481011
+        ],
+        "independent": [
+          98482000,
+          98482001,
+          98482002,
+          98482003,
+          98482004,
+          98482005,
+          98482006,
+          98482007,
+          98482008,
+          98482009,
+          98482010,
+          98482011,
+          98482012,
+          98482013,
+          98482014,
+          98482015,
+          98482016,
+          98482017,
+          98482018,
+          98482019,
+          98482020,
+          98482021,
+          98482022,
+          98482023
+        ],
+        "kind": "rate",
+        "started": "2026-12-24T00:03:34+00:00"
+      },
+      "exports": [
+        {
+          "export": "rate-summary.csv",
+          "sha256": "7c8168c3a98dd9e5b05a4bb3cdc6ebfa1717ca466be7c3f8d7abda4d62cf76e3"
+        }
+      ],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-eval-rate",
+      "raw": [
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-eval-rate/development.json",
+          "sha256": "852749d50ff3ca6daab3837403fead024762b2803d227c51b95551adb5a8ec71"
+        },
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-eval-rate/independent.json",
+          "sha256": "9c4983e8dcca66ca09e811b02ed191277fd5d2e7092ecfd0c588a491c2b0531a"
+        }
+      ],
+      "receipt_files": {
+        "complete.json": "3170a3e7bf49a97a89e0ef1fdc09a1ead1fcb972b36ce077b2c009bbd1568981"
+      },
+      "registration_sha256": "28d577a894feff228fd5b62c4503bfd188d738a6e87d04ee9a431a3e13809d45",
+      "scored_worker_seconds": null
+    },
+    "fit": {
+      "descriptors": {
+        "ages": [
+          0,
+          75,
+          150,
+          225,
+          300,
+          400,
+          500,
+          750,
+          1000
+        ],
+        "code": "5965126d9a2c358793898e223cc61315b7853b8c",
+        "kind": "rate",
+        "started": "2026-12-23T22:36:44+00:00"
+      },
+      "exports": [],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-rate",
+      "raw": [],
+      "receipt_files": {
+        "complete.json": "552de0c5b4dd6765021890c9d91fdd813219dc73332c8dd0cfc24be3e9784e18"
+      },
+      "registration_sha256": "777d9e6214df72ed3baf6c43027207956f2bd0b70f3dd1ceb06bf80e94fc8f21",
+      "scored_worker_seconds": null
+    }
+  },
+  "rate-long": {
+    "evaluation": {
+      "descriptors": {
+        "code": "0a3d7cf83ab18437ee7ff874bfeafc59d2071144",
+        "common": [
+          1000,
+          1500,
+          2000,
+          2500,
+          3000
+        ],
+        "development": [
+          98481000,
+          98481001,
+          98481002,
+          98481003,
+          98481004,
+          98481005,
+          98481006,
+          98481007,
+          98481008,
+          98481009,
+          98481010,
+          98481011
+        ],
+        "independent": [
+          98482000,
+          98482001,
+          98482002,
+          98482003,
+          98482004,
+          98482005,
+          98482006,
+          98482007,
+          98482008,
+          98482009,
+          98482010,
+          98482011,
+          98482012,
+          98482013,
+          98482014,
+          98482015,
+          98482016,
+          98482017,
+          98482018,
+          98482019,
+          98482020,
+          98482021,
+          98482022,
+          98482023
+        ],
+        "kind": "rate-long",
+        "started": "2026-12-24T01:43:52+00:00"
+      },
+      "exports": [
+        {
+          "export": "rate-long-summary.csv",
+          "sha256": "0da05abfb23f3b1d400090bb85d383414cfc3c44fc385e4347dfd4a1e157b65d"
+        }
+      ],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-eval-rate-long",
+      "raw": [
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-eval-rate-long/development.json",
+          "sha256": "1b490a2aac7017511797fc05e7d525f1b73268208c6533cd11ff82cb95ea99e9"
+        },
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-eval-rate-long/independent.json",
+          "sha256": "10a3bedcc172abe863b8f121a6ba46e60682b3fd5fd75153da0fa4c48461d815"
+        }
+      ],
+      "receipt_files": {
+        "complete.json": "daa5c983a087661ba54e84f38c11864a5467ace4fb8151f6459774fda3cb024d"
+      },
+      "registration_sha256": "184080ba832aaa0b9d102ec114d876e72664c6f6aa33360a395da3ce186d60ea",
+      "scored_worker_seconds": null
+    },
+    "fit": {
+      "descriptors": {
+        "ages": [
+          1000,
+          1500,
+          2000,
+          2500,
+          3000
+        ],
+        "code": "706956dba2a6fdf122c89684e93b77c5bde0b7b1",
+        "started": "2026-12-24T00:07:53+00:00"
+      },
+      "exports": [],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-rate-long",
+      "raw": [],
+      "receipt_files": {
+        "complete.json": "5a9b4c9ba3d4a58e03a90ec469f488b1b3dc200bb5d8279d161f76e3dde828f0"
+      },
+      "registration_sha256": "ab9ec3f4c21237cb02905a2080901801a39fc54018b6d6ee382ce3e510a0ba2b",
+      "scored_worker_seconds": null
+    }
+  },
+  "replay": {
+    "fit": {
+      "descriptors": {},
+      "exports": [],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-replay",
+      "raw": [],
+      "receipt_files": {},
+      "registration_sha256": null,
+      "scored_worker_seconds": null
+    }
+  },
+  "replay-fast": {
+    "fit": {
+      "descriptors": {},
+      "exports": [],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-replay-fast",
+      "raw": [],
+      "receipt_files": {
+        "receipt.json": "3a76f22699d80c11a4aab5c1ba314737239ef861efb706172a0eafe4917738fc"
+      },
+      "registration_sha256": null,
+      "scored_worker_seconds": null
+    }
+  },
+  "replay-v2": {
+    "fit": {
+      "descriptors": {},
+      "exports": [],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-replay-v2",
+      "raw": [],
+      "receipt_files": {
+        "receipt.json": "207b65ed84d09c6fd10f6793cfef1ad87e3e11539cc811aea80815c60ca55f32"
+      },
+      "registration_sha256": null,
+      "scored_worker_seconds": null
+    }
+  },
+  "reuse": {
+    "evaluation": {
+      "descriptors": {
+        "code": "ac66c1ad68b2aceb8ef6b4bbbc89d48a95254722",
+        "common": [
+          0,
+          75,
+          150,
+          225,
+          300,
+          400,
+          500
+        ],
+        "development": [
+          98481000,
+          98481001,
+          98481002,
+          98481003,
+          98481004,
+          98481005,
+          98481006,
+          98481007,
+          98481008,
+          98481009,
+          98481010,
+          98481011
+        ],
+        "independent": [
+          98482000,
+          98482001,
+          98482002,
+          98482003,
+          98482004,
+          98482005,
+          98482006,
+          98482007,
+          98482008,
+          98482009,
+          98482010,
+          98482011,
+          98482012,
+          98482013,
+          98482014,
+          98482015,
+          98482016,
+          98482017,
+          98482018,
+          98482019,
+          98482020,
+          98482021,
+          98482022,
+          98482023
+        ],
+        "kind": "reuse",
+        "started": "2026-12-24T00:55:19+00:00"
+      },
+      "exports": [
+        {
+          "export": "reuse-summary.csv",
+          "sha256": "8480ced475646a2676d5ba585df2927a2b318b1154e54ef9d279689ccd79d5ed"
+        }
+      ],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-eval-reuse",
+      "raw": [
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-eval-reuse/development.json",
+          "sha256": "703510ba12cec680df883ce40da713eccf9d0c899d8e0eb1660905b019523321"
+        },
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-eval-reuse/independent.json",
+          "sha256": "4d8612cba4a8c8e389a3d214d72626545618016897504d0feee82cd24a30f5d7"
+        }
+      ],
+      "receipt_files": {
+        "complete.json": "d6dd78f7dd30c42bded5dba044cb87f1de82e93ea260af6918d5ea245c88e304"
+      },
+      "registration_sha256": "7628ca1092c7be0bd6aed8e9e13995f6fc9735d294b59e26bf4b7b8595804bdc",
+      "scored_worker_seconds": null
+    },
+    "fit": {
+      "descriptors": {
+        "ages": [
+          0,
+          75,
+          150,
+          225,
+          300,
+          400,
+          500
+        ],
+        "code": "706956dba2a6fdf122c89684e93b77c5bde0b7b1",
+        "kind": "reuse",
+        "started": "2026-12-24T00:03:33+00:00"
+      },
+      "exports": [],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-reuse",
+      "raw": [],
+      "receipt_files": {
+        "complete.json": "cf7f3d1ba490a3dc1a0dfe195b456e7ee1e62eaee96c7602ca0292f222dc9222"
+      },
+      "registration_sha256": "163d487f72d0d5d65759c8445698bab137858970a6fb52b8e241dce12ee82d78",
+      "scored_worker_seconds": null
+    }
+  },
+  "self-starts": {
+    "fit": {
+      "descriptors": {
+        "ages": [
+          0,
+          128,
+          384,
+          768
+        ],
+        "code": "d5a61560a999c871a3ca36fb974e0ee9474a7e41",
+        "development": [
+          98563100,
+          98563101,
+          98563102,
+          98563103,
+          98563104,
+          98563105,
+          98563106,
+          98563107,
+          98563108,
+          98563109,
+          98563110,
+          98563111
+        ],
+        "independent": [
+          98563200,
+          98563201,
+          98563202,
+          98563203,
+          98563204,
+          98563205,
+          98563206,
+          98563207,
+          98563208,
+          98563209,
+          98563210,
+          98563211,
+          98563212,
+          98563213,
+          98563214,
+          98563215,
+          98563216,
+          98563217,
+          98563218,
+          98563219,
+          98563220,
+          98563221,
+          98563222,
+          98563223
+        ],
+        "started": "2026-12-24T02:19:09+00:00"
+      },
+      "exports": [
+        {
+          "export": "self-starts-development.csv",
+          "sha256": "58a57a6144e94ab880f8339c4c261b4f2da886847d619fb35b2e26d250d398e1"
+        },
+        {
+          "export": "self-starts-independent.csv",
+          "sha256": "6c257e4462b64c2a55726129bd31607034f79a53d3c8ddb09331d94b7668c344"
+        }
+      ],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-self-starts",
+      "raw": [
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-self-starts/development.json",
+          "sha256": "54a950f28fb31ab50366af4ce163aa6c4f5efeb2c6eac7424415ca5397fcbbc6"
+        },
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-self-starts/independent.json",
+          "sha256": "c632b06a59976b797bcfe331b9f97b379ef3fc98e72395bcbf845b0daaae452c"
+        }
+      ],
+      "receipt_files": {
+        "bank.json": "f2fa068605450b2fe41f6a3a127cf92bb125fddcce3774d013246657eab9fdb3",
+        "complete.json": "eda46a7cca156de393f46ef0699b58ae5e5a90348bb5b98f4821c2e35638eaa0",
+        "sealed-tests.json": "eccc2034d8340438a5210febfca4cb806eda9abf273669c07023260c655e3efa"
+      },
+      "registration_sha256": "149b05d254c0c3b25be2d17511165853db8f4393eb5d07ff5ba7bebe881419fe",
+      "scored_worker_seconds": 504.17
+    }
+  },
+  "switch": {
+    "fit": {
+      "descriptors": {
+        "ages": [
+          0,
+          75,
+          150,
+          300,
+          500
+        ],
+        "code": "518ee49c6485b75f106e5b890c4f2302e2758ec1",
+        "development": [
+          98501100,
+          98501101,
+          98501102,
+          98501103,
+          98501104,
+          98501105,
+          98501106,
+          98501107,
+          98501108,
+          98501109,
+          98501110,
+          98501111
+        ],
+        "independent": [
+          98501200,
+          98501201,
+          98501202,
+          98501203,
+          98501204,
+          98501205,
+          98501206,
+          98501207,
+          98501208,
+          98501209,
+          98501210,
+          98501211,
+          98501212,
+          98501213,
+          98501214,
+          98501215,
+          98501216,
+          98501217,
+          98501218,
+          98501219,
+          98501220,
+          98501221,
+          98501222,
+          98501223
+        ],
+        "kind": "switch",
+        "started": "2026-12-23T22:43:43+00:00"
+      },
+      "exports": [
+        {
+          "export": "switch-development.csv",
+          "sha256": "7c6f323697abfef5224b9a5988d993329e0cb270792b2bb8e3016de525e810a4"
+        },
+        {
+          "export": "switch-independent.csv",
+          "sha256": "88cb57025824f20c8e72ec61d72042ec3f650bba297c2fbbf83a86e7d02d5b59"
+        }
+      ],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-switch",
+      "raw": [
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-switch/development.json",
+          "sha256": "6bf7348c91c2e61f731842965a6483ce4a8a11053e4b8414d2da93d049680f60"
+        },
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-switch/independent.json",
+          "sha256": "322ee217f13320d1feb38242941b03e8123041d039532546b2618a16a74aa23d"
+        }
+      ],
+      "receipt_files": {
+        "complete.json": "574913848314b847661895ab6e25506a163118b2bb8aae5a31947d0b426635a7",
+        "preflight-registration.json": "21f233f3afa77c9bbe879a5f7c6337ec78d4fc2879bfca1ba46d953ea587e4d4"
+      },
+      "registration_sha256": "ffdd0dc92d245d61b6ce8c3a3020ec1699013cb2eb2dae75a510dba8915e3915",
+      "scored_worker_seconds": 4146.93
+    }
+  },
+  "switch-stress": {
+    "fit": {
+      "descriptors": {
+        "age": 500,
+        "code": "706956dba2a6fdf122c89684e93b77c5bde0b7b1",
+        "started": "2026-12-24T00:05:53+00:00"
+      },
+      "exports": [
+        {
+          "export": "switch-stress-independent.csv",
+          "sha256": "352232b897fcc553396d6ba46a586aef1690cb36eac3aeb00ed143e603c6497a"
+        }
+      ],
+      "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-switch-stress",
+      "raw": [
+        {
+          "path": "/home/lab/Desktop/Semester3/Project_in_RL/rl-overnight/extras/results/artifacts/overnight-switch-stress/independent.json",
+          "sha256": "2f442a3a6377c47fc2ae513576fbcdcbf0e036341b065576e0fd9bba74687b59"
+        }
+      ],
+      "receipt_files": {
+        "complete.json": "005b809a9b0090bbec96c717475c432231387df70d9b88f99ffd3e4405b1d749"
+      },
+      "registration_sha256": "ce5ddb332f4d8ab05398c6cf7c7d2a733603a493abcba985d959576e1d5cd519",
+      "scored_worker_seconds": 5896.86
+    }
+  }
+}

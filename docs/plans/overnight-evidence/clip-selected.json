@@ -1,0 +1,22 @@
+[
+  {
+    "age": 500,
+    "name": "ratio-0.15-190451",
+    "sha256": "e589ca191880d4c49af82cb6f9dc849b78d18a4945f4dc082d8482299816b3c9"
+  },
+  {
+    "age": 500,
+    "name": "ratio-0.15-190452",
+    "sha256": "e01771727ac45ac679a2d6a016586f94a513c8e229cbfdf2da3364a605325f7b"
+  },
+  {
+    "age": 500,
+    "name": "ratio-0.2-190451",
+    "sha256": "645237cf73bb9241973d25827625a3267d3c80c8cf38f9037f3c21d8d166b420"
+  },
+  {
+    "age": 500,
+    "name": "ratio-0.2-190452",
+    "sha256": "a7dfcfdfaf264da4414d9c64ba44e121e1a90263eaae32d41c66b87baa19264d"
+  }
+]

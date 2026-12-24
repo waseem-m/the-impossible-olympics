@@ -74,7 +74,8 @@ def restore(source, age, cls, *, historical):
     return model,receipt["sha256"],cfg
 
 
-def run_piece(source, start, end, target, cutoff, validation=False):
+def run_piece(source, start, end, target, cutoff, validation=False, *, schedule=None, ages=AGES,
+              continuation_validation=False):
     begin=monotonic()
     metrics=("value_loss","policy_gradient_loss","clip_fraction","std","explained_variance","approx_kl")
 
@@ -87,7 +88,7 @@ def run_piece(source, start, end, target, cutoff, validation=False):
             rewards=buf.rewards.mean()
             rate=self.policy.optimizer.param_groups[0]["lr"]
             if not validation:
-                assert rate==.000009
+                assert rate==(.000009 if schedule is None else schedule(age))
             stats=[self.logger.name_to_value["train/"+k] for k in metrics]
             rec=[age,self.num_timesteps,monotonic()-begin,rewards,buf.episode_starts.sum(),
                  (np.abs(buf.actions)>1).mean(),rate,*stats,
@@ -95,7 +96,7 @@ def run_piece(source, start, end, target, cutoff, validation=False):
             writer.writerow(rec)
             assert self._n_updates == age*self.n_epochs
             timed_out=time()>=cutoff and age%32==0
-            if not validation and (age in AGES or timed_out):
+            if not validation and (age in ages or timed_out):
                 weights=target/f"{age}.pt"
                 safe_write(weights,lambda f:torch.save(self.policy.state_dict(),f))
                 path=target/f"{age}-recovery.pt"
@@ -106,7 +107,10 @@ def run_piece(source, start, end, target, cutoff, validation=False):
             if timed_out or age==end:
                 raise StopFit
 
-    model, digest, _ = restore(source,start,Continued,historical=validation)
+    model, digest, _ = restore(source,start,Continued,historical=validation and not continuation_validation)
+    if schedule is not None:
+        assert not validation
+        model.lr_schedule=lambda _:schedule(model.num_timesteps//ROLLOUT)
     try:
         filename=target/("validation.csv" if validation else "progress.csv")
         with filename.open("x",buffering=1) as f:
@@ -122,10 +126,30 @@ def run_piece(source, start, end, target, cutoff, validation=False):
             expected=torch.load(source/f"{end}.pt",weights_only=True)
             assert age==end and equal(model.policy.state_dict(),expected), (target.name,"policy parity")
             live=rows(filename)
-            archive=rows(source/"progress.csv")[start:end]
+            archive=[r for r in rows(source/"progress.csv") if start < int(r["round"]) <= end]
             assert len(live)==len(archive)==end-start
             for a,b in zip(live,archive,strict=True):
                 assert all(a[k]==b[k] for k in a if k!="wall"), (target.name,a["round"])
+            if continuation_validation:
+                archive_state=source/f"{end}-recovery.pt"
+                assert sha(archive_state)==read(archive_state.with_suffix(".json"))["sha256"]
+                recovered=torch.load(archive_state,weights_only=False,map_location="cpu")
+                actual=packet(model)
+                for field in ("policy","optimizer","torch_rng","python_rng","decisions","updates",
+                              "progress","total","collector_seed"):
+                    assert equal(actual[field],recovered[field]),(target.name,field)
+                for field in ("obs","episode_starts"):
+                    np.testing.assert_array_equal(actual[field],recovered[field])
+                a_rng,b_rng=actual["numpy_rng"],recovered["numpy_rng"]
+                np.testing.assert_array_equal(a_rng[1],b_rng[1])
+                assert a_rng[0]==b_rng[0] and a_rng[2:]==b_rng[2:]
+                expected_lanes=cloudpickle.loads(recovered["states"])
+                from approach_states import state
+                for current,expected in zip(model.env.envs,expected_lanes,strict=True):
+                    real,ref=current.unwrapped,expected.unwrapped
+                    np.testing.assert_array_equal(state(real),state(ref))
+                    assert real.t==ref.t
+
         return dict(source=digest,age=age,commands=(age-start)*ROLLOUT,seconds=monotonic()-begin,
                     exact=validation)
     finally:

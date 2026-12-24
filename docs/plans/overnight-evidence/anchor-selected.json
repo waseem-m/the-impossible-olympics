@@ -1,0 +1,32 @@
+[
+  {
+    "age": 700,
+    "name": "mean-0.0-190461",
+    "sha256": "09180107dd4591ded0aedf38cf947e1235d357e8fe7f8192b14498a343fe9c3a"
+  },
+  {
+    "age": 225,
+    "name": "mean-0.1-190461",
+    "sha256": "cf01599811cb6aa1621f862d5c73f57749db04790b3ccec9f8035a94eeeef1a2"
+  },
+  {
+    "age": 400,
+    "name": "mean-0.3-190461",
+    "sha256": "f533f30604e243f6161eafaf4532a9ed8cea0cd6a1fa7054965749b890a55eaa"
+  },
+  {
+    "age": 75,
+    "name": "mean-0.0-190462",
+    "sha256": "73980b6b9627c5c483e5deae774ceaba3456cac828ba90376f54a6b5342eb986"
+  },
+  {
+    "age": 500,
+    "name": "mean-0.1-190462",
+    "sha256": "4cc8dfde53336a9f949f4ced6ad020b1f53c5c38d52a4d12110d6143d935708e"
+  },
+  {
+    "age": 400,
+    "name": "mean-0.3-190462",
+    "sha256": "48529d9219a36e4ee4c481c7bf039b559b1072cc5e57c116f793a8ec8458dc09"
+  }
+]

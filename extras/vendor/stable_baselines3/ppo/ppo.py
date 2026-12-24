@@ -255,6 +255,11 @@ class PPO(OnPolicyAlgorithm):
 
                 loss = policy_loss + self.ent_coef * entropy_loss + self.vf_coef * value_loss
 
+                # Optional additive actor objective, used by explicit frozen-teacher experiments.
+                auxiliary = getattr(self, "auxiliary_actor_loss", None)
+                if auxiliary is not None:
+                    loss = loss + auxiliary(policy_loss)
+
                 # Calculate approximate form of reverse KL Divergence for early stopping
                 # see issue #417: https://github.com/DLR-RM/stable-baselines3/issues/417
                 # and discussion in PR #419: https://github.com/DLR-RM/stable-baselines3/pull/419

@@ -1,0 +1,4 @@
+bank,total,pre_touchdown,post_touchdown_under_200ms,post_touchdown_200ms_elapsed,unclassified_flight,sha256
+access_v4,71,70,1,0,0,f816ea9f8822116344eb6ed05c3b733d1a4631356ddeb62cbd9595ae1831d232
+self_starts_self,56,56,0,0,0,650a32c4320cda4745e8bdb0d0ebfa4b459a81820cd925457972300b2eb443c7
+self_starts_borrowed,56,55,1,0,0,650a32c4320cda4745e8bdb0d0ebfa4b459a81820cd925457972300b2eb443c7

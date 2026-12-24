@@ -26,3 +26,5 @@ From the checkout root, run the following using the parent research workspace wi
 ```sh
 python3 docs/plans/rl-reassessment/check_evidence.py .. | diff - docs/plans/rl-reassessment/evidence.json
 ```
+
+[Overnight execution and independent results](../overnight-athlete-improvement.md)
