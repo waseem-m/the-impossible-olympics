@@ -1,4 +1,5 @@
 """A silent demo from the first prespecified Earth start of the finalist panel."""
+import argparse
 from pathlib import Path
 import os
 from subprocess import Popen,PIPE,check_output
@@ -55,19 +56,20 @@ def capture(group,key):
         env.close()
 
 
-def main():
+def main(study):
     os.chdir(Path(__file__).resolve().parents[1]/"live")
     repo=artifacts("overnight-finalists-v2")
-    base=artifacts("overnight-replay-v2",expected=64<<20)
+    base=artifacts("overnight-replay-v2" if study=="pace" else "overnight-replay-fast",expected=64<<20)
     base.mkdir()
     key=read(repo/"registration.json")["keys"][0]
     earth=[g for g in read(repo/"independent.json") if g["item"]["category"]=="earth"]
-    chosen=[g for g in earth if g["item"]["study"]=="pace"]
+    chosen=[g for g in earth if g["item"]["study"]==study]
     assert len(chosen)==1
     chosen+= [next(g for g in earth if g["item"]["name"]==n and g["item"]["study"]=="frozen")
               for n in (REFERENCE,"Leap")]
     captures=[capture(c,key) for c in chosen]
-    names=("Pace finalist","Frozen speed benchmark","Leap • stability benchmark")
+    label = "Pace finalist" if study=="pace" else "Fastest finalist"
+    names=(label,"Frozen speed benchmark","Leap • stability benchmark")
     filename=base/"first-earth-start.mp4"
     proc=Popen(["ffmpeg","-nostdin","-loglevel","error","-n","-f","rawvideo","-pix_fmt","bgr24",
                  "-s","1280x720","-r","25","-i","pipe:0","-c:v","libx264","-threads","2",
@@ -110,4 +112,6 @@ def main():
 
 
 if __name__=="__main__":
-    main()
+    p=argparse.ArgumentParser()
+    p.add_argument("--study",choices=("pace","joint-target"),default="pace")
+    main(p.parse_args().study)
