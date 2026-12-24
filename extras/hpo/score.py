@@ -124,7 +124,7 @@ def comparison(family, candidate, default):
     finish="survive" if run else "legal"
     finish_diff={c:fmean(a[finish]-b[finish] for a,b in p) for c,p in cases.items()}
     primary_ok=change>=(.05 if run else .04)
-    dual=[(a["time"],b["time"]) for a,b in main if a[finish] and b[finish]]
+    joint=[(a,b) for a,b in main if a[finish] and b[finish]]
     speed=0.
     if run:
         earth=cases.get("earth")
@@ -132,10 +132,10 @@ def comparison(family, candidate, default):
         safe=retain and all(x>=-.05 for k,x in finish_diff.items() if k!="earth")
     else:
         safe=change>=-.03 and finish_diff.get("both",0.)>=-.03
-        if len(dual)>=12:
-            speed=1-fmean(a for a,b in dual)/fmean(b for a,b in dual)
+        if len(joint)>=12:
+            speed=1-fmean(a["time"] for a,b in joint)/fmean(b["time"] for a,b in joint)
     return dict(score=v,reference=ref,gain=change,finish_diff=finish_diff,safe=safe,
-                joint=len(dual),speed=speed,passes=safe and (primary_ok or speed>=.03))
+                joint=len(joint),speed=speed,passes=safe and (primary_ok or speed>=.03))
 
 
 if __name__=="__main__":

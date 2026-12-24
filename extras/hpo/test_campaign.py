@@ -2,6 +2,9 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
+import csv
 
 from hpo import design, queue
 from hpo.fit import normalized_obs
@@ -64,6 +67,45 @@ class CampaignTests(unittest.TestCase):
         self.assertFalse(comparison("switch",[race(1,"earth",30),strong[1]],ref)["passes"])
         with self.assertRaises(AssertionError):
             paired(strong,[dict(ref[0],physics="wrong"),ref[1]])
+
+    def test_report_keeps_reference_label_and_numeric_score(self):
+        from hpo.report import publish
+
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            athlete = root/"athletes"/"physics-main"
+            save(root/"registration.json", {})
+            save(athlete/"seal.json", dict(age=900000, participants=[dict(family="switch")]*2,
+                                           labels=["candidate", "Switch"]))
+            for i, metres in enumerate((48, 40)):
+                save(athlete/f"independent-{i}.json",
+                     dict(rows=[race(1,"earth",50),race(1,"to_moon",metres)], commands=0, seconds=0))
+                row = race(1, "1-hard-2.0", metres)
+                del row["time"]
+                save(athlete/f"stress-{i}.json",dict(rows=[row],commands=0,seconds=0))
+            campaign = SimpleNamespace(root=root, local=root, blocks=[], active={}, failed={},
+                                       state=dict(admitted=[], nominations={}))
+            publish(campaign, "main", {})
+            with (root/"reports"/"main"/"fixed-athletes.csv").open() as report:
+                rows = list(csv.DictReader(report))
+            self.assertEqual({r["panel"] for r in rows}, {"independent", "stress"})
+            for row in rows:
+                self.assertEqual(row["reference_label"], "Switch")
+                self.assertEqual(float(row["reference"]), 40.)
+
+    def test_report_failure_is_contained_and_rate_limited(self):
+        from hpo.runner import Campaign
+
+        campaign = Campaign.__new__(Campaign)
+        campaign.report_retry = {}
+        with patch("hpo.report.publish", side_effect=TypeError("report bug")) as publish, \
+             patch("hpo.runner.time", side_effect=[100, 101, 401]), \
+             patch("hpo.runner.traceback.print_exc"):
+            self.assertFalse(campaign.report("main", {}))
+            self.assertFalse(campaign.report("main", {}))
+            publish.side_effect = None
+            self.assertTrue(campaign.report("main", {}))
+        self.assertEqual(publish.call_count, 2)
 
     def test_independent_scoring_requires_exact_locked_participant(self):
         with TemporaryDirectory() as directory:
