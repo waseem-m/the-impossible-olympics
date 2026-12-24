@@ -10,7 +10,7 @@ from archive_store import artifacts
 from tier1.common import read, save, sha, write_csv
 
 FIT_NAMES=("a","gae","gae-long","leap","rate","rate-long","reuse","clip","anchor","switch","headroom","switch-stress","joint-target",
-           "hurdle-access-v4","self-starts","academy-access","cat-v3","cat-timing","pace","pace-long","pace-long-v2","hardware","finalists","finalists-v2","hurdle-stress","position","cat","cat-v2","hurdle-access",
+           "hurdle-access-v4","self-starts","academy-access","cat-v3","cat-timing","pace","pace-long","pace-long-v2","hardware","finalists","finalists-v2","hurdle-stress","endpoint-bridge","replay","position","cat","cat-v2","hurdle-access",
            "hurdle-access-v2","hurdle-access-v3")
 POOL_NAMES=("a","gae","gae-long","leap","rate","rate-long","reuse","clip","anchor")
 
@@ -88,7 +88,7 @@ def worker_rows(name,root):
 def csv_manifest(name,path,dev,out):
     src=read(path/"registration.json") if (path/"registration.json").is_file() else {}
     artifacts=[]
-    for filename in ("summary.csv","panels.csv","development.csv","independent.csv","dev.csv","test.csv"):
+    for filename in ("summary.csv","panels.csv","development.csv","independent.csv","dev.csv","test.csv","gae.csv","pace.csv"):
         p=path/filename
         if p.is_file():
             target=f"{name}-{filename}"
@@ -100,20 +100,31 @@ def csv_manifest(name,path,dev,out):
         save(out/f"{name}-selected.json",selected)
     if dev:
         raw=[p for p in sorted(path.glob("*.json")) if p.name in
-             {"dev.json","test.json","development.json","independent.json"}]
+             {"dev.json","test.json","development.json","independent.json","gae-new-scores.json","pace-new-scores.json"}]
         receipts=[dict(path=str(p),sha256=sha(p)) for p in raw]
     else:
         receipts=[]
     extra={}
-    for filename in ("preflight-registration.json","preflight.json","calibration.json","bank.json","sealed-tests.json","complete.json"):
+    for filename in ("preflight-registration.json","preflight.json","calibration.json","bank.json","sealed-tests.json","complete.json","receipt.json"):
         p=path/filename
         if p.is_file():
             extra[filename]=sha(p)
-            if filename in ("preflight.json","calibration.json","bank.json") and p.stat().st_size<=65536:
+            if filename in ("preflight.json","calibration.json","bank.json","receipt.json") and p.stat().st_size<=65536:
                 shutil.copyfile(p,out/f"{name}-{filename}")
     keys={k:src[k] for k in ("kind","code","started","development","independent","age","ages","common")
           if k in src}
+    timeworkers=0.
+    measured=False
+    if dev:
+        for p in raw:
+            groups=read(p)
+            for r in groups:
+                elapsed=r.get("worker_seconds",r.get("seconds"))
+                if elapsed is not None:
+                    timeworkers+=elapsed
+                    measured=True
     return dict(path=str(path),descriptors=keys,receipt_files=extra,raw=receipts,exports=artifacts,
+                scored_worker_seconds=round(timeworkers,2) if measured else None,
                 registration_sha256=sha(path/"registration.json") if (path/"registration.json").is_file() else None)
 
 
@@ -295,7 +306,11 @@ def run(out):
         costs.append(dict(study=n,completed_workers=sum(r["done"] for r in ws),counted_workers=len(ws),
                           new_commands=sum(r["train_commands"] or 0 for r in ws),
                           verification_commands=sum(r["verification_commands"] for r in ws),
-                          scorer_commands=total_commands(out,n),prefix_replay_commands=sum(r["prefix_replay_commands"] for r in ws),
+                          scorer_commands=(fs["gae_new_eval_commands"]+fs["pace_new_eval_commands"]
+                                           if n=="endpoint-bridge" and fs else total_commands(out,n)),
+                          scorer_worker_seconds=(info[n]["evaluation"]["scored_worker_seconds"] if n in soups
+                                                 else info[n]["fit"]["scored_worker_seconds"]),
+                          prefix_replay_commands=sum(r["prefix_replay_commands"] for r in ws),
                           teacher_rows=sum(r["teacher_rows"] for r in ws),
                           worker_seconds=round(sum(r["worker_seconds"] or 0 for r in ws),2),
                           workflow_wall_seconds=fs.get("seconds"),separate_scoring_wall_seconds=es.get("seconds")))
