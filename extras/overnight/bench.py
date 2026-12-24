@@ -44,7 +44,9 @@ def train_sources(kind,root,reg):
                 if q.is_file():
                     grids["fixed-"+n][age]=checkpoint("fixed-"+n,age,q,cfg)
         else:
-            rec=read(folder/"origin.json").get("parent")
+            origin=folder/"origin.json"
+            receipt=read(origin) if origin.is_file() else read(folder/"done.json")["origin"]
+            rec=receipt.get("parent")
             grids[n]={}
             for age in reg["ages"]:
                 p=folder/f"age-{age:03}"/"policy.pt"
@@ -94,9 +96,9 @@ def summarize_rows(result,kind,split,role):
     return summarize(result["item"],"B" if kind=="gae" else "A",split,result["rows"],role)
 
 
-def run(kind,workers):
+def run(kind,workers,output=None):
     root=artifacts("overnight-"+kind)
-    out=artifacts("overnight-eval-"+kind)
+    out=artifacts(output or ("overnight-eval-"+kind))
     out.mkdir()
     prior=read(root/"registration.json")
     began=monotonic()
@@ -151,5 +153,6 @@ if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("kind")
     p.add_argument("--workers",type=int,default=4)
+    p.add_argument("--output")
     a=p.parse_args()
-    run(a.kind,a.workers)
+    run(a.kind,a.workers,a.output)

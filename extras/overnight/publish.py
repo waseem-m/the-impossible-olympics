@@ -243,7 +243,8 @@ def run(out):
     out.mkdir(parents=True,exist_ok=False)
     base=artifacts()
     roots={name:base/f"overnight-{name}" for name in FIT_NAMES if (base/f"overnight-{name}").is_dir()}
-    soups={name:base/f"overnight-eval-{name}" for name in POOL_NAMES if (base/f"overnight-eval-{name}").is_dir()}
+    candidates={name:base/("overnight-eval-a-v2" if name=="a" else f"overnight-eval-{name}") for name in POOL_NAMES}
+    soups={name:p for name,p in candidates.items() if p.is_dir()}
     # Evaluation and fit use distinct directories for archived PPO forks.
     info={}
     for n,p in roots.items():

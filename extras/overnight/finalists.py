@@ -37,7 +37,7 @@ def best(rows, distance, name="name"):
 def manifest(base):
     selected=[]
     for k in (*EARTH_STUDIES,"gae"):
-        ev=base/f"overnight-eval-{k}"
+        ev=base/("overnight-eval-a-v2" if k=="a" else f"overnight-eval-{k}")
         if not (ev/"complete.json").is_file():
             continue
         reg=read(ev/"registration.json")
