@@ -187,6 +187,49 @@ def curves(out):
     plt.close(fig)
 
 
+
+def physical_curves(out):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    panels=(
+        ("joint-target","development","metres","Joint targets","Earth distance (m)"),
+        ("pace","development","metres","Velocity tracking","Earth distance (m)"),
+        ("hurdle-access-v4","development","finishes","Hurdle practice access","Legal finishes (%)"),
+        ("switch","development","metres","Switch timing","Changed-law distance (m)"),
+        ("cat-v3","dev","corrected","Cat upright credit","Fall-aware distance (m)"),
+        ("cat-timing","development","corrected","Cat timing","Fall-aware distance (m)"),
+    )
+    available=[t for t in panels if (out/f"{t[0]}-{t[1]}.csv").is_file()]
+    if not available:
+        return
+    fig,axes=plt.subplots((len(available)+1)//2,2,figsize=(11,3*((len(available)+1)//2)),
+                         layout="constrained",squeeze=False)
+    for ax,(study,split,value,title,ylabel) in zip(axes.flat,available):
+        data={}
+        for row in csvs(out/f"{study}-{split}.csv"):
+            if not row["age"] or row.get("panel","pooled")!="pooled":
+                continue
+            if study in ("switch","cat-v3","cat-timing") and row.get("event")=="earth":
+                continue
+            label=row.get("variant") or row["name"].split("-",1)[-1]
+            score=float(row[value])
+            if value=="finishes":
+                score=100*score/int(row["n"])
+            data.setdefault(label,{}).setdefault(int(row["age"]),[]).append(score)
+        for label,values in sorted(data.items()):
+            ages=sorted(values)
+            ax.plot(ages,[fmean(values[a]) for a in ages],marker=".",label=label)
+        ax.set(title=title,xlabel="PPO update",ylabel=ylabel)
+        ax.legend(fontsize=8)
+        ax.grid(True,alpha=.25)
+    for ax in list(axes.flat)[len(available):]:
+        ax.set_axis_off()
+    fig.savefig(out/"development-physical.png",dpi=150)
+    plt.close(fig)
+
+
 def total_commands(out,name):
     p=out/f"{name}-summary.csv"
     if p.is_file():
@@ -233,6 +276,7 @@ def run(out):
         write_csv(out/"costs.csv",costs)
     paired_tables(out,{n:str(p/"registration.json") for n,p in roots.items()})
     curves(out)
+    physical_curves(out)
     save(out/"provenance.json",info)
 
 
