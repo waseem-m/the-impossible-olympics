@@ -9,10 +9,10 @@ from statistics import fmean
 from archive_store import artifacts
 from tier1.common import read, save, sha, write_csv
 
-FIT_NAMES=("a","gae","leap","rate","rate-long","reuse","clip","anchor","switch","headroom","switch-stress","joint-target",
+FIT_NAMES=("a","gae","gae-long","leap","rate","rate-long","reuse","clip","anchor","switch","headroom","switch-stress","joint-target",
            "hurdle-access-v4","academy-access","cat-v3","cat-timing","pace","hardware","finalists","position","cat","cat-v2","hurdle-access",
            "hurdle-access-v2","hurdle-access-v3")
-POOL_NAMES=("a","gae","leap","rate","rate-long","reuse","clip","anchor")
+POOL_NAMES=("a","gae","gae-long","leap","rate","rate-long","reuse","clip","anchor")
 
 
 def csvs(path):
@@ -110,7 +110,7 @@ def paired_tables(out,fit_regs):
         reference=lambda x: None
         if kind=="a":
             reference=lambda x: x.replace("cell2","cell0").replace("cell3","cell1") if "cell2" in x or "cell3" in x else None
-        elif kind=="gae":
+        elif kind.startswith("gae"):
             reference=lambda x: "fixed-"+x if not x.startswith("fixed-") else None
         elif kind=="leap":
             reference=lambda x: x.replace("low-","native-seed-") if x.startswith("low-") else None
@@ -160,11 +160,11 @@ def curves(out):
         for r in rows:
             if r["split"]=="development" and r["age"]:
                 label,_,seed=r["name"].rpartition("-")
-                if kind=="gae":
+                if kind.startswith("gae"):
                     label, _, arm=r["name"].rpartition("-")
                     label=("fixed" if label.startswith("fixed-") else "reheat")+"/"+arm
                 groups.setdefault(label,{}).setdefault(int(r["age"]),[]).append(
-                    100*int(r["finishes"])/int(r["n"]) if kind=="gae" else float(r["distance"]))
+                    100*int(r["finishes"])/int(r["n"]) if kind.startswith("gae") else float(r["distance"]))
         panels.append((kind,groups))
     if not panels:
         return
@@ -177,8 +177,8 @@ def curves(out):
         ax.set(title=dict(a="A · discount × trace",gae="B · hurdle rate schedule",leap="Leap · lower rate",
                           rate="PPO · rate and normalization",reuse="PPO · batch and passes",
                           clip="PPO · clipping",anchor="Leap · frozen mean anchor",
-                          **{"rate-long":"PPO · selected long contrast"})[name],
-               xlabel="PPO update",ylabel="Legal finishes (%)" if name=="gae" else "Earth distance (m)")
+                          **{"rate-long":"PPO · selected long contrast","gae-long":"B · longer follow-through"})[name],
+               xlabel="PPO update",ylabel="Legal finishes (%)" if name.startswith("gae") else "Earth distance (m)")
         ax.legend(fontsize=7,ncol=2)
         ax.grid(True,alpha=.25)
     for ax in list(grid.flat)[len(panels):]:

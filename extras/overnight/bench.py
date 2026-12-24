@@ -32,7 +32,15 @@ def train_sources(kind,root,reg):
     grids={}
     for n in reg["jobs"]:
         folder=root/n
-        if kind=="gae":
+        if kind=="gae-long":
+            cfg=dict(recipe=read(folder/"config.json")["cfg"])
+            source=Path(reg["source"][n])
+            grids[n]={}
+            for age in reg["ages"]:
+                p=(source if age==reg["ages"][0] else folder)/f"{age}.pt"
+                if p.is_file():
+                    grids[n][age]=checkpoint(n,age,p,cfg)
+        elif kind=="gae":
             cfg=dict(recipe=read(folder/"config.json")["cfg"])
             grids[n]={}
             grids["fixed-"+n]={}
@@ -93,7 +101,7 @@ def score(job):
 
 
 def summarize_rows(result,kind,split,role):
-    return summarize(result["item"],"B" if kind=="gae" else "A",split,result["rows"],role)
+    return summarize(result["item"],"B" if kind.startswith("gae") else "A",split,result["rows"],role)
 
 
 def run(kind,workers,output=None):
@@ -103,16 +111,18 @@ def run(kind,workers,output=None):
     prior=read(root/"registration.json")
     began=monotonic()
     grids=train_sources(kind,root,prior)
+    hurdle=kind.startswith("gae")
+    dev_keys,ind_keys=(list(range(98591000,98591012)),list(range(98591200,98591224))) if kind=="gae-long" else (DEVELOPMENT,INDEPENDENT)
     common=set.intersection(*(set(x) for x in grids.values()))
     assert common
-    names=HURDLE if kind=="gae" else EARTH
+    names=HURDLE if hurdle else EARTH
     frozen=[checkpoint(n,None,ROOT/r["path"],r) for n,r in records(names).items()]
-    reg=dict(kind=kind,source=sha(root/"registration.json"),development=DEVELOPMENT,independent=INDEPENDENT,
+    reg=dict(kind=kind,source=sha(root/"registration.json"),development=dev_keys,independent=ind_keys,
              common=sorted(common),started=stamp(),code=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
              roster=list(grids),frozen={i["name"]:i["sha256"] for i in frozen})
     save(out/"registration.json",reg)
     with ProcessPoolExecutor(workers) as pool:
-        dev=list(pool.map(score,[(i,DEVELOPMENT,kind=="gae") for g in grids.values() for i in g.values()]))
+        dev=list(pool.map(score,[(i,dev_keys,hurdle) for g in grids.values() for i in g.values()]))
         check_physics(dev)
         save(out/"development.json",dev)
         curves=[summarize_rows(v,kind,"development","curve") for v in dev]
@@ -120,12 +130,12 @@ def run(kind,workers,output=None):
         for name,g in grids.items():
             rows=[r for r in curves if r["name"]==name and r["age"] in common]
             def value(r):
-                return r["finishes"], (-(r["seconds"] or float("inf")) if kind=="gae" else r["distance"]), -r["age"]
+                return r["finishes"], (-(r["seconds"] or float("inf")) if hurdle else r["distance"]), -r["age"]
             selected.append(g[max(rows,key=value)["age"]])
         save(out/"selection.json",selected)
         last=[g[max(common)] for g in grids.values()]
         items={(x["name"],x["age"]):x for x in [*last,*selected,*frozen]}
-        independent=list(pool.map(score,[(v,INDEPENDENT,kind=="gae") for v in items.values()]))
+        independent=list(pool.map(score,[(v,ind_keys,hurdle) for v in items.values()]))
         check_physics(independent)
         save(out/"independent.json",independent)
     roles={(i["name"],i["age"]):"selected" for i in selected}
@@ -135,7 +145,7 @@ def run(kind,workers,output=None):
     data=curves+[summarize_rows(r,kind,"independent",
               roles.get((r["item"]["name"],r["item"]["age"]),"frozen")) for r in independent]
     write_csv(out/"summary.csv",data)
-    if kind=="gae":
+    if hurdle:
         panels=[]
         for r in independent:
             for p in PANELS:

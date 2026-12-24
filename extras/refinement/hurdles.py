@@ -74,7 +74,8 @@ def restore(source, age, cls, *, historical):
     return model,receipt["sha256"],cfg
 
 
-def run_piece(source, start, end, target, cutoff, validation=False, *, schedule=None, ages=AGES):
+def run_piece(source, start, end, target, cutoff, validation=False, *, schedule=None, ages=AGES,
+              continuation_validation=False):
     begin=monotonic()
     metrics=("value_loss","policy_gradient_loss","clip_fraction","std","explained_variance","approx_kl")
 
@@ -106,7 +107,7 @@ def run_piece(source, start, end, target, cutoff, validation=False, *, schedule=
             if timed_out or age==end:
                 raise StopFit
 
-    model, digest, _ = restore(source,start,Continued,historical=validation)
+    model, digest, _ = restore(source,start,Continued,historical=validation and not continuation_validation)
     if schedule is not None:
         assert not validation
         model.lr_schedule=lambda _:schedule(model.num_timesteps//ROLLOUT)
@@ -125,10 +126,25 @@ def run_piece(source, start, end, target, cutoff, validation=False, *, schedule=
             expected=torch.load(source/f"{end}.pt",weights_only=True)
             assert age==end and equal(model.policy.state_dict(),expected), (target.name,"policy parity")
             live=rows(filename)
-            archive=rows(source/"progress.csv")[start:end]
+            archive=[r for r in rows(source/"progress.csv") if start < int(r["round"]) <= end]
             assert len(live)==len(archive)==end-start
             for a,b in zip(live,archive,strict=True):
                 assert all(a[k]==b[k] for k in a if k!="wall"), (target.name,a["round"])
+            if continuation_validation:
+                archive_state=source/f"{end}-recovery.pt"
+                assert sha(archive_state)==read(archive_state.with_suffix(".json"))["sha256"]
+                recovered=torch.load(archive_state,weights_only=False,map_location="cpu")
+                actual=packet(model)
+                for field in ("policy","optimizer","torch_rng","numpy_rng","python_rng","obs",
+                              "episode_starts","decisions","updates","progress","total","collector_seed"):
+                    assert equal(actual[field],recovered[field]),(target.name,field)
+                expected_lanes=cloudpickle.loads(recovered["states"])
+                from approach_states import state
+                for current,expected in zip(model.env.envs,expected_lanes,strict=True):
+                    real,ref=current.unwrapped,expected.unwrapped
+                    np.testing.assert_array_equal(state(real),state(ref))
+                    assert real.t==ref.t
+
         return dict(source=digest,age=age,commands=(age-start)*ROLLOUT,seconds=monotonic()-begin,
                     exact=validation)
     finally:

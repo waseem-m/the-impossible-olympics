@@ -36,7 +36,7 @@ def best(rows, distance, name="name"):
 
 def manifest(base):
     selected=[]
-    for k in (*EARTH_STUDIES,"gae"):
+    for k in (*EARTH_STUDIES,"gae","gae-long"):
         ev=base/("overnight-eval-a-v2" if k=="a" else f"overnight-eval-{k}")
         if not (ev/"complete.json").is_file():
             continue
@@ -45,7 +45,7 @@ def manifest(base):
             and int(r["age"]) in reg["common"] and int(r["age"])>0]
         if not rr:
             continue
-        if k=="gae":
+        if k.startswith("gae"):
             picked=[max((r for r in rr if r["name"].startswith(prefix) is fixed),
                         key=lambda r:(int(r["finishes"]),-float(r["seconds"] or "inf"),-int(r["age"])))
                     for prefix,fixed in (("fixed-",False),("fixed-",True))]
@@ -54,7 +54,7 @@ def manifest(base):
         for hit in picked:
             group={str(r["item"]["sha256"]):r["item"] for r in read(ev/"development.json")}
             item=group[hit["checkpoint"]]
-            selected.append(dict(**item,study=k,category="hurdle" if k=="gae" else "earth"))
+            selected.append(dict(**item,study=k,category="hurdle" if k.startswith("gae") else "earth"))
     for k,category in (("joint-target","earth"),("pace","earth"),("hurdle-access-v4","hurdle"),("academy-access","hurdle"),
                        ("switch","switch"),("headroom","switch"),("cat-v3","cat")):
         p=base/f"overnight-{k}"
