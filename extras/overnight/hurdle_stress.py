@@ -28,7 +28,7 @@ def plan(key,protocol):
         gaps=[float(rng.choice([5.4,5.7])),float(rng.choice([5.6,5.9]))]
         start=float(rng.choice([5.1,5.4,5.7]))
         heights+=3
-    return [(start+float(dx),int(h)) for dx,h in zip(np.r_[0.,np.cumsum(gaps)],heights)]
+    return tuple((start+float(dx),int(h)) for dx,h in zip(np.r_[0.,np.cumsum(gaps)],heights))
 
 
 def uid(item):
@@ -46,7 +46,7 @@ def score(work):
 
 def main(workers):
     root=artifacts("overnight-finalists-v2")
-    out=artifacts("overnight-hurdle-stress",expected=128<<20)
+    out=artifacts("overnight-hurdle-stress-v2",expected=128<<20)
     out.mkdir()
     clock=monotonic()
     registered=read(root/"registration.json")

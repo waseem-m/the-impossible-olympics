@@ -1,5 +1,6 @@
 """A silent demo from the first prespecified Earth start of the finalist panel."""
 from pathlib import Path
+import os
 from subprocess import Popen,PIPE,check_output
 
 import cv2
@@ -55,8 +56,9 @@ def capture(group,key):
 
 
 def main():
+    os.chdir(Path(__file__).resolve().parents[1]/"live")
     repo=artifacts("overnight-finalists-v2")
-    base=artifacts("overnight-replay",expected=64<<20)
+    base=artifacts("overnight-replay-v2",expected=64<<20)
     base.mkdir()
     key=read(repo/"registration.json")["keys"][0]
     earth=[g for g in read(repo/"independent.json") if g["item"]["category"]=="earth"]
