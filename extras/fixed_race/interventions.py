@@ -111,7 +111,10 @@ class RandomPhysics(Strength,TimingLane):
 
 
 def environment(job,lane):
-    if job["family"]=="switch":
+    if job.get("native_running") or job.get("native_cat_hurdles"):
+        from .distill_transfer import CatHurdles, Runner
+        env=Runner(job,lane) if job.get("native_running") else CatHurdles(job,lane)
+    elif job["family"]=="switch":
         env=RandomPhysics(job,lane) if "random-physics" in job["options"] else TimingLane(
             job["parent"],"Switch",job["seed"],lane,arm="uniform")
     elif job.get("rival"):
@@ -129,6 +132,8 @@ def fit(path,end,cutoff,pause):
     physics=fitting.physics_state
 
     def unwrap(env):
+        if job.get("native_cat_hurdles"):
+            return state(env.env.track.e)
         return state(env.env.space.e) if isinstance(env.env,RivalPractice) else physics(env)
 
     def build(spec):

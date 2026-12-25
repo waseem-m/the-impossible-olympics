@@ -150,7 +150,7 @@ def record(profile,path=None,age=None):
         return r
     p=path/f"policy-{age}.pt"
     return dict(r,weights=str(p),checksum=read(p.with_suffix(".json"))["sha"],
-                activation=profile.base["cfg"]["activation"],residual=profile.group[1]=="running",
+                activation=profile.base["cfg"]["activation"],residual=profile.base["family"]=="switch",
                 parent=profile.base["parent"])
 
 
@@ -183,7 +183,7 @@ def bench(root,benchmark,pool,workers,profile,name,entries,stage,repeat=1):
         if ":" not in label:
             continue
         seed,arm=label.split(":",1)
-        control_arm=f"control-{arm.split('-')[-1]}" if arm.startswith("kl-") else (
+        control_arm=f"control-{arm.split('-')[-1]}" if arm.startswith(("kl-","tuned-r")) else (
             "control-half" if arm.endswith("-half") else "control")
         control=rows.get(f"{seed}:{control_arm}")
         if control is not None and not arm.startswith("control"):
@@ -254,6 +254,7 @@ def next_block(root,profiles):
                      [(identity(kl),kl,1.,None) for kl in GRID[1:]],(MID,BASE))
     eligible=[]
     winners={}
+    depth_candidates={}
     for b in finished.values():
         if b["confirm"]:
             continue
@@ -268,23 +269,32 @@ def next_block(root,profiles):
                     candidate=(u,b,age,kl,lr,schedule)
                     if b["profile"] not in winners or winners[b["profile"]][0]<u:
                         winners[b["profile"]]=candidate
+                    if age>=BASE and (b["profile"] not in depth_candidates or depth_candidates[b["profile"]][0]<u):
+                        depth_candidates[b["profile"]]=candidate
     def add(priority,b):
         if b["name"] not in finished:
             eligible.append((priority,b))
     if "wide" in winners:
         u,b,age,k,lr,s=winners["wide"]
+        deep=depth_candidates.get("wide")
+        if deep and deep[0]>=-.025:
+            value,_,at,k_deep,lr_deep,s_deep=deep
+            end=LONG if at<LONG else DEEP
+            if at<DEEP:
+                add(4+value,block(f"wide-depth-{identity(k_deep,lr_deep,s_deep)}-{end}","wide",
+                    [("control",0.,lr_deep,None),(identity(k_deep,lr_deep,s_deep),k_deep,lr_deep,s_deep)],(end,)))
         if u>=-.025:
-            if age>=BASE:
-                end=LONG if age<LONG else DEEP
-                if age<DEEP:
-                    add(4+u,block(f"wide-depth-{identity(k,lr,s)}-{end}","wide",
-                        [("control",0.,lr,None),(identity(k,lr,s),k,lr,s)],(end,)))
             if u>.015:
                 add(8+u,block("wide-confirm","wide",[("control",0.,lr,None),(identity(k,lr,s),k,lr,s)],
                                (max(MID,age),),FRESH,True))
                 add(5+u,block(f"wide-rate-{identity(k)}","wide",
                     [("control",0.,1.,None),("control-half",0.,.5,None),
                      ("tuned",k,1.,None),("tuned-half",k,.5,None)],(MID,BASE)))
+                if b["name"].startswith("wide-rate-"):
+                    rate=.25 if lr<1. else 1.5
+                    suffix=f"r{int(rate*100):03d}"
+                    add(3.7+u,block(f"wide-rate-{identity(k,rate)}","wide",
+                        [(f"control-{suffix}",0.,rate,None),(f"tuned-{suffix}",k,rate,None)],(MID,BASE)))
                 add(3.8+u,block(f"wide-decay-{identity(k)}","wide",
                     [("control",0.,1.,None),("constant",k,1.,None),("decay",k,1.,(MID,LONG,.25))],(MID,BASE,LONG)))
                 tried={a[1] for p in finished.values() if p["profile"]=="wide" for a in p["arms"]}
@@ -312,6 +322,14 @@ def next_block(root,profiles):
                              (age,),FRESH,True))
                 if age<p.ages[-1]:
                     add(4+u,block(f"{key}-extend",key,[("control",0.,lr,None),(identity(k,lr,s),k,lr,s)],(p.ages[-1],)))
+                for value in (.25,1.):
+                    n=f"{key}-coefficient-{identity(value)}"
+                    add(3.6+u,block(n,key,[("control",0.,1.,None),(identity(value),value,1.,None)],p.ages[:2]))
+    # Give another qualified parent its initial screen before revisiting any
+    # method-level result. This does not preempt already admitted paired blocks.
+    unseen=[(priority,b) for priority,b in eligible if b["profile"]!="wide" and b["name"].endswith("-transfer")]
+    if unseen:
+        eligible=unseen
     return max(eligible,default=(0,None),key=lambda x:(x[0],x[1]["name"] if x[1] else ""))[1]
 
 
@@ -403,33 +421,109 @@ def capacity(root,b,workers,profile):
             time.time()+1.35*horizon+1800<TRAIN_STOP)
 
 
-def named_references(benchmark,profile):
-    names=("Spring","biped-living 74112-randomized","geometry-pilot-207733-randomized-1572864")
-    return [(r["name"],r) for r in read(benchmark/"registration.json")["roster"].values()
-            if r["body"]==profile.group[0] and r["name"] in (
-                names if profile.group[1]=="hurdles" else ("Spring","Switch","Flux"))]
-
-
-def select_individuals(root,benchmark,old,pool,workers,profiles,reuse):
-    wide=profiles["wide"]
-    grid=read(root/"blocks/wide-grid/decision.json")
-    ranks=[]
-    for age in grid["ages"]:
-        d=root/"blocks/wide-grid"/str(age)/"dev-1.json"
-        if not d.is_file():
-            continue
-        tiers=read(d)["tiers"]
-        for arm,kl,lr,schedule in grid["arms"]:
-            if not kl:
+def transfer_profiles(root,benchmark,pool,workers):
+    """Freeze qualifications and exact recovery evidence before transfer training."""
+    directory_=root/"transfer-registration"
+    roster=read(benchmark/"registration.json")["roster"]
+    screened=read(root/"parent-screen.json")["screened"]
+    from athlete_audit.benchmark import ROOT
+    from .sim import load
+    admissions={}
+    for key,name,group,interface,width_in in (
+            ("spring-running","Spring",("biped","running"),"native_running",413),
+            ("cat-copy-hurdles","cat-sd1 75204-copy",("cat","hurdles"),"native_cat_hurdles",73)):
+        receipt=directory_/f"{key}.json"
+        if not receipt.exists():
+            if not safe_resources(root) or time.time()+1800>=TRAIN_STOP:
                 continue
-            for seed in grid["seeds"]:
-                label=f"{seed}:{arm}"
-                row=tiers["ordinary"][label]
-                pace=row["pace"] or 0.
-                if row["rate"]<.85 or tiers["nominal"][label]["parent"]["finish_change"]<-.10:
+            people=screened[group_name(group)]
+            candidate=next((r for r in people if r["name"]==name),None)
+            if not candidate or candidate["ordinary"]["rate"]<people[0]["ordinary"]["rate"]-.08:
+                save(receipt,dict(admitted=False,reason="outside ordinary frontier screen"))
+                continue
+            parent=next(r for r in roster.values() if r["checksum"]==candidate["checksum"])
+            try:
+                tensors=torch.load(ROOT/parent["path"],weights_only=True,map_location="cpu")
+                first=tensors["mlp_extractor.policy_net.0.weight"]
+                assert first.shape[1]==width_in and tensors["action_net.weight"].shape[0]==6
+                cfg=design.recipe("wide",actor=int(first.shape[0]),critic=int(first.shape[0]),lanes=6,steps=500,batch=150)
+                profile=Profile(key,dict(family="wide",method="native-transfer",parent=parent,teacher=parent,
+                                         cfg=cfg,**{interface:True}),group,(900_000,1_800_000,3_600_000))
+                anchor=bench(directory_/key,benchmark,pool,workers,profile,key,[("parent",parent)],"dev")
+                if anchor is None:
                     continue
-                ranks.append(dict(seed=seed,age=age,kl=kl,lr=lr,schedule=schedule,rate=row["rate"],pace=pace,
-                                  hard=tiers["hard"][label]["rate"]))
+                tiers=anchor["tiers"]
+                if tiers["ordinary"]["parent"]["rate"]-tiers["hard"]["parent"]["rate"]<.04:
+                    save(receipt,dict(admitted=False,reason="no hard-course shortfall",anchor=anchor))
+                    continue
+                stride=cfg["steps"]*cfg["lanes"]
+                # Use a separate preflight seed. Frozen actor actions and exact
+                # split-vs-continuous packets are inspected before training admission.
+                from .interventions import environment
+                spec=job(profile,SEEDS[0]+100,0.5)
+                env=environment(spec,0)
+                try:
+                    obs,_=env.reset()
+                    assert obs.shape==(width_in,) and load(parent)(obs).shape==(6,)
+                finally:
+                    env.close()
+                paths=[directory_/key/"preflight"/v for v in ("split","continuous")]
+                smoke=root/"transfer-adapter-smoke"/interface
+                packet_names=[f"state-{2*stride}.pt"]*2
+                existing=[smoke/v/n for v,n in zip(("split","continuous"),packet_names,strict=True)]
+                if (smoke/"verified.json").is_file() and all(read(p.parent/"job.json")==spec for p in existing):
+                    assert [sha(p) for p in existing]==read(smoke/"verified.json")["checkpoints"]
+                    paths=[p.parent for p in existing]
+                for path,stops in zip(paths,((stride,2*stride),(2*stride,)),strict=True):
+                    if not (path/"job.json").exists():
+                        save(path/"job.json",spec)
+                    for end in stops:
+                        if not (path/f"policy-{end}.json").exists():
+                            pool.submit(fit,path,end,TRAIN_STOP,path/"pause").result()
+                packets=[path/f"state-{2*stride}.pt" for path in paths]
+                check_packets(*packets)
+                save(receipt,dict(at=stamp(),admitted=True,profile=vars(profile),anchor=anchor,
+                                  proof={str(p.relative_to(root)):sha(p) for p in packets}))
+            except Exception:
+                save(receipt,dict(admitted=False,reason=traceback.format_exc()))
+        decision=read(receipt)
+        if decision["admitted"]:
+            p=decision["profile"]
+            admissions[key]=Profile(**dict(p,group=tuple(p["group"]),ages=tuple(p["ages"])))
+    return admissions
+
+
+def named_references(benchmark,profile):
+    names={("biped","hurdles"):("Spring","biped-living 74112-randomized","geometry-pilot-207733-randomized-1572864"),
+           ("biped","running"):("Spring","Switch","Flux","biped-living 74113-adversarial"),
+           ("cat","hurdles"):("cat-sd1 75204-copy","finish/usual/1024","sprint/pace/896")}
+    return [(r["name"],r) for r in read(benchmark/"registration.json")["roster"].values()
+            if r["name"] in names.get(profile.group,()) and r["checksum"]!=profile.base["parent"]["checksum"]]
+
+
+def select_individuals(root,benchmark,old,pool,workers,profile,reuse,*,grid_only=False):
+    paths=sorted((root/"blocks").glob("*/decision.json"))
+    grids=[read(p) for p in paths if (p.parent/"done.json").exists()]
+    ranks=[]
+    for grid in grids:
+        if grid["profile"]!=profile.key or grid["confirm"] or (grid_only and grid["name"]!="wide-grid"):
+            continue
+        for age in grid["ages"]:
+            d=root/"blocks"/grid["name"]/str(age)/"dev-1.json"
+            if not d.is_file():
+                continue
+            tiers=read(d)["tiers"]
+            for arm,kl,lr,schedule in grid["arms"]:
+                if not kl:
+                    continue
+                for seed in grid["seeds"]:
+                    label=f"{seed}:{arm}"
+                    row=tiers["ordinary"][label]
+                    pace=row["pace"] or 0.
+                    if row["rate"]<.85 or tiers["nominal"][label]["parent"]["finish_change"]<-.10:
+                        continue
+                    ranks.append(dict(seed=seed,age=age,kl=kl,lr=lr,schedule=schedule,rate=row["rate"],pace=pace,
+                                      hard=tiers["hard"][label]["rate"]))
     if not ranks:
         return
     top=[]
@@ -438,19 +532,20 @@ def select_individuals(root,benchmark,old,pool,workers,profiles,reuse):
         r=max(ranks,key=key)
         if r not in top:
             top.append(r)
-    target=root/"fixed-finalists"
-    entries=[("parent",record(wide))]+named_references(benchmark,wide)
+    stage_name="wide-fixed" if grid_only else f"{profile.key}-end-of-campaign"
+    target=root/("fixed-finalists" if grid_only else f"finalists-{profile.key}")
+    entries=[("parent",record(profile))]+named_references(benchmark,profile)
     names=[]
     for i,r in enumerate(top):
         seed,age,k,lr,s=[r[x] for x in ("seed","age","kl","lr","schedule")]
         label=f"candidate-{i}-{seed}-{age}"
-        p=resolve(root,old,wide,seed,k,lr,s,age,reuse)
-        ctrl=resolve(root,old,wide,seed,0.,lr,None,age,reuse)
-        entries.extend(((label,record(wide,p,age)),(label+"-ppo",record(wide,ctrl,age))))
+        p=resolve(root,old,profile,seed,k,lr,s,age,reuse)
+        ctrl=resolve(root,old,profile,seed,0.,lr,None,age,reuse)
+        entries.extend(((label,record(profile,p,age)),(label+"-ppo",record(profile,ctrl,age))))
         names.append(label)
     selection=target/"selected.json"
     if not selection.exists():
-        d=bench(target,benchmark,pool,workers,wide,"wide-fixed",entries,"validation")
+        d=bench(target,benchmark,pool,workers,profile,stage_name,entries,"validation")
         if not d:
             return
         sample=d["tiers"]["ordinary"]
@@ -465,25 +560,37 @@ def select_individuals(root,benchmark,old,pool,workers,profiles,reuse):
     if chosen:
         sealed=[(i,r) for i,r in entries if i in chosen or i.removesuffix("-ppo") in chosen or not i.startswith("candidate")]
         for repeat in (1,2):
-            bench(target,benchmark,pool,workers,wide,"wide-fixed",sealed,"independent",repeat)
+            bench(target,benchmark,pool,workers,profile,stage_name,sealed,"independent",repeat)
 
 
 def report(root):
     if not (root/"registration.json").exists():
         return
     lines=["# Self-distillation HPO","",f"Snapshot {stamp()}",""]
+    def results(directory_, stage, age=None):
+        for scale,label in ((1,"primary"),(2,"extended")):
+            f=directory_/f"{stage}-{scale}.json"
+            if f.is_file():
+                result=read(f)
+                lines.append(f"  - {label} | {stage}"+(f" | {age:,} decisions" if age else ""))
+                for name,r in result["tiers"]["ordinary"].items():
+                    lines.append(f"    - {name} | {r['finishes']}/{r['n']} legal finishes | success speed {r['pace']}")
+    for title,component in (("Archived matched comparison","archive-comparison"),
+                            ("Individually selected finalists","fixed-finalists")):
+        lines.extend(("",f"## {title}"))
+        results(root/component,"independent")
+    for path in sorted(root.glob("finalists-*")):
+        lines.extend(("", f"## {path.name}"))
+        results(path,"independent")
+    lines.extend(("", "## Training blocks"))
     for p in sorted((root/"blocks").glob("*/decision.json")):
         b=read(p)
         done=p.parent/"done.json"
         state=read(done)["state"] if done.exists() else "in progress"
         lines.append(f"- {b['name']} | {state} | {len(b['seeds'])} paired seeds")
         for age in b["ages"]:
-            for scale,label in ((1,"primary"),(2,"extended")):
-                f=p.parent/str(age)/f"independent-{scale}.json"
-                if f.is_file():
-                    result=read(f)
-                    for name,r in result["tiers"]["ordinary"].items():
-                        lines.append(f"  - {label}, {age:,}, {name}: {r['finishes']}/{r['n']} legal finishes")
+            results(p.parent/str(age),"independent",age)
+            results(p.parent/str(age),"dev",age)
     from .report import save_text
     save_text(root/"LATEST.md","\n".join(lines)+"\n")
 
@@ -509,7 +616,11 @@ def main(root,benchmark,old,workers):
         save(root/"archive-reuse-failed.json",dict(error=traceback.format_exc(),at=stamp()),replace=True)
         reuse=False
     with ProcessPoolExecutor(workers,mp_context=get_context("spawn")) as pool:
+        qualified=False
         while time.time()<TRAIN_STOP:
+            if not qualified and (root/"blocks/wide-grid/done.json").exists():
+                profiles.update(transfer_profiles(root,benchmark,pool,min(workers,4)))
+                qualified=True
             b=next_block(root,profiles)
             if not b:
                 break
@@ -553,8 +664,14 @@ def main(root,benchmark,old,workers):
                         failed=True
             save(path/"done.json",dict(state="partial" if failed else "complete",at=stamp()))
             if b["name"]=="wide-grid" and not failed:
-                select_individuals(root,benchmark,old,pool,min(workers,8),profiles,reuse)
-            report(root)
+                select_individuals(root,benchmark,old,pool,min(workers,8),profiles["wide"],reuse,grid_only=True)
+            try:
+                report(root)
+            except Exception:
+                traceback.print_exc()
+        for p in profiles.values():
+            if time.time()<CLOSE-180 and safe_resources(root):
+                select_individuals(root,benchmark,old,pool,min(workers,8),p,reuse)
     report(root)
 
 
