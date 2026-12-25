@@ -220,6 +220,19 @@ def publish(root,roster,calibration,mode):
         if receipts:
             notes.append("Intermediate and final checkpoints use separate scenario panels. Treat these as "
                          "matched endpoints rather than a same-panel learning curve.")
+    followups=root/"followups"
+    if (followups/"registration.json").exists():
+        notes.extend(["","## Adaptive follow-ups",""])
+        for decision in sorted(followups.glob("*/decision.json")):
+            out=decision.parent
+            done=read(out/"done.json") if (out/"done.json").exists() else {"state":"in progress"}
+            notes.append(f'- {out.name} — {done["state"]}. {read(decision)["reason"]}')
+            for independent in sorted(out.glob("independent-*.json")):
+                result=read(independent)
+                effects=", ".join(f'{r["seed"]}: {100*r["finish_change"]:+.1f} pp'
+                                  for r in result["paired_seeds"])
+                age=int(independent.stem.split("-")[-1])
+                notes.append(f'  - {age:,} decisions, paired independent finish differences {effects}.')
     notes.extend(["","Frontiers are descriptive fixed-policy comparisons. Paired intervals control for matched starts.",
                   "Frontier plots condition speed on legal finishes. The companion curve uses all attempts."])
     (out/"README.md").write_text("\n".join(notes)+"\n")

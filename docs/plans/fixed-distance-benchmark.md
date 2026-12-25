@@ -26,3 +26,25 @@ The worker resumes immutable per-policy receipts and records simulator or adapte
 The early frozen-policy validation and the separate calibration panel can admit a Biped hurdle geometry pilot before any independent result is opened. Horizon/Wide must lead the early historical anchors, finish at least 80% of ordinary validation races, and lose at least three finishes of 24 on hard calibration courses relative to ordinary. Three fresh paired seeds start from the same parent and compare familiar versus randomized courses at 1,572,864 and 3,145,728 additional decisions. The existing PPO recipe, scoring reward, bodies, frame timing and optimizer settings are held fixed. Exact continuation is checked in both arms. The final comparison uses disjoint starts from the later panel. The result concerns this refinement of this parent, with three independent continuation seeds.
 
 Run `./extras/run -m fixed_race.coach /absolute/path/to/fixed-distance-v1 --preflight /absolute/scratch/path` to verify exact recovery. Then omit `--preflight` and use a dedicated six-slot service. The benchmark dispatcher reads its active slot limit from `OLYMPICS_EVAL_LIMIT_FILE`, if set. Reduce it to 10 while the pilot runs with the legacy HPO capped at four.
+
+## Unattended adaptive follow-ups
+
+The follow-up service runs separately from the frozen benchmark and geometry pilot in `followups/` of the same archive. It reads calibration, early validation, and intermediate geometry-pilot validation receipts. It never opens the existing independent or late pilot panels when deciding what to train.
+
+| Candidate | Admission evidence and matched control |
+|---|---|
+| Checkpoint extension | At least two paired seeds improve on development, or later validation reverses an early deficit. Continue both existing arms with their optimizer, RNG and simulator state. |
+| Warm PPO search | A competent historical Switch leaves a reliability gap. Test a lower learning rate against the existing settings. |
+| Domain randomization | The switch specialist loses reliability on harder courses. Match the time schedule and training budget while varying physical strengths against fixed strengths. |
+| Competence-based curriculum | Wide already clears ordinary courses and loses finishes on harder courses. Compare mastery-gated layouts with randomized practice from the start. |
+| Terminal pace reward | A near-matched reliability comparator demonstrates meaningfully faster finishes. Add time credit only on legal finishes against the existing reward. |
+| Previous-policy self-distillation | At least two randomized pilot continuations lose completion relative to their own frozen parent on the intermediate validation panel. Compare PPO plus ordinary forward KL with equal-compute zero-KL PPO and score the frozen parent as rollback. |
+| Adversarial layouts | Wide has a hard-layout reliability deficit and the stored trained selectors pass their hashes. Reuse the Tier 1 approach-triggered challenger and match it to uniform selection from the same six geometries at that trigger. |
+| Combined intervention | Both curriculum and pace show a benefit in the matched development endpoints. Use a four-arm factorial with both individual effects and the common control. |
+
+Eligible candidates compete on observed opportunity divided by projected worker time. Each launched pilot uses three paired seeds, exact-resumption smoke tests, a scored common intermediate checkpoint, and a fixed endpoint. Prefer completed matched comparisons. Failed preflights get one retry and preserve their logs. Development results can unlock an extension or a combination. Independent panels are sealed separately and excluded from launch decisions. Self-distillation and adversarial training have no reserved slots. This initial automated backlog covers Biped runner and hurdle continuations; Cat and new learned opponents remain eligible research ideas outside these launch recipes.
+
+```sh
+./extras/run -m fixed_race.adaptive /absolute/path/to/fixed-distance-v1 --workers 10 --dry-run
+./extras/run -m fixed_race.adaptive /absolute/path/to/fixed-distance-v1 --workers 10
+```
