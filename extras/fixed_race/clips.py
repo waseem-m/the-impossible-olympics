@@ -1,5 +1,6 @@
 """Replay a predeclared development athlete using genuine solver poses."""
 import argparse
+from contextlib import chdir
 from pathlib import Path
 import subprocess
 
@@ -94,7 +95,8 @@ def make(archive):
             else:
                 row=sim.jump(record,act,key,courses.hurdles(key,group[0],"ordinary",card["easy"]),card["cap"],True)
             save(out/"trajectory.json",dict(row,checkpoint=record["checksum"]))
-        render(record,row,out/"race.mp4")
+        with chdir(Path(__file__).resolve().parents[2]/"finals"/"stadium"):
+            render(record,row,out/"race.mp4")
         save(out/"manifest.json",dict(sha256=sha(out/"race.mp4"),trajectory=sha(out/"trajectory.json")))
 
 
