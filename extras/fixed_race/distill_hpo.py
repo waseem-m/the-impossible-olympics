@@ -154,6 +154,11 @@ def record(profile,path=None,age=None):
                 parent=profile.base["parent"])
 
 
+def receipt_name(label):
+    # Logical labels retain their seed:arm form in the sealed analysis.
+    return label.replace(":", "--")
+
+
 def bench(root,benchmark,pool,workers,profile,name,entries,stage,repeat=1):
     result=root/f"{stage}-{repeat}.json"
     if result.exists():
@@ -161,7 +166,9 @@ def bench(root,benchmark,pool,workers,profile,name,entries,stage,repeat=1):
     card=(PRIMARY if repeat==1 else EXTENDED)[profile.group]
     calibrated=read(benchmark/"primary/calibration.json")[group_name(profile.group)]
     panel=scenarios(stage,name,repeat)
-    jobs=[format_job(root,f"{stage}-{repeat}-raw",profile.group,label,rec,panel,card.line,card.cap,calibrated["easy"])
+    filenames=[receipt_name(label) for label,_ in entries]
+    assert len(filenames)==len(set(filenames))
+    jobs=[format_job(root,f"{stage}-{repeat}-raw",profile.group,receipt_name(label),rec,panel,card.line,card.cap,calibrated["easy"])
           for label,rec in entries]
     seal=root/f"seal-{stage}-{repeat}.json"
     if not seal.exists():

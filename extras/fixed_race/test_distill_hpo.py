@@ -7,6 +7,10 @@ from tier1.common import save
 
 
 class DistillTests(TestCase):
+    def test_checkpoint_receipt_filename_works_on_shared_storage(self):
+        self.assertEqual(h.receipt_name("208041:control-3145728"),"208041--control-3145728")
+        self.assertEqual(h.receipt_name("ref-Spring"),"ref-Spring")
+
     def test_reporting_with_incremental_receipts(self):
         with TemporaryDirectory() as d:
             root=Path(d)
