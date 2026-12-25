@@ -3,6 +3,7 @@ from datetime import datetime
 from hashlib import sha256
 import json
 import math
+import os
 from zoneinfo import ZoneInfo
 
 from scipy.stats import qmc
@@ -11,7 +12,17 @@ TZ = ZoneInfo("Asia/Jerusalem")
 PACKAGE = datetime(2026, 12, 27, 12, tzinfo=TZ).timestamp()
 CUTOFF = datetime(2026, 12, 31, 8, 30, tzinfo=TZ).timestamp()
 GIB = 1 << 30
-FLOORS = (45 * GIB, 50 * GIB)
+def storage_floors():
+    configured = os.getenv("OLYMPICS_RESERVE_GIB")
+    if configured is None:
+        return 45 * GIB, 50 * GIB
+    reserve = int(configured) * GIB
+    if reserve < 0:
+        raise ValueError("Storage reserve cannot be negative")
+    return reserve, reserve
+
+
+FLOORS = storage_floors()
 PANEL = dict(dev=list(range(98611000, 98611024)), validation=list(range(98612000, 98612048)),
              independent=list(range(98613000, 98613096)), stress=list(range(98614000, 98614048)))
 SEEDS = (206101, 206102, 206103)

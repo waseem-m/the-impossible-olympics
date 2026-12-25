@@ -56,8 +56,13 @@ class Campaign:
                     deadline = read(root/"deadline-extension.json")
                     assert deadline["registration_sha"] == sha(registration)
                     assert deadline["previous_revision"] == repair["revision"]
-                    assert deadline["revision"] == revision, "Use a verified campaign revision"
                     assert deadline["cutoff"] == design.CUTOFF
+                    if deadline["revision"] != revision:
+                        storage = read(root/"storage-reserve.json")
+                        assert storage["registration_sha"] == sha(registration)
+                        assert storage["previous_revision"] == deadline["revision"]
+                        assert storage["revision"] == revision, "Use a verified campaign revision"
+                        assert tuple(storage["floors"]) == design.FLOORS
         self.parents=self.reg["parents"]
         self.path=root/"queue.json"
         default=dict(blocks=design.initial_blocks()+self.reg["probes"],admitted=[],failed={},nominations={},
@@ -144,7 +149,7 @@ class Campaign:
             self.pause.touch()
         elif self.pause.exists():
             self.pause.unlink()
-        return ok,dict(local=local,shared=shared,projected=projected,memory=mem,temperature=temp)
+        return ok,dict(local=local,shared=shared,projected=projected,memory=mem,temperature=temp,storage_floors=design.FLOORS)
 
     def remaining(self, b, end):
         # Compute seconds of work across whole runs, then account for waves/slot sharing.
