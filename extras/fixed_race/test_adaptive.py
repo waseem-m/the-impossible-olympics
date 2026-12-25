@@ -63,10 +63,11 @@ class AdaptiveTests(TestCase):
                          dict(paired_seeds=[dict(finish_change=.02,pace_change=.02)]*3))
                     save(folder/f'dev-{spec["ages"][-1]}.json',
                          dict(paired_seeds=[dict(finish_change=.07,pace_change=.05)]*3))
-                _,key,_,combination=adaptive.choose(root,{"candidates":specs},12,0)
-                self.assertEqual(key,"curriculum-pace-combination")
-                self.assertEqual(len(combination["jobs"]),12)
-                save(root/"followups"/key/"decision.json",{})
                 _,key,_,extension=adaptive.choose(root,{"candidates":specs},12,0)
                 self.assertTrue(key.endswith("-extend"))
                 self.assertEqual(extension["inherited"],specs[extension["origin"]]["ages"][-1])
+                for name in names:
+                    save(root/"followups"/f"{name}-extend"/"decision.json",{})
+                _,key,_,combination=adaptive.choose(root,{"candidates":specs},12,0)
+                self.assertEqual(key,"curriculum-pace-combination")
+                self.assertEqual(len(combination["jobs"]),12)
