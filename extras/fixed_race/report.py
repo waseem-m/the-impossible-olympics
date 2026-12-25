@@ -180,7 +180,10 @@ def publish(root,roster,calibration,mode):
                     key=(row.get("factor"),row.get("level",row["tier"]))
                     subsets.setdefault(key,[]).append(row)
                 for (factor,level),rs in subsets.items():
-                    reduced.append(dict(policy=roster[p.stem]["name"],factor=factor,level=level,**metric(rs)))
+                    reduced.append(dict(policy=roster[p.stem]["name"],factor=factor,level=level,
+                                        completion_interval=ci([int(r["finish"]) for r in rs]),
+                                        pace_interval=ci([r["distance"]/r["time"] for r in rs if r["finish"]]),
+                                        **metric(rs)))
             table(out/f"{group}-sensitivity.csv",reduced)
             factors=list(dict.fromkeys(r["factor"] for r in reduced))
             fig,axes=plt.subplots(len(factors),2,figsize=(12,3*len(factors)),layout="constrained",squeeze=False)
@@ -189,7 +192,10 @@ def publish(root,roster,calibration,mode):
                     rs=[r for r in reduced if r["factor"]==factor and r["policy"]==policy]
                     levels=[str(r["level"]) for r in rs]
                     a.plot(levels,[r["rate"] for r in rs],"o-",label=policy)
+                    a.fill_between(levels,*zip(*(r["completion_interval"] for r in rs)),alpha=.12)
                     b.plot(levels,[r["pace"] for r in rs],"o-",label=policy)
+                    bounds=[r["pace_interval"] if r["pace_interval"] else (np.nan,np.nan) for r in rs]
+                    b.fill_between(levels,*zip(*bounds),alpha=.12)
                 label=("Combined" if factor is None else {1:"Gravity",2:"Friction",3:"Drive"}.get(factor,str(factor)))
                 a.set(title=label,ylabel="Finish fraction",ylim=(0,1.03))
                 b.set(title=label,ylabel="Finisher speed (m/s)")
@@ -198,6 +204,22 @@ def publish(root,roster,calibration,mode):
             plt.close(fig)
     table(out/"leaderboard.csv",results)
     table(out/"paired.csv",contrasts)
+    pilot = root/"geometry-pilot"
+    if (pilot/"decision.json").exists():
+        decision=read(pilot/"decision.json")
+        notes.extend(["","## Matched hurdle geometry pilot",""])
+        receipts=sorted(pilot.glob("summary-*.json"))
+        if not receipts:
+            notes.append("Registered comparison is in progress." if decision["admitted"] else "Pilot gate did not pass.")
+        for receipt in receipts:
+            numbers=read(receipt)
+            age=int(receipt.stem.split("-")[-1])
+            for row in numbers["paired_seeds"]:
+                notes.append(f"- {age:,} decisions, seed {row['seed']}, randomized minus familiar "
+                             f"{100*row['finish_change']:+.1f} percentage points, {row['joint']} joint finishes.")
+        if receipts:
+            notes.append("Intermediate and final checkpoints use separate scenario panels. Treat these as "
+                         "matched endpoints rather than a same-panel learning curve.")
     notes.extend(["","Frontiers are descriptive fixed-policy comparisons. Paired intervals control for matched starts.",
                   "Frontier plots condition speed on legal finishes. The companion curve uses all attempts."])
     (out/"README.md").write_text("\n".join(notes)+"\n")
