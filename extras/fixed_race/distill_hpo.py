@@ -16,7 +16,7 @@ import torch
 from hpo import design
 from hpo.preflight import equal
 from refinement.evaluation import records
-from tier1.common import read, save, sha, stamp
+from tier1.common import read, safe_write, save, sha, stamp
 from .adaptive import TRAIN_STOP
 from .interventions import fit
 from .lengths import PRIMARY, EXTENDED
@@ -574,7 +574,12 @@ def report(root):
                 result=read(f)
                 lines.append(f"  - {label} | {stage}"+(f" | {age:,} decisions" if age else ""))
                 for name,r in result["tiers"]["ordinary"].items():
-                    lines.append(f"    - {name} | {r['finishes']}/{r['n']} legal finishes | success speed {r['pace']}")
+                    speed=f"{r['pace']:.2f} m/s" if r["pace"] is not None else "no finishers"
+                    comparison=r["parent"]
+                    outcome=("strict Pareto improvement" if comparison["strict_pair"] else
+                             "practical improvement" if comparison["practical_pair"] else "inconclusive or trade-off")
+                    lines.append(f"    - {name} | {r['finishes']}/{r['n']} legal finishes | {speed} | "
+                                 f"{comparison['joint']} joint finishes | {outcome} vs parent")
     for title,component in (("Archived matched comparison","archive-comparison"),
                             ("Individually selected finalists","fixed-finalists")):
         lines.extend(("",f"## {title}"))
@@ -591,8 +596,7 @@ def report(root):
         for age in b["ages"]:
             results(p.parent/str(age),"independent",age)
             results(p.parent/str(age),"dev",age)
-    from .report import save_text
-    save_text(root/"LATEST.md","\n".join(lines)+"\n")
+    safe_write(root/"LATEST.md",lambda f:f.write(("\n".join(lines)+"\n").encode()),replace=True)
 
 
 def main(root,benchmark,old,workers):

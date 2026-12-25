@@ -7,6 +7,18 @@ from tier1.common import save
 
 
 class DistillTests(TestCase):
+    def test_reporting_with_incremental_receipts(self):
+        with TemporaryDirectory() as d:
+            root=Path(d)
+            save(root/"registration.json",{})
+            h.report(root)
+            self.assertIn("Training blocks",(root/"LATEST.md").read_text())
+            screen=root/"archive-comparison/independent-1.json"
+            save(screen,dict(tiers={"ordinary":{"some athlete":dict(
+                finishes=2,n=3,pace=2.,parent=dict(strict_pair=False,practical_pair=False,joint=2))}}))
+            h.report(root)
+            self.assertIn("2/3 legal finishes",(root/"LATEST.md").read_text())
+
     def test_separate_panels_and_matched_length_keys(self):
         primary=h.scenarios("independent","confirm-wide",1)
         extended=h.scenarios("independent","confirm-wide",2)
