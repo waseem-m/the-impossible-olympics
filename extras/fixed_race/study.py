@@ -1,5 +1,6 @@
 """Resumable, registered evaluation of frozen policies. No fitting or legacy bank access."""
 import argparse
+import csv
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from datetime import datetime
@@ -22,7 +23,7 @@ from . import courses, sim
 
 GROUPS = tuple((body,sport) for body in ("biped","cat") for sport in ("running","hurdles"))
 ANCHORS = {
-    ("biped","running"): ("Switch","Flux","Glide","Leap","balance/steady/1920","memory.progressive.4114@384"),
+    ("biped","running"): ("Switch","Flux","Glide","Leap","balance/steady/1920","memory.progressive.4114@384","193202-direct@300"),
     ("cat","running"): ("cat-running 67112-T8","cat-running 67112-random","cat-running 67112-T6",
                         "Cat earth-67129 T1","Cat earth-67112 T1","matchedcat/flat0/1280","Blitz"),
     ("biped","hurdles"): ("Spring","horizon/wide/1536","biped-living 74111-ordinary",
@@ -56,6 +57,21 @@ def load_roster():
         found.setdefault(ident,record)
         for alias in [record,*record.get("aliases",[])]:
             reports[alias["name"]]=ident
+    checkpoints = Path(__file__).resolve().parents[2]/"docs/plans/overnight-evidence/checkpoints.csv"
+    with checkpoints.open() as source:
+        for checkpoint in csv.DictReader(source):
+            if checkpoint["job"]!="193202-direct" or int(checkpoint["age"]) not in (75,150,300):
+                continue
+            path=Path(checkpoint["path"])
+            if not path.is_file():
+                continue
+            age=int(checkpoint["age"])
+            name=f"193202-direct@{age}"
+            ident=checkpoint["sha256"]
+            found[ident]=dict(name=name,group="post-tier1-earth",body="biped",view="",schema="tier1",
+                              path=str(path),recipe={},checksum=ident,career="193202-direct",age=age,
+                              sport="running")
+            reports[name]=ident
     return found,reports,missing,sha(origin)
 
 
@@ -268,7 +284,10 @@ def workload(group,roster,anchors,supplements):
         planned.update(i for i in rows if roster[i].get("career") in careers)
         # A fixed, deterministic screen across archived families. Unscored inventory is retained.
         historical=[i for i in rows if not roster[i].get("career")]
-        planned.update(sorted(historical,key=lambda i:(-(roster[i].get("lifetime") or 0),i))[:8])
+        def practice(i):
+            value=roster[i].get("lifetime")
+            return int(value) if str(value).isdigit() else 0
+        planned.update(sorted(historical,key=lambda i:(-practice(i),i))[:8])
         if not historical:
             by_career=defaultdict(list)
             for i in rows:
@@ -290,9 +309,17 @@ def main(root,workers,hpo):
              source_registration=origin,missing=missing,historical=roster,hpo=initial,
              hpo_nominees={group_name(g):i for g,i in supplements.items()},main=PACKAGE,cutoff=CLOSE))
     registration_data=read(registration)
-    roster=dict(registration_data["historical"],**registration_data["hpo"])
+    supplemental_path=root/"historical-supplement.json"
+    if not supplemental_path.exists():
+        extra={i:r for i,r in roster.items() if r["group"]=="post-tier1-earth"
+               and i not in registration_data["historical"]}
+        save(supplemental_path,dict(registration_sha=sha(registration),entrants=extra))
+    roster=dict(registration_data["historical"],**registration_data["hpo"],
+                **read(supplemental_path)["entrants"])
     anchors={g:registration_data["anchors"][group_name(g)] for g in GROUPS}
     supplements={g:registration_data["hpo_nominees"].get(group_name(g),[]) for g in GROUPS}
+    supplements["biped","running"] = sorted(set(supplements["biped","running"]) |
+        {i for i,r in roster.items() if r["group"]=="post-tier1-earth" and r.get("age")==300})
     with ProcessPoolExecutor(workers,mp_context=get_context("spawn")) as pool:
         calibration=calibrated(root,pool,workers,roster,anchors)
         admitted=[g for g in GROUPS if calibration[group_name(g)]["qualified"]]
@@ -305,10 +332,25 @@ def main(root,workers,hpo):
                 for i in assignments[group]:
                     yield format_job(root,split,group,i,roster[i],case_list,c["line"],c["cap"],c["easy"],tag)
         screen=cases("dev",(("nominal",8),("ordinary",24)))
-        batch(root,pool,jobs("dev",anchors,screen),workers,INTAKE)
+        fast={g:sorted(set(anchors[g])|set(supplements.get(g,()))) for g in admitted}
+        validate=cases("validation",(("nominal",12),("ordinary",36)))
+        batch(root,pool,jobs("dev",fast,screen),workers,INTAKE)
+        batch(root,pool,jobs("validation",fast,validate),workers,PACKAGE-1800)
+        from .report import paired
+        early={}
+        for g in admitted:
+            rows={i:[r for r in get(root,"validation",g,i) if r["tier"]=="ordinary"] for i in fast[g]}
+            names={i:roster[i]["name"] for i in fast[g]}
+            reference=[i for i in anchors[g] if rows[i]]
+            ranked=sorted((score_tuple(rows[i]),i) for i in fast[g] if rows[i])
+            ref=max(reference,key=lambda i:score_tuple(rows[i])) if reference else None
+            early[group_name(g)]=dict(reference=names.get(ref),ranked=[
+                dict(name=names[i],score=stats,checkpoint=roster[i]["checksum"],
+                     paired=paired(rows[i],rows[ref]) if ref is not None and i!=ref else None)
+                for stats,i in reversed(ranked)])
+        save(root/"early-validation.json",dict(at=stamp(),results=early),replace=True)
         workloads={g:workload(g,roster,anchors,supplements) for g in admitted}
         batch(root,pool,jobs("dev",workloads,screen),workers,INTAKE)
-        validate=cases("validation",(("nominal",12),("ordinary",36)))
         finalists={g:shortlist(root,"dev",g,workloads[g],roster,anchors[g]) for g in admitted}
         batch(root,pool,jobs("validation",finalists,validate),workers,PACKAGE-1800)
         seal=root/"shortlist.json"
@@ -353,7 +395,8 @@ if __name__=="__main__":
     if args.main_snapshot:
         from .report import publish
         reg=read(destination/"registration.json")
-        publish(destination, dict(reg["historical"],**reg["hpo"]),
+        supplement=read(destination/"historical-supplement.json")["entrants"]
+        publish(destination, dict(reg["historical"],**reg["hpo"],**supplement),
                 read(destination/"calibration.json"),mode="main")
     else:
         main(destination,args.workers,args.hpo)

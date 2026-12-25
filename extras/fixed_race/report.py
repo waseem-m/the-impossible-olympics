@@ -22,6 +22,7 @@ def paired(rows, refs):
     wins=losses=ties=neither=0
     dy=[]
     dx=[]
+    reference_pace=[]
     for a in rows:
         b=lookup[identifiable(a)]
         assert a["physics"]==b["physics"] and a["start"]==b["start"]
@@ -31,15 +32,23 @@ def paired(rows, refs):
             neither+=1
         elif a["finish"] and b["finish"]:
             dx.append(a["distance"]/a["time"]-b["distance"]/b["time"])
+            reference_pace.append(b["distance"]/b["time"])
             wins+=a["time"]<b["time"]
             losses+=a["time"]>b["time"]
             ties+=a["time"]==b["time"]
         else:
             wins+=a["finish"]
             losses+=b["finish"]
+    finish_ci,pace_ci=ci(dy,.025),ci(dx,.025)
+    strict=practical=False
+    if len(dx)>=20:
+        lo_finish,lo_speed=finish_ci[0],pace_ci[0]
+        strict=lo_finish>=0 and lo_speed>=0 and max(lo_finish,lo_speed)>0
+        practical=(lo_finish>0 and lo_speed>=-.03*np.mean(reference_pace)) or (lo_speed>0 and lo_finish>=-.05)
     return dict(wins=wins,losses=losses,ties=ties,both_failed=neither,
                 finish_change=float(np.mean(dy)),joint=len(dx),pace_change=float(np.mean(dx)) if dx else None,
-                finish_ci=ci(dy,.025),pace_ci=ci(dx,.025))
+                finish_ci=finish_ci,pace_ci=pace_ci,strict_pair=bool(strict),
+                practical_pair=bool(practical),pace_limited=len(dx)<20)
 
 
 def ci(values,alpha=.05):
@@ -64,7 +73,9 @@ def publish(root,roster,calibration,mode):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    out=root/"reports"/f"{mode}-{stamp().replace(':','-')}"
+    from datetime import datetime, timezone
+    suffix=datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S-%f")
+    out=root/"reports"/f"{mode}-{suffix}"
     out.mkdir(parents=True)
     results=[]
     contrasts=[]
