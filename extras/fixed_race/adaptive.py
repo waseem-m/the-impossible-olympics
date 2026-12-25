@@ -70,8 +70,8 @@ def rival_specs():
     return out
 
 
-def deficits(root):
-    run,hurdle=readiness(root)
+def deficits(root,evidence=None):
+    run,hurdle=readiness(evidence or root)
     gap={}
     if run and run["counts"]:
         counts=run["counts"]
@@ -157,14 +157,17 @@ def validation_response(summary):
     return median(row["finish_change"] for row in summary["paired_seeds"])
 
 
-def choose(root,registry,workers,now):
+def choose(root,registry,workers,now,evidence_root=None):
     specs=registry["candidates"]
-    ready=deficits(root)
+    ready=deficits(root,evidence_root)
     evidence={}
     for key in specs:
         spec=specs[key]
         receipt=root/"followups"/key/f'dev-{spec["ages"][-1]}.json'
-        if receipt.is_file():
+        decision=receipt.parent/"decision.json"
+        matches=(evidence_root is None or
+                 (decision.is_file() and read(decision).get("spec",{}).get("benchmark")==str(evidence_root)))
+        if receipt.is_file() and matches:
             evidence[key]=read(receipt)
     prepared=[]
     for key,(value,reason) in ready.items():
@@ -211,6 +214,8 @@ def choose(root,registry,workers,now):
     for key,value,reason,spec in prepared:
         path=root/"followups"/key
         if not (path/"decision.json").exists() and resource_fit(root,spec,workers,now):
+            if evidence_root is not None:
+                spec=dict(spec,benchmark=str(evidence_root),benchmark_sha=sha(evidence_root/"registration.json"))
             candidates.append((value/max(.1,cost(root,spec)),key,reason,spec))
     return max(candidates,default=None,key=lambda entry:(entry[0],entry[1]))
 
@@ -257,7 +262,10 @@ def paired_summary(root,out,spec,age,split,pool,workers):
     from .report import paired
     family=spec["family"]
     group=("biped","running" if family=="switch" else "hurdles")
-    card=read(root/"calibration.json")["-".join(group)]
+    benchmark=Path(spec["benchmark"]) if spec.get("benchmark") else root
+    if spec.get("benchmark_sha"):
+        assert sha(benchmark/"registration.json")==spec["benchmark_sha"]
+    card=read(benchmark/"calibration.json")["-".join(group)]
     slot=spec["panel_slot"]
     seeds=((2080500000+slot*1000) if split=="dev" else (2090500000+slot*1000))
     ordinary=48 if split=="dev" else 96
@@ -329,7 +337,7 @@ def train(root,out,spec,workers):
         return paired_summary(root,out,spec,spec["ages"][-1],"independent",pool,workers)
 
 
-def main(root,workers,dry=False):
+def main(root,workers,dry=False,benchmark=None):
     follow=root/"followups"
     protocol=follow/"registration.json"
     parents=records((HURDLE,RUNNER))
@@ -351,13 +359,13 @@ def main(root,workers,dry=False):
             spec=read(path)["spec"]
             out=path.parent
         else:
-            chosen=choose(root,registry,workers,time.time())
+            chosen=choose(root,registry,workers,time.time(),benchmark)
             if dry:
-                print(dict(eligible=sorted(deficits(root)),first=chosen and chosen[1]),flush=True)
+                print(dict(eligible=sorted(deficits(root,benchmark)),first=chosen and chosen[1]),flush=True)
                 return
             if not chosen:
                 save(follow/"status.json",dict(at=stamp(),state="no eligible unstarted block",
-                     eligible_evidence=sorted(deficits(root))),replace=True)
+                     eligible_evidence=sorted(deficits(root,benchmark))),replace=True)
                 return
             rank,label,reason,spec=chosen
             out=follow/label
@@ -384,5 +392,6 @@ if __name__=="__main__":
     p.add_argument("archive",type=Path)
     p.add_argument("--workers",type=int,default=12)
     p.add_argument("--dry-run",action="store_true")
+    p.add_argument("--benchmark",type=Path)
     a=p.parse_args()
-    main(a.archive,a.workers,a.dry_run)
+    main(a.archive,a.workers,a.dry_run,a.benchmark)

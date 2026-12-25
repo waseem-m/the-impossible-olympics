@@ -48,3 +48,16 @@ Eligible candidates compete on observed opportunity divided by projected worker 
 ./extras/run -m fixed_race.adaptive /absolute/path/to/fixed-distance-v1 --workers 10 --dry-run
 ./extras/run -m fixed_race.adaptive /absolute/path/to/fixed-distance-v1 --workers 10
 ```
+
+## Revised primary and extended benchmarks
+
+The `fixed-distance-v2` archive supersedes `fixed-distance-v1` as the primary benchmark. The first version remains a historical record. In this version the revised primary running caps are 40 seconds at 50 m Biped and 110 m Cat. The extended events use 100 m and 220 m at 80 seconds. Hurdles remain 24 m in 12 seconds with three bars and 80 m in 30 seconds with seven bars in primary. Extended hurdles use 48 m in 24 seconds with six bars and 160 m in 60 seconds with fourteen bars.
+
+The extended course preserves its paired primary prefix and adds a second independently drawn module. Section lengths and strengths stay in the same absolute units. The expected number of running disturbances doubles while the per-metre density stays the same. The hurdle seam is one normal gap long. An extended hurdle finish requires every bar cleared, using the same collision, flight, and landing criteria. Remaining approach and runout can differ at the seam. Both lengths share reset keys and use native policy clocks with their original bounds. Clock saturation on long races is part of the frozen deployment being evaluated.
+
+Primary and extended have separate calibrated cards, raw receipts, report directories, frontiers, and degradation plots. `matched-length-comparison.json` pairs policies over the same reset, tier, and first module and reports completion changes and pace on joint finishes. Calibration distinguishes late legal finishes recovered by the new timeout from athletes still progressing at the new limit. New follow-up admissions use revised primary validation. Earlier admitted blocks keep their original scoring contract.
+
+```sh
+./extras/run -m fixed_race.benchmarks --v1 /absolute/path/to/fixed-distance-v1 --hpo /absolute/path/to/deadline-ppo-hpo-v1 --workers 6
+./extras/run -m fixed_race.benchmarks --snapshot
+```

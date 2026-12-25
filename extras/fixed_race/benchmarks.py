@@ -13,7 +13,7 @@ from archive_store import artifacts
 from hpo.design import PACKAGE
 from tier1.common import read, save, sha, stamp
 from . import courses, lengths
-from .report import metric, paired, publish
+from .report import ci, metric, paired, publish
 from .study import (CLOSE, GROUPS, INTAKE, batch, format_job, get, group_name,
                     hpo_roster, score_tuple, shortlist, workload)
 
@@ -147,12 +147,23 @@ def compare_lengths(root,r):
                 paired_rows=[(x,y) for x,y in zip(a,b,strict=True) if x["tier"]==tier]
                 aa,bb=map(list,zip(*paired_rows))
                 both=[(x,y) for x,y in paired_rows if x["finish"] and y["finish"]]
+                finishes=[int(y["finish"])-int(x["finish"]) for x,y in paired_rows]
+                speed=[y["distance"]/y["time"]-x["distance"]/x["time"] for x,y in both]
                 comparisons.append(dict(event=name,policy=r[file.stem]["name"],tier=tier,
                    primary=metric(aa),extended=metric(bb),both_finish=len(both),
-                   finish_change=sum(y["finish"]-x["finish"] for x,y in paired_rows)/len(paired_rows),
-                   joint_speed_change=sum(y["distance"]/y["time"]-x["distance"]/x["time"] for x,y in both)/
-                                      len(both) if both else None))
+                   finish_change=sum(finishes)/len(finishes), finish_interval=ci(finishes),
+                   joint_speed_change=sum(speed)/len(speed) if speed else None,
+                   joint_speed_interval=ci(speed),pace_limited=len(speed)<20))
     save(root/"matched-length-comparison.json",dict(at=stamp(),comparisons=comparisons),replace=True)
+    import csv
+    target=root/"matched-length-comparison.csv"
+    temporary=target.with_name(target.name+".tmp")
+    if comparisons:
+        with temporary.open("w") as file:
+            writer=csv.DictWriter(file,fieldnames=list(comparisons[0]))
+            writer.writeheader()
+            writer.writerows(comparisons)
+        temporary.replace(target)
 
 
 def main(root,v1,hpo,workers):
