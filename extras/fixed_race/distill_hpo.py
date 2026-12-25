@@ -3,6 +3,7 @@ import argparse
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from hashlib import sha256
+from heapq import heapreplace
 from multiprocessing import get_context
 from pathlib import Path
 from statistics import median
@@ -28,6 +29,13 @@ FRESH=(208571,208572,208573,208574,208575,208576)
 WIDE="horizon/wide/1536"
 MID, BASE, LONG, DEEP=1_572_864,3_145_728,6_291_456,12_582_912
 GRID=(0.,.125,.25,.5,1.,2.)
+FRONTIER_GRID=(0.,.0625,.125,.5,1.)
+FRONTIER={
+    "living-randomized": ("biped-living 74112-randomized",
+                          "f994b79c8f4be19669694d3aecb84263b11cb52d4de6f17288e285fddc7956d2",64,1.5),
+    "geometry-randomized": ("geometry-pilot-207733-randomized-1572864",
+                            "6a2748f1888cf774870aead39eb7458124362e42844aaaa11e2f4bcb26a1b3b2",128,.5),
+}
 DEV=1744100000
 TEST=1754100000
 
@@ -173,6 +181,9 @@ def bench(root,benchmark,pool,workers,profile,name,entries,stage,repeat=1):
     seal=root/f"seal-{stage}-{repeat}.json"
     if not seal.exists():
         save(seal,dict(at=stamp(),scenarios=panel,checkpoints={label:rec["checksum"] for label,rec in entries}))
+    else:
+        declared=read(seal)
+        assert declared["scenarios"]==panel and declared["checkpoints"]=={label:rec["checksum"] for label,rec in entries}
     batch(root,pool,jobs,workers,CLOSE-120)
     if not all(j[0].exists() for j in jobs):
         return None
@@ -185,6 +196,11 @@ def bench(root,benchmark,pool,workers,profile,name,entries,stage,repeat=1):
         for label,values in rows.items():
             case=[x for x in values if x["tier"]==key]
             by_case[key][label]=dict(metric(case),parent=paired(case,r))
+            if stage=="independent" and profile.key in FRONTIER:
+                references=[name for name,_ in entries if name!="parent" and ":" not in name and not name.startswith("candidate-")]
+                by_case[key][label]["references"]={
+                    name:paired(case,[x for x in rows[name] if x["tier"]==key]) for name in references
+                }
     compare={}
     for label,r in rows.items():
         if ":" not in label:
@@ -249,6 +265,102 @@ def block(name,p,arms,ages,seeds=SEEDS,confirm=False):
     return dict(name=name,profile=p,arms=arms,ages=ages,seeds=seeds,confirm=confirm)
 
 
+def frontier_sample(receipt,label):
+    ordinary=receipt["tiers"]["ordinary"]
+    compare=ordinary[label]["parent"]
+    pace=ordinary["parent"]["pace"]
+    if compare["joint"]<20 or not pace:
+        return None
+    return compare["finish_change"],compare["pace_change"]/pace
+
+
+def frontier_history(root,finished,profile):
+    """Return paired development effects by arm and age on both race lengths."""
+    history={}
+    for b in finished.values():
+        if b["profile"]!=profile or b["confirm"]:
+            continue
+        for age in b["ages"]:
+            folder=root/"blocks"/b["name"]/str(age)
+            paths=[folder/f"dev-{scale}.json" for scale in (1,2)]
+            if not all(p.exists() for p in paths):
+                continue
+            panels=[read(p) for p in paths]
+            for arm,kl,lr,schedule in b["arms"]:
+                if not kl:
+                    continue
+                effects=[[frontier_sample(p,f"{seed}:{arm}") for p in panels] for seed in b["seeds"]]
+                complete=[e for e in effects if all(v is not None for v in e)]
+                if len(complete)<2:
+                    continue
+                med=tuple(tuple(median(e[i][j] for e in complete) for j in (0,1)) for i in (0,1))
+                viable=all(f>=-.05 and s>=-.03 for f,s in med)
+                score=sum(f+s for f,s in med)
+                votes=sum(all(f>=-.05 and s>=-.03 for f,s in e) and
+                          any(f>0 or s>.01 for f,s in e) for e in complete)
+                history[kl,lr,age]=(viable,score,votes,med)
+    return history
+
+
+def frontier_choices(root,finished,profiles):
+    eligible=[]
+    def add(priority,b):
+        if b["name"] not in finished:
+            eligible.append((priority,b))
+    def paired_block(key,tag,kl,rate,ages,seeds=SEEDS,confirm=False):
+        return block(f"{key}-{tag}",key,[("control",0.,rate,None),(identity(kl,rate),kl,rate,None)],
+                     ages,seeds,confirm)
+    for index,(key,(_,_,_,alternate)) in enumerate(FRONTIER.items()):
+        if key not in profiles:
+            continue
+        grid=f"{key}-frontier-grid"
+        if grid not in finished:
+            add(30-index,block(grid,key,[("control",0.,1.,None)]+
+                               [(identity(k),k,1.,None) for k in FRONTIER_GRID[1:]],(MID,BASE)))
+            continue
+        history=frontier_history(root,finished,key)
+        baseline=[(v[1],k) for (k,rate,age),v in history.items() if rate==1. and age==BASE]
+        best=max([v for v,_ in baseline],default=None)
+        trial=.125 if best is None or sum(best-v<.01 for v,_ in baseline)>1 else max(baseline)[1]
+        add(20-index,paired_block(key,"frontier-rate-first",trial,alternate,(MID,BASE)))
+        for (kl,rate,age),(viable,score,votes,med) in sorted(history.items()):
+            if age<BASE or not viable:
+                continue
+            previous=history.get((kl,rate,age//2))
+            trending=previous is not None and score-previous[1]>=.02
+            reversal=previous is not None and previous[0]!=viable
+            meaningful=any(f>=.025 or s>=.015 for f,s in med)
+            if meaningful and votes>=2:
+                add(8+min(score,1.),paired_block(key,"frontier-confirm",kl,rate,(age,),FRESH,True))
+            if age in (BASE,LONG) and (meaningful or trending or reversal):
+                end=age*2
+                add(7+min(score,1.),paired_block(key,f"frontier-depth-{identity(kl,rate)}-{end}",kl,rate,(end,)))
+        if f"{key}-frontier-rate-first" in finished:
+            changed=any(rate==alternate and age==BASE and v[0] and
+                        ((k,1.,BASE) not in history or abs(v[1]-history[k,1.,BASE][1])>=.02)
+                        for (k,rate,age),v in history.items())
+            learning=any(age==BASE and v[0] and (k,rate,MID) in history and
+                         v[1]-history[k,rate,MID][1]>=.02 for (k,rate,age),v in history.items())
+            if changed or learning:
+                other=.5 if alternate>1. else 1.5
+                add(5.5,paired_block(key,"frontier-rate-other",trial,other,(MID,BASE)))
+        if best is not None:
+            competitive={k for v,k in baseline if best-v<.035}
+            follow=[]
+            if any(k==.0625 and best-v<.01 for v,k in baseline):
+                follow.append(.03125)
+            if competitive.intersection((.125,.5)):
+                follow.append(.25)
+            if 1. in competitive and history[1.,1.,BASE][0]:
+                follow.append(2.)
+            two=history.get((2.,1.,BASE))
+            if two and two[0] and best-two[1]<.035:
+                follow.append(4.)
+            for value in follow:
+                add(5,paired_block(key,f"frontier-coefficient-{identity(value)}",value,1.,(MID,BASE)))
+    return eligible
+
+
 def next_block(root,profiles):
     finished={}
     for info in (root/"blocks").glob("*/decision.json"):
@@ -259,6 +371,10 @@ def next_block(root,profiles):
     if "wide-grid" not in finished:
         return block("wide-grid","wide",[("control",0.,1.,None)]+
                      [(identity(kl),kl,1.,None) for kl in GRID[1:]],(MID,BASE))
+    frontier=frontier_choices(root,finished,profiles)
+    priority=[option for option in frontier if option[0]>=19]
+    if priority:
+        return max(priority,key=lambda option:option[0])[1]
     eligible=[]
     winners={}
     depth_candidates={}
@@ -318,7 +434,7 @@ def next_block(root,profiles):
     # Transfer uses declared compatible parents and frozen validation diagnostics.
     # Prioritize another track while preserving the independent benchmark.
     for key,p in profiles.items():
-        if key=="wide":
+        if key=="wide" or key in FRONTIER:
             continue
         add((6. if p.group[1]=="running" else 4.6),block(f"{key}-transfer",key,
             [("control",0.,1.,None),(identity(.5),.5,1.,None)],p.ages[:2]))
@@ -337,6 +453,8 @@ def next_block(root,profiles):
     unseen=[(priority,b) for priority,b in eligible if b["profile"]!="wide" and b["name"].endswith("-transfer")]
     if unseen:
         eligible=unseen
+    else:
+        eligible.extend(frontier)
     return max(eligible,default=(0,None),key=lambda x:(x[0],x[1]["name"] if x[1] else ""))[1]
 
 
@@ -415,17 +533,19 @@ def capacity(root,b,workers,profile):
             d=directory(root,profile,seed,kl,lr,schedule)
             if (d/f"policy-{end}.json").exists():
                 continue
-            states=[int(p.stem.split("-")[-1]) for p in d.glob("state-[0-9]*.json")]
+            states=[read(p)["age"] for p in d.glob("state-*.json") if p.with_suffix(".pt").is_file()]
             runs.append(max(states,default=0))
     stats=[read(p) for p in (root/"runs"/profile.key).glob("*/*/progress.json")]
     rates=[r["increment"]/r["seconds"] for r in stats if r["increment"] and r["seconds"]>30]
     rate=median(rates) if rates else 1500.
-    work=sum(max(0,end-age)/rate for age in runs)
-    horizon=max(work/workers,max((max(0,end-age)/rate for age in runs),default=0))
+    slots=[0.]*workers
+    for age in runs:
+        heapreplace(slots,slots[0]+max(0,end-age)/rate)
+    horizon=max(slots)
     sample_bytes=max((r["packet_bytes"] for r in stats),default=8*2**20)
     writes=max(512*2**20,sample_bytes*len(runs)*5)
     return (safe_resources(root) and disk_usage(root).free>=design.FLOORS[1]+writes and
-            time.time()+1.35*horizon+1800<TRAIN_STOP)
+            time.time()+1.35*horizon+(2700 if profile.key in FRONTIER else 1800)<TRAIN_STOP)
 
 
 def transfer_profiles(root,benchmark,pool,workers):
@@ -500,6 +620,107 @@ def transfer_profiles(root,benchmark,pool,workers):
     return admissions
 
 
+def frontier_actor_check(profile):
+    from unittest.mock import patch
+    from hpo import fit as fitting
+    from teacher.relay import raw
+    from .interventions import environment
+    from .sim import load
+
+    spec=job(profile,SEEDS[0]+200,.125)
+    parent=spec["parent"]
+    guide=fitting.checkpoint_actor_source(parent)
+    with patch.object(fitting,"make_environment",environment):
+        model=fitting.create(spec)
+    try:
+        obs=model.env.reset()
+        assert obs.shape==(spec["cfg"]["lanes"],413)
+        assert model.action_space.shape==(6,)
+        frozen=load(parent)
+        with torch.no_grad():
+            x=torch.from_numpy(obs)
+            np.testing.assert_allclose(model.policy.get_distribution(x).distribution.loc.numpy(),
+                                       raw(guide,x).numpy(),rtol=0,atol=2e-6)
+            np.testing.assert_array_equal(model.policy.log_std.numpy(),guide["log_std"].numpy())
+        actions,_=model.predict(obs,deterministic=True)
+        np.testing.assert_allclose(actions,np.stack([frozen(o) for o in obs]),rtol=0,atol=2e-6)
+        return [(e.env.key,e.env.space.plan,e.env.space.initial) for e in model.env.envs]
+    finally:
+        model.env.close()
+
+
+def frontier_preflight(root,benchmark,workers):
+    import cloudpickle
+
+    out=root/"frontier-registration"
+    roster=read(benchmark/"registration.json")["roster"]
+    benchmark_sha=sha(benchmark/"registration.json")
+    with ProcessPoolExecutor(workers,mp_context=get_context("spawn")) as pool:
+        for key,(name,checksum,width,rate) in FRONTIER.items():
+            receipt=out/f"{key}.json"
+            if receipt.exists():
+                continue
+            if not safe_resources(root) or time.time()+1800>=TRAIN_STOP:
+                break
+            try:
+                parents=[p for p in roster.values() if p["name"]==name and p["checksum"]==checksum]
+                assert len(parents)==1
+                parent=parents[0]
+                assert parent["body"]=="biped" and parent["recipe"]["task"]=="walk"
+                assert parent.get("activation","tanh")=="tanh" and not parent.get("residual")
+                cfg=design.recipe("wide",actor=width,critic=width)
+                profile=Profile(key,dict(family="wide",method="whole",cfg=cfg,parent=parent,teacher=parent,
+                                         randomized=True),("biped","hurdles"),(MID,BASE,LONG,DEEP))
+                started=pool.submit(frontier_actor_check,profile).result()
+                stride=cfg["lanes"]*cfg["steps"]
+                evidence={}
+                starts={}
+                for kl in (0.,.125):
+                    spec=job(profile,SEEDS[0]+200,kl)
+                    paths=[out/key/identity(kl)/mode for mode in ("split","continuous")]
+                    for path in paths:
+                        if not (path/"job.json").exists():
+                            save(path/"job.json",spec)
+                        assert read(path/"job.json")==spec
+                    futures=[pool.submit(fit,path,end,TRAIN_STOP,path/"pause")
+                             for path,end in zip(paths,(stride,2*stride),strict=True)]
+                    for future in futures:
+                        future.result()
+                    pool.submit(fit,paths[0],2*stride,TRAIN_STOP,paths[0]/"pause").result()
+                    packets=[path/f"state-{2*stride}.pt" for path in paths]
+                    check_packets(*packets)
+                    first=paths[0]/f"state-{stride}.pt"
+                    packet=torch.load(first,weights_only=False,map_location="cpu")
+                    lanes=cloudpickle.loads(packet["lanes"])
+                    starts[kl]=[(e.env.key,e.env.space.plan,e.env.space.initial) for e in lanes]
+                    evidence[str(kl)]=dict(packets={str(p.relative_to(root)):sha(p) for p in packets},
+                                          first_rollout=sha(first),starts=starts[kl])
+                # Same initialization and exposure draw in both arms. The
+                # second rollout may diverge through the policies' actions.
+                assert starts[0.]==starts[.125]
+                save(receipt,dict(at=stamp(),admitted=True,benchmark_sha=benchmark_sha,profile=vars(profile),
+                                  grid=FRONTIER_GRID,bounds=[.03125,4.],alternate=rate,starts=started,
+                                  discovery=SEEDS,confirmation=FRESH,proof=evidence))
+                print("Qualified",key,flush=True)
+            except Exception:
+                save(receipt,dict(at=stamp(),admitted=False,benchmark_sha=benchmark_sha,reason=traceback.format_exc()))
+                print(key,read(receipt)["reason"],flush=True)
+
+
+def registered_frontiers(root,benchmark):
+    admitted={}
+    fingerprint=sha(benchmark/"registration.json")
+    for key in FRONTIER:
+        path=root/"frontier-registration"/f"{key}.json"
+        if path.exists():
+            r=read(path)
+            assert r["benchmark_sha"]==fingerprint
+            if r["admitted"]:
+                p=r["profile"]
+                admitted[key]=Profile(**dict(p,group=tuple(p["group"]),ages=tuple(p["ages"])))
+    return admitted
+
+
 def named_references(benchmark,profile):
     names={("biped","hurdles"):("Spring","biped-living 74112-randomized","geometry-pilot-207733-randomized-1572864"),
            ("biped","running"):("Spring","Switch","Flux","biped-living 74113-adversarial"),
@@ -511,15 +732,21 @@ def named_references(benchmark,profile):
 def select_individuals(root,benchmark,old,pool,workers,profile,reuse,*,grid_only=False):
     paths=sorted((root/"blocks").glob("*/decision.json"))
     grids=[read(p) for p in paths if (p.parent/"done.json").exists()]
+    is_frontier=profile.key in FRONTIER
+    grid_name=f"{profile.key}-frontier-grid" if is_frontier else "wide-grid"
     ranks=[]
     for grid in grids:
-        if grid["profile"]!=profile.key or grid["confirm"] or (grid_only and grid["name"]!="wide-grid"):
+        if grid["profile"]!=profile.key or grid["confirm"] or (grid_only and grid["name"]!=grid_name):
             continue
         for age in grid["ages"]:
             d=root/"blocks"/grid["name"]/str(age)/"dev-1.json"
             if not d.is_file():
                 continue
             tiers=read(d)["tiers"]
+            extension=d.with_name("dev-2.json")
+            extended=read(extension)["tiers"]["ordinary"] if is_frontier and extension.exists() else None
+            if is_frontier and extended is None:
+                continue
             for arm,kl,lr,schedule in grid["arms"]:
                 if not kl:
                     continue
@@ -527,20 +754,30 @@ def select_individuals(root,benchmark,old,pool,workers,profile,reuse,*,grid_only
                     label=f"{seed}:{arm}"
                     row=tiers["ordinary"][label]
                     pace=row["pace"] or 0.
-                    if row["rate"]<.85 or tiers["nominal"][label]["parent"]["finish_change"]<-.10:
+                    if is_frontier:
+                        changes=[r[label]["parent"]["finish_change"] for r in (tiers["ordinary"],extended)]
+                        if min(changes)<-.05:
+                            continue
+                    elif row["rate"]<.85 or tiers["nominal"][label]["parent"]["finish_change"]<-.10:
                         continue
                     ranks.append(dict(seed=seed,age=age,kl=kl,lr=lr,schedule=schedule,rate=row["rate"],pace=pace,
-                                      hard=tiers["hard"][label]["rate"]))
+                                      hard=tiers["hard"][label]["rate"],
+                                      long_rate=extended[label]["rate"] if extended else 0.,
+                                      long_pace=(extended[label]["pace"] or 0.) if extended else 0.))
     if not ranks:
         return
     top=[]
-    for key in (lambda r:(r["rate"],r["hard"],r["pace"]),lambda r:(r["pace"],r["rate"],r["hard"]),
-                lambda r:(r["hard"],r["rate"],r["pace"])):
+    axes=((lambda r:(r["rate"],r["pace"])),(lambda r:(r["long_rate"],r["long_pace"])),
+          (lambda r:(r["long_pace"],r["long_rate"]))) if is_frontier else (
+          (lambda r:(r["rate"],r["hard"],r["pace"])),(lambda r:(r["pace"],r["rate"],r["hard"])),
+          (lambda r:(r["hard"],r["rate"],r["pace"])))
+    for key in axes:
         r=max(ranks,key=key)
         if r not in top:
             top.append(r)
-    stage_name="wide-fixed" if grid_only else f"{profile.key}-end-of-campaign"
-    target=root/("fixed-finalists" if grid_only else f"finalists-{profile.key}")
+    stage_name=("wide-fixed" if not is_frontier else f"{profile.key}-first-grid") if grid_only else f"{profile.key}-end-of-campaign"
+    target=root/(("fixed-finalists" if not is_frontier else f"finalists-{profile.key}-first-grid")
+                 if grid_only else f"finalists-{profile.key}")
     entries=[("parent",record(profile))]+named_references(benchmark,profile)
     names=[]
     for i,r in enumerate(top):
@@ -557,11 +794,19 @@ def select_individuals(root,benchmark,old,pool,workers,profile,reuse,*,grid_only
             return
         sample=d["tiers"]["ordinary"]
         qualified=[n for n in names if sample[n]["rate"]>=sample["parent"]["rate"]-.08]
+        speed_panel=sample
+        if is_frontier:
+            ext=bench(target,benchmark,pool,workers,profile,stage_name,entries,"validation",2)
+            if not ext:
+                return
+            speed_panel=ext["tiers"]["ordinary"]
+            qualified=[n for n in names if sample[n]["parent"]["finish_change"]>=-.05 and
+                       speed_panel[n]["parent"]["finish_change"]>=-.05]
         if not qualified:
             save(selection,dict(at=stamp(),entrants=[]))
             return
         chosen={max(qualified,key=lambda n:(sample[n]["rate"],sample[n]["pace"] or 0)),
-                max(qualified,key=lambda n:(sample[n]["pace"] or 0,sample[n]["rate"]))}
+                max(qualified,key=lambda n:(speed_panel[n]["pace"] or 0,speed_panel[n]["rate"]))}
         save(selection,dict(at=stamp(),entrants=sorted(chosen)))
     chosen=read(selection)["entrants"]
     if chosen:
@@ -632,6 +877,7 @@ def main(root,benchmark,old,workers):
             if not qualified and (root/"blocks/wide-grid/done.json").exists():
                 profiles.update(transfer_profiles(root,benchmark,pool,min(workers,4)))
                 qualified=True
+            profiles.update(registered_frontiers(root,benchmark))
             b=next_block(root,profiles)
             if not b:
                 break
@@ -664,8 +910,11 @@ def main(root,benchmark,old,workers):
                 if not found:
                     failed=True
                     break
-                if bench(path/str(age),benchmark,pool,workers,profiles[b["profile"]],b["name"],found,"dev") is None:
-                    failed=True
+                for repeat in ((1,2) if b["profile"] in FRONTIER else (1,)):
+                    if bench(path/str(age),benchmark,pool,workers,profiles[b["profile"]],b["name"],found,"dev",repeat) is None:
+                        failed=True
+                        break
+                if failed:
                     break
             if b["confirm"] and not failed:
                 found+=named_references(benchmark,profiles[b["profile"]])
@@ -674,8 +923,8 @@ def main(root,benchmark,old,workers):
                              "independent",repeat) is None:
                         failed=True
             save(path/"done.json",dict(state="partial" if failed else "complete",at=stamp()))
-            if b["name"]=="wide-grid" and not failed:
-                select_individuals(root,benchmark,old,pool,min(workers,8),profiles["wide"],reuse,grid_only=True)
+            if (b["name"]=="wide-grid" or b["name"].endswith("-frontier-grid")) and not failed:
+                select_individuals(root,benchmark,old,pool,min(workers,8),profiles[b["profile"]],reuse,grid_only=True)
             try:
                 report(root)
             except Exception:
@@ -712,9 +961,12 @@ if __name__=="__main__":
     flags=p.add_mutually_exclusive_group()
     flags.add_argument("--screen",action="store_true")
     flags.add_argument("--preflight",action="store_true")
+    flags.add_argument("--frontier-preflight",action="store_true")
     flags.add_argument("--report",action="store_true")
     a=p.parse_args()
-    if a.preflight:
+    if a.frontier_preflight:
+        frontier_preflight(a.root,a.benchmark,a.workers)
+    elif a.preflight:
         print(parity(a.root,a.old,candidates(a.root,a.benchmark,a.old)["wide"]),flush=True)
     elif a.screen:
         screen(a.root,a.benchmark,a.old,a.workers)

@@ -7,6 +7,54 @@ from tier1.common import save
 
 
 class DistillTests(TestCase):
+    @staticmethod
+    def finish(root,b):
+        out=root/"blocks"/b["name"]
+        save(out/"decision.json",b)
+        save(out/"done.json",{"state":"complete"})
+        return out
+
+    def test_frontier_grids_and_both_rate_fallbacks(self):
+        with TemporaryDirectory() as d:
+            root=Path(d)
+            profiles={k:h.Profile(k,{},("biped","hurdles"),(h.MID,h.BASE,h.LONG,h.DEEP))
+                      for k in ("wide",*h.FRONTIER)}
+            wide=h.next_block(root,profiles)
+            pending=root/"blocks"/"wide-confirm"
+            confirm=h.block("wide-confirm","wide",[("control",0.,1.,None)],(h.BASE,),confirm=True)
+            save(pending/"decision.json",confirm)
+            self.finish(root,wide)
+            self.assertEqual(h.next_block(root,profiles)["name"],"wide-confirm")
+            save(pending/"done.json",{"state":"complete"})
+            for key in h.FRONTIER:
+                grid=h.next_block(root,profiles)
+                self.assertEqual(grid["profile"],key)
+                self.assertEqual([a[1] for a in grid["arms"]],list(h.FRONTIER_GRID))
+                self.finish(root,grid)
+            for key in h.FRONTIER:
+                rate=h.next_block(root,profiles)
+                self.assertEqual(rate["profile"],key)
+                self.assertTrue(rate["name"].endswith("rate-first"))
+                self.assertEqual([(a[1],a[2]) for a in rate["arms"]],[(0.,h.FRONTIER[key][-1]),(.125,h.FRONTIER[key][-1])])
+                self.finish(root,rate)
+
+    def test_frontier_deep_rung_uses_both_length_receipts(self):
+        with TemporaryDirectory() as d:
+            root=Path(d)
+            key="living-randomized"
+            profile=h.Profile(key,{},("biped","hurdles"),(h.MID,h.BASE,h.LONG,h.DEEP))
+            grid=h.block(f"{key}-frontier-grid",key,[("control",0.,1.,None)],(h.MID,h.BASE))
+            long=h.block(f"{key}-long-example",key,[("control",0.,1.,None),("kl",.125,1.,None)],(h.LONG,))
+            out=self.finish(root,long)
+            ordinary={"parent":{"pace":3.},**{f"{seed}:kl":{"parent":dict(joint=25,finish_change=.04,pace_change=.03)}
+                                              for seed in h.SEEDS}}
+            receipt=dict(tiers={"ordinary":ordinary})
+            save(out/str(h.LONG)/"dev-1.json",receipt)
+            finished={b["name"]:b for b in (grid,long)}
+            self.assertFalse(any(b["ages"]== (h.DEEP,) for _,b in h.frontier_choices(root,finished,{key:profile})))
+            save(out/str(h.LONG)/"dev-2.json",receipt)
+            self.assertTrue(any(b["ages"]== (h.DEEP,) for _,b in h.frontier_choices(root,finished,{key:profile})))
+
     def test_checkpoint_receipt_filename_works_on_shared_storage(self):
         self.assertEqual(h.receipt_name("208041:control-3145728"),"208041--control-3145728")
         self.assertEqual(h.receipt_name("ref-Spring"),"ref-Spring")
