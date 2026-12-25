@@ -40,3 +40,33 @@ class AdaptiveTests(TestCase):
                 self.assertEqual(adaptive.choose(root,{"candidates":specs},6,0)[1],"learned-layout-rival")
                 with patch.object(adaptive,"resource_fit",return_value=False):
                     self.assertIsNone(adaptive.choose(root,{"candidates":specs},6,0))
+
+    def test_development_evidence_unlocks_extensions_and_factorial(self):
+        with TemporaryDirectory() as directory:
+            root=Path(directory)
+            parents={adaptive.HURDLE:{"name":adaptive.HURDLE}}
+            names=("competence-curriculum","terminal-pace")
+            specs={name:dict(adaptive.record_jobs(root,name,parents,[]),panel_slot=i+1)
+                   for i,name in enumerate(names)}
+            for name,spec in specs.items():
+                folder=root/"followups"/name
+                save(folder/"decision.json",{})
+                save(folder/f'independent-{spec["ages"][-1]}.json',
+                     dict(paired_seeds=[dict(finish_change=.9,pace_change=.9)]*3))
+            with patch.object(adaptive,"deficits",return_value={}), \
+                 patch.object(adaptive,"cost",return_value=2.), \
+                 patch.object(adaptive,"resource_fit",return_value=True):
+                self.assertIsNone(adaptive.choose(root,{"candidates":specs},12,0))
+                for name,spec in specs.items():
+                    folder=root/"followups"/name
+                    save(folder/f'dev-{spec["ages"][0]}.json',
+                         dict(paired_seeds=[dict(finish_change=.02,pace_change=.02)]*3))
+                    save(folder/f'dev-{spec["ages"][-1]}.json',
+                         dict(paired_seeds=[dict(finish_change=.07,pace_change=.05)]*3))
+                _,key,_,combination=adaptive.choose(root,{"candidates":specs},12,0)
+                self.assertEqual(key,"curriculum-pace-combination")
+                self.assertEqual(len(combination["jobs"]),12)
+                save(root/"followups"/key/"decision.json",{})
+                _,key,_,extension=adaptive.choose(root,{"candidates":specs},12,0)
+                self.assertTrue(key.endswith("-extend"))
+                self.assertEqual(extension["inherited"],specs[extension["origin"]]["ages"][-1])
