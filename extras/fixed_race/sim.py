@@ -58,6 +58,7 @@ def run(record, act, key, template, line, cap, retain_trace=False):
         dt = model.opt.timestep
         active = -2
         trace = [0.]
+        poses = [data.qpos.copy()] if retain_trace else None
         streak = 0
         onset_tick = None
         entries = []
@@ -104,6 +105,8 @@ def run(record, act, key, template, line, cap, retain_trace=False):
                 exposure[active] += 1
             x=lane.x
             trace.append(x)
+            if poses is not None:
+                poses.append(data.qpos.copy())
             furthest=max(furthest,x)
             if detector:
                 contact = cat_contact(detector,data,before,pitch)
@@ -133,6 +136,7 @@ def run(record, act, key, template, line, cap, retain_trace=False):
                               k+round(2/dt)<len(trace)) for k,i,x in recovery])
         if retain_trace:
             row["trajectory_x"]=trace
+            row["qpos"]=np.asarray(poses).tolist()
         return row
     finally:
         lane.close()
@@ -204,4 +208,5 @@ def jump(record,act,key,layout,cap,retain_trace=False):
              dt=dt, prefix=verdict["prefix"],commands=verdict["commands"])
     if retain_trace:
         row["trajectory_x"]=xs.tolist()
+        row["qpos"]=e.trace[:verdict["stop"]+1].tolist()
     return row
