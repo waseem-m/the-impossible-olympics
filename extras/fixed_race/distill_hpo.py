@@ -1,0 +1,596 @@
+"""Evidence-gated previous-policy KL search. Selection reads development only."""
+import argparse
+from concurrent.futures import ProcessPoolExecutor
+from dataclasses import dataclass
+from hashlib import sha256
+from multiprocessing import get_context
+from pathlib import Path
+from statistics import median
+from shutil import disk_usage
+import time
+import traceback
+
+import numpy as np
+import torch
+
+from hpo import design
+from hpo.preflight import equal
+from refinement.evaluation import records
+from tier1.common import read, save, sha, stamp
+from .adaptive import TRAIN_STOP
+from .interventions import fit
+from .lengths import PRIMARY, EXTENDED
+from .report import metric, paired
+from .study import CLOSE, batch, format_job, group_name, safe_resources
+
+SEEDS=(208041,208042,208043)
+FRESH=(208571,208572,208573,208574,208575,208576)
+WIDE="horizon/wide/1536"
+MID, BASE, LONG, DEEP=1_572_864,3_145_728,6_291_456,12_582_912
+GRID=(0.,.125,.25,.5,1.,2.)
+DEV=1744100000
+TEST=1754100000
+
+
+@dataclass(frozen=True)
+class Profile:
+    key: str
+    base: dict
+    group: tuple
+    ages: tuple
+
+
+def slot(name):
+    return int.from_bytes(sha256(name.encode()).digest()[:4],"big")%100000
+
+
+def scenarios(stage,name,repeat):
+    first=DEV if stage=="dev" else DEV+1000 if stage=="validation" else TEST+slot(name)*300
+    specs=(("nominal",12),("ordinary",36),("hard",24)) if stage=="dev" else (
+           ("nominal",32),("ordinary",96),("hard",48))
+    out=[]
+    for tier,n in specs:
+        out.extend(dict(key=i,tier=tier,repeats=repeat) for i in range(first,first+n))
+        first+=n
+    return out
+
+
+def identity(kl,lr=1.,schedule=None):
+    return f"k{kl:.6f}-lr{lr:.2f}"+(f"-decay{schedule[0]}" if schedule else "")
+
+
+def job(profile,seed,kl,lr=1.,schedule=None):
+    b=profile.base
+    out=dict(b,seed=int(seed),kl=kl,options=["self-distill"] if kl else [],cfg=dict(b["cfg"],lr_mult=lr))
+    if schedule:
+        out["kl_decay"]=list(schedule)
+    return out
+
+
+def directory(root,profile,seed,kl,lr=1.,schedule=None):
+    return root/"runs"/profile.key/identity(kl,lr,schedule)/str(seed)
+
+
+def prior_contract(old,seed,kl):
+    source=old/"runs"/f'{seed}-{"treatment" if kl else "control"}'
+    return source,read(source/"job.json")
+
+
+def check_packets(left,right):
+    a,b=[torch.load(p,weights_only=False,map_location="cpu") for p in (left,right)]
+    for key in ("policy","optimizer","torch","random","age","updates"):
+        assert equal(a[key],b[key]),key
+    for key in ("physics","obs","starts"):
+        np.testing.assert_array_equal(a[key],b[key])
+    np.testing.assert_array_equal(a["numpy"][1],b["numpy"][1])
+    assert a["numpy"][0]==b["numpy"][0] and a["numpy"][2:]==b["numpy"][2:]
+
+
+def parity(root,old,profile):
+    proof=root/"parity.json"
+    if proof.exists():
+        return read(proof)
+    evidence={}
+    for kl in (0.,.5):
+        archived,legacy=prior_contract(old,SEEDS[0],kl)
+        current=job(profile,SEEDS[0],kl)
+        expected=dict(legacy,kl=kl)
+        assert current==expected,(current,expected)
+        stride=legacy["cfg"]["steps"]*legacy["cfg"]["lanes"]
+        sinks={}
+        for mode,config in (("legacy",legacy),("generalized",current)):
+            d=root/"preflight"/identity(kl)/mode
+            if not (d/"job.json").exists():
+                save(d/"job.json",config)
+            for end in ((stride,2*stride) if mode=="generalized" else (2*stride,)):
+                fit(d,end,1e20,d/"pause")
+            sinks[mode]=d/f"state-{2*stride}.pt"
+        check_packets(sinks["legacy"],sinks["generalized"])
+        evidence[str(kl)]=dict(exact=True,archive_job=sha(archived/"job.json"))
+    save(proof,evidence)
+    return evidence
+
+
+def resolve(root,old,profile,seed,kl,lr,schedule,age,reuse):
+    target=directory(root,profile,seed,kl,lr,schedule)
+    if reuse and profile.key=="wide" and seed in SEEDS and kl in (0.,.5) and lr==1. and not schedule:
+        archived,legacy=prior_contract(old,seed,kl)
+        assert dict(legacy,kl=kl)==job(profile,seed,kl)
+        options=[archived]
+        extend=old.with_name("prior-policy-kl-extend")/"runs"/archived.name
+        if extend.is_dir():
+            options.append(extend)
+        for path in options:
+            if (path/f"policy-{age}.json").is_file():
+                return path
+        # New depth requires an exact copy of the existing optimizer and RNG.
+        for path in reversed(options):
+            ages=[int(f.stem.split("-")[-1]) for f in path.glob("state-[0-9]*.json")]
+            if not ages:
+                continue
+            start=max(ages)
+            if not (target/"job.json").exists():
+                import shutil
+                save(target/"job.json",legacy)
+                for suffix in (".pt",".json"):
+                    source=path/f"state-{start}{suffix}"
+                    shutil.copy2(source,target/source.name)
+                    assert sha(source)==sha(target/source.name)
+            break
+    return target
+
+
+def record(profile,path=None,age=None):
+    r=dict(profile.base["parent"])
+    if path is None:
+        if profile.base.get("initial"):
+            initial=profile.base["initial"]
+            r.update(weights=initial["path"],checksum=initial["checksum"],
+                     activation=profile.base["cfg"]["activation"],residual=True,parent=profile.base["parent"])
+        return r
+    p=path/f"policy-{age}.pt"
+    return dict(r,weights=str(p),checksum=read(p.with_suffix(".json"))["sha"],
+                activation=profile.base["cfg"]["activation"],residual=profile.group[1]=="running",
+                parent=profile.base["parent"])
+
+
+def bench(root,benchmark,pool,workers,profile,name,entries,stage,repeat=1):
+    result=root/f"{stage}-{repeat}.json"
+    if result.exists():
+        return read(result)
+    card=(PRIMARY if repeat==1 else EXTENDED)[profile.group]
+    calibrated=read(benchmark/"primary/calibration.json")[group_name(profile.group)]
+    panel=scenarios(stage,name,repeat)
+    jobs=[format_job(root,f"{stage}-{repeat}-raw",profile.group,label,rec,panel,card.line,card.cap,calibrated["easy"])
+          for label,rec in entries]
+    seal=root/f"seal-{stage}-{repeat}.json"
+    if not seal.exists():
+        save(seal,dict(at=stamp(),scenarios=panel,checkpoints={label:rec["checksum"] for label,rec in entries}))
+    batch(root,pool,jobs,workers,CLOSE-120)
+    if not all(j[0].exists() for j in jobs):
+        return None
+    rows={label:read(j[0])["rows"] for (label,_),j in zip(entries,jobs,strict=True)}
+    ref=rows["parent"]
+    by_case={}
+    for key in ("nominal","ordinary","hard"):
+        r=[x for x in ref if x["tier"]==key]
+        by_case[key]={}
+        for label,values in rows.items():
+            case=[x for x in values if x["tier"]==key]
+            by_case[key][label]=dict(metric(case),parent=paired(case,r))
+    compare={}
+    for label,r in rows.items():
+        if ":" not in label:
+            continue
+        seed,arm=label.split(":",1)
+        control_arm=f"control-{arm.split('-')[-1]}" if arm.startswith("kl-") else (
+            "control-half" if arm.endswith("-half") else "control")
+        control=rows.get(f"{seed}:{control_arm}")
+        if control is not None and not arm.startswith("control"):
+            compare[label]=paired(r,control)
+    payload=dict(at=stamp(),benchmark=repeat,tiers=by_case,matched=compare)
+    save(result,payload)
+    return payload
+
+
+def checkpoint(profiles,root,old,block,age,pool,reuse):
+    profile=profiles[block["profile"]]
+    spawned=[]
+    entries=[]
+    pause=root/"checkpoint-pause"
+    if pause.exists():
+        pause.unlink()
+    for seed in block["seeds"]:
+        for arm,kl,lr,schedule in block["arms"]:
+            path=resolve(root,old,profile,seed,kl,lr,schedule,age,reuse)
+            if not (path/"job.json").exists():
+                save(path/"job.json",job(profile,seed,kl,lr,schedule))
+            if not (path/f"policy-{age}.json").exists():
+                spawned.append(pool.submit(fit,path,age,TRAIN_STOP,pause))
+            entries.append((f"{seed}:{arm}",path))
+    while any(not f.done() for f in spawned):
+        if not safe_resources(root):
+            pause.touch()
+        time.sleep(5)
+    for f in spawned:
+        f.result()
+    if not all((p/f"policy-{age}.json").exists() for _,p in entries):
+        return None
+    return [(n,record(profile,p,age)) for n,p in entries]+[("parent",record(profile))]
+
+
+def arm_utility(receipt,arm,seeds):
+    """Prefer reliable parents, then pace and hard-case wins. Use development only."""
+    if not receipt:
+        return None
+    labels=[f"{s}:{arm}" for s in seeds]
+    ordinary=receipt["tiers"]["ordinary"]
+    hard=receipt["tiers"]["hard"]
+    nominal=receipt["tiers"]["nominal"]
+    if not all(n in ordinary for n in labels):
+        return None
+    effects=[ordinary[n]["parent"]["finish_change"] for n in labels]
+    strength=[hard[n]["parent"]["finish_change"] for n in labels]
+    pace=[ordinary[n]["parent"]["pace_change"] or 0. for n in labels]
+    drops=[nominal[n]["parent"]["finish_change"] for n in labels]
+    if median(effects)<-.08 or median(drops)<-.09:
+        return None
+    return float(median(effects)+.45*median(strength)+.08*median(pace))
+
+
+def block(name,p,arms,ages,seeds=SEEDS,confirm=False):
+    return dict(name=name,profile=p,arms=arms,ages=ages,seeds=seeds,confirm=confirm)
+
+
+def next_block(root,profiles):
+    finished={}
+    for info in (root/"blocks").glob("*/decision.json"):
+        b=read(info)
+        if not (info.parent/"done.json").is_file():
+            return b
+        finished[b["name"]]=b
+    if "wide-grid" not in finished:
+        return block("wide-grid","wide",[("control",0.,1.,None)]+
+                     [(identity(kl),kl,1.,None) for kl in GRID[1:]],(MID,BASE))
+    eligible=[]
+    winners={}
+    for b in finished.values():
+        if b["confirm"]:
+            continue
+        for age in b["ages"]:
+            receipt=root/"blocks"/b["name"]/str(age)/"dev-1.json"
+            if not receipt.is_file():
+                continue
+            d=read(receipt)
+            for arm,kl,lr,schedule in b["arms"]:
+                u=arm_utility(d,arm,b["seeds"])
+                if kl and u is not None:
+                    candidate=(u,b,age,kl,lr,schedule)
+                    if b["profile"] not in winners or winners[b["profile"]][0]<u:
+                        winners[b["profile"]]=candidate
+    def add(priority,b):
+        if b["name"] not in finished:
+            eligible.append((priority,b))
+    if "wide" in winners:
+        u,b,age,k,lr,s=winners["wide"]
+        if u>=-.025:
+            if age>=BASE:
+                end=LONG if age<LONG else DEEP
+                if age<DEEP:
+                    add(4+u,block(f"wide-depth-{identity(k,lr,s)}-{end}","wide",
+                        [("control",0.,lr,None),(identity(k,lr,s),k,lr,s)],(end,)))
+            if u>.015:
+                add(8+u,block("wide-confirm","wide",[("control",0.,lr,None),(identity(k,lr,s),k,lr,s)],
+                               (max(MID,age),),FRESH,True))
+                add(5+u,block(f"wide-rate-{identity(k)}","wide",
+                    [("control",0.,1.,None),("control-half",0.,.5,None),
+                     ("tuned",k,1.,None),("tuned-half",k,.5,None)],(MID,BASE)))
+                add(3.8+u,block(f"wide-decay-{identity(k)}","wide",
+                    [("control",0.,1.,None),("constant",k,1.,None),("decay",k,1.,(MID,LONG,.25))],(MID,BASE,LONG)))
+                tried={a[1] for p in finished.values() if p["profile"]=="wide" for a in p["arms"]}
+                neighbors=sorted(x for x in tried if x>0 and x!=k)
+                alternatives=[round((k*n)**.5,6) for n in sorted(neighbors,key=lambda x:abs(np.log(x/k)))[:2]]
+                if k==min(x for x in tried if x>0):
+                    alternatives.append(k/2)
+                if k==max(tried):
+                    alternatives.append(k*2)
+                for value in alternatives:
+                    if .03125<=value<=4. and value not in tried:
+                        add(3.5+u,block(f"wide-refine-{identity(value)}","wide",
+                                       [("control",0.,1.,None),(identity(value),value,1.,None)],(MID,BASE)))
+    # Transfer uses declared compatible parents and frozen validation diagnostics.
+    # Prioritize another track while preserving the independent benchmark.
+    for key,p in profiles.items():
+        if key=="wide":
+            continue
+        add((6. if p.group[1]=="running" else 4.6),block(f"{key}-transfer",key,
+            [("control",0.,1.,None),(identity(.5),.5,1.,None)],p.ages[:2]))
+        if key in winners:
+            u,b,age,k,lr,s=winners[key]
+            if u>.02:
+                add(7+u,block(f"{key}-confirm",key,[("control",0.,lr,None),(identity(k,lr,s),k,lr,s)],
+                             (age,),FRESH,True))
+                if age<p.ages[-1]:
+                    add(4+u,block(f"{key}-extend",key,[("control",0.,lr,None),(identity(k,lr,s),k,lr,s)],(p.ages[-1],)))
+    return max(eligible,default=(0,None),key=lambda x:(x[0],x[1]["name"] if x[1] else ""))[1]
+
+
+def candidates(root,benchmark,old):
+    _,legacy=prior_contract(old,SEEDS[0],.5)
+    profiles={"wide":Profile("wide",legacy,("biped","hurdles"),(MID,BASE,LONG))}
+    roster=read(benchmark/"registration.json")["roster"]
+    source=benchmark/"primary"/"validation"
+    screened={}
+    for d in sorted(source.glob("*")):
+        features=[]
+        for p in sorted(d.glob("*.json")):
+            if p.stem not in roster:
+                continue
+            r=roster[p.stem]
+            rows=read(p).get("rows",[])
+            if not rows:
+                continue
+            ordinary=metric([x for x in rows if x["tier"]=="ordinary"])
+            if ordinary["rate"]<.70:
+                continue
+            hard_path=benchmark/"primary"/"calibrate"/d.name/p.name
+            hard=None
+            if hard_path.is_file():
+                sample=[x for x in read(hard_path)["rows"] if x["tier"]=="hard"]
+                hard=metric(sample)["rate"] if sample else None
+            features.append(dict(record=r,ordinary=ordinary,hard=hard))
+        features.sort(key=lambda x:(x["ordinary"]["rate"],x["ordinary"]["pace"] or 0),reverse=True)
+        screened[d.name]=features
+    if not (root/"parent-screen.json").exists():
+        save(root/"parent-screen.json",dict(at=stamp(),screened={g:[dict(name=o["record"]["name"],
+             checksum=o["record"]["checksum"],ordinary=o["ordinary"],hard=o["hard"]) for o in x]
+             for g,x in screened.items()}))
+    # Reuse a verified 33-feature residual from the Switch lineage, not a
+    # zero-initialized head. Match the teacher's native observation/action space.
+    runners=screened.get("biped-running",[])
+    for o in runners:
+        r=o["record"]
+        if (r.get("residual") and r.get("weights") and r.get("parent",{}).get("name")=="Switch"
+                and o["ordinary"]["rate"]>=runners[0]["ordinary"]["rate"]-.08):
+            seed=SEEDS[0]
+            p=dict(family="switch",method="uniform",cfg=design.recipe("switch",activation=r["activation"]),
+                   parent=r["parent"],options=[],seed=seed,
+                   initial=dict(path=r["weights"],checksum=r["checksum"]),
+                   teacher=dict(path=r["weights"],checksum=r["checksum"],packet=True))
+            key="switch-residual"
+            profiles[key]=Profile(key,p,("biped","running"),(900_000,1_800_000,3_600_000))
+            break
+    # A separate historical career can transfer if it uses the compatible
+    # native 413-feature hurdle view and has measurable hard-course headroom.
+    from athlete_audit.benchmark import ROOT
+    for o in screened.get("biped-hurdles",[]):
+        r=o["record"]
+        if r["name"]==WIDE or r.get("weights") or o["hard"] is None or o["ordinary"]["rate"]-o["hard"]<.04:
+            continue
+        try:
+            tensors=torch.load(ROOT/r["path"],weights_only=True,map_location="cpu")
+            first=tensors["mlp_extractor.policy_net.0.weight"]
+        except (KeyError,ValueError,TypeError):
+            continue
+        if first.shape[1]!=413 or not r["recipe"].get("task")=="walk":
+            continue
+        p=dict(legacy,parent=r,teacher=r,cfg=design.recipe("wide",actor=int(first.shape[0]),critic=int(first.shape[0])))
+        key="hurdle-"+str(slot(r["name"]))
+        profiles[key]=Profile(key,p,("biped","hurdles"),(MID,BASE,LONG))
+    return profiles
+
+
+def capacity(root,b,workers,profile):
+    # Count only remaining work. Archived control receipts and completed age
+    # packets can shorten a block, while the estimator reserves scoring time.
+    end=b["ages"][-1]
+    runs=[]
+    for seed in b["seeds"]:
+        for arm,kl,lr,schedule in b["arms"]:
+            d=directory(root,profile,seed,kl,lr,schedule)
+            if (d/f"policy-{end}.json").exists():
+                continue
+            states=[int(p.stem.split("-")[-1]) for p in d.glob("state-[0-9]*.json")]
+            runs.append(max(states,default=0))
+    stats=[read(p) for p in (root/"runs"/profile.key).glob("*/*/progress.json")]
+    rates=[r["increment"]/r["seconds"] for r in stats if r["increment"] and r["seconds"]>30]
+    rate=median(rates) if rates else 1500.
+    work=sum(max(0,end-age)/rate for age in runs)
+    horizon=max(work/workers,max((max(0,end-age)/rate for age in runs),default=0))
+    sample_bytes=max((r["packet_bytes"] for r in stats),default=8*2**20)
+    writes=max(512*2**20,sample_bytes*len(runs)*5)
+    return (safe_resources(root) and disk_usage(root).free>=design.FLOORS[1]+writes and
+            time.time()+1.35*horizon+1800<TRAIN_STOP)
+
+
+def named_references(benchmark,profile):
+    names=("Spring","biped-living 74112-randomized","geometry-pilot-207733-randomized-1572864")
+    return [(r["name"],r) for r in read(benchmark/"registration.json")["roster"].values()
+            if r["body"]==profile.group[0] and r["name"] in (
+                names if profile.group[1]=="hurdles" else ("Spring","Switch","Flux"))]
+
+
+def select_individuals(root,benchmark,old,pool,workers,profiles,reuse):
+    wide=profiles["wide"]
+    grid=read(root/"blocks/wide-grid/decision.json")
+    ranks=[]
+    for age in grid["ages"]:
+        d=root/"blocks/wide-grid"/str(age)/"dev-1.json"
+        if not d.is_file():
+            continue
+        tiers=read(d)["tiers"]
+        for arm,kl,lr,schedule in grid["arms"]:
+            if not kl:
+                continue
+            for seed in grid["seeds"]:
+                label=f"{seed}:{arm}"
+                row=tiers["ordinary"][label]
+                pace=row["pace"] or 0.
+                if row["rate"]<.85 or tiers["nominal"][label]["parent"]["finish_change"]<-.10:
+                    continue
+                ranks.append(dict(seed=seed,age=age,kl=kl,lr=lr,schedule=schedule,rate=row["rate"],pace=pace,
+                                  hard=tiers["hard"][label]["rate"]))
+    if not ranks:
+        return
+    top=[]
+    for key in (lambda r:(r["rate"],r["hard"],r["pace"]),lambda r:(r["pace"],r["rate"],r["hard"]),
+                lambda r:(r["hard"],r["rate"],r["pace"])):
+        r=max(ranks,key=key)
+        if r not in top:
+            top.append(r)
+    target=root/"fixed-finalists"
+    entries=[("parent",record(wide))]+named_references(benchmark,wide)
+    names=[]
+    for i,r in enumerate(top):
+        seed,age,k,lr,s=[r[x] for x in ("seed","age","kl","lr","schedule")]
+        label=f"candidate-{i}-{seed}-{age}"
+        p=resolve(root,old,wide,seed,k,lr,s,age,reuse)
+        ctrl=resolve(root,old,wide,seed,0.,lr,None,age,reuse)
+        entries.extend(((label,record(wide,p,age)),(label+"-ppo",record(wide,ctrl,age))))
+        names.append(label)
+    selection=target/"selected.json"
+    if not selection.exists():
+        d=bench(target,benchmark,pool,workers,wide,"wide-fixed",entries,"validation")
+        if not d:
+            return
+        sample=d["tiers"]["ordinary"]
+        qualified=[n for n in names if sample[n]["rate"]>=sample["parent"]["rate"]-.08]
+        if not qualified:
+            save(selection,dict(at=stamp(),entrants=[]))
+            return
+        chosen={max(qualified,key=lambda n:(sample[n]["rate"],sample[n]["pace"] or 0)),
+                max(qualified,key=lambda n:(sample[n]["pace"] or 0,sample[n]["rate"]))}
+        save(selection,dict(at=stamp(),entrants=sorted(chosen)))
+    chosen=read(selection)["entrants"]
+    if chosen:
+        sealed=[(i,r) for i,r in entries if i in chosen or i.removesuffix("-ppo") in chosen or not i.startswith("candidate")]
+        for repeat in (1,2):
+            bench(target,benchmark,pool,workers,wide,"wide-fixed",sealed,"independent",repeat)
+
+
+def report(root):
+    if not (root/"registration.json").exists():
+        return
+    lines=["# Self-distillation HPO","",f"Snapshot {stamp()}",""]
+    for p in sorted((root/"blocks").glob("*/decision.json")):
+        b=read(p)
+        done=p.parent/"done.json"
+        state=read(done)["state"] if done.exists() else "in progress"
+        lines.append(f"- {b['name']} | {state} | {len(b['seeds'])} paired seeds")
+        for age in b["ages"]:
+            for scale,label in ((1,"primary"),(2,"extended")):
+                f=p.parent/str(age)/f"independent-{scale}.json"
+                if f.is_file():
+                    result=read(f)
+                    for name,r in result["tiers"]["ordinary"].items():
+                        lines.append(f"  - {label}, {age:,}, {name}: {r['finishes']}/{r['n']} legal finishes")
+    from .report import save_text
+    save_text(root/"LATEST.md","\n".join(lines)+"\n")
+
+
+def main(root,benchmark,old,workers):
+    assert benchmark.name=="fixed-distance-v2"
+    root.mkdir(parents=True,exist_ok=True)
+    profiles=candidates(root,benchmark,old)
+    registered=root/"registration.json"
+    if not registered.exists():
+        save(registered,dict(at=stamp(),benchmark_sha=sha(benchmark/"registration.json"),
+                             profiles={key:vars(p) for key,p in profiles.items()}, discovery=SEEDS, confirmation=FRESH,
+                             bounds=[.03125,4.],grid=GRID,train_stop=TRAIN_STOP,cutoff=CLOSE))
+    else:
+        manifest=read(registered)
+        assert manifest["benchmark_sha"]==sha(benchmark/"registration.json")
+        profiles={key:Profile(**dict(p,group=tuple(p["group"]),ages=tuple(p["ages"])))
+                  for key,p in manifest["profiles"].items()}
+    try:
+        parity(root,old,profiles["wide"])
+        reuse=True
+    except (AssertionError,ValueError,FileNotFoundError):
+        save(root/"archive-reuse-failed.json",dict(error=traceback.format_exc(),at=stamp()),replace=True)
+        reuse=False
+    with ProcessPoolExecutor(workers,mp_context=get_context("spawn")) as pool:
+        while time.time()<TRAIN_STOP:
+            b=next_block(root,profiles)
+            if not b:
+                break
+            path=root/"blocks"/b["name"]
+            if not capacity(root,b,workers,profiles[b["profile"]]):
+                if not safe_resources(root):
+                    time.sleep(180)
+                    continue
+                # A deep or expensive candidate does not prevent a shallower
+                # eligible block from being considered.
+                if not (path/"decision.json").exists():
+                    save(path/"decision.json",b)
+                save(path/"done.json",dict(state="did not fit measured window",at=stamp()))
+                continue
+            if not (path/"decision.json").exists():
+                save(path/"decision.json",b)
+                print("Admitted",b["name"],flush=True)
+            failed=False
+            for age in b["ages"]:
+                found=None
+                for attempt in range(2):
+                    try:
+                        found=checkpoint(profiles,root,old,b,age,pool,reuse)
+                        if found:
+                            break
+                        if not safe_resources(root) and time.time()<TRAIN_STOP:
+                            time.sleep(180)
+                    except Exception:
+                        save(path/f"failure-{age}-{attempt}.json",dict(error=traceback.format_exc(),at=stamp()),replace=True)
+                if not found:
+                    failed=True
+                    break
+                if bench(path/str(age),benchmark,pool,workers,profiles[b["profile"]],b["name"],found,"dev") is None:
+                    failed=True
+                    break
+            if b["confirm"] and not failed:
+                found+=named_references(benchmark,profiles[b["profile"]])
+                for repeat in (1,2):
+                    if bench(path/str(age),benchmark,pool,workers,profiles[b["profile"]],b["name"],found,
+                             "independent",repeat) is None:
+                        failed=True
+            save(path/"done.json",dict(state="partial" if failed else "complete",at=stamp()))
+            if b["name"]=="wide-grid" and not failed:
+                select_individuals(root,benchmark,old,pool,min(workers,8),profiles,reuse)
+            report(root)
+    report(root)
+
+
+def screen(root,benchmark,old,workers):
+    """Matched revised-primary and extended replay of archived KL, PPO and anchors."""
+    profile=candidates(root,benchmark,old)["wide"]
+    registry=read(benchmark/"registration.json")["roster"]
+    refs=("Spring","biped-living 74112-randomized","geometry-pilot-207733-randomized-1572864")
+    entries=[("parent",record(profile))]+[(f"ref-{r['name']}",r) for r in registry.values() if r["name"] in refs]
+    # Freeze both endpoints and three paired careers before reading any new score.
+    for age in (BASE,LONG):
+        for seed in SEEDS:
+            for kl,label in ((0.,"control"),(.5,"kl")):
+                path=resolve(root,old,profile,seed,kl,1.,None,age,True)
+                entries.append((f"{seed}:{label}-{age}",record(profile,path,age)))
+    with ProcessPoolExecutor(workers,mp_context=get_context("spawn")) as pool:
+        for repeat in (1,2):
+            bench(root/"archive-comparison",benchmark,pool,workers,profile,"archive-wide",entries,"independent",repeat)
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser()
+    p.add_argument("root",type=Path)
+    p.add_argument("benchmark",type=Path)
+    p.add_argument("old",type=Path)
+    p.add_argument("--workers",type=int,default=14)
+    flags=p.add_mutually_exclusive_group()
+    flags.add_argument("--screen",action="store_true")
+    flags.add_argument("--preflight",action="store_true")
+    flags.add_argument("--report",action="store_true")
+    a=p.parse_args()
+    if a.preflight:
+        print(parity(a.root,a.old,candidates(a.root,a.benchmark,a.old)["wide"]),flush=True)
+    elif a.screen:
+        screen(a.root,a.benchmark,a.old,a.workers)
+    elif a.report:
+        report(a.root)
+    else:
+        main(a.root,a.benchmark,a.old,a.workers)
