@@ -106,7 +106,7 @@ def campaign(archive):
     out=archive/"geometry-pilot"
     if (out/"decision.json").exists() and not read(out/"decision.json")["admitted"]:
         return
-    enough=time.time()+4*3600<CLOSE and safe_resources(archive) and shutil.disk_usage(archive).free>=53*2**30
+    enough=time.time()+4*3600<CLOSE and safe_resources(archive) and shutil.disk_usage(archive).free>=design.FLOORS[1]+3*2**30
     if not (out/"decision.json").exists():
         save(out/"decision.json",dict(admitted=bool(enough and eligible(archive)),at=stamp(),
              readiness_sha=sha(archive/"early-validation.json"),parent=PARENT,seeds=SEEDS,

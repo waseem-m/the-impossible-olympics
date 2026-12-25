@@ -18,7 +18,7 @@ import torch
 
 from archive_store import artifacts, workspace
 from athlete_audit.benchmark import ROOT
-from hpo.design import PACKAGE, TZ
+from hpo.design import FLOORS, PACKAGE, TZ
 from tier1.common import read, save, sha, stamp
 from . import courses, lengths, sim
 
@@ -121,7 +121,7 @@ def safe_resources(root):
             values.append(int(sensor.read_text()) / 1000)
         except (ValueError,OSError):
             pass
-    return (disk_usage("/").free>=45*2**30 and disk_usage(root).free>=50*2**30+512*2**20
+    return (disk_usage("/").free>=FLOORS[0] and disk_usage(root).free>=FLOORS[1]+512*2**20
             and available>=8*2**30 and max(values,default=0)<91)
 
 

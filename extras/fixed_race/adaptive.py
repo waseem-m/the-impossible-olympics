@@ -11,7 +11,6 @@ import time
 import numpy as np
 import torch
 
-from archive_store import GIB
 from hpo import design
 from hpo.preflight import equal
 from refinement.evaluation import records
@@ -149,7 +148,7 @@ def resource_fit(root,spec,workers,now):
     reserve=512*2**20
     for path in (root/"geometry-pilot/runs").glob("*/progress.json"):
         reserve=max(reserve,read(path)["packet_bytes"]*len(spec["jobs"])*6)
-    return (safe_resources(root) and disk_usage(root).free>=50*GIB+reserve and
+    return (safe_resources(root) and disk_usage(root).free>=design.FLOORS[1]+reserve and
             now+3600*(1.35*cost(root,spec)/min(workers,len(spec["jobs"]))+.5)<TRAIN_STOP)
 
 
