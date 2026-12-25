@@ -84,6 +84,31 @@ def publish(root,roster,calibration,mode):
         if not card["qualified"]:
             notes.append(f"- {group} did not qualify in calibration.")
             continue
+        if group.endswith("running"):
+            calibration_rows=[]
+            seen=set()
+            for scenario in sorted((root/card["attempt"]/group).glob("*.json")):
+                if scenario.name.endswith(".error.json"):
+                    continue
+                row=next((r for r in read(scenario)["rows"] if r["tier"]=="ordinary"),None)
+                if row is not None and row["distance"] not in seen:
+                    calibration_rows.append(row)
+                    seen.add(row["distance"])
+            if calibration_rows:
+                fig,ax=plt.subplots(figsize=(10,3),layout="constrained")
+                calibration_rows.sort(key=lambda r:r["distance"])
+                for y,row in enumerate(calibration_rows):
+                    ax.hlines(y,0,row["distance"],color="#777")
+                    ax.plot(row["distance"],y,"|",ms=20,color="black")
+                    for section in row["sections"]:
+                        ax.barh(y,section["end"]-section["start"],left=section["start"],height=.42,
+                                color=("#627fa3","#a9dbed","#eab37e")[section["law"]-1])
+                        ax.text((section["end"]+section["start"])/2,y,f'{section["strength"]:.2f}×',
+                                ha="center",va="center",fontsize=8)
+                ax.set(xlabel="Position (m)",yticks=range(len(calibration_rows)),
+                       yticklabels=[str(r["distance"])+" m race" for r in calibration_rows])
+                fig.savefig(out/f"{group}-calibration-courses.png",dpi=150)
+                plt.close(fig)
         packets={p.stem:read(p)["rows"] for p in sorted((root/"independent"/group).glob("*.json"))
                  if not p.name.endswith(".error.json")}
         notes.append(f"- {group}: {len(packets)} scored policies, {card['line']} m, {card['cap']} s cap.")

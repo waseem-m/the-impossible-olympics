@@ -11,6 +11,7 @@ from athlete_audit.cat_falls import FloorReader, PRIMARY_LOAD_FRACTION
 from clinic import visitors
 from hpo.score import controller
 from overnight.control import TimingLane
+from refinement.residual import CorrectionLane
 from tier1.lane import Lane
 from tier1.obstacles import Track, card
 from .courses import current, HURDLE_LINE, NATIVE_CAP, sections
@@ -38,7 +39,13 @@ def cat_contact(detector, data, before, pitch):
 def run(record, act, key, template, line, cap, retain_trace=False):
     body = record["body"]
     residual = record.get("residual")
-    lane = TimingLane(record["parent"],"Switch") if residual else Lane(body)
+    if record["group"]=="post-tier1-earth":
+        from refinement.evaluation import records
+        parent=records(("length/usual0/4096",))["length/usual0/4096"]
+        lane=CorrectionLane(parent,parent["name"],arm="direct")
+        residual=True
+    else:
+        lane = TimingLane(record["parent"],"Switch") if residual else Lane(body)
     course = sections(template,line)
     t = 0
     try:
@@ -85,7 +92,7 @@ def run(record, act, key, template, line, cap, retain_trace=False):
                 lane.t = min(t,lane.n)
                 action = np.asarray(act(sense())).clip(-1,1)
                 if residual:
-                    allowed = lane.w or t < lane.last_disturbance+2*lane.hz+1
+                    allowed = lane.variant!="gated" or lane.w or t < lane.last_disturbance+2*lane.hz+1
                     action = lane.adjust(action) if allowed else lane.nominal
                     if lane.w:
                         lane.last_disturbance = t

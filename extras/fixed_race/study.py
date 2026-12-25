@@ -154,7 +154,18 @@ def format_job(root,split,group,ident,record,scenarios,distance,cap,easy=False,t
 
 
 def batch(root, pool, jobs, workers, stop=CLOSE):
-    pending=iter(j for j in jobs if not j[0].exists() and not j[0].with_suffix(".error.json").exists())
+    def eligible(job):
+        path,record,*_=job
+        error=path.with_suffix(".error.json")
+        if path.exists():
+            return False
+        # Preserve the original adapter failure and retry the corrected receipt once.
+        if record["group"]=="post-tier1-earth" and error.is_file():
+            old=path.with_suffix(".legacy-adapter-error.json")
+            if not old.is_file() and "mat1 and mat2 shapes" in read(error)["error"]:
+                error.rename(old)
+        return not error.exists()
+    pending=iter(j for j in jobs if eligible(j))
     active=set()
     while time.time()<stop:
         if safe_resources(root):
