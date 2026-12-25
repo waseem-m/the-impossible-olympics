@@ -13,7 +13,11 @@ from hpo.score import controller
 from overnight.control import TimingLane
 from refinement.residual import CorrectionLane
 from tier1.lane import Lane
-from tier1.obstacles import Track, card
+from tier1.obstacles import CatTrack, Track, card
+from sprint80.race import adjudicate as cat_verdict
+from running import Run
+from measure import judge, sample_bars
+from academy.exam import adjudicate as biped_verdict
 from .courses import current, HURDLE_LINE, NATIVE_CAP, sections
 
 
@@ -142,11 +146,45 @@ def run(record, act, key, template, line, cap, retain_trace=False):
         lane.close()
 
 
-def jump(record,act,key,layout,cap,retain_trace=False):
+class LongCatTrack(CatTrack):
+    def start(self, key, heights, readings=None, old=False, positions=None, ghost=False):
+        self.positions = list(positions)
+        self.heights, self.readings, self.old = heights, readings, old
+        self.line = self.fall = None
+        self.stop = 0
+        obs,_ = Run.reset(self,options=dict(key=key,ghost=ghost))
+        self.trace[0] = self.data.qpos
+        return obs
+
+
+def long_verdict(track, physical_limit, substeps):
+    """Apply the established clearance tests to every bar, including the second half."""
+    e=track.e
+    if track.cat:
+        trace=e.trace[:e.stop+1]
+        e.contacts=[(i,t) for i,t in e.contacts if t<=e.stop]
+        e.passages=[(i,t) for i,t in e.passages if t<=e.stop]
+        details=judge(e,trace,*sample_bars(e,trace))
+        r=cat_verdict(details,e.line,e.fall,cutoff=physical_limit*substeps)
+        return dict(legal=r["time"] is not None,prefix=r["jumps"],time=None if r["time"] is None else r["time"]*.01,
+                    stop=e.stop,metres=float(trace[-1,0]-e.x0),start=track.initial,fall=e.fall is not None,
+                    hit=any(b["hit"]>=0 for b in details),timeout=r["reason"]=="timeout",commands=e.t)
+    r,_=biped_verdict(e)
+    return dict(legal=r["success"],prefix=r["prefix"],time=None if r["finish"] is None else r["finish"]*.002,
+                stop=r["stop"],metres=r["metres"],start=track.initial,fall=r["fall"]>=0,
+                hit=r["hit"]>=0,timeout=r["status"]=="timeout",commands=e.t)
+
+
+def jump(record,act,key,layout,cap,retain_trace=False,*,line=None):
     body=record["body"]
     cat=body=="cat"
     native=NATIVE_CAP["hurdles",body]
-    track=Track(body,card("vault" if cat else "spring")["cfg"])
+    cfg=card("vault" if cat else "spring")["cfg"]
+    line=HURDLE_LINE[body] if line is None else line
+    extended=line>HURDLE_LINE[body]
+    track=Track(body,cfg)
+    if cat and extended:
+        track.e=LongCatTrack(cfg)
     # Cat reset normally builds an exhibition layout before replacing it with
     # explicit bars. Supply the registered layout directly for research seeds.
     if cat:
@@ -157,6 +195,8 @@ def jump(record,act,key,layout,cap,retain_trace=False):
     else:
         track.begin(key,layout)
     e=track.e
+    if not cat:
+        e.line=line
     dt=e.model.opt.timestep
     substeps=5 if cat else 4
     physical_limit=round(cap/(dt*substeps))
@@ -177,7 +217,7 @@ def jump(record,act,key,layout,cap,retain_trace=False):
             streak=streak+1 if cat_contact(detector,e.data,previous[0],previous[2]) else 0
             if abs(q[2])>=1.35 or streak>=round(.1/dt):
                 e.fall=tick
-            if e.x>=80:
+            if e.x>=line:
                 e.line=tick
             if e.fall or e.line or e.hits or tick==physical_limit*substeps:
                 e.stop=tick
@@ -197,12 +237,12 @@ def jump(record,act,key,layout,cap,retain_trace=False):
             visitors.move(e,sensor,u)
         else:
             e.advance(u)
-    verdict=track.verdict()
+    verdict=long_verdict(track,physical_limit,substeps) if extended else track.verdict()
     finish=bool(verdict["legal"])
     xs=e.trace[:verdict["stop"]+1,0]-e.trace[0,0]
     reason=None if finish else ("contact" if verdict["hit"] else "fall" if verdict["fall"] else
                timeout_reason(xs,round(2/dt)) if verdict["timeout"] else "missed_clearance")
-    row=dict(key=key,physics=physics,start=verdict["start"],distance=HURDLE_LINE[body],
+    row=dict(key=key,physics=physics,start=verdict["start"],distance=line,
              finish=finish, time=verdict["time"],elapsed=verdict["stop"]*dt,
              metres=verdict["metres"],peak=float(max(xs)),failure=reason,layout=layout,
              dt=dt, prefix=verdict["prefix"],commands=verdict["commands"])

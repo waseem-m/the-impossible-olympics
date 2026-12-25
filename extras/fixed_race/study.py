@@ -20,7 +20,7 @@ from archive_store import artifacts, workspace
 from athlete_audit.benchmark import ROOT
 from hpo.design import PACKAGE, TZ
 from tier1.common import read, save, sha, stamp
-from . import courses, sim
+from . import courses, lengths, sim
 
 GROUPS = tuple((body,sport) for body in ("biped","cat") for sport in ("running","hurdles"))
 ANCHORS = {
@@ -146,12 +146,13 @@ def execute(job):
         for scenario in scenarios:
             key,tier=scenario["key"],scenario["tier"]
             factor,level=scenario.get("factor"),scenario.get("level")
+            repeats=scenario.get("repeats",1)
             if sport=="running":
-                row=sim.run(record,act,key,courses.template(key,tier,easy,factor,level),
+                row=sim.run(record,act,key,lengths.running(key,tier,easy,factor,level,repeats),
                             distance,cap,scenario.get("trace",False))
             else:
-                row=sim.jump(record,act,key,courses.hurdles(key,record["body"],tier,easy,factor,level),
-                             cap,scenario.get("trace",False))
+                row=sim.jump(record,act,key,lengths.hurdles(key,record["body"],tier,easy,factor,level,repeats),
+                             cap,scenario.get("trace",False),line=distance)
             rows.append(dict(row,**scenario))
         save(path,dict(rows=rows,worker_seconds=time.monotonic()-started,at=stamp()))
     except Exception:

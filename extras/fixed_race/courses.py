@@ -54,7 +54,7 @@ def template(key, tier, easy=False, factor=None, level=None):
 def sections(course, distance):
     scaled = tuple(Section(s.start*distance,s.end*distance,s.law,s.strength) for s in course)
     for i,s in enumerate(scaled):
-        assert 0 < s.start < s.end < distance and s.end-s.start >= .0999*distance
+        assert 0 < s.start < s.end < distance and s.end-s.start >= .0499*distance
         assert i == 0 or s.start >= scaled[i-1].end
     return scaled
 
