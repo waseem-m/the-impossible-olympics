@@ -5,6 +5,7 @@ from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from datetime import datetime
 import hashlib
+import os
 from multiprocessing import get_context
 from pathlib import Path
 from shutil import disk_usage
@@ -112,7 +113,16 @@ def hpo_roster(source, frozen):
 
 
 def safe_resources(root):
-    return (disk_usage("/").free>=45*2**30 and disk_usage(root).free>=50*2**30+512*2**20)
+    available = next(int(line.split()[1])*1024 for line in Path("/proc/meminfo").read_text().splitlines()
+                     if line.startswith("MemAvailable:"))
+    values=[]
+    for sensor in Path("/sys/class/thermal").glob("thermal_zone*/temp"):
+        try:
+            values.append(int(sensor.read_text()) / 1000)
+        except (ValueError,OSError):
+            pass
+    return (disk_usage("/").free>=45*2**30 and disk_usage(root).free>=50*2**30+512*2**20
+            and available>=8*2**30 and max(values,default=0)<91)
 
 
 def cases(split, specs, offset=0):
@@ -168,8 +178,12 @@ def batch(root, pool, jobs, workers, stop=CLOSE):
     pending=iter(j for j in jobs if eligible(j))
     active=set()
     while time.time()<stop:
+        limit=workers
+        control=os.environ.get("OLYMPICS_EVAL_LIMIT_FILE")
+        if control and Path(control).is_file():
+            limit=min(workers,max(1,int(Path(control).read_text())))
         if safe_resources(root):
-            while len(active)<workers:
+            while len(active)<limit:
                 job=next(pending,None)
                 if job is None:
                     break
