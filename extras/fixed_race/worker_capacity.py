@@ -76,7 +76,11 @@ class Gate:
             return
         while True:
             with self.lock():
-                if self.workers() + count <= LIMIT:
+                generic=self.workers()
+                if generic + count <= LIMIT:
+                    tmp=self.root/"sd-granted.tmp"
+                    tmp.write_text(json.dumps(dict(sd=count,generic=generic,at=time.time())))
+                    tmp.replace(self.root/"sd-granted.json")
                     return
             time.sleep(.5)
 
