@@ -6,6 +6,7 @@ from types import SimpleNamespace
 
 import mujoco as mj
 import numpy as np
+from athlete_audit.handoff import handoff
 from athlete_audit.benchmark import contestant, geometry_hash, reader
 from athlete_audit.cat_falls import FloorReader, PRIMARY_LOAD_FRACTION
 from clinic import visitors
@@ -175,7 +176,7 @@ def long_verdict(track, physical_limit, substeps):
                 hit=r["hit"]>=0,timeout=r["status"]=="timeout",commands=e.t)
 
 
-def jump(record,act,key,layout,cap,retain_trace=False,*,line=None):
+def jump(record,act,key,layout,cap,retain_trace=False,*,line=None,native_sensors=False,diagnostics=False):
     body=record["body"]
     cat=body=="cat"
     native=NATIVE_CAP["hurdles",body]
@@ -237,6 +238,8 @@ def jump(record,act,key,layout,cap,retain_trace=False,*,line=None):
             visitors.move(e,sensor,u)
         else:
             e.advance(u)
+        if native_sensors and not cat:
+            handoff(e,record["view"])
     verdict=long_verdict(track,physical_limit,substeps) if extended else track.verdict()
     finish=bool(verdict["legal"])
     xs=e.trace[:verdict["stop"]+1,0]-e.trace[0,0]
@@ -246,6 +249,23 @@ def jump(record,act,key,layout,cap,retain_trace=False,*,line=None):
              finish=finish, time=verdict["time"],elapsed=verdict["stop"]*dt,
              metres=verdict["metres"],peak=float(max(xs)),failure=reason,layout=layout,
              dt=dt, prefix=verdict["prefix"],commands=verdict["commands"])
+    if diagnostics and not cat:
+        grade,bars=biped_verdict(e)
+        assert grade["prefix"]==row["prefix"] and bool(grade["success"])==finish
+        poses=e.trace[:grade["stop"]+1]
+        row.update(hit_tick=grade["hit"],fall_tick=grade["fall"],bars=[])
+        for b in bars:
+            mark=b["x"]
+            approach=np.flatnonzero(poses[:,0]>=mark-1.5)
+            before=None
+            if len(approach) and approach[0]>=20:
+                i=approach[0]
+                vx,vz=(poses[i,:2]-poses[i-20,:2])/(20*dt)
+                before=dict(vx=vx,vz=vz,pitch=poses[i,2])
+            row["bars"].append(dict(bar=b["bar"],approach=before,hit=int(b["hit"]),
+                jump=bool(b["jump"]),margin=b["margin"] if b["margin"] is not None and np.isfinite(b["margin"]) else None,
+                takeoff=mark-poses[b["off"],0] if b["off"]>=0 else None,
+                landing=poses[b["land"],0]-mark if b["land"]>=0 else None))
     if retain_trace:
         row["trajectory_x"]=xs.tolist()
         row["qpos"]=e.trace[:verdict["stop"]+1].tolist()
