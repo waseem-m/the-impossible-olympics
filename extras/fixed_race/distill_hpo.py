@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from hashlib import sha256
 from heapq import heapreplace
 from multiprocessing import get_context
+import os
 from pathlib import Path
 from statistics import median
 from shutil import disk_usage
@@ -23,6 +24,7 @@ from .interventions import fit
 from .lengths import PRIMARY, EXTENDED
 from .report import metric, paired
 from .study import CLOSE, batch, format_job, group_name, safe_resources
+from .worker_capacity import Gate, PriorityPool
 
 SEEDS=(208041,208042,208043)
 FRESH=(208571,208572,208573,208574,208575,208576)
@@ -219,7 +221,9 @@ def bench(root,benchmark,pool,workers,profile,name,entries,stage,repeat=1):
 def checkpoint(profiles,root,old,block,age,pool,reuse):
     profile=profiles[block["profile"]]
     spawned=[]
+    pending=[]
     entries=[]
+    plan=getattr(pool,"plan",lambda _:None)
     pause=root/"checkpoint-pause"
     if pause.exists():
         pause.unlink()
@@ -229,12 +233,16 @@ def checkpoint(profiles,root,old,block,age,pool,reuse):
             if not (path/"job.json").exists():
                 save(path/"job.json",job(profile,seed,kl,lr,schedule))
             if not (path/f"policy-{age}.json").exists():
-                spawned.append(pool.submit(fit,path,age,TRAIN_STOP,pause))
+                pending.append(path)
             entries.append((f"{seed}:{arm}",path))
+    plan(len(pending))
+    spawned=[pool.submit(fit,path,age,TRAIN_STOP,pause) for path in pending]
     while any(not f.done() for f in spawned):
+        plan(sum(not f.done() for f in spawned))
         if not safe_resources(root):
             pause.touch()
         time.sleep(5)
+    plan(0)
     for f in spawned:
         f.result()
     if not all((p/f"policy-{age}.json").exists() for _,p in entries):
@@ -871,11 +879,17 @@ def main(root,benchmark,old,workers):
     except (AssertionError,ValueError,FileNotFoundError):
         save(root/"archive-reuse-failed.json",dict(error=traceback.format_exc(),at=stamp()),replace=True)
         reuse=False
-    with ProcessPoolExecutor(workers,mp_context=get_context("spawn")) as pool:
+    control=os.environ.get("OLYMPICS_CAPACITY_DIR")
+    with ProcessPoolExecutor(workers,mp_context=get_context("spawn")) as executor:
+        pool=PriorityPool(executor,Gate(control),workers) if control else executor
+        plan=getattr(pool,"plan",lambda _:None)
+        if control:
+            pool.gate.begin()
         qualified=False
         while time.time()<TRAIN_STOP:
             if not qualified and (root/"blocks/wide-grid/done.json").exists():
                 profiles.update(transfer_profiles(root,benchmark,pool,min(workers,4)))
+                plan(0)
                 qualified=True
             profiles.update(registered_frontiers(root,benchmark))
             b=next_block(root,profiles)
@@ -933,6 +947,8 @@ def main(root,benchmark,old,workers):
             if time.time()<CLOSE-180 and safe_resources(root):
                 select_individuals(root,benchmark,old,pool,min(workers,8),p,reuse)
     report(root)
+    if control:
+        pool.gate.finish()
 
 
 def screen(root,benchmark,old,workers):
