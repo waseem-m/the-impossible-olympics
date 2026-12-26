@@ -27,6 +27,7 @@ StartLimitBurst=6
 Type=exec
 EnvironmentFile=$localdir/env
 WorkingDirectory=$work
+ExecStartPre=$work/run -m finish_line.lease release
 ExecStart=$work/run -m finish_line.$1
 ExecStopPost=$work/run -m finish_line.lease release
 Restart=on-failure
