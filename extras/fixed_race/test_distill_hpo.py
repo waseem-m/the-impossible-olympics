@@ -7,6 +7,24 @@ from tier1.common import save
 
 
 class DistillTests(TestCase):
+    def test_ranked_followup_preserves_admitted_then_archives_then_long_matched(self):
+        with TemporaryDirectory() as d:
+            root=Path(d)
+            profiles={key:None for key in ("wide","spring-running",*h.FRONTIER)}
+            save(root/h.FOLLOWUP/"registration.json",{})
+            active=h.block("preexisting","wide",[],(h.BASE,))
+            save(root/"blocks/preexisting/decision.json",active)
+            self.assertEqual(h.next_block(root,profiles)["name"],"preexisting")
+            save(root/"blocks/preexisting/done.json",dict(state="complete"))
+            for expected in h.followup_blocks():
+                proposed=h.next_block(root,profiles)
+                self.assertEqual(proposed,expected)
+                self.finish(root,expected)
+            living=h.followup_blocks()[2]
+            self.assertEqual(living["seeds"],h.FRESH)
+            self.assertEqual(living["ages"],(9_437_184,12_582_912))
+            self.assertEqual(living["minimum_resume"],h.LONG)
+
     @staticmethod
     def finish(root,b):
         out=root/"blocks"/b["name"]
