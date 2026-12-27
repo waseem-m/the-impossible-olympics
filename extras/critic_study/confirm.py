@@ -48,8 +48,11 @@ def combined(xs):
 
 def summary(cmp):
     q = cmp['ordinary']
-    return dict(finish=q['finish_change'], paired_speed=q['relative_speed'], jointly=q['joint'],
-                hard=cmp['hard']['finish_change'], hard_speed=cmp['hard']['relative_speed'],
+    h=cmp['hard']
+    return dict(finish=q['finish_change'], paired_speed=q['relative_speed'] if q['joint']>=20 else None,
+                jointly=q['joint'],pace_supported=q['joint']>=20, hard_jointly=h['joint'],
+                hard_pace_supported=h['joint']>=20, hard_warning=cmp['hard_warning'],
+                hard=h['finish_change'],hard_speed=h['relative_speed'] if h['joint']>=20 else None,
                 practical=cmp['practical'], strict=cmp['strict'], retained=cmp['retained'])
 
 
@@ -102,7 +105,7 @@ def assess(out, seal, *, verify=verify_rows):
             means[n] = {}
             for k in ('finish','paired_speed','hard','hard_speed'):
                 xs = [r['vs_control'][n][k] for r in group]
-                means[n][k] = dict(values=xs,mean=mean(xs) if None not in xs else None)
+                means[n][k] = dict(values=xs,contributors=sum(v is not None for v in xs),mean=mean(xs) if len(xs)==3 and None not in xs else None)
         groups[name] = dict(paired_seeds=group, seed_means=means)
     deployments = {}
     for key,i in seal['nominees'].items():

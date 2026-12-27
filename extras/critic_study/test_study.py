@@ -188,7 +188,10 @@ class Tests(unittest.TestCase):
                 for t in core.STAGES:
                     v=self.results(n,core.cases(t,n),.9 if i=='child' else .6 if i=='control' else 1.)
                     save(data.receipt(self.out,t,n,i),dict(id=i,checkpoint=i,identity=data.identity(r),
-                        adapter=data.VERSION,lock=sha(self.out/'confirmation-lock.json'),rows=v,worker_seconds=1.))
+                        adapter=data.VERSION,lock=sha(self.out/'confirmation-lock.json'),rows=v,worker_seconds=1.,
+                        semantics=data.semantics(),row_hash=data.digest(v),panel=data.digest(core.cases(t,n))))
+                    path=data.receipt(self.out,t,n,i)
+                    save(path.with_suffix('.proof'),dict(sha=sha(path)))
         resumed=confirm.lock(self.out,{}, {})
         self.assertEqual(seal,resumed)
         confirm.assess(self.out,resumed)

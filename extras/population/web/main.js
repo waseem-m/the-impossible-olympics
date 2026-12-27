@@ -397,7 +397,7 @@ function drawChart() {
       (kind === "frontier"
         ? "Right = faster · up = more finishes. "
         : kind === "pace"
-          ? "≥20 joint finishes required. "
+          ? "Gaps require 3 seeds with ≥20 joint finishes each. "
           : !model.simple
             ? "X = continuation or training decisions. "
             : "X = field order. ") +

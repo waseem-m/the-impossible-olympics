@@ -26,9 +26,9 @@ def sources():
              'clinic/sight.py tier1/obstacles.py tier1/lane.py tier1/refinement.py tier1/rivals.py '
              'sprint80/race.py hpo/fit.py hpo/design.py fixed_race/sim.py fixed_race/courses.py '
              'fixed_race/lengths.py fixed_race/interventions.py fixed_race/coach.py '
-             'overnight/hurdle_access.py overnight/stress.py overnight/control.py '
+             'overnight/hurdle_access.py overnight/stress.py overnight/academy_access.py overnight/self_starts.py correction/continuity.py overnight/control.py '
              'refinement/residual.py athlete_audit/benchmark.py athlete_audit/handoff.py '
-             'athlete_audit/cat_falls.py finish_line/practice.py correction/provenance.py').split()
+             'athlete_audit/cat_falls.py finish_line/practice.py finish_line/data.py correction/kl.py correction/provenance.py').split()
     return {f:checksum(EXTRAS/f) for f in files}
 
 @lru_cache(None)

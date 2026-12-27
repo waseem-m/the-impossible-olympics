@@ -1,4 +1,5 @@
 import unittest
+from correction.archive_fixture import published
 import numpy as np
 
 from clinic import entry_scores as e,starting as st
@@ -18,6 +19,7 @@ class Entry(unittest.TestCase):
         self.assertEqual(len(e.attempts(st.PILOT)),720)
         self.assertEqual(e.interval([np.full((2,3),.5)],100)[0].tolist(),[.5,.5])
 
+    @published()
     def test_existing(self):
         original = e.references(st.PILOT)
         self.assertEqual(len(original),240)

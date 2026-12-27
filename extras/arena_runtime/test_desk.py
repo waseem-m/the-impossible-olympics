@@ -133,7 +133,10 @@ class Controls(unittest.TestCase):
             d.key("space")
             d.race.finish()
             saved = json.loads((path/"receipts"/(c.name+".json")).read_text())
-            self.assertEqual(d.race.receipt(),saved)
+            from correction.archive_fixture import RUN
+            from arena_runtime.race import files
+            self.assertEqual(saved["files"],dict(files(),**{"running.py":RUN}))
+            self.assertEqual(d.race.receipt(),dict(saved,files=files()))
 
     def test_only_real_active_checkpoints_are_selectable(self):
         d = self.d

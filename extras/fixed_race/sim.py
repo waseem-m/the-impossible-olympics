@@ -34,6 +34,20 @@ def timeout_reason(trace, stride):
     return "progressing_timeout" if trace[-1] - trace[max(0,len(trace)-1-stride)] >= .25 else "stalled_timeout"
 
 
+def contact_onset(tick, streak):
+    # Contacts from the Euler step ending at tick describe pose tick - 1.
+    if not 0 < streak <= tick:
+        raise ValueError((tick,streak))
+    return tick-streak
+
+
+def cat_events(e):
+    overlap = min((t for _,t in e.samples[3] if t <= e.stop), default=None)
+    detect = min((t+1 for _,t in e.contacts if t+1 <= e.stop), default=None)
+    return dict(overlap_tick=overlap, detection_tick=detect,
+                stop_tick=e.stop, adjudication_tick=e.stop, fall_tick=e.fall)
+
+
 def cat_contact(detector, data, before, pitch):
     detector.sample(data,before,pitch)
     _,_,pitch,foot,limb,trunk = detector.rows.pop()
@@ -91,6 +105,7 @@ def run(record, act, key, template, line, cap, retain_trace=False):
                 entries.append((len(trace)-1,index,trace[-1]))
 
         result = None
+        fallen = False
         for tick in range(1,round(cap/dt)+1):
             world(current(course,lane.x))
             if (tick-1)%lane.skip == 0:
@@ -120,7 +135,7 @@ def run(record, act, key, template, line, cap, retain_trace=False):
             else:
                 fallen = not (.8 < data.qpos[1] < 2. and abs(data.qpos[2]) < 1.)
             if fallen:
-                onset_tick = tick-streak+1 if detector else tick
+                onset_tick = contact_onset(tick,streak) if detector else tick
                 result = "fall"
                 break
             if x >= line:
@@ -133,7 +148,7 @@ def run(record, act, key, template, line, cap, retain_trace=False):
         row = dict(key=key,physics=physics,start=start,distance=line,finish=result=="finish",
                    time=tick*dt if result=="finish" else None, elapsed=tick*dt,
                    metres=line if result=="finish" else max(0.,trace[end]), peak=min(line,furthest),
-                   failure=None if result=="finish" else result,fall_onset=onset_tick,
+                   failure=None if result=="finish" else result,fall_onset=onset_tick,fall_confirmation=tick if fallen else None,
                    pending_cat_contact=bool(streak and result=="finish"),commands=t+1,
                    dt=dt, sections=[asdict(s) for s in course],entries=entries,
                    exposure=[n*dt for n in exposure],
@@ -165,7 +180,8 @@ def long_verdict(track, physical_limit, substeps):
         trace=e.trace[:e.stop+1]
         e.contacts=[(i,t) for i,t in e.contacts if t<=e.stop]
         e.passages=[(i,t) for i,t in e.passages if t<=e.stop]
-        details=judge(e,trace,*sample_bars(e,trace))
+        e.samples=sample_bars(e,trace)
+        details=judge(e,trace,*e.samples)
         r=cat_verdict(details,e.line,e.fall,cutoff=physical_limit*substeps)
         return dict(legal=r["time"] is not None,prefix=r["jumps"],time=None if r["time"] is None else r["time"]*.01,
                     stop=e.stop,metres=float(trace[-1,0]-e.x0),start=track.initial,fall=e.fall is not None,
@@ -223,6 +239,7 @@ def jump(record,act,key,layout,cap,retain_trace=False,*,line=None,native_sensors
             if e.fall or e.line or e.hits or tick==physical_limit*substeps:
                 e.stop=tick
         e.tap=tap
+        e.stop_at_tap=True
     physics=geometry_hash(e)
     sense,sensor=reader(record,e,native,running=False)
     while not e.stop:
@@ -249,6 +266,8 @@ def jump(record,act,key,layout,cap,retain_trace=False,*,line=None,native_sensors
              finish=finish, time=verdict["time"],elapsed=verdict["stop"]*dt,
              metres=verdict["metres"],peak=float(max(xs)),failure=reason,layout=layout,
              dt=dt, prefix=verdict["prefix"],commands=verdict["commands"])
+    if cat:
+        row.update(cat_events(e))
     if diagnostics and not cat:
         grade,bars=biped_verdict(e)
         assert grade["prefix"]==row["prefix"] and bool(grade["success"])==finish

@@ -8,6 +8,7 @@ from time import monotonic, time
 from unittest.mock import patch
 
 import cloudpickle
+from correction import provenance
 import gymnasium as gym
 import numpy as np
 import torch
@@ -130,7 +131,7 @@ def physics_state(env):
 def packet(model):
     vec=model.env
     envs=underlying(vec).envs
-    return dict(lanes=cloudpickle.dumps(envs),physics=[physics_state(e) for e in envs],
+    return dict(semantics=provenance.semantics(),lanes=cloudpickle.dumps(envs),physics=[physics_state(e) for e in envs],
         policy=model.policy.state_dict(),optimizer=model.policy.optimizer.state_dict(),
         random=random.getstate(), numpy=np.random.get_state(), torch=torch.get_rng_state(),
         obs=model._last_obs.copy(), starts=model._last_episode_starts.copy(),
@@ -140,6 +141,7 @@ def packet(model):
 
 def restore(model, data):
     vec=model.env
+    provenance.packet_ok(data)
     envs=cloudpickle.loads(data["lanes"])
     for e in underlying(vec).envs:
         e.close()
@@ -148,11 +150,24 @@ def restore(model, data):
         np.testing.assert_array_equal(physics_state(e),expected)
     if isinstance(vec,Proprioception):
         vec.stats=data["stats"]
+    # Reconstruct the first observation using current native sensors.
+    obs=[]
+    for wrapper in envs:
+        lane=wrapper.env
+        if hasattr(lane,"space") and hasattr(lane.space,"sensor"):
+            x=lane.space.sensor.obs()
+        else:
+            x=lane.obs()
+        obs.append(x)
+    fresh=np.stack(obs)
+    if isinstance(vec,Proprioception):
+        fresh=vec.transform(fresh)
+    provenance.validate_obs(data["obs"],fresh)
     model.policy.load_state_dict(data["policy"])
     model.policy.optimizer.load_state_dict(data["optimizer"])
     model.num_timesteps=data["age"]
     model._n_updates=data["updates"]
-    model._last_obs=data["obs"].copy()
+    model._last_obs=fresh.copy()
     model._last_episode_starts=data["starts"].copy()
     random.setstate(data["random"])
     np.random.set_state(data["numpy"])
@@ -270,6 +285,7 @@ def fit(path, end, cutoff, pause):
     m=create(job)
     age, source=latest(path)
     if source:
+        provenance.packet_ok(read(source.with_suffix(".json")))
         archived=torch.load(source,weights_only=False,map_location="cpu")
         assert archived["job_sha"]==digest(job)
         restore(m,archived)
@@ -305,7 +321,7 @@ def fit(path, end, cutoff, pause):
         token=f"state-{steps}" if keep else f"state-rolling-{rolling}"
         recovery=path/(token+".pt")
         safe_write(recovery,lambda f:torch.save(data,f),replace=recovery.exists())
-        save(recovery.with_suffix(".json"),dict(age=steps,sha=sha(recovery)),replace=True)
+        save(recovery.with_suffix(".json"),dict(age=steps,sha=sha(recovery),semantics=provenance.semantics()),replace=True)
         if keep:
             publish_policy(steps,data)
         log=path/"updates.jsonl"
@@ -315,13 +331,21 @@ def fit(path, end, cutoff, pause):
                 f.write(json.dumps(item,allow_nan=False)+"\n")
         history.clear()
         last_save=monotonic()
-        save(path/"progress.json",dict(age=steps,increment=steps-age,seconds=last_save-began,
-             packet_bytes=recovery.stat().st_size,started_age=age),replace=True)
+        part=dict(age=steps,increment=steps-age,seconds=last_save-began,
+                  packet_bytes=recovery.stat().st_size,started_age=age)
+        save(path/"progress.json",part,replace=True)
+        # Each new durable state closes a disjoint cost interval. Preserve the whole history.
+        save(path/"segments"/f"{steps}.json",part,replace=True)
+        import os
+        if os.environ.get("V2_HEARTBEAT"):
+            Path(os.environ["V2_HEARTBEAT"]).touch()
 
     def audit(row):
         history.append(row)
         steps=row["age"]
-        stop=time()>=cutoff or pause.exists()
+        import os
+        stop=(time()>=cutoff or pause.exists() or
+              bool(os.getenv('V2_PAUSE') and Path(os.environ['V2_PAUSE']).exists()))
         if steps in marks or stop or monotonic()-last_save>=90:
             persist(steps,steps in marks)
         if stop and steps<end:

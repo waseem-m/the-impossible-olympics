@@ -74,7 +74,7 @@ def lock(out):
     assert len(set(identities.values()))==len(records)
     seal=dict(at=stamp(),references=refs,records=records,identities=identities,
               methods=nominations['methods'],nominees=nominations['nominees'],endpoints=endpoints,
-              primary='Mix2-128-fixed',mix_b=MIX_B,
+              primary='width-by-duration',mix_b=MIX_B,
               keys={t:[q['key'] for q in cases(t,1)] for t in core.STAGES},
               **{k:sha(out/f'{k}.json') for k in ('protocol','selection','extension')})
     save(receipt,seal)

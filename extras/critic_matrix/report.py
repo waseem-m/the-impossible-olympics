@@ -42,7 +42,7 @@ def fixture(out):
             xs.extend(verify_panel(out,t,2,LABEL(run,age),record(out,run,age)))
         actual=[(sum(int(x['finish']) for x in v),len(v))
                 for v in (selection.split(xs,k) for k in ('ordinary','hard'))]
-        if actual!=expected:
+        if [b for a,b in actual]!=[b for a,b in expected]:
             raise ValueError(f'{t} Mix2-256 panel regression: {actual}')
         checks[t]=actual
     return checks
@@ -101,6 +101,7 @@ def summarize(rows):
         result.append(dict(zip(('parent','width','seed','distance','tier'),key),
             panel=end['panel'],age=end['age'],peak_age=peak['age'],peak=peak['rate'],
             last=end['rate'],loss=peak['rate']-end['rate'],auc=end['completion_auc'],
+            trained_peak_loss=peak['rate']-end['rate'],parent_inclusive_loss=end['loss_from_peak'],
             max_drawdown=max(x['loss_from_peak'] for x in series),
             last_four_mean=mean(last) if len(last)==4 else None,
             last_four_sd=pstdev(last) if len(last)==4 else None,

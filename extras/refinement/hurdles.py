@@ -66,7 +66,11 @@ def restore(source, age, cls, *, historical):
     model.policy.optimizer.load_state_dict(data["optimizer"])
     model.num_timesteps=data["decisions"]
     model._n_updates=data["updates"]
-    model._last_obs=data["obs"]
+    import numpy as np
+    from correction.provenance import validate_obs
+    observed=np.stack([e.obs() for e in lanes])
+    validate_obs(data["obs"], observed)
+    model._last_obs=observed
     model._last_episode_starts=data["episode_starts"]
     random.setstate(data["python_rng"])
     np.random.set_state(data["numpy_rng"])

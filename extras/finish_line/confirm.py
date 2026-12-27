@@ -55,9 +55,7 @@ def parent_of(i,r):
         return r['base_id']
     if i.startswith('Mix'):
         return 'Living'
-    sig=(r.get('parent') or {}).get('checksum','')
-    return next((k for s,k in [('f994b79','Living'),('6a2748','Geometry'),('09bce3','Wide')]
-                 if sig.startswith(s)),None)
+    return r.get('registered_parent')
 
 
 def confirm(out,d,roster,shortlist):

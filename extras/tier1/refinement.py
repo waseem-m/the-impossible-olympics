@@ -72,6 +72,7 @@ class Lesson(gym.Env):
         self.key = self.id-200000001+91000000 if self.body == "cat" else self.id
         self.episodes += 1
         self.prefix = []
+        self.executed_actions = []
         self.order = -1
         if self.arm in ("randomized", "adversarial"):
             self.order = (int(np.random.default_rng([5642, self.id]).integers(6))
@@ -98,6 +99,8 @@ class Lesson(gym.Env):
         self.pending = False
 
     def step(self, action):
+        if hasattr(self,"executed_actions"):
+            self.executed_actions.append(action.copy())
         self.commands += 1
         if self.pending:
             self.prefix.append(action.copy())
@@ -216,7 +219,8 @@ def train(body, arm, seed):
     assert p.optimizer.state == {} and model.clip_range(.5) == .16
     assert all(getattr(model, k) == v for k, v in SETTINGS.items()
                if k not in ("device", "clip_range"))
-    model.learn(rounds*2048, log_interval=None)
+    from correction.continuity import learn
+    learn(model,rounds*2048,d,progress)
     assert model.num_timesteps == sum(e.commands for e in env.envs) == rounds*2048
     assert model._n_updates == 6*rounds
     steps = int(next(iter(p.optimizer.state.values()))["step"].item())

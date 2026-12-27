@@ -92,6 +92,7 @@ class Track:
     def __init__(self, body, cfg):
         self.body, self.cfg, self.cat = body, cfg, body == "cat"
         self.e = CatTrack(cfg) if self.cat else Lesson(record=True, version=2)
+        self.e.substep_termination = not self.cat
 
     def begin(self, key, plan):
         self.key, self.plan = key, plan

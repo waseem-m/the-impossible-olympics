@@ -149,12 +149,17 @@ def evaluate(out, stage, n, i, record, src=None, *, panel=cases):
         results.append({**z, **q})
     save(data.receipt(out, stage, n, i), dict(at=stamp(), id=i, identity=data.identity(record),
          checkpoint=record['checksum'], adapter=data.VERSION, worker_seconds=time.monotonic()-start,
-         lock=sha(out/'confirmation-lock.json'), rows=results))
+         lock=sha(out/'confirmation-lock.json'), rows=results,semantics=data.semantics(),
+         panel=data.digest(panel(stage,n)),row_hash=data.digest(results)))
+    data.freeze(data.receipt(out,stage,n,i).with_suffix('.proof'),
+                dict(sha=sha(data.receipt(out,stage,n,i))))
 
 
 def verify_rows(out, stage, n, i, record, *, panel=cases):
     path = data.receipt(out, stage, n, i)
     packet = read(path)
+    data.check(sha(path), read(path.with_suffix('.proof'))['sha'], 'receipt digest')
+    data.verify(packet,record,panel(stage,n),n)
     assert packet['adapter'] == data.VERSION and packet['identity'] == data.identity(record)
     assert packet['checkpoint'] == record['checksum'] and packet['id'] == i
     if stage in STAGES:
