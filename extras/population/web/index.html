@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Population Arena • The Impossible Olympics</title>
+<link rel="stylesheet" href="look.css"><link rel="icon" href="data:,"></head>
+<body>
+<header><div class="brand"><b class="stripes"></b><div>THE IMPOSSIBLE OLYMPICS<small>POPULATION ARENA</small></div></div>
+<nav><button data-mode="evo">01 &nbsp; Evolution</button><button data-mode="lab">02 &nbsp; Robustness</button><button data-mode="crit">03 &nbsp; Critic capacity</button></nav>
+<div class="tools"><button id="director" title="Guided demonstration">Show</button><button id="help" title="Help and sources">?</button><button id="full" title="Fullscreen [F]">⛶</button></div></header>
+<main>
+<section class="strip"><div class="choose"><select id="race" aria-label="Prepared field"></select><button id="custom">＋ Custom race</button></div>
+<div id="critics" hidden><select id="parent" aria-label="Parent"><option value="">All parents</option><option value="Fast">Fast Living</option><option>Living2</option><option>Mix2</option></select>
+<select id="sample" aria-label="Checkpoint selection"><option value="fixed">Fixed budget</option><option value="selected">Validation pick / seed</option><option value="nominees">Validation nominees</option><option value="frozen">Frozen parents</option></select>
+<select id="study" aria-label="Study"><option>II</option><option>III</option></select></div>
+<div id="gaps" hidden></div>
+<div class="right"><button id="previous" title="Overlay the previous checkpoint or frozen parent [G]">Ghost</button><button id="stack" title="Superimpose the field [V]">One lane</button><button id="tune" title="View settings">View ▾</button></div></section>
+<section id="stadium">
+<canvas id="track" width="1920" height="864"></canvas><canvas id="crowd" width="1920" height="864"></canvas><canvas id="front" width="1920" height="864" aria-label="Stadium • click a runner to follow"></canvas>
+<div id="load" hidden></div>
+<div id="options" hidden>
+<label>Camera<select id="camera"><option value="auto">Automatic</option><option value="course">Entire course</option><option value="follow">Follow selection</option></select></label>
+<label>Group by<select id="group"><option value="auto">Default</option><option value="method">Method</option><option value="age">Training age</option><option value="parent">Parent</option><option value="seed">Seed</option><option value="width">Critic width</option></select></label>
+<label>Opacity<input id="opacity" type="range" min="2" max="100" value="24"></label>
+<label><input type="checkbox" id="density"> Progress distribution</label>
+<label><input type="checkbox" id="trails"> Motion trails</label>
+<label><input type="checkbox" id="fails" checked> Failure markers</label>
+<label><input type="checkbox" id="hide"> Hide outcomes for predictions</label>
+<button id="clear">Clear highlights</button>
+</div></section>
+<section id="transport">
+<button id="play" class="primary" title="Play / pause [Space]">▶</button><button id="rewind" title="Restart [R]">↺</button>
+<output id="clock">0.00 s</output><input type="range" id="seek" min="0" max="12" step=".002" value="0" aria-label="Physical time">
+<output id="duration"></output>
+<select id="speed" aria-label="Speed"><option>0.125×</option><option>0.25×</option><option>0.5×</option><option selected>1×</option><option>2×</option><option>4×</option><option>8×</option></select>
+<button id="reveal" hidden>Reveal results</button>
+<button id="photo">Slow motion</button><button id="clean">Cinema</button></section>
+<section id="training" hidden><b>TRAINING</b><button id="prev">‹</button><input type="range" id="age" min="0" value="0" step="1" aria-label="Training checkpoint"><button id="next">›</button>
+<output id="step"></output><select id="format"><option value="race">Full races</option><option value="cut">Montage</option><option value="freeze">Fixed instant</option></select><label id="seconds">Segment <input type="number" min=".5" max="40" step=".5" value="3" id="slice"> s</label>
+<label><input id="loop" type="checkbox"> Loop</label><button id="auto">▶ All ages</button></section>
+<div id="story" hidden><strong></strong><span></span><button id="nextStory">Next chapter →</button><button id="exitStory">Exit</button></div>
+<div id="below">
+<section class="panel" id="data"><div class="line"><h2 id="graphTitle">Learning curve</h2>
+<select id="panel" aria-label="Evidence panel"><option value="dev">Development</option><option value="validation">Validation</option><option value="confirm">Confirmation</option><option value="race">Exhibition</option></select>
+<select id="measure" aria-label="Metric"></select>
+<button id="split" title="Switch seed and mean traces">Seeds</button></div>
+<canvas id="chart" width="920" height="225" aria-label="Click a point to load that checkpoint and race"></canvas>
+<div id="hint"></div><div id="tooltip" hidden></div></section>
+<section class="panel" id="lineup"><div class="line"><h2>Race field</h2><div id="population"></div><button id="results">Details</button></div>
+<div id="legend"></div>
+<div class="line"><select id="pick" aria-label="Highlight athlete"></select><button id="pin">＋ Follow</button></div>
+<div id="summary"></div><div id="foot"></div></section>
+</div>
+<footer><span id="status"></span><button id="refresh">Refresh library</button><span id="queue"></span></footer>
+</main>
+<dialog id="modal"><form method="dialog"><button class="close">×</button></form><article></article></dialog>
+<dialog id="builder"><form method="dialog"><button class="close">×</button></form>
+<small>EXHIBITION • NEW SIMULATION</small><h1>Build your own race</h1>
+<div class="line"><select id="event"><option value="biped-hurdles">Biped hurdles</option><option value="biped-running">Biped running</option><option value="cat-hurdles">Cat hurdles</option><option value="cat-running">Cat running</option></select>
+<select id="distance"><option value="1">Primary</option><option value="2">Extended</option></select>
+<select id="tier"><option>ordinary</option><option>hard</option><option>nominal</option></select>
+<label>Start <input id="start" type="number" min="0" max="9999" value="0"></label><button id="dice">Randomize</button></div>
+<p id="hintEdit"></p>
+<textarea id="edit" rows="4" spellcheck="false" aria-label="Custom course"></textarea>
+<div class="line"><input id="search" placeholder="Filter by name, method, age or width"><button id="all">Select filtered</button><button id="none">Clear</button></div>
+<select id="roster" multiple size="7" aria-label="Race entrants"></select><p id="cost"></p>
+<div class="line"><button id="trial">Preview first 3</button><button id="submit" class="primary">Compute race</button><button id="cancel">Cancel queued race</button></div>
+<p id="warning"></p></dialog>
+<script type="module" src="main.js"></script></body></html>
