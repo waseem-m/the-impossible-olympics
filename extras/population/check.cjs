@@ -6,14 +6,17 @@ const fs = require("node:fs"),
   path = require("node:path");
 const work = path.resolve(__dirname, "../../../rl-population-local");
 const target = process.argv[2] || "archive";
+const desktop = process.argv.includes("--desktop");
 const origin = "http://127.0.0.1:8729/";
 const shots = path.join(work, "checks");
 fs.mkdirSync(shots, { recursive: true });
 (async () => {
   const browser = await chromium.launch({
-    headless: true,
+    headless: !desktop,
     executablePath: process.env.CHROME || "/usr/bin/google-chrome",
-    args: ["--enable-unsafe-swiftshader", "--disable-background-timer-throttling"],
+    args: desktop
+      ? ["--disable-gpu", "--disable-webgl", "--window-size=1920,1080"]
+      : ["--enable-unsafe-swiftshader", "--disable-background-timer-throttling"],
   });
   try {
     const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
@@ -23,7 +26,7 @@ fs.mkdirSync(shots, { recursive: true });
     page.on("console", (m) => {
       if (m.type() === "error") errors.push(m.text().slice(0, 500));
     });
-    page.setDefaultTimeout(20000);
+    page.setDefaultTimeout(target === "scale" ? 60000 : 20000);
     const field = async (key, t = 1.6) => {
       const start = Date.now();
       await page.goto(origin + "?field=" + key);
@@ -47,12 +50,18 @@ fs.mkdirSync(shots, { recursive: true });
         summary: document.querySelector("#summary").textContent,
         status: document.querySelector("#status").textContent,
         width: document.documentElement.scrollWidth,
+        available: document.documentElement.clientWidth,
+        viewport: innerWidth,
       }));
-      assert.equal(data.width, 1920);
+      assert.equal(data.viewport, 1920);
+      assert.equal(data.width, data.available);
       assert.ok(data.entries > 0);
       results.push({ ...data, ms: Date.now() - start });
-      await page.screenshot({ path: path.join(shots, key + ".jpg"), quality: 90 });
-      return data;
+      await page.screenshot({
+        path: path.join(shots, (desktop ? "desktop-" : "") + key + ".jpg"),
+        quality: 90,
+      });
+      return results.at(-1);
     };
     async function stack() {
       const a = await page.locator("#clock").innerText();
@@ -88,13 +97,22 @@ fs.mkdirSync(shots, { recursive: true });
       await page.keyboard.press("Escape");
       await page.setViewportSize({ width: 1100, height: 720 });
       await page.waitForTimeout(200);
-      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 1100);
+      assert(
+        await page.evaluate(
+          () =>
+            innerWidth === 1100 &&
+            document.documentElement.scrollWidth === document.documentElement.clientWidth,
+        ),
+      );
     } else if (target === "portable") {
       await page.context().setOffline(true);
-      await page.goto(pathToFileURL(path.join(work, "Population Arena.html")).href);
+      const candidate = process.env.POP_CANDIDATE || path.join(work, "Population Arena.html");
+      await page.goto(pathToFileURL(candidate).href);
       await page.waitForFunction(() => document.querySelector("#status").textContent.includes("MuJoCo"));
-      for (const key of ["walkernominal", "gap13.5", "width2hard", "memAcademy"]) {
-        await page.keyboard.press(key === "gap13.5" ? "2" : key === "width2hard" ? "3" : "1");
+      for (const key of ["walkernominal", "gap13.5", "width2hard", "memAcademy", "repeat4", "pophurdles2"]) {
+        await page.keyboard.press(
+          key === "gap13.5" || key === "repeat4" ? "2" : key === "width2hard" ? "3" : "1",
+        );
         await page.waitForFunction(
           (k) => [...document.querySelector("#race").options].some((o) => o.value === k),
           key,
@@ -167,6 +185,44 @@ fs.mkdirSync(shots, { recursive: true });
       await page.locator("#results").click();
       await page.waitForFunction(() => document.querySelector("#modal").innerText.includes("Joint"));
       await page.keyboard.press("Escape");
+      // Resolve the top rightmost real validation point against the exact policy
+      // checksum and loaded race, even when several seeds overlap.
+      await page.selectOption("#measure", "rate");
+      const ref = await page.evaluate(async () => {
+        const field = await (await fetch("/api/field/width1ordinary")).json();
+        const table = (await (await fetch("/api/evidence")).json()).validation1;
+        const final = field.members.filter((r) => r.parent === "Mix2" && r.age === 25165824);
+        const score = Math.max(...final.map((r) => table[r.id].ordinary.rate));
+        const r = document.querySelector("#chart").getBoundingClientRect();
+        return {
+          x: r.right - 21,
+          y: r.bottom - 25 - (r.height - 37) * score,
+          accepted: final.filter((v) => table[v.id].ordinary.rate === score).map((v) => v.sha.slice(0, 10)),
+        };
+      });
+      const before = Date.now();
+      await page.mouse.click(ref.x, ref.y);
+      await page.waitForFunction(
+        (ids) =>
+          ids.some((id) => document.getElementById("foot").textContent.includes(id)) &&
+          document.querySelector("#load").hidden &&
+          document.querySelector("#age").value === "14",
+        ref.accepted,
+      );
+      critic.clickMs = Date.now() - before;
+      assert.equal(await page.locator("#play").textContent(), "Ⅱ");
+      if (await page.locator("#panel [value=confirm]").isEnabled()) {
+        await page.selectOption("#panel", "confirm");
+        await page.selectOption("#sample", "selected");
+        await page.waitForFunction(() =>
+          document.querySelector("#summary").textContent.includes("validation picks"),
+        );
+        await page.locator("#results").click();
+        await page.waitForFunction(() =>
+          document.querySelector("#modal").innerText.includes("Official Confirmation"),
+        );
+        critic.confirmation = true;
+      }
     } else if (target === "field") {
       const mem = await field("memAcademy", 0);
       assert.equal(mem.entries, 112);
@@ -185,6 +241,7 @@ fs.mkdirSync(shots, { recursive: true });
       await frames();
       await page.screenshot({ path: path.join(shots, "superimposed.jpg"), quality: 90 });
       assert((await field("pophurdles2", 1)).entries >= 100);
+      await frames();
       assert((await field("repeat4", 1.8)).entries >= 84);
       await frames();
     } else if (target === "scale") {
@@ -193,6 +250,25 @@ fs.mkdirSync(shots, { recursive: true });
         await stack();
         await frames();
       }
+    } else if (target === "incremental") {
+      await field("width1ordinary", 2);
+      await page.selectOption("#study", "III");
+      await page.waitForFunction(
+        () => document.querySelector("#pick").length === 27 && document.querySelector("#load").hidden,
+      );
+      const checkpoint = await page.evaluate(() => ({
+        members: [...document.querySelector("#pick").options].map((o) => o.text),
+        ages: +document.querySelector("#age").max + 1,
+        sealed: !document.querySelector("#panel [value=confirm]").disabled,
+        published: !document.querySelector("#sample [value=selected]").disabled,
+      }));
+      assert.equal(new Set(checkpoint.members).size, 27);
+      if (checkpoint.ages < 15) {
+        assert.equal(checkpoint.published, false);
+        assert.equal(checkpoint.sealed, false);
+      }
+      results.push(checkpoint);
+      await page.screenshot({ path: path.join(shots, "incremental.jpg"), quality: 90 });
     } else if (target === "matrix") {
       await field("width2hard", 2);
       assert.equal(await page.locator("#pick").count(), 1);
@@ -208,7 +284,7 @@ fs.mkdirSync(shots, { recursive: true });
     } else throw Error("Unknown test");
     assert.deepEqual(errors, []);
     fs.writeFileSync(
-      path.join(shots, target + ".json"),
+      path.join(shots, (desktop ? "desktop-" : "") + target + ".json"),
       JSON.stringify({ at: new Date(), results }, null, 2),
     );
     console.log(

@@ -20,7 +20,7 @@ async function api(path, params) {
 }
 const cache = new Map();
 let bytes = 0;
-async function tapes(rows) {
+async function tapes(rows, valid = () => true) {
   const jobs = uniq(rows.filter((r) => r.status === "ready").map((r) => r.job)),
     loaded = new Map();
   const add = (key, v) => {
@@ -33,7 +33,7 @@ async function tapes(rows) {
   let todo = jobs.filter((k) => !cache.has(k));
   for (let k of jobs) if (cache.has(k)) add(k, cache.get(k));
   const worker = async () => {
-    while (todo.length) {
+    while (todo.length && valid()) {
       const keys = todo.splice(0, 28),
         a = await api("pack", keys);
       a.forEach((v, i) => add(keys[i], decode(v)));
@@ -436,6 +436,8 @@ function describe() {
           ? "validation picks"
           : "continuation budget") +
       " · shared ancestry";
+  if (mode === "crit" && !selectedMode() && ages.length < evidence.grid.length)
+    msg += " · " + ages.length + " / " + evidence.grid.length + " matched ages available";
   const avail = field.main.filter((r) => r.finish);
   if (!$("hide").checked) {
     msg +=
@@ -489,7 +491,7 @@ function redraw() {
     sub:
       (playlist.spot
         ? "MIDDLE BAR  /  " + playlist.spot.toFixed(2) + " m"
-        : isTraining()
+        : isTraining() || (mode === "crit" && !selectedMode())
           ? age().toLocaleString() + " DECISIONS"
           : mode === "crit"
             ? $("sample").selectedOptions[0].text
@@ -539,14 +541,16 @@ async function show({ pick, run = false, keep = false } = {}) {
     return { ...tape, ...r, label: label(r), ghost: i >= items.length };
   });
   const courses = uniq(
-    racers.map((a) => JSON.stringify([a.course.bars, a.course.zones, a.course.line, a.physics])),
+    racers.map((a) => JSON.stringify([a.course.bars, a.course.zones, a.course.line, a.course.cap])),
   );
   for (const group of groupBy(racers, (r) => r.course.key).values()) {
-    if (uniq(group.map((a) => a.start)).length !== 1) throw Error("Unequal starting conditions");
+    if (uniq(group.map((a) => a.start + a.physics)).length !== 1) throw Error("Unequal starting conditions");
   }
   if (courses.length !== 1) throw Error("Mismatched courses");
   current = items;
   field = new Field(racers);
+  if (!$("opacity").dataset.touched)
+    $("opacity").value = items.length < 35 ? 61 : items.length < 150 ? 37 : 23;
   t = keep ? Math.min(t, field.end) : 0;
   $("seek").max = field.end;
   $("duration").textContent = timeString(field.end);
@@ -572,10 +576,12 @@ async function show({ pick, run = false, keep = false } = {}) {
   play(run);
   if (isTraining()) {
     const ahead = candidates(ages[index + 1] ?? ages[0]);
-    const small = (rows.length <= 450 && mode !== "evo") || rows.length < 110;
-    const preload = small ? rows : ahead;
+    // Give the next race first access. Warm all graph points for timelines
+    // that fit comfortably in the bounded decoded cache, including the Academy.
+    const estimate = rows.reduce((n, r) => n + (2 + 50 * (r.elapsed || 0)) * 33 * 4, 0);
+    const preload = estimate < 145 * 1024 * 1024 ? [...ahead, ...rows] : ahead;
     setTimeout(() => {
-      if (ticket === my) tapes(preload).catch(console.warn);
+      if (ticket === my) tapes(preload, () => ticket === my).catch(console.warn);
     }, 75);
   }
 }
@@ -677,7 +683,7 @@ function runAll() {
 }
 function tick(now) {
   if (field && !waiting && !busy()) {
-    const dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
+    const dt = last ? (now - last) / 1000 : 0;
     const single = $("format").value === "freeze" && auto;
     const end =
       auto && $("format").value === "cut" ? Math.min(field.end, Math.max(0.5, +$("slice").value)) : field.end;
@@ -770,6 +776,11 @@ async function chapterAt(i) {
   }
 }
 function wire() {
+  // Keep race time faithful even when rendering drops a frame. A hidden tab
+  // resumes at its last pose rather than skipping the rest of a demonstration.
+  document.addEventListener("visibilitychange", () => {
+    last = 0;
+  });
   if (window.portable) {
     visible("custom", false);
     visible("refresh", false);
@@ -847,6 +858,7 @@ function wire() {
     play(true);
   };
   for (let id of ["camera", "opacity", "density", "trails", "fails"]) $(id).oninput = () => (dirty = true);
+  $("opacity").addEventListener("input", () => ($("opacity").dataset.touched = "1"));
   $("group").onchange = () => {
     setBands();
     drawChart();

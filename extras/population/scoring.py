@@ -81,8 +81,13 @@ def diagnostic(x):
 
 
 def witness(name, x):
-    rows = s.read(s.FINAL / "races/gap0-0/1" / f"{name}.json")["rows"]
-    rows = [r for r in rows if r["layout"][1][0] == x]
+    rows = [
+        r
+        for f in (s.FINAL / "races").glob(f"gap0-*/1/{name}.json")
+        for r in s.read(f)["rows"]
+        if r["layout"][1][0] == x
+    ]
+    assert len(rows) == len({r["key"] for r in rows}) == 24
     return next(r for r in rows if r["key"] == 1908000000), [sum(r["finish"] for r in rows), len(rows)]
 
 
@@ -103,7 +108,10 @@ def simulate(spec):
 
         act.step = 0
     if "bars" in c:
-        r = sim.jump(rec, act, c["key"], c["bars"], c["cap"], True, line=c["line"], native_sensors=True)
+        # JSON arrays lose the immutable layout type used by the calibrated reset cache.
+        layout = tuple((float(x), int(h)) for x, h in c["bars"])
+        r = sim.jump(rec, act, c["key"], layout, c["cap"], True, line=c["line"], native_sensors=True)
+        r["layout"] = [list(b) for b in r["layout"]]
         if c["tier"] == "spacing":
             ref, totals = witness(spec["id"], c["bars"][1][0])
             for field in [

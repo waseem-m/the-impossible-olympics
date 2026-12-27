@@ -14,9 +14,13 @@ from . import audit, portable, server
 from . import store as s
 
 
-def browser(name, *args):
+def browser(name, *args, candidate=None):
     env = {**os.environ, "NODE_PATH": str(s.LOCAL / "node_modules")}
-    subprocess.run(["node", s.HERE / name, *args], env=env, check=True, timeout=1500)
+    if candidate is not None:
+        env["POP_CANDIDATE"] = str(candidate)
+    subprocess.run(
+        [env.get("POP_NODE", "node"), s.HERE / name, *args], env=env, check=True, timeout=1500
+    )
 
 
 def update():
@@ -44,11 +48,16 @@ def update():
         test("matrix")
     phase = "matrix" if complete else "interim"
     marker = checks / ("release-" + phase + ".json")
-    if not marker.is_file() and portable.REQUIRED <= ready:
+    out = s.LOCAL / "Population Arena.html"
+    if (
+        not marker.is_file() or not out.exists() or s.read(marker)["bytes"] != out.stat().st_size
+    ) and portable.REQUIRED <= ready:
         audit.validate()
-        out = s.LOCAL / "Population Arena.html"
-        portable.edition(out)
-        browser("check.cjs", "portable")
+        # Leave the last rehearsed copy usable until the new one passes offline QA.
+        candidate = s.LOCAL / ".staged-arena.html"
+        portable.edition(candidate)
+        browser("check.cjs", "portable", candidate=candidate)
+        candidate.replace(out)
         s.atomic(
             marker,
             s.dump(

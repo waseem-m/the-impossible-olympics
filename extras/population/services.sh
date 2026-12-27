@@ -1,6 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")"
+node=$(command -v node)
 test -s ../../../rl-population-local/metrics.json
 for pair in 'player server' 'import refresh --watch' 'release release' 'exhibitions after'; do
   unit=olympic-arena-${pair%% *}.service
@@ -8,6 +9,7 @@ for pair in 'player server' 'import refresh --watch' 'release release' 'exhibiti
 [Unit]
 Description=Population Arena ${pair%% *}
 [Service]
+Environment="POP_NODE=$node"
 ExecStart=$PWD/go -m population.${pair#* }
 Restart=on-failure
 RestartSec=30

@@ -41,13 +41,18 @@ export function details(list, playlist, rows, evidence, mode) {
     playlist.title,
     "Replay outcomes include all attempts. DNF means a fall, collision, missed clearance or timeout. Time and pace apply to finishers only.",
   );
-  const xs = list.map((a) => a.metres / a.course.line).sort((a, b) => a - b);
+  const xs = list.map((a) => Math.min(1, a.metres / a.course.line)).sort((a, b) => a - b);
+  const quantile = (p) => {
+    const i = p * (xs.length - 1),
+      j = Math.floor(i);
+    return xs[j] + (i - j) * (xs[Math.ceil(i)] - xs[j]);
+  };
   note(
     el,
     "Progress • median " +
-      pct(Math.min(1, xs[Math.floor(xs.length / 2)])) +
+      pct(quantile(0.5)) +
       " · lower tenth " +
-      pct(xs[Math.floor(xs.length / 10)]) +
+      pct(quantile(0.1)) +
       " • " +
       [...groupBy(list, (a) => a.failure || "finished")]
         .map(([k, v]) => k.replaceAll("_", " ") + " " + v.length)

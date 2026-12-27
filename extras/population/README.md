@@ -2,9 +2,13 @@
 
 Watch complete populations learn, regress and recover on one track. This is a local presentation tool for **frozen policies**. The archived races, newly computed exhibitions and official evidence occupy distinct views.
 
+![Critic II on a 48 m hard exhibition course with a separate validation chart](preview.jpg)
+
 ## Present
 
 On the configured research laptop run `./extras/population/play` from this branch or open [the local player](http://127.0.0.1:8729/). The **Show** button starts a guided sequence. For a fully offline rehearsal, open the generated **Population Arena.html** in desktop Chrome. It embeds scenery, charts and a curated set of real trajectories. No network or Python process is needed for that edition.
+
+The launcher uses a separate Chrome profile with Canvas 2D for this laptop. Use `play --offline` for the standalone copy or `play --webgl` to test hardware acceleration. The ordinary browser URL prefers WebGL 2 automatically. Both renderers use the same capsule endpoints and race clock. Under simultaneous training load, the desktop Canvas test at 1920×1080 measured 24–27 frames/s for 112–266 entries and about 6 frames/s for 3,040. Use the last scene for a short slow-motion or paused comparison. These are local measurements. The stored trajectory sampling rate is 50 Hz.
 
 | Scene | Try this |
 |---|---|
@@ -49,6 +53,9 @@ export NODE_PATH="$PWD/../../../rl-population-local/node_modules"
 node check.cjs archive
 node check.cjs core
 node check.cjs field
+node check.cjs scale
+node check.cjs field --desktop
+node check.cjs incremental
 ./go -m population.portable
 node check.cjs portable
 ```

@@ -35,6 +35,33 @@ class Rules(unittest.TestCase):
         with self.assertRaises(ValueError):
             scoring.course("biped", "running", 1, "ordinary", -2)
 
+    def test_immutable_reset_and_witness(self):
+        c = scoring.diagnostic(13.5)
+        row = dict(
+            layout=c["bars"],
+            start="s",
+            physics="p",
+            finish=True,
+            prefix=3,
+            time=6.566,
+            failure=None,
+            metres=24,
+            elapsed=6.566,
+        )
+
+        def jump(r, act, key, layout, *args, **kwargs):
+            hash(layout)
+            return dict(row, layout=layout)
+
+        with (
+            patch.object(scoring.sim, "load"),
+            patch.object(scoring.sim, "jump", jump),
+            patch.object(scoring, "witness", return_value=(row, [24, 24])),
+            patch.object(scoring, "encode", side_effect=lambda r, c: r),
+        ):
+            result = scoring.simulate(dict(id="Fast", record=dict(body="biped"), course=c))
+        self.assertEqual(result["archive"], [24, 24])
+
     def test_evidence(self):
         row = dict(
             key=0,

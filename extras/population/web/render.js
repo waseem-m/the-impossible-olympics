@@ -231,10 +231,23 @@ function detailed(a, s, weak) {
   c.restore();
 }
 
-function stadium(left, s, world, grounds, course, y0, t) {
+let background;
+function stadium(left, s, world, grounds, course, y0) {
   const c = bg,
     [sky, ground] = tile[world];
   if (!sky.naturalWidth || !ground.naturalWidth) return;
+  // At a fixed camera the entire illustrated layer is invariant. Leave that
+  // canvas in the compositor rather than resampling two textures every frame.
+  if (
+    background?.course === course &&
+    background.left === left &&
+    background.s === s &&
+    background.world === world &&
+    background.height === H &&
+    background.lanes === grounds.length
+  )
+    return;
+  background = { course, left, s, world, height: H, lanes: grounds.length };
   const h = H - y0,
     dx = clamp(44 + left * 0.8, 0, 170);
   c.drawImage(sky, -dx, 0, W + 180, y0);
@@ -247,11 +260,11 @@ function stadium(left, s, world, grounds, course, y0, t) {
     c.fillStyle = ["", "#5447d199", "#15d8ff88", "#ffbe4155"][law];
     c.fillRect(x, y0, (b - a) * s, h);
     for (let v of [x, (b - left) * s]) line(c, v, y0, v, H, "#ffffff99", 2);
-    ribbon(c, x + 2, y0 + 3, (b - a) * s - 4, 31);
+    ribbon(c, x + 2, y0 - 39, (b - a) * s - 4, 31);
     text(
       c,
       x + ((b - a) * s) / 2,
-      y0 + 19,
+      y0 - 23,
       ["", "MOON", "ICE", "DRIVE"][law],
       20,
       white,
@@ -265,9 +278,12 @@ function stadium(left, s, world, grounds, course, y0, t) {
     if (x < 0 || x > W) continue;
     if (!m) line(c, x, y0, x, H, white, 8);
     for (const y of edge.slice(1)) line(c, x - 3, y - 13, x, y - 28, "#ffffffba", 4);
-    if (!course.zones?.some(([a, b]) => a - 0.55 < m && m < b + 0.55)) {
-      ribbon(c, x - 37, y0 + 2, 74, 30, navy + "de");
-      text(c, x, y0 + 18, m + " m", 19, white, "center");
+    if (
+      (course.line - m) * s > 97 &&
+      !course.zones?.some(([a, b]) => (m - a) * s > -40 && (m - b) * s < 40)
+    ) {
+      ribbon(c, x - 37, y0 - 39, 74, 30, navy + "de");
+      text(c, x, y0 - 23, m + " m", 19, white, "center");
     }
   }
   const finish = (course.line - left) * s;
@@ -294,8 +310,8 @@ function stadium(left, s, world, grounds, course, y0, t) {
       line(c, x, y, x, z, gold, w);
       line(c, x - 6, z, x + 6, z, white, 3);
       if (y === grounds.at(-1)) {
-        ribbon(c, x - 50, H - 35, 100, 29, navy + "dd");
-        text(c, x, H - 20, x0.toFixed(2) + " m", 18, white, "center");
+        ribbon(c, x - 48, H - 24, 96, 23, navy + "dd");
+        text(c, x, H - 12, x0.toFixed(2) + " m", 17, white, "center");
       }
     }
   }
@@ -405,9 +421,10 @@ export class Field {
     }
     const law = (d) => cse.zones?.find(([x, y]) => x <= d && d < y)?.[2] || 0;
     const world = law(best);
-    stadium(left, s, world, grounds, cse, y0, t);
+    stadium(left, s, world, grounds, cse, y0);
     crowd.start(all.length);
-    const details = [],
+    const faces = new Map(),
+      details = [],
       markers = [],
       bins = new Uint16Array(96);
     for (let a of all) {
@@ -426,9 +443,18 @@ export class Field {
         details.push(a);
         continue;
       }
+      if (!opt.stack && !a.ghost && !a.done && !faces.has(a.band)) faces.set(a.band, a);
       crowd.add(a, a.ghost ? 0.32 : opt.opacity * (a.done && !a.finish ? 0.55 : 1), s);
     }
     crowd.flush();
+    // A detailed exemplar per occupied band, always chosen by stable roster order.
+    // No labels or opaque exemplars in the unfiltered superimposed view.
+    if (!opt.focus.length)
+      for (const a of faces.values()) {
+        fg.globalAlpha = Math.min(0.9, opt.opacity * 2.6);
+        detailed(a, s, law(a.d) === 3);
+        fg.globalAlpha = 1;
+      }
     if (markers.length) {
       c.fillStyle = "#ffcc78bc";
       for (let k = 0; k < markers.length; k += 2) c.fillRect(markers[k], markers[k + 1] + 5, 2, 9);

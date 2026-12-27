@@ -19,11 +19,11 @@ def validate():
         doc = server.field(key)
         rows = doc["members"]
         course = rows[0]["course"]
-        assert len({r["physics"] for r in rows}) == 1, key
+        # geometry_hash also includes qpos and qvel. Compare it within each reset.
         assert len({s.dump({k: v for k, v in r["course"].items() if k != "key"}) for r in rows}) == 1, (
             key
         )
-        assert len({(r["course"]["key"], r["start"]) for r in rows}) == len(
+        assert len({(r["course"]["key"], r["start"], r["physics"]) for r in rows}) == len(
             {r["course"]["key"] for r in rows}
         )
         assert max(r["error_um"] for r in rows) < 500
