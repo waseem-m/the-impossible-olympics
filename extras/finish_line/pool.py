@@ -51,9 +51,16 @@ class Dispatch:
             self.gate.claim(n)
             self.count=n
 
-    def batch(self,group,work,deadline=CLOSE):
+    def batch(self,group,work,deadline=CLOSE,*,after=None):
         # A job publishes its last marker atomically. Retry only failed or uncommitted jobs.
+        # One optional dependency level. A saved producer may still lack its
+        # downstream receipts after a restart. Admit those without replaying it.
+        after=after or {}
         jobs={p:(fn,args) for p,fn,args in work if not p.exists()}
+        for producer,children in after.items():
+            if producer not in jobs:
+                assert producer.is_file()
+                jobs.update({p:(fn,args) for p,fn,args in children if not p.exists()})
         todo=deque(jobs)
         active={}
         start=last=time.monotonic()
@@ -91,6 +98,10 @@ class Dispatch:
                         if not p.exists():
                             raise RuntimeError(f'Missing receipt {p}')
                         completed+=1
+                        for child,fn,args in after.get(p,()):
+                            if not child.exists() and child not in jobs:
+                                jobs[child]=(fn,args)
+                                todo.append(child)
                     except Exception as exc:
                         from concurrent.futures.process import BrokenProcessPool
                         if isinstance(exc,BrokenProcessPool):
