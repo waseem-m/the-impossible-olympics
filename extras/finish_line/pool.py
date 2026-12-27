@@ -29,7 +29,8 @@ def safe(out,n):
 
 
 class Dispatch:
-    def __init__(self,out):
+    def __init__(self,out,local=LOCAL):
+        self.local=local
         self.out=out
         self.gate=Lease()
         self.count=0
@@ -76,7 +77,7 @@ class Dispatch:
                 current=dict(at=stamp(),stage=group,completed=completed,remaining=len(todo)+len(active),
                              quarantined=failures,workers=len(active),generic=self.gate.workers(),
                              elapsed_s=now-start,storage_ok=safe(self.out,allowed))
-                save(LOCAL/'active.json',current,replace=True)
+                save(self.local/'active.json',current,replace=True)
                 print(current,flush=True)
                 last=time.monotonic()
             if active:
