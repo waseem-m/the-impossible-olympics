@@ -56,9 +56,9 @@ class Adapt(Lane):
         self.which=-2
         self.key=2010000000+(self.job['seed']-209100)*1000000+self.lane*100000+self.episode
         self.repeats=1+int(self.lane>=4)
-        tier='ordinary' if (self.episode+self.lane)%2 else 'hard'
+        self.tier='ordinary' if (self.episode+self.lane)%2 else 'hard'
         self.line=self.repeats*50
-        self.sections=courses.sections(lengths.running(self.key,tier,True,None,None,self.repeats),self.line)
+        self.sections=courses.sections(lengths.running(self.key,self.tier,True,None,None,self.repeats),self.line)
         return super().reset(options=dict(key=self.key,tape=np.zeros(self.n,dtype=np.int8)))
 
     def step(self,u):
@@ -201,18 +201,26 @@ def secondary(out,d):
         freeze(root/'exploratory.json',report)
 
 
+def verify_race(j,lane=5):
+    a=Adapt(j,lane)
+    try:
+        a.reset()
+        r=j['parent']
+        act=sim.load(r)
+        template=lengths.running(a.key,a.tier,True,None,None,a.repeats)
+        race=sim.run(r,act,a.key,template,a.line,40*a.repeats,retain_trace=True)
+        while not a.step(act(a.raw))[2]:
+            pass
+        assert len(a.actions)==race['commands']
+        np.testing.assert_array_equal(a.data.qpos,race['qpos'][-1])
+        return dict(commands=race['commands'],tier=a.tier,key=a.key,
+                    repeats=a.repeats,final_qpos=race['qpos'][-1])
+    finally:
+        a.close()
+
+
 def proof(root,j):
-    a=Adapt(j,5)
-    x,_=a.reset()
-    r=j['parent']
-    act=sim.load(r)
-    race=sim.run(r,act,a.key,lengths.running(a.key,'hard',True,None,None,2),100,80)
-    while True:
-        x,_,done,_,_=a.step(act(a.raw))
-        if done:
-            break
-    assert len(a.actions)==race['commands']
-    a.close()
+    parity=verify_race(j)
     for name,ends in [('whole',[8192]),('split',[4096,8192])]:
         p=root/name
         freeze(p/'job.json',j)
@@ -220,4 +228,4 @@ def proof(root,j):
             if not (p/f'policy-{end}.json').exists():
                 spring_fit(p,end)
     check_packets(root/'whole/state-8192.pt',root/'split/state-8192.pt')
-    save(root/'parity.json',dict(at=stamp(),commands=race['commands']))
+    save(root/'parity.json',dict(at=stamp(),**parity))

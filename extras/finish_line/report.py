@@ -139,7 +139,7 @@ def report(out):
                 by_offset=defaultdict(list)
                 if not all(receipt(out,f'gap0-{k}',n,i).exists() for k in range(24)):
                     continue
-                for sample in gaps(out,i,1,n):
+                for sample in gaps(out,i,0,n):
                     by_offset[str(sample['offsets'])].append(sample)
                 for offset,items in by_offset.items():
                     transfer.append(dict(id=i,n=n,shifts=offset,**metric(items)))
