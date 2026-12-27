@@ -42,6 +42,8 @@ The athletes learn continuous motor control with **PPO**. The **Olympic Academy*
 
 Use **B** to switch body, the **arrow keys** to choose a race, and **Space** to start. The live Arena computes fresh trajectories with frozen policies.
 
+**Watch a population learn.** The [Population Arena](extras/population/README.md) replays training histories, audience-designed courses and critic-width comparisons on the research laptop.
+
 ## Find the evidence
 
 - [Frozen-athlete performance audit](docs/athlete-audit/README.md) is a later development benchmark of existing checkpoints. Its common leaderboard and Cat fall-aware pilot are separate from the locked Tier 1 studies.
