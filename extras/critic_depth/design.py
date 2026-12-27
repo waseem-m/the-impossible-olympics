@@ -23,7 +23,12 @@ assert len(set(RUNS)) == len(RUNS) == 21 and len(GRID)==15 and STEP % practice.S
 
 
 def root():
-    return artifacts('critic-depth-v1')
+    out=artifacts('critic-depth-v1')
+    # archive_store provisions the shared parent. statvfs also needs the leaf.
+    if out.is_symlink():
+        raise RuntimeError('Study directory must be a real directory under the archive')
+    out.mkdir(exist_ok=True)
+    return out
 
 
 def label(run, age):

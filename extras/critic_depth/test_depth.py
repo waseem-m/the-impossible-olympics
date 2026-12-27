@@ -17,6 +17,13 @@ class Depth(TestCase):
         self.addCleanup(tmp.cleanup)
         self.out=Path(tmp.name)
 
+    def test_new_archive_can_be_probed(self):
+        from shutil import disk_usage
+        leaf=self.out/'new'
+        with patch.object(d,'artifacts',return_value=leaf):
+            self.assertGreater(disk_usage(d.root()).total,0)
+            self.assertEqual(d.root(),leaf)
+
     def test_full_matched_grid(self):
         self.assertEqual(len(set(d.RUNS)),21)
         self.assertEqual(len(d.ADDED),8)
