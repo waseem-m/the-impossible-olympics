@@ -8,7 +8,7 @@ import numpy as np
 
 from finish_line import data, selection
 from tier1.common import save, sha, read
-from . import core, campaign, confirm, route, report, learning
+from . import service, core, campaign, confirm, route, report, learning
 
 
 class Tests(unittest.TestCase):
@@ -111,6 +111,39 @@ class Tests(unittest.TestCase):
         self.assertIsNone(learning.errors(np.ones(2),np.ones(2))['explained_variance'])
         self.assertEqual(list(learning.phases([2,5,6,7],[(6,32)])),
                          ['other','approach','crossing','landing'])
+
+    def test_optional_does_not_block(self):
+        from unittest.mock import MagicMock
+        gate=MagicMock()
+        gate.finished.exists.return_value=True
+        self.assertTrue(service.blocked(self.out,gate))
+        save(self.out/'complete.json',dict(verdict='bad'))
+        self.assertTrue(service.blocked(self.out,gate))
+        save(self.out/'verdict.json',{})
+        save(self.out/'complete.json',dict(verdict=sha(self.out/'verdict.json')),replace=True)
+        save(self.out/'spring/gate.json',dict(admit=True))
+        self.assertIsNone(service.blocked(self.out,gate))
+        gate.finished.exists.return_value=False
+        self.assertTrue(service.blocked(self.out,gate))
+        main=MagicMock(limit=14)
+        with patch.object(service.spring,'secondary',side_effect=RuntimeError('optional')):
+            service.optional(self.out,MagicMock(),main)
+        self.assertEqual(main.limit,20)
+        self.assertEqual(read(self.out/'spring/recovery-status.json')['status'],'unresolved')
+
+    def test_combined_budget(self):
+        from unittest.mock import Mock
+        gate=Mock()
+        share=service.Share(gate)
+        share.reserve('spring',6)
+        share.reserve('critic',14)
+        gate.claim.assert_called_with(20)
+        with self.assertRaises(AssertionError):
+            share.reserve('critic',15)
+        share.reserve('spring',0)
+        gate.claim.assert_called_with(14)
+        share.reserve('critic',20)
+        gate.claim.assert_called_with(20)
 
     def test_release_and_spring(self):
         with patch.object(campaign,'OLD',self.out),patch.dict('os.environ',OLYMPICS_CAPACITY_DIR=str(self.out)):

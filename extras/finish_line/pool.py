@@ -29,6 +29,8 @@ def safe(out,n):
 
 
 class Dispatch:
+    limit=LIMIT
+
     def __init__(self,out,local=LOCAL):
         self.local=local
         self.out=out
@@ -61,7 +63,7 @@ class Dispatch:
             tick()
             if time.time()>=deadline:
                 todo.clear()
-            allowed=min(LIMIT,len(todo)+len(active))
+            allowed=min(self.limit,len(todo)+len(active))
             if not safe(self.out,allowed):
                 allowed=len(active)
             self.reserve(allowed)
