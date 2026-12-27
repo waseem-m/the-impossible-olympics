@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 from fixed_race import report
 from .data import spacing,panel
-from .lease import Lease
+from .lease import Lease, LIMIT
 from .practice import terminal,course
 from .selection import flags,dominates,match,delta
 from .screen import effects
@@ -20,7 +20,7 @@ class Checks(unittest.TestCase):
             a.begin()
             with self.assertRaises(RuntimeError):
                 Lease(tmp).begin()
-            with patch.object(a,'workers',side_effect=[11,10]):
+            with patch.object(a,'workers',side_effect=[LIMIT-9,LIMIT-10]):
                 with patch('time.sleep') as nap:
                     a.claim(10)
                     nap.assert_called_once()
