@@ -121,6 +121,27 @@ def inventory_table(out):
     return records
 
 
+def transfer_rows(out,athletes):
+    # The post-lock probe only scheduled block zero. Keep sample size n distinct.
+    transfer=[]
+    for i in athletes:
+        for n in (1,2):
+            if not all(receipt(out,f'gap0-{k}',n,i).exists() for k in range(24)):
+                continue
+            by_offset=defaultdict(list)
+            for sample in gaps(out,i,0,n):
+                by_offset[str(sample['offsets'])].append(sample)
+            for offset,items in by_offset.items():
+                transfer.append(dict(id=i,modules=n,shifts=offset,**metric(items)))
+    return transfer
+
+
+def quarantine(out):
+    errors=list((out/'errors').glob('*/3.json'))
+    resolved=sum(Path(read(e)['target']).is_file() for e in errors)
+    return f'Quarantined jobs · {len(errors)-resolved} unresolved · {resolved} recovered'
+
+
 def report(out):
     LOCAL.mkdir(exist_ok=True)
     now=datetime.now(TZ)
@@ -133,17 +154,7 @@ def report(out):
             write(LOCAL/'race.html',html)
     extension=out/'diagnostic-extension.json'
     if extension.exists() and not (LOCAL/'transfer.csv').exists():
-        transfer=[]
-        for i in read(extension)['athletes']:
-            for n in (1,2):
-                by_offset=defaultdict(list)
-                if not all(receipt(out,f'gap0-{k}',n,i).exists() for k in range(24)):
-                    continue
-                for sample in gaps(out,i,0,n):
-                    by_offset[str(sample['offsets'])].append(sample)
-                for offset,items in by_offset.items():
-                    transfer.append(dict(id=i,n=n,shifts=offset,**metric(items)))
-        csvfile(LOCAL/'transfer.csv',transfer)
+        csvfile(LOCAL/'transfer.csv',transfer_rows(out,read(extension)['athletes']))
     data=[]
     if (LOCAL/'metrics-cache.json').exists():
         cache=read(LOCAL/'metrics-cache.json')
@@ -252,7 +263,7 @@ def report(out):
        f"{diag:,} separate diagnostic races. Screen and validation races · {totals['new']:,} new, {totals['reused']:,} reused, {totals['eval_s']/3600:.2f} worker hours incl. verified imports.",
        f"Training · {sum(v['decisions'] for v in training):,} decisions across {len(training)} careers.",
        f"Free GiB · Linux {shutil.disk_usage('/').free/2**30:.1f} · shared {shutil.disk_usage(out).free/2**30:.1f}",
-       f"Quarantined jobs · {len(list((out/'errors').glob('*/3.json')))}",
+       quarantine(out),
        'Diagnostic units are matched starts. Confirmation uses fresh panels. Learning effects use paired training seeds.',
        f'## {stage.title()} · finishes / mean successful speed (m/s)',
        '| Athlete | 24 m ordinary | 24 m hard | 48 m ordinary | 48 m hard |',

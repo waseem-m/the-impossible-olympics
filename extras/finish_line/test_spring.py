@@ -1,11 +1,30 @@
 """Parity must follow the lane's reset even when a wrong course would also finish."""
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from tier1.common import save
 from unittest.mock import patch
 import numpy as np
 from . import spring
 
 
 class SpringTests(unittest.TestCase):
+    def test_transfer_receipts_and_recovery(self):
+        from .report import quarantine, transfer_rows
+        from .data import receipt
+        with TemporaryDirectory() as tmp:
+            out=Path(tmp)
+            target=out/'spring/parity.json'
+            save(out/'errors/attempt/3.json',dict(target=str(target)))
+            self.assertIn('1 unresolved',quarantine(out))
+            save(target,dict(commands=3395))
+            self.assertIn('0 unresolved',quarantine(out))
+            row=dict(finish=True,distance=24,metres=24,time=6,offsets=[0])
+            for k in range(24):
+                save(receipt(out,f'gap0-{k}',1,'runner'),dict(rows=[row]))
+            result,=transfer_rows(out,['runner'])
+            self.assertEqual((result['modules'],result['n'],result['finishes']),(1,24,24))
+
     def test_lane_episode_and_reference(self):
         def reference(r,act,key,template,line,cap,retain_trace):
             self.assertTrue(retain_trace)
