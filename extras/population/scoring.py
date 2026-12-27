@@ -188,8 +188,8 @@ def encode(row, c):
     return out
 
 
-def consume():
-    row = s.claim()
+def consume(custom_only=False):
+    row = s.claim(custom_only)
     if row is None:
         return False
     start = time.monotonic()

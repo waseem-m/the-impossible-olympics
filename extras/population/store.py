@@ -93,7 +93,7 @@ def enqueue(con, name, spec, priority):
     return sig
 
 
-def claim():
+def claim(custom_only=False):
     with db() as con:
         con.execute("BEGIN IMMEDIATE")
         con.execute(
@@ -101,9 +101,12 @@ def claim():
                      error='interrupted worker' WHERE status='busy' AND started<?""",
             (time.time() - 300,),
         )
-        row = con.execute("""SELECT * FROM jobs WHERE status='pending' AND
-                        EXISTS (SELECT 1 FROM refs WHERE job=jobs.id)
-                        ORDER BY priority,rowid LIMIT 1""").fetchone()
+        row = con.execute(
+            """SELECT * FROM jobs WHERE status='pending' AND
+                        EXISTS (SELECT 1 FROM refs WHERE job=jobs.id AND (?=0 OR name LIKE 'custom-%'))
+                        ORDER BY priority,rowid LIMIT 1""",
+            (int(custom_only),),
+        ).fetchone()
         if row:
             con.execute(
                 "UPDATE jobs SET status='busy',tries=tries+1,started=? WHERE id=?",

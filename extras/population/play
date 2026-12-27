@@ -1,0 +1,10 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+if ! curl -fsS --max-time 3 http://127.0.0.1:8729/api/catalog >/dev/null; then
+  systemctl --user start olympic-arena-player.service
+fi
+if command -v google-chrome >/dev/null; then
+  exec google-chrome --app=http://127.0.0.1:8729/
+fi
+exec xdg-open http://127.0.0.1:8729/

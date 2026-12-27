@@ -27,29 +27,32 @@ def inline_js():
     return modules["main"]
 
 
+REQUIRED = {
+    "walkernominal",
+    "catsordinary",
+    "memAcademy",
+    "width1ordinary",
+    "width2hard",
+    "gap11.75",
+    "gap13.0",
+    "gap13.5",
+    "gap13.75",
+    "biped-running-1-hard",
+    "cat-running-1-hard",
+    "cat-hurdles-1-ordinary",
+    "biped-hurdles-1-ordinary",
+    "biped-running-2-ordinary",
+    "cat-hurdles-2-hard",
+    "cat-running-2-ordinary",
+    "archive-biped-hurdles-primary-1722500000",
+}
+
+
 def edition(path, preview=False):
     if not s.safe():
         raise OSError("Preserve the archive reserve")
     catalog = server.listings()
-    include = {
-        "walkernominal",
-        "catsordinary",
-        "memAcademy",
-        "width1ordinary",
-        "width2hard",
-        "gap11.75",
-        "gap13.0",
-        "gap13.5",
-        "gap13.75",
-        "biped-running-1-hard",
-        "cat-running-1-hard",
-        "cat-hurdles-1-ordinary",
-        "biped-hurdles-1-ordinary",
-        "biped-running-2-ordinary",
-        "cat-hurdles-2-hard",
-        "cat-running-2-ordinary",
-        "archive-biped-hurdles-primary-1722500000",
-    }
+    include = REQUIRED
     subset = [
         item for item in catalog["lists"] if item["key"] in include and item["size"] == item["ready"]
     ]

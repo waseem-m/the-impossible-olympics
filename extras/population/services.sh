@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 test -s ../../../rl-population-local/metrics.json
-for pair in 'player server' 'import refresh --watch'; do
+for pair in 'player server' 'import refresh --watch' 'release release' 'exhibitions after'; do
   unit=olympic-arena-${pair%% *}.service
   cat > "$HOME/.config/systemd/user/$unit" <<UNIT
 [Unit]
@@ -17,4 +17,4 @@ WantedBy=default.target
 UNIT
 done
 systemctl --user daemon-reload
-systemctl --user enable --now olympic-arena-{player,import}.service
+systemctl --user enable --now olympic-arena-{player,import,release,exhibitions}.service

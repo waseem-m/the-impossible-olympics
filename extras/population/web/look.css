@@ -1,0 +1,544 @@
+@font-face {
+  font-family: Race;
+  src: url("/Lato-BlackItalic.ttf");
+  font-style: italic;
+  font-weight: 900;
+}
+@font-face {
+  font-family: Race;
+  src: url("/Lato-Black.ttf");
+  font-weight: 900;
+}
+@font-face {
+  font-family: Race;
+  src: url("/Lato-Regular.ttf");
+  font-weight: 400;
+}
+@font-face {
+  font-family: Race;
+  src: url("/Lato-Bold.ttf");
+  font-weight: 700;
+}
+:root {
+  --bg: #040f22;
+  --navy: #07172e;
+  --soft: #11243d;
+  --edge: #243d59;
+  --paper: #f4f8ff;
+  --dim: #a3b9d0;
+  --ice: #64e1ff;
+  --gold: #ffcf52;
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 65% -30%, #13325a, var(--bg) 70%);
+  font:
+    15px/1.36 Race,
+    Arial,
+    sans-serif;
+  color: var(--paper);
+  font-variant-numeric: tabular-nums;
+  min-height: 100vh;
+}
+header,
+nav,
+.tools,
+.strip,
+.choose,
+.right,
+#critics,
+#gaps,
+#transport,
+#training,
+.line,
+#legend,
+footer,
+.brand,
+#story {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+header {
+  padding: 12px max(1.8vw, 16px);
+  border-bottom: 1px solid var(--edge);
+  background: #06132aec;
+  justify-content: space-between;
+}
+.brand {
+  font: italic 900 clamp(13px, 1.3vw, 21px)/1 Race;
+  letter-spacing: -0.02em;
+}
+.stripes {
+  width: 11px;
+  height: 34px;
+  transform: skew(-24deg);
+  background: #ff864a;
+  box-shadow:
+    15px 0 #52dcff,
+    30px 0 #d594ff;
+  display: inline-block;
+  margin: 0 37px 0 8px;
+}
+small,
+.brand small {
+  display: block;
+  font: 900 11px/1.15 Race;
+  color: var(--gold);
+  letter-spacing: 0.17em;
+  margin-top: 5px;
+}
+[hidden] {
+  display: none !important;
+}
+button,
+select,
+input,
+textarea {
+  font:
+    700 14px Race,
+    Arial,
+    sans-serif;
+  background: var(--soft);
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+  color: var(--paper);
+  padding: 8px 10px;
+  max-width: 100%;
+  min-width: 0;
+}
+button,
+select,
+input[type="range"],
+input[type="checkbox"] {
+  cursor: pointer;
+  accent-color: var(--ice);
+}
+button {
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+button:hover,
+select:hover {
+  background: #223e61;
+}
+button.active,
+button.primary {
+  background: var(--gold);
+  color: #05152e;
+  border-color: transparent;
+}
+button:disabled,
+input:disabled,
+select:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+:focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 2px;
+}
+nav button {
+  font-size: 15px;
+  padding: 10px 18px;
+  background: none;
+  border-color: transparent;
+  color: var(--dim);
+}
+nav button.active {
+  background: #173354;
+  color: #fff;
+  border-color: #33587e;
+  box-shadow: inset 0 -2px var(--ice);
+}
+.tools button {
+  font-size: 16px;
+  min-width: 36px;
+}
+main {
+  max-width: 1900px;
+  margin: auto;
+  padding: 0 1.65vw 13px;
+}
+.strip {
+  flex-wrap: wrap;
+  padding: 10px 0;
+}
+.right {
+  margin-left: auto;
+}
+#race {
+  min-width: 213px;
+  font-weight: 900;
+  color: var(--ice);
+  max-width: 28vw;
+}
+#stadium {
+  position: relative;
+  background: #07182e;
+  aspect-ratio: 20/9;
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+#stadium canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#front {
+  cursor: crosshair;
+}
+#load {
+  position: absolute;
+  inset: 0;
+  background: #03112adb;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-size: 19px;
+  padding: 10%;
+}
+#options {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  gap: 10px;
+  background: #06152af7;
+  padding: 18px;
+  border: 1px solid #527699;
+  box-shadow: 0 8px 40px #06112666;
+  border-radius: 12px;
+}
+#options label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#transport,
+#training {
+  background: #0b1e38;
+  padding: 9px 15px;
+  border-bottom: 1px solid var(--edge);
+  flex-wrap: wrap;
+}
+#transport output,
+#step {
+  font-weight: 900;
+  color: var(--ice);
+  min-width: 60px;
+  text-align: center;
+}
+#transport #duration {
+  color: var(--dim);
+}
+#play,
+#rewind {
+  min-width: 42px;
+}
+input[type="range"] {
+  flex: 1;
+  min-width: 90px;
+  height: 5px;
+  padding: 0;
+}
+input[type="number"] {
+  width: 78px;
+}
+#training {
+  background: #0b1a30;
+  gap: 10px;
+  font-size: 13px;
+}
+#step {
+  min-width: 158px;
+}
+#training b {
+  color: var(--gold);
+  letter-spacing: 0.12em;
+  font-size: 12px;
+}
+#training button {
+  padding: 6px 11px;
+}
+#slice {
+  width: 55px;
+  padding: 5px;
+}
+#below {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+.panel {
+  min-width: 0;
+  background: #0b1c34;
+  border: 1px solid #203855;
+  border-radius: 10px;
+  padding: 13px 16px;
+  position: relative;
+}
+.line {
+  flex-wrap: wrap;
+}
+h2 {
+  font: 900 17px Race;
+  margin: 0 auto 0 0;
+}
+.panel select,
+.panel button {
+  font-size: 13px;
+  padding: 5px 9px;
+}
+#chart {
+  width: 100%;
+  height: clamp(120px, 11.5vw, 196px);
+  cursor: crosshair;
+  display: block;
+}
+#tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: #010a19f5;
+  padding: 9px 12px;
+  max-width: 80%;
+  font-size: 13px;
+  border-radius: 5px;
+  box-shadow: 0 0 0 1px #375675;
+  white-space: pre-line;
+  z-index: 3;
+}
+#hint,
+#foot,
+#population,
+footer,
+#cost {
+  font-size: 13px;
+  color: var(--dim);
+}
+#legend {
+  flex-wrap: wrap;
+  margin: 13px 0;
+  gap: 8px 16px;
+}
+#legend span {
+  font-weight: 900;
+  font-size: 13px;
+}
+#pick {
+  flex: 1;
+}
+#summary {
+  padding: 10px 0;
+  font-size: 14px;
+}
+footer {
+  padding: 10px 0;
+}
+footer button {
+  margin-left: auto;
+  font-size: 12px;
+}
+dialog {
+  background: var(--navy);
+  color: var(--paper);
+  width: min(850px, 96vw);
+  padding: 26px;
+  border-radius: 14px;
+  border: 1px solid #456586;
+  box-shadow: 0 15px 80px #0009;
+  max-height: 92vh;
+}
+dialog::backdrop {
+  background: #020a1bd0;
+  backdrop-filter: blur(5px);
+}
+.close {
+  float: right;
+  font-size: 19px;
+}
+h1 {
+  font: italic 900 26px Race;
+}
+dialog p {
+  color: #c2d6ef;
+}
+td,
+th {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--edge);
+  text-align: left;
+  font-size: 13px;
+}
+th {
+  color: var(--ice);
+  position: sticky;
+  top: 0;
+  background: var(--navy);
+}
+table {
+  width: 100%;
+  border-spacing: 0;
+}
+td:first-child {
+  overflow-wrap: anywhere;
+  max-width: 310px;
+}
+#roster,
+textarea {
+  width: 100%;
+  margin: 8px 0;
+}
+textarea {
+  font: 14px monospace;
+}
+#warning {
+  color: #ffae87;
+}
+#story {
+  padding: 10px 14px;
+  background: #103259;
+  border-left: 4px solid var(--ice);
+}
+#story strong {
+  color: var(--gold);
+}
+#story span {
+  flex: 1;
+}
+body.cinema header,
+body.cinema #below,
+body.cinema footer,
+body.cinema .strip {
+  display: none;
+}
+body.cinema main {
+  padding: 0;
+  max-width: min(100vw, calc((100vh - 112px) * 20 / 9));
+}
+body.cinema #stadium {
+  border-radius: 0;
+}
+@media (min-width: 1100px) and (min-aspect-ratio: 1.55) {
+  body:not(.cinema) #stadium {
+    aspect-ratio: 2.55;
+  }
+  body:not(.cinema) #stadium canvas {
+    object-fit: cover;
+    object-position: center 65%;
+  }
+}
+@media (max-width: 1100px) {
+  #below {
+    grid-template-columns: 1fr;
+  }
+  header,
+  nav {
+    flex-wrap: wrap;
+  }
+  nav button {
+    font-size: 13px;
+    padding: 8px;
+  }
+  .strip {
+    gap: 6px;
+  }
+  #race {
+    max-width: 60vw;
+  }
+  .right {
+    margin-left: 0;
+  }
+  #gaps {
+    flex-wrap: wrap;
+  }
+  main {
+    padding: 0 1vw;
+  }
+  #legend {
+    margin: 8px 0;
+  }
+  #options {
+    top: 3px;
+    padding: 9px;
+    gap: 4px;
+    max-height: 97%;
+    overflow: auto;
+  }
+}
+@media (max-width: 680px) {
+  nav {
+    order: 3;
+  }
+  button,
+  select,
+  input {
+    font-size: 12px;
+    padding: 6px;
+  }
+  #training,
+  #transport {
+    padding: 6px;
+  }
+  #training b {
+    display: none;
+  }
+  .panel {
+    padding: 10px;
+  }
+  #transport #seek {
+    order: 9;
+    flex-basis: 100%;
+  }
+  .brand {
+    font-size: 13px;
+  }
+  #custom {
+    font-size: 12px;
+  }
+}
+@media (min-width: 1100px) {
+  body:not(.cinema) #stadium {
+    aspect-ratio: auto;
+    height: clamp(33vw, calc(100vh - 486px), 46vw);
+  }
+  body:not(.cinema) #stadium canvas {
+    object-fit: fill;
+  }
+}
+@media (min-width: 1100px) and (max-height: 930px) {
+  header {
+    padding: 6px 1.6vw;
+  }
+  .strip,
+  #transport,
+  #training {
+    padding: 5px 8px;
+  }
+  .panel {
+    padding: 8px 12px;
+  }
+  #below {
+    margin-top: 6px;
+  }
+  #chart {
+    height: 125px;
+  }
+  #legend {
+    margin: 6px 0;
+  }
+  #summary {
+    padding: 5px 0;
+  }
+  #foot,
+  #hint {
+    font-size: 12px;
+  }
+}
