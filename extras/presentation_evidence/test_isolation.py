@@ -212,6 +212,26 @@ class Isolation(unittest.TestCase):
                 verify()
         self.assertEqual(frozen.read_bytes(), original)
 
+    def test_optional_entry_is_held_and_official_release_stays_strict(self):
+        from . import followups
+        verify=self.release()
+        for k,kind in [('spacing/0/diagnostic','branch-gap'),('spacing/route-0','branch-route'),
+                       ('spacing/complete','branch-ready'),('final-routing','branch-plan')]:
+            self.receipt(k,{"source":"disposable"},kind)
+        baseline=verify()
+        expected=(self.report/'verification.json').read_bytes()
+        followups.apply(self.db)
+        self.board.add('conditional','branch-start',55,{},followups.DEPS)
+        self.assertEqual(followups.status(self.db),followups.STATUS)
+        self.assertEqual(verify(),baseline)
+        self.assertEqual((self.report/'verification.json').read_bytes(),expected)
+        for k in ('spacing/0/diagnostic','spacing/route-0','spacing/complete','final-routing'):
+            self.db.execute("UPDATE task SET status='ready' WHERE id=?",(k,))
+            with self.assertRaisesRegex(ValueError,k):
+                verify()
+            self.db.execute("UPDATE task SET status='done' WHERE id=?",(k,))
+        self.assertEqual(verify(),baseline)
+
     def test_mandatory_corruption_and_alias(self):
         verify = self.release()
         verify()

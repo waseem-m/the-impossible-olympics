@@ -12,7 +12,7 @@ import subprocess
 import sys
 import time
 
-from . import arena, leases, recovery, scoring
+from . import arena, followups, leases, recovery, scoring
 from .freeze import scoring_stop
 from .safety import LOCAL, VERSION, Hold, atomic, data, digest, readonly, require, science, sha
 
@@ -20,9 +20,15 @@ from .safety import LOCAL, VERSION, Hold, atomic, data, digest, readonly, requir
 def closed(workspace):
     """Defend against a quiet tick between conditional branches or comparison stages."""
     local = workspace/LOCAL
+    held = False
     with closing(readonly(local/"work.sqlite")) as db:
+        db.execute("BEGIN")
         unfinished = db.execute("SELECT count(*) FROM task WHERE status!='done'").fetchone()[0]
         sealed = db.execute("SELECT receipt FROM task WHERE id='review/package' AND status='done'").fetchone()
+        if unfinished==1 and sealed and followups.parked(workspace,db):
+            # A durable, unclaimed optional entry is not part of mandatory
+            # occupancy. Its real task, status and receipt remain untouched.
+            unfinished,held=0,True
     confirmed = bool(sealed and sealed[0])
     if confirmed:
         import hashlib
@@ -30,7 +36,8 @@ def closed(workspace):
     common = local/VERSION/"common"
     final = [common/f"conditional-{suffix}.json" for suffix in ("close","deferred")]
     flags = [p for p in final if p.is_file()]
-    return unfinished, confirmed, len(flags)==1 and bool(data(flags[0]))
+    return unfinished, confirmed, ((held and not flags) or
+                                  (not held and len(flags)==1 and bool(data(flags[0]))))
 
 
 def visual_open(workspace, now):

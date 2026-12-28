@@ -79,3 +79,20 @@ The existing HPO registration closes on Dec 31 at 08:30. No deadline extension o
 Finish the representative Cat running, Cat hurdles, Biped hurdles and Biped running cohorts in order, followed by the 24 original Cat endpoints, then the remaining matched groups. The barrier includes in-flight races. Reuse shared actors exactly once within the sealed design. The v2 executor preserves v1 batch IDs, scoring and evidence checksums. Numerical support, joint finishers and matched pace accompany verified comparisons. Partial results stay pending. Supplementary completion has no bearing on official release or championship claims.
 
 Budget estimates exclude the CPU cost of verifying receipts and loading models. The dispatcher estimates remaining elapsed time from actual completed batches at stable concurrency. If the verified transition never becomes possible, no supplementary evidence is released. Report the failed checks and use complete official and historical evidence only.
+
+## Defer only new Final Robustness follow-ups
+
+The scheduling hold is separate from dispatcher replacement. On the reviewed production build, `correction/graph.py` registers the spacing work and `final-routing`. The latter creates the development-only plan in `common/additional.json` and is a prerequisite of the Final seal. In `correction/studies.py`, completion of III registers a different entry named `conditional` with kind `branch-start`. It is the **only** route into `conditional.next_block` for the first new block. No mandatory job needs this entry.
+
+Two additive scheduling rules hold this precise entry in `wait-presentation` at registration and prevent a claim or requeue. No descendant training, advancement or optional fresh assessment can be created through the held entry. Deployment refuses a changed build or admission schema, active or attempted entry, existing descendants, changed prerequisites, competing writer or gate discrepancy. Neither the native triggers nor any scientific source files change. A zero-attempt hold carries no receipt. It is never recorded as success, a negative finding, or an operational-timeout result.
+
+```bash
+# Run inside extras. Status is read-only.
+python3 -B -m presentation_evidence.followups status
+# Installation requires the reviewed schedule, verified permissions and a quiet admission boundary.
+python3 -B -m presentation_evidence.followups defer
+```
+
+The private presentation refresh copies the full agenda and route, source digests, original receipt hashes and exact dependencies under `rl-presentation-local/execution-v2/final-followups/` once the real plan is ready. A conflicting archive fails closed. During the handoff, only a single held entry with this verified evidence and all prerequisites complete can be discounted from pending demand. Every other unfinished task still blocks the switch. The existing G1–G10 checks, mandatory release and original method budgets, including I depth and II–III, remain authoritative.
+
+The hold is durable. There is no automatic post-presentation launch. For an explicitly authorized reversal while the original service owns admissions, `python3 -B -m presentation_evidence.followups release` removes only these two checksum-verified rules and makes an unattempted entry eligible under its original dependencies and permissions. Never issue this during the presentation window. Once the original execution window has closed, use the saved agenda in a separately authorized continuation with fresh timing and unchanged scientific controls. Do not change historical deadlines or mark the original entry done. If ownership has transferred, first reconcile the new dispatcher in protected-only mode. Do not reopen generic HPO as part of branch recovery.

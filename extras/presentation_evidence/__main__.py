@@ -41,6 +41,14 @@ def main():
         with (local_output(WORKSPACE)/"refresh.lock").open("a") as lock:
             fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
             result=prepare(WORKSPACE) if cmd=="prepare" else display.refresh(WORKSPACE)
+    if cmd=="refresh" and (WORKSPACE/"rl-presentation-local/execution-v2/final-followups").is_dir():
+        # Separate optional metadata after the verified page has committed.
+        # The observer is read-only on official sources and never schedules work.
+        try:
+            from . import followups
+            result["followups"]=followups.observe(WORKSPACE)
+        except Exception as exc:
+            result["followups"]={"warning":str(exc)}
     print(json.dumps(result,ensure_ascii=False,sort_keys=True,indent=2))
 
 
