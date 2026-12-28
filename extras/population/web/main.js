@@ -174,7 +174,7 @@ function filters() {
   list("#gaps button").forEach((b) => b.classList.toggle("active", b.dataset.key === playlist.key));
   $("sample")
     .querySelectorAll("option")
-    .forEach((o) => (o.disabled = ["selected", "nominees","qualified"].includes(o.value) && !evidence.selection[study]));
+    .forEach((o) => (o.disabled = ["selected","nominees","qualified","deployment"].includes(o.value) && !evidence.selection[study]));
   if ($("sample").selectedOptions[0].disabled) $("sample").value = "fixed";
   visible("training", isTraining());
   if (c && $("panel").value === "confirm" && !evidence[study + "1"]) $("panel").value = "validation";
@@ -952,10 +952,12 @@ async function start() {
   if (evidence.corrected) {
     document.title = "Corrected Population Arena · v2";
     document.querySelector(".brand small").textContent = "CORRECTED ARENA · V2";
-    for (const id of ["director","custom","help"]) visible(id,false);
+    for (const id of ["director","help"]) visible(id,false);
     list("[data-mode]").forEach(el => el.hidden = !catalog.lists.some(q=>q.mode===el.dataset.mode));
     $("study").add(new Option("I","I"));
     $("sample").querySelector("[value=selected]").textContent = "Registered pick / seed";
+    $("sample").querySelector("[value=nominees]").textContent = "Registered width nominee · descriptive";
+    $("sample").add(new Option("Qualified width deployments","deployment"));
     $("sample").add(new Option("Eligible or parent · distinct policies","qualified"));
   }
   if (fieldKey && catalog.lists.some((q) => q.key === fieldKey)) await openRace(fieldKey);

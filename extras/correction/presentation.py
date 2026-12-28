@@ -1,5 +1,6 @@
 """Verified, incrementally refreshed scientific data. Nothing here decides how to train."""
 import csv, json, time, os, fcntl, io
+from functools import lru_cache
 from collections import defaultdict
 from statistics import mean
 from pathlib import Path
@@ -12,7 +13,7 @@ from finish_line import selection,data
 from fixed_race.report import metric
 from population.evidence import metric as paired
 from .status import write
-from . import viewer
+from . import viewer, analysis41, evidence
 
 REPORT=OUT/'reports'
 def old_label(group,seed,age,stage):
@@ -24,7 +25,11 @@ def packet(split,n,i):
     check(checksum(f),read(f.with_suffix('.proof'))['sha'],'report source')
     return data.verify(read(f),info(i),data.panel(split,n),n)
 
-def curve(career,age,stage):
+@lru_cache(maxsize=1)
+def _sources():
+    return {k:r['checksum'] for k,r in read(PREVIOUS['Final']/'shortlist.json')['records'].items()}
+
+def curve(career,age,stage,*,verify=False):
     p=career.split('-')[0]
     output=[]
     for s in SEEDS:
@@ -38,6 +43,9 @@ def curve(career,age,stage):
                 parent=packet(split,n,p)
                 oldpath=data.receipt(PREVIOUS[stage],split,n,prior)
                 old=read(oldpath) if oldpath.exists() else None
+                historic_parent=read(data.receipt(PREVIOUS[stage],split,n,p))
+                check(historic_parent['checkpoint'],_sources()[p],'historical parent')
+                selection.match(parent,historic_parent['rows'])
                 for tier in data.TIERS:
                     a,b=selection.split(r,tier),selection.split(parent,tier)
                     current=metric(a)
@@ -45,6 +53,11 @@ def curve(career,age,stage):
                     entry=dict(stage=stage,career=career,seed=s,age=age,id=i,actor=actor,
                                interval_seconds=cost['seconds'],split=split,metres=24*n,tier=tier,
                                n=current['n'],finishes=current['finishes'],rate=current['rate'],
+                               historical_parent_rate=metric(selection.split(historic_parent['rows'],tier))['rate'],
+                               parent_actor=info(p)['checksum'],historical_parent=historic_parent['checkpoint'],
+                               failed_before_first=sum(not x['finish'] and x['prefix']==0 for x in a),
+                               failures=json.dumps(current['failures'],sort_keys=True,separators=(',',':')),
+                               failure_bins=json.dumps([sum(not x['finish'] and min(3,max(0,int(x['metres']*4/x['distance'])))==k for x in a) for k in range(4)]),
                                speed=current['pace'],progress=current['progress'],parent_rate=metric(b)['rate'],
                                parent_paired_speed=comparison['pace'],parent_joint=comparison['joint'],
                                historical_id=prior,historical_sha=None,historical_rate=None,
@@ -60,29 +73,16 @@ def curve(career,age,stage):
         beat()
     check(len(output),36,'matched three-seed curve')
     f=REPORT/'points'/f'{career}-{age}.json'
-    data.freeze(f,output)
+    if verify:check(read(f),output,'derived checkpoint rows')
+    else:data.freeze(f,output)
     return checksum(f)
 
 def peaks(rows):
-    # Report both statistics on an identical set of ages. Avoid taking the best seed per point.
-    groups=defaultdict(lambda:defaultdict(dict))
-    for r in rows:
-        for k in ('rate','historical_rate'):
-            if r[k] is None:continue
-            groups[r['career'],r['split'],r['metres'],r['tier'],k][r['age']][r['seed']]=r[k]
-    result=[]
-    for key,series in groups.items():
-        ages=sorted(a for a,z in series.items() if set(z)==set(SEEDS))
-        if not ages:continue
-        mu={a:mean(series[a].values()) for a in ages}
-        result.append(dict(career=key[0],panel=key[1],metres=key[2],tier=key[3],source=key[4],
-            first=ages[0],last=ages[-1],points=len(ages),peak_of_mean_age=max(mu,key=mu.get),
-            peak_of_mean_loss=max(mu.values())-mu[ages[-1]],
-            mean_of_seed_losses=mean(max(series[a][s] for a in ages)-series[ages[-1]][s] for s in SEEDS),
-            mean_rate=mu[ages[-1]],half_to_end_change=mu[END]-mu[START] if START in mu and END in mu else None))
-    return result
+    return analysis41.stability(rows)[0]
+
 def table(name,rows):
     if not rows:return
+    REPORT.mkdir(exist_ok=True,parents=True)
     buf=io.StringIO()
     writer=csv.DictWriter(buf,fieldnames=list(rows[0]))
     writer.writeheader();writer.writerows(rows)
@@ -91,9 +91,18 @@ def summary(stage):
     root=work(stage)
     seal=sealed(stage);proof=read(root/'complete.json')
     check(proof['verdict'],checksum(root/'verdict.json'),'publication gate')
+    results=[];effects=None
+    if stage in ('II','III'):
+        effects=checksum(root/'interactions.json')
+        check(effects,proof['interactions'],'interaction table')
+        records=read(root/'interactions.json')
+        evidence.check_effects(stage,records)
+        obs,results=analysis41.summarize_effects(records)
+        table(stage+'-interactions.csv',obs)
+        table(stage+'-interaction-means.csv',results)
     v=read(root/'verdict.json')
     choices=read(root/'selection.json')
-    if stage=='III':
+    if stage=='III' and not read(root.parents[1]/'protocol.json').get('test_only'):
         from .history import original_choices
         historical=original_choices(stage)
         data.freeze(REPORT/'original-III-eligibility.json',historical)
@@ -103,7 +112,9 @@ def summary(stage):
     for key,q in eligible.items():
         picked=q['registered'];other=q['qualified']
         for n in ('1','2'):
-            a=v['metrics'][picked][n];b=v['metrics'][other][n]
+            aliases=seal.get('aliases',{})
+            a=v['metrics'][aliases.get(picked,picked)][n]
+            b=v['metrics'][aliases.get(other,other)][n]
             comparisons.append(dict(career=key,metres=24*int(n),passed=q['eligible'],
                 registered=picked,qualified=other,ordinary=a['ordinary']['rate'],
                 qualified_ordinary=b['ordinary']['rate'],hard=a['hard']['rate'],qualified_hard=b['hard']['rate']))
@@ -114,10 +125,21 @@ def summary(stage):
             x=values[n]
             for tier,q in x.items():
                 finalists.append(dict(id=i,metres=int(n)*24,tier=tier,n=q['n'],rate=q['rate'],finishes=q['finishes'],
-                    speed=q['pace'],progress=q['progress'],actor=seal['records'][i]['checksum'],
+                    allowed=i in seal['allowed'],speed=q['pace'],progress=q['progress'],actor=seal['records'][i]['checksum'],
                     component=seal['records'][i].get('comparison','C or unchanged anchor'),
                     frontier=i in v['frontier'][n] if tier=='ordinary' else None))
     table(stage+'-confirmation.csv',finalists)
+    pairs=[]
+    for i,targets in v['pairs'].items():
+        for j,groups in targets.items():
+            for n,r in groups.items():
+                for t in data.TIERS:
+                    a=r[t]
+                    pairs.append(dict(candidate=i,reference=j,metres=int(n)*24,tier=t,
+                        completion_change=a['finish_change'],joint=a['joint'],
+                        speed_change=a['pace_change'] if a['joint']>=20 else None,
+                        retained=r['retained'],hard_warning=r['hard_warning'],allowed=i in seal['allowed']))
+    table(stage+'-pairs.csv',pairs)
     # Show confirmatory results for registered and eligibility-aware selection separately.
     compact=dict(stage=stage,primary=v['primary'],seal=checksum(root/'confirmation-lock.json'),
         size=len(seal['records']),ineligible=failed,n=len(eligible),frontier=v['frontier'],
@@ -125,6 +147,8 @@ def summary(stage):
         parent_gains=[i for i,r in v['claims'].items() if r.get('parent_gain')],
         means={k:r['seed_means'] for k,r in v.get('groups',{}).items()},
         principal=v.get('principal'),paired_seeds=v.get('paired_training_seeds'),
+        aliases=seal.get('aliases',{}),interactions=results,interactions_sha=effects,deployment=choices.get('deployment',{}),
+        families=choices.get('families',{}),deployed=v.get('deployed'),qualified_principal=v.get('qualified_principal'),
         principal_eligibility=choices.get('principal'),seal_sha=checksum(root/'confirmation-lock.json'))
     data.freeze(REPORT/f'{stage}-finding.json',compact)
     return compact
@@ -135,24 +159,36 @@ def refresh():
         rows=[q for p in sorted((REPORT/'points').glob('*.json')) for q in read(p)]
         findings=[read(REPORT/f'{s}-finding.json') for s in STUDIES if (REPORT/f'{s}-finding.json').exists()]
         table('trajectory.csv',rows)
-        table('stability.csv',peaks(rows))
+        aggregate,individual=analysis41.stability(rows)
+        table('stability.csv',aggregate)
+        table('stability-seeds.csv',individual)
         doc=(Path(__file__).parent/'display.html').read_text()
-        content=dict(curves=rows,findings=findings,seeds=SEEDS)
+        content=dict(curves=rows,stability=aggregate,findings=findings,seeds=SEEDS)
         write(REPORT/'index.html',doc.replace('/*RESULTS*/',json.dumps(content,allow_nan=False,separators=(',',':')).replace('</','<\\/')))
         return dict(points=len(rows)//36,confirmed=[q['stage'] for q in findings])
 
 def verify_release():
+    from . import contracts as c, closeout
+    from .provenance import EXTRAS
+    from .guard import check_access
+    check_access(delivery=True)
     from .ledger import keyfile
     from .inventory import prior_run
     b=Board()
-    tasks=[dict(r) for r in b.db.execute("""SELECT id,status,kind,receipt FROM task WHERE id!='review/package'
-       AND kind NOT LIKE 'branch-%' AND kind!='gate'""")]
+    tasks=[dict(r) for r in b.db.execute("""SELECT id,status,kind,receipt,params,token FROM task WHERE id!='review/package'
+       AND (kind NOT LIKE 'branch-%' OR kind IN ('branch-gap','branch-route','branch-ready','branch-plan'))
+       AND kind NOT IN ('gate','audit41','exhibit41')""")]
     receipts={}
     for t in tasks:
         check(t['status'],'done',t['id'])
         p=keyfile(LOCAL/'receipts',t['id'],'.json')
         check(checksum(p),t['receipt'],'task proof')
+        p0=read(p)
+        check((p0['token'],p0['task']),(t['token'],t['id']),'registered receipt')
         receipts[t['id']]=t['receipt']
+    wanted=closeout.cells()
+    expected={f'{k}-{age}.json' for k,_,age,_,_,_ in wanted}
+    check({p.name for p in (REPORT/'points').glob('*.json')},expected,'exact point coverage')
     rows=[q for p in (REPORT/'points').glob('*.json') for q in read(p)]
     check(len(rows),510*12,'all paired measurements')
     lineage=read(OUT/'lineage.json')
@@ -173,12 +209,39 @@ def verify_release():
         checkpoints[key]=rec
         if len(checkpoints)%25==0:beat()
     check(sum(k.startswith('fit/') for k in checkpoints),510,'core checkpoints')
-    proof={str(p.relative_to(OUT)):checksum(p) for s in STUDIES for p in
-           [work(s)/f for f in ('complete.json','confirmation-lock.json','verdict.json','selection.json')]}
-    # No raw data, independent keys or optimizer tensors enter the public summary.
-    data.freeze(REPORT/'verification.json',dict(semantics=semantics(),lineage=checksum(OUT/'lineage.json'),
-                summary=lineage['summary'],tasks=receipts,checkpoints=checkpoints,proof=proof))
-    return dict(verified=checksum(REPORT/'verification.json'),**refresh())
+    # Reconstruct every table from its registered inputs. A receipt for a
+    # report job alone cannot certify the numeric contents of its output.
+    for t in tasks:
+        if t['kind']=='report':
+            q=json.loads(t['params'])
+            actual=read(keyfile(LOCAL/'receipts',t['id'],'.json'))['result']
+            check(curve(**q,verify=True),actual['sha'],'curve receipt')
+            beat()
+    closeout.verify_cells(rows,checkpoints)
+    proof={}
+    for stage in STUDIES:
+        base=work(stage)
+        f=base/'complete.json'
+        actual=read(keyfile(LOCAL/'receipts','complete/'+stage,'.json'))['result']
+        check(actual['proof'],checksum(f),'completion receipt')
+        c.validate_previous(stage,sealed(stage),read(f))
+        check(evidence.validation(stage),read(base/'selection-inputs.json'),'validation hash set')
+        for item in closeout.required_proofs(stage):
+            proof[item]=checksum(OUT/item)
+        findings=summary(stage)
+        check(read(keyfile(LOCAL/'receipts','publication/'+stage,'.json'))['result']['findings'],
+              json.loads(json.dumps(findings)),'published findings')
+        beat()
+    refreshed=refresh()
+    exports=closeout.output_hashes(REPORT)
+    frozen=dict(semantics=semantics(),lineage=checksum(OUT/'lineage.json'),
+                summary=lineage['summary'],tasks=receipts,checkpoints=checkpoints,proof=proof,
+                outputs=exports,build=checksum(LOCAL/'r41/active.json'))
+    closeout.package(frozen)
+    check_access(delivery=True)
+    check(closeout.output_hashes(REPORT),exports,'stable exports')
+    data.freeze(REPORT/'verification.json',frozen)
+    return dict(verified=checksum(REPORT/'verification.json'),**refreshed)
 
 def publish(task,kind,q,pause):
     if kind=='catalogue':
