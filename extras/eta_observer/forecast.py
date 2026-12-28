@@ -1,0 +1,248 @@
+"""Conditional milestones, counterfactual attribution, and sensitivity to workloads."""
+import random
+
+from . import accuracy, graph
+from .follow import CHECKS, FREEZE, TRAIN, CLOSE, TALK, PACKAGE, PANEL, DIAG, PUBLISH, evidence
+
+TRAINING = 'Remaining training'
+GATES = {f'G{i}' for i in range(1,11)}
+LABELS = {'review/package':PACKAGE, 'upstream':'Training prerequisites', 'reset':'Access training',
+          **{'complete/'+s:name for s,name in graph.NAMES.items()},
+          'training':TRAINING,'native':'Earlier comparisons'}
+CONTROLS = ('rates','times','screen','validation','blocks','gap','route','slots')
+
+
+def route_name(r):
+    return f'{r[0]} · {r[1]} + 64' if r else 'No extension'
+
+
+def allow(s, warnings):
+    g, snap, gate, now = s['grant'], s['snap'], s['gates'], s['now']
+    stale = [name for name,sensor,ttl in [('grant',g,120),('status',snap,600),('gate',gate,600)]
+             if not -5 <= now-sensor['at'] <= ttl]
+    if stale:
+        warnings.append('Stale input · '+', '.join(stale))
+    blocked = snap['blocked']
+    if blocked or s['offline'] or not g['healthy'] or not snap['health']:
+        warnings.append('Hold, unavailable capacity or blocked work · '+', '.join(blocked[:3]))
+    if set(gate.get('passed',()))!=GATES or gate.get('failure') or not gate.get('delivery'):
+        warnings.append('Verification permission unavailable. Completion cannot be projected safely.')
+    for key in ('critic_requested','visual','corrected','generic','supplementary'):
+        if not 0 <= g.get(key,0) <= 21:
+            raise ValueError('Invalid grant')
+    slots = 21-g['critic_requested']-g['visual']
+    use = g.get('usage',{})
+    if use and (use.get('temperature',0)>=91 or (use.get('memory') or 0)<8*(1<<30)
+                or use.get('shared',0)<25*(1<<30) or use.get('local',0)<21*(1<<30)):
+        warnings.append('Resource pressure indicated in the grant. Forecast paused.')
+    if slots <= 0 or (g['corrected']==0 and not s.get('package_at')):
+        warnings.append('No observed mandatory capacity. Waiting for a fresh grant.')
+    return slots if not warnings else 0
+
+
+def estimate(s):
+    """Resample contiguous throughput windows with a common machine-wide slowdown.
+
+    Return an envelope across routes, including explicit provisional work stress.
+    No probability is assigned to any scientific decision.
+    """
+    routes = graph.ROUTES if s['route'] is None else (s['route'],)
+    central = {}
+    baseline = None
+    trials = []
+    rng = random.Random(20261228)
+    for route in routes:
+        jobs = graph.build(s,route)
+        ends,cost = graph.run(jobs,s['slots'])
+        if baseline is None:
+            baseline = ends,cost
+        central[route_name(route)] = s['now']+ends['review/package']
+        trials.append(ends)
+        original = jobs
+        for i in range(4 if len(routes)>1 else 12):
+            # Preserve observed covariance. Use fixed sensitivity bounds when samples are thin.
+            rate = rng.choice(s['scatter'] or [1.,1.1,.9])
+            service = rng.choice(s.get('service_samples') or [.9,1.,1.15])
+            roster = 1.
+            if i in (0,1):
+                rate = min(.94, rate) if not i else max(1.1,rate)
+                service,roster = ((.92,.8),(1.12,1.18))[i]
+            jobs = graph.build(s,route,roster) if roster!=1. else original
+            penalties = {'Recent training':rate,'Historical training':rate*(1.06 if i==1 else 1.)}
+            times,_ = graph.run(jobs,s['slots'],penalties,service,1.2 if i==1 else .95 if i==0 else 1.)
+            trials.append(times)
+    ends,cost = baseline
+    bands = {k:[s['now']+e for e in (ends[k],min(r[k] for r in trials),max(r[k] for r in trials))]
+             for k in LABELS}
+    return bands,central,cost,ends['short_rate']
+
+
+def attribute(s, previous, current):
+    """Change one set of assumptions at a time on today's remaining graph."""
+    if not previous or not previous.get('controls') or not current:
+        return {}
+    then = previous['stages'][0]['eta']
+    if not then or previous['stages'][0]['state']=='complete':
+        return {}
+    old = previous['controls']
+    base = dict(s,**old)
+    def finish():
+        return s['now']+graph.run(graph.build(base,tuple(base['route'] or ())),base['slots'])[0]['review/package']
+    if s.get('package_at'):
+        return {'Observed closure':current-then}
+    out = {}
+    last = finish()
+    out['Elapsed time and progress'] = last-then
+    for label,keys in [('Routing',('route',)),('Screening and rosters',('blocks','screen','validation','gap')),
+                       ('Training rates',('rates',)),('Evaluation timings',('times',)),('Worker availability',('slots',))]:
+        if any(old[k] != s[k] for k in keys):
+            for k in keys:
+                base[k] = s[k]
+            t = finish()
+            out[label] = t-last
+            last = t
+    if abs(last-current)>0.001:
+        out['Dependency reconciliation'] = current-last
+    return out
+
+
+def observed_milestones(s, history, warnings):
+    done = s['done']
+    snap = s['snap']
+    actual = {}
+    # A receipt can precede the scheduler's acceptance. Require the existing
+    # completion acknowledgement too. A future legacy estimate is never an actual.
+    for stage in graph.STUDIES:
+        key = 'complete/'+stage
+        t = snap['expected'][stage]
+        if key in done and done[key] <= t+1 and t<=snap['at'] and t==snap['slower'][stage]:
+            actual[key] = t
+    if 'review/package' in done and (snap['phase']=='mandatory studies verified' or s['authority'] or s['posted']):
+        actual['review/package'] = done['review/package']
+    s['package_at'] = actual.get('review/package')
+    for key in ('upstream','reset','training','native'):
+        if key=='native':
+            complete = all(k in done for k in ('events/v1/independent','events/v2/independent',
+                                               'verified/earlier','verified/legacy-finals'))
+        elif key=='training':
+            complete = snap['decisions']==snap['total']
+        else:
+            complete = snap['done'][key][0]==snap['done'][key][1]
+        if complete:
+            actual[key] = next((j['eta'] for old in history for j in old['stages']
+                                if j['name']==LABELS[key] and j['state']=='complete'),snap['at'])
+    return actual
+
+
+def post(s, result, warnings):
+    failed = s['failure']
+    if s['posted']:
+        return [s['posted']]*3, 'complete'
+    if not s['intent'] or failed.get('attempts',0)>=3 or not result[0]:
+        warnings.append('Publication pending authority, verification or manual recovery.')
+        return [None]*3, 'blocked'
+    retry = failed.get('at',0)+1800
+    if failed:
+        warnings.append('Publication retry pending. Existing attempt limit still applies.')
+    return [max(t,s['now'],retry)+gap for t,gap in zip(result,(210,45,480))], 'conditional'
+
+
+def report(s, rows, history, scores):
+    warnings = []
+    actual = observed_milestones(s,history,warnings)
+    snap,g,now = s['snap'],s['grant'],s['now']
+    s['slots'] = allow(s,warnings)
+    base = snap['expected']['all']
+    budget = {}
+    s['service_samples'] = []
+    for x,y in zip(rows,rows[5:]):
+        n = y['measurements']-x['measurements']
+        if n>=12:
+            dt = y['worker_seconds'].get('measure',0)-x['worker_seconds'].get('measure',0)
+            s['service_samples'].append(max(.75,min(1.35,dt/n/s['times']['measure'])))
+    if s['slots'] and not s['package_at']:
+        bands,scenarios,budget,soon = estimate(s)
+        controls = {k:s[k] for k in CONTROLS}
+    else:
+        bands,scenarios,soon,controls = {},{},None,None
+    if s['route'] is None:
+        warnings.append('Critic I routing pending. Central times assume no extension. Ranges include all four depth choices.')
+    if s.get('package_at') and not s['after']['retired'] and not s['after']['drain']:
+        warnings.append('Handover conditional on verified closure and retirement · '+s['after']['deferred'])
+    if len(s['blocks']) < 4:
+        warnings.append('Unsealed rosters and unmeasured costs are provisional. Bounds are sensitivity scenarios.')
+    stages = []
+    for key,name in LABELS.items():
+        eta,lo,hi = bands.get(key,[None]*3)
+        state = 'projected' if eta else 'blocked'
+        if key in actual:
+            eta = lo = hi = actual[key]
+            state = 'complete'
+        elif eta and eta > (TRAIN if key in ('training','reset','upstream') else CLOSE):
+            state = 'outside window'
+        notes = {'upstream':'Includes mandatory HPO-derived replications', 'reset':'14 individual reset histories',
+                 'training':'Last motor update · checkpoint timing', 'native':'Native, legacy and fixed-distance blocks',
+                 'review/package':f"{len(s['gates'].get('passed',[]))}/10 checks · {snap['measurements']}/510 points · verified package required"}
+        if key.startswith('complete/'):
+            st = key.split('/')[1]
+            note = (f"{s['blocks'][st]} confirmation blocks left" if st in s['blocks']
+                    else f"Provisional · {graph.ROSTERS[st]} participants × 3 blocks")
+            if st=='Final' and 'nominate' not in s['done']:
+                note += f" · {s['screen']} screens left"
+        else:
+            note = notes[key]
+        stages.append(dict(name=name,eta=eta,low=lo,high=hi,state=state,note=note))
+    result = [stages[0][k] for k in ('eta','low','high')]
+    pub,state = post(s,result,warnings)
+    stages.append(dict(name=PUBLISH,eta=pub[0],low=pub[1],high=pub[2],state=state,
+                       note='Release authorization and remote acknowledgement'))
+    after,stop = evidence(s,result if s['slots'] else [None]*3,warnings)
+    stages.extend(after)
+    for stage in stages:
+        if stage["state"] == "complete":
+            stage["actual"] = stage["eta"]
+    targets = [('Preparation',CHECKS[0],PACKAGE),('Contingency',CHECKS[1],PACKAGE),
+               ('Scoring closes',stop,'Panel scoring'),('Diagnostic window',stop,DIAG),
+               ('Evidence freeze',FREEZE,PANEL),('Evidence freeze',FREEZE,DIAG),
+               ('Official evidence',FREEZE,PACKAGE),('Training stops',TRAIN,TRAINING),
+               ('Scoring stops',CLOSE,PACKAGE),('Presentation',TALK,PUBLISH)]
+    if result[0] and result[0]>CLOSE:
+        warnings.append('Unconstrained projection exceeds the official window. Later stages cannot be assumed to run.')
+    prev = history[-1] if history else None
+    delta = attribute(s,prev,result[0]) if controls or s['package_at'] else {}
+    if prev and prev['stages'][0]['eta'] and result[0]:
+        drift = result[0]-prev['stages'][0]['eta']
+        if abs(drift)>=900 or any(min(prev['stages'][0]['eta'],result[0])<=t<max(prev['stages'][0]['eta'],result[0])
+                                  for _,t,k in targets if k==PACKAGE):
+            warnings.append(f'Material change · mandatory finish shifted {drift/60:+.1f} min. See breakdown.')
+    if prev:
+        earlier = {e['name']:e['eta'] for e in prev['stages']}
+        for stage in stages:
+            name, t = stage['name'],stage['eta']
+            if not (t and earlier.get(name)) or name==PACKAGE:
+                continue
+            shift = t-earlier[name]
+            if abs(shift) >= 900 or any(min(earlier[name],t)<=u<max(earlier[name],t)
+                                         for _,u,k in targets if k==name):
+                if name in (PANEL,DIAG,PUBLISH):
+                    base_delta = sum(delta.values())
+                    warnings.append(f'{name} moved {shift/60:+.0f} min · {base_delta/60:+.0f} from mandatory timing'
+                                    f' and {(shift-base_delta)/60:+.0f} from its own waits and remaining work.')
+    observed = accuracy.predict(rows,'previous')
+    pred = accuracy.predict(rows,scores['chosen'])
+    if soon is not None:
+        # Do not predict training through a scoring barrier or a newly empty queue.
+        pred = soon if pred is None or soon==0 or pred==0 else max(.8*soon,min(pred,1.2*soon))
+    else:
+        pred = 0 if s['package_at'] else None
+    return dict(at=now, asof=snap['at'],decision_model='eta-v1',warnings=warnings,
+                throughput=s['throughput'],routing=s['route'],
+                provisional=[k for k in graph.STUDIES if k not in s['blocks']],
+                residual_slots=g.get('supplementary',0),
+                grant={k:g.get(k,0) for k in ('critic_requested','visual','generic','corrected','supplementary')},
+                decisions=snap['decisions'],total=snap['total'],legacy=base,rate=observed,prediction=pred,
+                graph_30m=soon,controls=controls,stages=stages,scenarios=scenarios,attribution=delta,
+                costs={k:v/3600 for k,v in budget.items() if v>0},
+                deadlines=[dict(label=l,at=t,stage=k) for l,t,k in targets],
+                telemetry=dict(panel=s['after']['count'],diagnostic_batches=s['after']['endpoint'].get('done',0),
+                               grant_at=g['at'],dashboard=s['after']['refresh'],gates=s['gates']['at']))
