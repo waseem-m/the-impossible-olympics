@@ -17,6 +17,18 @@ from .freeze import scoring_stop
 from .safety import LOCAL, Hold, data, digest, require, sha
 
 REQUIRED = {
+    "test_endpoint_drain_restoration_and_restart","test_endpoint_arena_preemption_and_rollback",
+    "test_endpoint_rollback_overrides_successful_restore","test_endpoint_refresh_and_evidence_readback",
+    "test_endpoint_early_restore_and_freeze_veto","test_endpoint_dashboard_never_waits_on_leases",
+    "test_endpoint_failed_verifier_not_authorized","test_endpoint_report_commit_readback",
+    "test_endpoint_archive_integrity","test_endpoint_archive_rejects_swaps_and_wrong_ages",
+    "test_endpoint_judge_scope_and_native_clock","test_endpoint_physical_and_adjudication_checks",
+    "test_trial_scope_and_group_barriers","test_full_batch_grid_without_simulation",
+    "test_live_owner_blocks_recovery_and_prefix_survives","test_proof_interruption_resumes_without_repetition",
+    "test_recovery_rejects_tampered_registration_or_receipt","test_stale_owner_cannot_publish",
+    "test_bounded_hard_errors_require_release","test_registration_rejects_missing_queue_and_wrong_trial",
+    "test_interrupted_prefix_cannot_change_identity","test_support_and_compounding",
+    "test_matched_resampling_and_scenario_rejection","test_archived_support_counts","test_private_report_readback",
     "test_watchdog_retains_flock_on_lookup_failure","test_watchdog_requires_pinned_owner",
     "test_revocation_during_archive_hash_and_manifest_commit","test_archive_proof_requires_current_permission",
     "test_archive_permit_revocation","test_archive_stops_on_release_change",

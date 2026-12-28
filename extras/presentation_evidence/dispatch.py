@@ -234,9 +234,71 @@ def dispatcher(workspace, module):
                 return False
             return True
 
+        def after_panel(self, now):
+            from . import endpoint as ep, endpoint_control as ec
+            # This path is reachable only after a durable zero-occupancy handoff.
+            # No panel lease or status may be interpreted as a diagnostic grant.
+            if not isinstance(self.pool,ec.Pool):
+                require(not self.active and self.verifier is None,"Panel workers outstanding")
+                self.pool=ec.Pool(workspace)
+                self.active=self.pool.children
+            pool=self.pool
+            permission,slots,want=None,0,0
+            reason="Waiting for post-panel checks"
+            try:
+                pool.collect()
+                permission,want,reason=pool.plan()
+            except Exception as exc:
+                reason=str(exc)
+            # Keep the previous, protected allocation first on every tick, even
+            # while the diagnostic is held, unregistered, closed or has failed.
+            with self.gate.lock():
+                info.clear()
+                available=leases.LIMIT-self.allocate(self.gate.demand())
+                base=info[module.LOCAL/"grant.json"]
+                try:
+                    if permission and want:
+                        ep.veto(workspace,time.time())
+                        require(self.gate.workers()==len(self.active)+len(self.children)+len(self.visual),
+                                "Unreconciled physical occupancy")
+                        slots=target(grant_view(base,pool.epoch,len(self.active)),
+                            max(0,available-leases.MAX_VISUAL),min(ep.LIMIT,want),time.time(),
+                            data(module.LOCAL/"status.json"),scoring_stop(root.parent))
+                    pool.renew(min(slots,len(self.active)+2),permission,time.time(),
+                               lambda k:launch(workspace,module,self.group,k,script="endpoint_worker.py"),
+                               protected=leases.LIMIT-available)
+                except Exception as exc:
+                    reason=str(exc)
+                    slots=0
+                    try:
+                        pool.renew(0,None,time.time(),None)
+                    except OSError as io:
+                        # Prior leases time out independently. Keep accounting
+                        # for live children until they exit, even on write errors.
+                        reason=str(io)
+                fresh=grant_view(base,pool.epoch,len(self.active))
+                for path in info:
+                    original(path,fresh)
+            # Arena watch expects this exact status before it restores admission.
+            # It never depends on the diagnostic's permission, output or health.
+            ok=not any((root/k).exists() for k in ("terminal.json","protected-only"))
+            atomic(root/"status.json",dict(at=time.time(),registration=scoring.REGISTRATION,
+                   mode="presentation" if ok else "protected-only",retired=True,
+                   reason="Panel complete" if ok else "Scoring disabled",active=0,residual=0,
+                   generic=0,eta=None,stage="full",owner=pool.owner,epoch=pool.epoch))
+            if (root/ep.ENTRY).exists():
+                try:
+                    pool.status(now,reason,slots)
+                except Exception as exc:
+                    print("Diagnostic status unavailable",exc,flush=True)
+
         def tick(self):
             from . import qualification as q
             now = time.time()
+            if ((root/"panel-drained.json").is_file() and not self.active and not self.verifier
+                    or getattr(self.pool,"post_panel",False)):
+                self.resources()
+                return self.after_panel(now)
             self.pool.reap(now)
             self.resources()
             todo,auth,reason,verify=0,None,"",False
@@ -262,7 +324,15 @@ def dispatcher(workspace, module):
                     next_cohort=cohort_remaining(workspace)
                     auth=permission
                     if not todo:
+                        from . import endpoint
                         reason="Panel complete"
+                        if (root/endpoint.ENTRY).is_file():
+                            reason="Reconciling final panel exits"
+                            prior=data(module.LOCAL/"grant.json")
+                            if (not self.active and not prior["supplementary"] and self.gate.workers()==0
+                                    and prior.get("epoch")==self.pool.epoch):
+                                endpoint.drain(workspace,self.pool)
+                                reason="Panel complete"
                     elif self.pool.stage!="full":
                         reason="First registered batch: "+self.pool.stage
                     if todo!=self.last_todo:

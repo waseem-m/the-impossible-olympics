@@ -201,6 +201,9 @@ class Pool:
             elif rc == 75:
                 self.blocked_until = max(self.blocked_until,now+10)
 
+    def scope_digest(self):
+        return digest(scope(self.root, self.stage, self.registration, self.approval))
+
     def renew(self, target, permission, now, launch, *, protected=0):
         require(type(target) is int and 0 <= target <= LIMIT-protected, "Oversubscribed lease")
         if now < self.blocked_until:
@@ -210,7 +213,7 @@ class Pool:
         if self.stage == "drain":
             target = 0
         if target:
-            self.scope = digest(scope(self.root, self.stage, self.registration, self.approval))
+            self.scope = self.scope_digest()
             if self.stage == "trial":
                 target = min(target, 1)
         # Never give a revoked slot back to the same worker.
