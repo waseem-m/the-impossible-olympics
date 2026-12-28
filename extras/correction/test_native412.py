@@ -102,3 +102,8 @@ class Native(TestCase):
             atomic(row,dict(rows=['other']))
             with self.assertRaisesRegex(ValueError,'event score file'):
                 proof.verify_events(root,tasks.__getitem__)
+
+# Run the Access checks in the existing scheduler-accounted native evidence suite.
+from . import access_checks
+class Access(access_checks.Access):
+    pass

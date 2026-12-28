@@ -7,7 +7,7 @@ from .inventory import read
 from .contracts import STUDIES,SEEDS,START,END,GRID,branch
 
 BRANCH='research/scientific-correction-v2'
-LOCAL_BRANCH='research/verification-412'
+LOCAL_BRANCH='research/access-integrity-413'
 REMOTE='git@github.com:waseem-m/the-impossible-olympics.git'
 TARGET='docs/rl-study/corrected-replication'
 REPORT=OUT/'reports'

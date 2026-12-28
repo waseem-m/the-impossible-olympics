@@ -119,6 +119,9 @@ if __name__=='__main__':
     b=Board()
     if sys.argv[1]=='install':install(b)
     elif sys.argv[1]=='rollback':
+        from .deploy import PENDING
+        if PENDING.is_file():
+            PENDING.replace(PENDING.with_name('cancelled-'+checksum(PENDING)+'.json'))
         arm(b)
     else:raise ValueError('install | rollback')
     print(tuple(b.db.execute('SELECT * FROM r41_permit').fetchone()))

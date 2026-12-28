@@ -20,7 +20,18 @@ def execute_check(name):
         outcome=tested(case)
     elif name.startswith('chain-'):
         from .chain import exercise
-        outcome=exercise(name[6:])
+        route=name[6:]
+        if 'proof/'+name in cfg['tasks']:
+            from .guard import receipt
+            from .ledger import Board
+            board=Board()
+            try: prior=receipt(board,'audit41/proof/'+name)
+            finally: board.db.close()
+            if not prior:raise ValueError('unfinished chain '+name)
+            outcome=exercise(route,verify_only=True)
+            if outcome is not None:
+                check(outcome,prior[0]['result'],'unchanged completed chain')
+        else:outcome=exercise(route)
     else:outcome=gate(name)
     if outcome is None:return None
     files=cfg['files']

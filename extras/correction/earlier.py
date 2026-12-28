@@ -1,6 +1,7 @@
 """Per-study evaluation. Never use a predecessor test set or an old score as an input."""
 from contextlib import ExitStack
 from collections import Counter
+from .access_identity import checkpoint
 from .coverage import plan_for, support
 from pathlib import Path
 from time import monotonic
@@ -98,11 +99,12 @@ def panel_eval(g,v):
     mode=g['mode']
     if mode=='reset':
         from overnight import hurdle_access,academy_access
-        src=v['source'];a=v['age'];path=valid_source(src) if a is None else prior_run(v['relative'])
+        src=v['source'];a=v['age'];path,sha=checkpoint(g,v)
         args=(src,path) if g['study']=='academy-access' else (path,src)
         score=academy_access.score if g['study']=='academy-access' else hurdle_access.score
         d=score((v['label'],a,*args,g['keys']))
-        return d['rows'],checksum(path),None
+        check(checksum(path),sha,'Access checkpoint during scoring')
+        return d['rows'],sha,None
     if mode=='wide':
         from hpo import score
         p=prior_run(v['run']);a=v['age']
@@ -125,6 +127,8 @@ def evaluate(group,participant,registration):
             actor=actor,rows=rows,row_hash=digest(rows),reuse=reuse,
             worker_seconds=monotonic()-start))
     data=read(p)
+    if g['mode']=='reset':
+        check(data['actor'],checkpoint(g,v)[1],'cached Access actor')
     check((data['id'],data['semantics'],data['row_hash'],data['registration'],len(data['rows'])),
           (sig,semantics(),digest(data['rows']),registration,g['count']),'sealed receipt')
     return dict(sha=checksum(p),cases=len(data['rows']),evaluated=0 if data['reuse'] else len(data['rows']))
@@ -177,7 +181,7 @@ def conclude(study,registration):
             if g['mode']=='wide':
                 expected=validate(prior_run(v['run']),v['age'])['actor']
             elif g['mode']=='reset':
-                expected=checksum(valid_source(v['source']) if v['age'] is None else prior_run(v['relative']))
+                expected=checkpoint(g,v)[1]
             else:
                 expected=track_entry(v)['checksum']
             check(data['actor'],expected,'native actor')

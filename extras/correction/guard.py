@@ -59,7 +59,7 @@ def verify_launch(answer,config,home):
     return True
 
 def task_name(key,config):
-    if key.startswith('proof/'):return 'audit41/'+key
+    if key.startswith('proof/') and key not in config['tasks']:return 'audit41/'+key
     return 'audit41/'+config['tasks'][key]+'/'+key.split('/')[-1]
 
 def verify_gate(b,key,config):
@@ -162,7 +162,7 @@ def tick():
         else:admission.arm(b)
         state['failure']=str(e)[:500]
     finally:
-        names=['wait-science','wait-delivery','wait-matrix','wait-slot','wait-cost']
+        names=['wait-science','wait-delivery','wait-matrix','wait-slot','wait-cost','wait-access']
         state['waiting']={k:b.db.execute("SELECT count(*) FROM task WHERE status=?",(k,)).fetchone()[0] for k in names}
         atomic(HOME/'status41.json',state)
         b.db.close()

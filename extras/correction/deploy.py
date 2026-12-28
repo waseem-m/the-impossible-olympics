@@ -26,19 +26,38 @@ def candidate():
              writer=digest(cert['consumer']),protocol=checksum(OUT/'protocol.json'),
              lineage=checksum(OUT/'lineage.json'),prior_gates=checksum(OUT/'gates.json'))
 
-def stage():
+PENDING=guard.HOME/'access-deploy.json'
+
+def hold_new_access(b,expected):
+    # In-flight or previously started jobs require a separate provenance review.
+    with b.transaction():
+        rows=list(b.db.execute("SELECT t.status,t.token FROM task t WHERE t.kind='access'"))
+        check(len(rows),expected,'Access inventory')
+        if any(status not in ('ready','wait-access') or token for status,token in rows):
+            raise ValueError('Access already started')
+        if b.db.execute("select 1 from attempt a join task t on t.id=a.id where t.kind='access'").fetchone():
+            raise ValueError('prior Access attempt')
+        b.db.execute("UPDATE task SET status='wait-access' WHERE kind='access' and status='ready'")
+
+def stage(follow=False):
     """Build checked in an isolated checkout. Never change production on a test failure."""
     cfg=candidate()
     b=Board()
     if any(b.db.execute('select science,delivery from r41_permit').fetchone()):
         raise ValueError('cannot stage under an existing science grant')
+    if follow:
+        for gate in ('G6','G7'):
+            for k in guard.GATES[gate]:
+                if not b.db.execute("select 1 from task where id=? and kind='audit41'",('audit41/'+k,)).fetchone():
+                    raise ValueError('missing predecessor '+k)
+        hold_new_access(b,read(OUT/'lineage.json')['summary']['access'])
     admission.arm(b)
     admission.install(b)
     tasks={}
-    tag='r412-'+cfg['head'][:12]
+    tag='r413-'+cfg['head'][:12]
     for tests in guard.GATES.values():
         for key in tests:
-            if key.startswith('proof/'):continue
+            if key.startswith('proof/') and not follow:continue
             tasks[key]=tag
     prev=guard.HOME/'check-build.json'
     before=read(guard.HOME/'chain-build.json')['files']
@@ -59,15 +78,21 @@ def stage():
         if file.exists():atomic(guard.HOME/'builds'/(checksum(file)+'.json'),read(file))
     atomic(prev,cfg)
     atomic(guard.HOME/'builds'/(checksum(prev)+'.json'),cfg)
-    atomic(guard.HOME/'chain-build.json',cfg)
+    if not follow:atomic(guard.HOME/'chain-build.json',cfg)
     # Two runnable checks at most, even on repeated scheduling. Seals resume
     # in the same diagnostic ledgers and only after the current case returns.
     with b.transaction():
         for key in tasks:
             if tasks[key]==tag:
-                b.add(guard.task_name(key,cfg),'audit41',0,dict(name=key.split('/')[-1]))
+                # The original chains own their ledgers until normal completion.
+                # Their versioned successors validate the same files without replay.
+                deps=['audit41/'+key] if follow and key.startswith('proof/') else []
+                b.add(guard.task_name(key,cfg),'audit41',2 if follow else 0,
+                      dict(name=key.split('/')[-1]),deps)
         for r in b.db.execute("select token from task where kind='audit41' and id like 'audit41/proof/%' and status='active'"):
-            if resume:(LOCAL/'yield'/r[0]).touch(exist_ok=True)
+            if resume and not follow:(LOCAL/'yield'/r[0]).touch(exist_ok=True)
+    if follow:
+        atomic(PENDING,dict(build=checksum(prev),prior=checksum(guard.ACTIVE)))
     b.db.close()
     print('Verification staged',tag)
 
@@ -102,10 +127,36 @@ def rollout():
     guard.build_info()
     atomic(guard.HOME/'publication-intent.json',dict(branch=closeout.BRANCH,head=base,build=build))
     admission.arm(b,build)
+    if 'proof/chain-negative' in cfg['tasks']:
+        with b.transaction():
+            check(checksum(guard.ACTIVE),build,'active Access reader')
+            b.db.execute("UPDATE task SET status='ready' WHERE kind='access' AND status='wait-access'")
+        if PENDING.exists():PENDING.replace(guard.HOME/'handoffs'/(base+'-activated.json'))
     b.db.close()
     print(guard.tick())
+def advance():
+    # Status timer only. The regular rollout verifies every receipt before switching.
+    if not PENDING.exists():return
+    record=read(PENDING)
+    it=guard.HOME/'check-build.json'
+    check(checksum(it),record['build'],'staged identity')
+    if checksum(guard.ACTIVE) not in (record['prior'],record['build']):
+        raise ValueError('unexpected deployment predecessor')
+    cfg=read(it)
+    check(cfg['path'],str(EXTRAS),'staged checkout')
+    b=Board()
+    try:
+        for key in cfg['tasks']:
+            if key.startswith('proof/'):continue  # G6 and G7 stay mandatory for science.
+            row=b.db.execute('SELECT status FROM task WHERE id=?',(guard.task_name(key,cfg),)).fetchone()
+            if row is None or row[0]!='done':return
+    finally:b.db.close()
+    rollout()
+
 if __name__=='__main__':
     import sys
     if sys.argv[1:]==['stage']:stage()
+    elif sys.argv[1:]==['follow']:stage(follow=True)
+    elif sys.argv[1:]==['advance']:advance()
     elif not sys.argv[1:]:rollout()
-    else:raise SystemExit('usage: correction.deploy [stage]')
+    else:raise SystemExit('usage: correction.deploy [stage|follow|advance]')

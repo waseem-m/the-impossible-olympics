@@ -48,3 +48,26 @@ class Gates(TestCase):
             self.assertEqual(old.db.execute('SELECT sum(failures) FROM task').fetchone()[0],0)
             old.db.close()
             timer.db.close()
+
+    def test_access_hold_does_not_take_a_lease_or_replace_a_proof(self):
+        from . import deploy
+        with TemporaryDirectory() as base:
+            b=Board(Path(base))
+            a.install(b)
+            b.add('access/a/0','access',39,{})
+            b.add('training','prior',4,{})
+            old='audit41/proof/chain-positive'
+            new=g.task_name('proof/chain-positive',dict(tasks={'proof/chain-positive':'new'}))
+            self.assertNotEqual(old,new)
+            b.add(old,'audit41',1,{})
+            token=b.claim(old)
+            b.add(new,'audit41',2,{},[old])
+            deploy.hold_new_access(b,1)
+            a.install(b)
+            self.assertFalse(b.claim('access/a/0'))
+            self.assertFalse(b.claim(new))
+            self.assertTrue(b.claim('training'))
+            self.assertEqual(b.db.execute('select count(*) from attempt').fetchone()[0],2)
+            b.end(token,'done')
+            self.assertTrue(b.claim(new))
+            b.db.close()

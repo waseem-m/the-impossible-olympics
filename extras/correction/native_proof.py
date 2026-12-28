@@ -29,6 +29,11 @@ def verify_release(tasks):
                 sha = checksum(root / 'evaluations' / (token + '.json'))
                 check(sha, evidence['checksums'][token], 'native score file')
                 check(sha, result('native/' + token)['sha'], 'native score receipt')
+                if spec['mode']=='reset':
+                    from .access_identity import checkpoint
+                    actor=checkpoint(spec,entry)[1]
+                    check(evidence['summaries'][group][name]['actor'],actor,'released Access actor')
+                    check(read(root/'evaluations'/(token+'.json'))['actor'],actor,'released reset receipt')
     tier = tier_root()
     check(checksum(tier / 'challenge.json'), result('tier-layout')['sha'], 'Living layout')
     check(checksum(tier / 'bank/test.json'), read(tier / 'challenge.json')['test'], 'Living layouts')

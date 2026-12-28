@@ -19,12 +19,17 @@ from critic_study import core, learning, confirm
 from critic_depth import confirmation as depth
 from critic_matrix import confirmation as matrix
 
-def exercise(route):
+def exercise(route,verify_only=False):
     if route not in ('positive','negative'):raise ValueError(route)
     chosen=['Fast',128] if route=='positive' else []
     root=LOCAL/'r41'/('pipeline-'+route)
-    root.mkdir(parents=True,exist_ok=True)
-    b=Board(root)
+    if verify_only:
+        import sqlite3
+        from types import SimpleNamespace
+        b=SimpleNamespace(db=sqlite3.connect((root/'work.sqlite').as_uri()+'?mode=ro',uri=True))
+    else:
+        root.mkdir(parents=True,exist_ok=True)
+        b=Board(root)
     book=read(OUT/'lineage.json')
     start=practice.STRIDE
     end=2*start
@@ -65,12 +70,15 @@ def exercise(route):
         put(matrix,'HALF',start);put(matrix,'END',end)
         put(baselines,'comparators',anchors)
         put(learning,'PROBE_COUNT',1)
-        data.freeze(root/'protocol.json',dict(test_only=True,route=route,keys=base,grid=list(c.GRID)))
+        protocol=dict(test_only=True,route=route,keys=base,grid=list(c.GRID))
+        if verify_only:check(read(root/'protocol.json'),protocol,'diagnostic protocol')
+        else:data.freeze(root/'protocol.json',protocol)
         controls=sorted(set(qualification.EXPECTED)|{'Fast','Living','Living2','Wide','Mix1','Mix2','Mix3'})
         for i in controls:
             r=saved[i]
             if i in old:r=qualification.bind(i,r,old[i],saved,saved[old[i]])
-            s.put(i,r)
+            if verify_only:check(s.info(i),r,'diagnostic control')
+            else:s.put(i,r)
         # On a new writer, re-attest immutable inputs before any additional race.
         # Never issue a second trajectory or replace an existing signed decision.
         for stage in c.STUDIES:
@@ -79,6 +87,31 @@ def exercise(route):
             lock=s.seal(stage)
             if (directory/'complete.json').exists():
                 c.validate_previous(stage,lock,read(directory/'complete.json'))
+        def summary():
+            checks={}
+            for stage in c.STUDIES:
+                out=s.work(stage)
+                proof=read(out/'complete.json')
+                lock=s.sealed(stage)
+                c.validate_previous(stage,lock,proof)
+                checks[stage]=checksum(out/'complete.json')
+                if stage=='Final':
+                    v=read(out/'verdict.json')
+                    for i,p in qualification.EXPECTED.items():check(v['claims'][i]['parent'],p,'archive to verdict')
+                    if not any(d['ordinary']['joint']>=20 for row in v['pairs'].values() for pair in row.values() for d in pair.values()):
+                        raise ValueError('no supported pace')
+            count=b.db.execute("select count(*) from task where status='done' and kind='fit'").fetchone()[0]
+            check(count,69,'42 first ages plus 27 continuations')
+            check(b.db.execute("select count(*) from task where status='done' and kind='fit' and json_extract(params,'$.owner')='I-depth'").fetchone()[0],
+                  6 if chosen else 0,'extension ownership')
+            b.db.close()
+            return dict(route=route,verified=checks,decisions=count*start,interrupted=read(root/'interrupted.json')['task'])
+        if verify_only:
+            if b.db.execute("select 1 from task where kind!='branch-start' and status!='done'").fetchone():
+                raise ValueError('incomplete diagnostic ledger')
+            for task,sha in b.db.execute("select id,receipt from task where status='done'"):
+                check(checksum(keyfile(root/'receipts',task,'.json')),sha,'diagnostic receipt '+task)
+            return summary()
         b.reconcile()
         # Internal tasks are single-process and are never admitted into production.
         for row in b.db.execute("select token from task where status='active'").fetchall():
@@ -133,21 +166,4 @@ def exercise(route):
                     check(checksum(s.work(q['stage'])/'confirmation-lock.json'),cut['sha'],'unchanged selection')
                     check(json.loads(json.dumps(result)),cut['receipts'],'no repeated simulation')
             finish(task,token,result)
-        checks={}
-        for stage in c.STUDIES:
-            out=s.work(stage)
-            proof=read(out/'complete.json')
-            lock=s.sealed(stage)
-            c.validate_previous(stage,lock,proof)
-            checks[stage]=checksum(out/'complete.json')
-            if stage=='Final':
-                v=read(out/'verdict.json')
-                for i,p in qualification.EXPECTED.items():check(v['claims'][i]['parent'],p,'archive to verdict')
-                if not any(d['ordinary']['joint']>=20 for row in v['pairs'].values() for pair in row.values() for d in pair.values()):
-                    raise ValueError('no supported pace')
-        count=b.db.execute("select count(*) from task where status='done' and kind='fit'").fetchone()[0]
-        check(count,69,'42 first ages plus 27 continuations')
-        check(b.db.execute("select count(*) from task where status='done' and kind='fit' and json_extract(params,'$.owner')='I-depth'").fetchone()[0],
-              6 if chosen else 0,'extension ownership')
-        b.db.close()
-        return dict(route=route,verified=checks,decisions=count*start,interrupted=read(root/'interrupted.json')['task'])
+        return summary()

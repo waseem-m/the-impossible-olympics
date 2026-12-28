@@ -125,16 +125,11 @@ def bank(name):
     atomic(d/'bank.json',detail)
     return detail
 
-def access_config(name):
-    entry=read(O/('overnight-'+name)/'registration.json')
-    if name=='self-starts':
-        return [(tag,dict(parent=entry['parent'],seed=s,arm='mixed')) for tag in entry['banks'] for s in entry['seeds']]
-    return [('donor',job) for job in entry['jobs']]
-
 def access(name,index):
     from overnight import hurdle_access as h,academy_access as a
-    src=read(O/('overnight-'+name)/'registration.json')
-    tag,spec=access_config(name)[index]
+    from .access_identity import binding,config,point,registration
+    src=registration(name)
+    tag,spec=config(src)[index]
     valid_source(spec['parent'])
     target=prior_run('access/'+name)/tag
     target.mkdir(exist_ok=True,parents=True)
@@ -144,7 +139,10 @@ def access(name,index):
     packet_ok(meta)
     check(checksum(bankdir/'bank.pt'),meta['sha'],'rebuilt bank')
     data=torch.load(bankdir/'bank.pt',weights_only=False)[tag]
-    os.environ['CORRECTION_RESUME']=digest([meta,spec,src['ages']])
+    bound=binding(name,tag,meta,spec,src['ages'])
+    p.mkdir(exist_ok=True)
+    freeze(p/'access-source.json',dict(study=name,bank=tag,binding=bound))
+    os.environ['CORRECTION_RESUME']=bound
     job=(target,spec,data,TRAIN_END)
     if not (p/'done.json').exists():
         if (p/'updates.json').exists():(p/'updates.json').rename(p/f'partial-{time.time_ns()}.json')
@@ -154,4 +152,6 @@ def access(name,index):
         except Yielded:return None
     result=read(p/'done.json')
     check(result['age'],src['ages'][-1],'full budget')
-    return dict(result=result,bank=meta['sha'],folder=str(p))
+    check(result['name'],p.name,'Access training identity')
+    points={str(age):point(p,spec,age) for age in src['ages']}
+    return dict(result=result,bank=meta['sha'],folder=str(p),points=points,source=checksum(p/'access-source.json'))
