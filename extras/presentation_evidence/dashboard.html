@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>The Impossible Olympics · Presentation evidence</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3fa;color:#101e39;font:16px/1.5 system-ui,sans-serif}
+header{background:linear-gradient(119deg,#07152f 52%,#143777);color:white;border-bottom:5px solid #15c9dc}
+main,.inner{max-width:1140px;margin:auto;padding:24px 28px}
+.brand,small{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.brand{color:#91eafa}.bars{display:inline-block;width:44px;height:14px;background:linear-gradient(90deg,#ff6734 28%,transparent 28% 36%,#26d8e9 36% 64%,transparent 64% 72%,#db7df4 72%);transform:skew(-27deg);margin-right:12px}
+h1{font-size:clamp(26px,4vw,52px);font-style:italic;letter-spacing:-.045em;margin:8px 0}
+h2{font-size:clamp(21px,3vw,31px);margin:5px 0 12px;line-height:1.15;letter-spacing:-.03em}
+header p{max-width:780px;margin:0;color:#d6e3f8}.stamp{float:right;color:#bed5f9;font-size:13px}
+nav, .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}button,input,select{font:inherit;font-size:14px;color:#0d2453;background:white;border:1px solid #bdcbdf;border-radius:7px;padding:8px 13px}
+button,select,summary{cursor:pointer}button[aria-pressed=true],button:hover{background:#123b78;color:white}
+article,aside{border:1px solid #dbe4f1;border-radius:13px;background:white;margin:16px 0;padding:22px 25px;box-shadow:0 4px 18px #18356409}
+aside{padding:15px 20px;border-left:4px solid #263d76;color:#30496d;font-size:14px}
+p{max-width:94ch;color:#405572}small{color:#235f91}.tag{font-size:12px;font-weight:700;padding:4px 9px;background:#e9f2fc;border-radius:5px;margin-right:7px}
+.verified{color:#116349;background:#e3f8f0}.pending{background:#f8edcf;color:#755010}.development{color:#714392;background:#f3ebfb}
+details{margin-top:12px}summary{color:#133865;font-weight:650;overflow-wrap:anywhere}img{width:100%;max-height:550px;object-fit:contain}
+.scroll{overflow:auto;max-height:490px}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums;text-align:right}
+td,th{padding:9px 12px;border-bottom:1px solid #dae3f0;max-width:340px;overflow-wrap:anywhere}th{position:sticky;top:0;background:#edf3fb;white-space:nowrap}td:first-child,th:first-child{text-align:left}
+tr:hover{background:#e8f9fa}code{overflow-wrap:anywhere;display:block;color:#405572;font-size:12px;margin:5px 0}
+svg{width:100%;max-height:370px}svg text{font:13px system-ui;fill:#415675}.plot{background:#f5f8fd;border-radius:10px;padding:12px}
+footer{font-size:13px;color:#586982}#search{margin-left:auto;max-width:100%}
+@media(max-width:680px){main,.inner{padding:16px}.stamp{float:none;display:block;margin-bottom:7px}article{padding:15px}#search{margin-left:0}}
+@media print{header{color:#081a40;background:none}header p{color:#273750}nav,button,input{display:none}article{break-inside:avoid}.scroll{max-height:none;overflow:visible}table{font-size:10px}}
+</style></head><body>
+<header><div class="inner"><span class="stamp" id="stamp"></span><div class="brand"><span class="bars"></span>Robust reinforcement learning</div>
+<h1>The Impossible Olympics</h1>
+<p>Can a policy finish quickly and reliably when the laws of motion or the next obstacle change?</p></div></header>
+<main><nav id="tabs"></nav><aside id="status"></aside><section id="body"></section>
+<footer>Local evidence for classroom preparation · Open the latest snapshot before rehearsal. This page cannot change the research campaign.</footer></main>
+<script type="application/json" id="packet">__PACKET__</script>
+<script>
+"use strict";
+const info=JSON.parse(document.getElementById('packet').textContent);
+const byId=id=>document.getElementById(id);
+const node=(tag,text,cls)=>{let n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
+byId('stamp').textContent=info.time+' · Israel';
+const names={historical:'Historical · original rules',verified:'Verified comparison',development:'Development or validation',pending:'Pending',supplementary:'Supplementary matched evaluation',demo:'Demonstration'};
+let mode='Story';
+const buttons={};
+for(const tab of ['Story','Confirmed','Learning curves','Backup','Pending','Supplement']){
+ const button=node('button',tab);button.onclick=()=>{mode=tab;render()};buttons[tab]=button;byId('tabs').append(button)
+}
+const search=node('input');search.id='search';search.placeholder='Find a study or athlete';search.setAttribute('aria-label',search.placeholder);search.oninput=render;byId('tabs').append(search);
+function table(columns,rows){
+ const s=node('div',undefined,'scroll'),t=node('table'),tr=node('tr');for(const c of columns)tr.append(node('th',c));t.append(tr);
+ for(const r of rows){const row=node('tr');for(const v of r)row.append(node('td',v??'—'));t.append(row)}s.append(t);return s
+}
+function draw(block,card){
+ const curve=block.series, cols=block.columns, speed=cols.indexOf('Finishers m/s'), fin=cols.indexOf('Finishes');
+ if(!curve&&(speed<0||fin<0||block.status!=='verified'||cols.includes('Eligible')))return;
+ const box=node('div',undefined,'plot'),bar=node('div',undefined,'filters');
+ const select=opts=>{const s=node('select');for(const v of opts)s.append(node('option',v));s.onchange=plot;bar.append(s);return s};
+ const x=curve?block.series:block.rows, at=k=>cols.indexOf(k);
+ const dist=select([...new Set(x.map(r=>r[curve?3:at('m')]))]);
+ const tier=select([...new Set(x.map(r=>r[curve?4:at('Panel')]))]);
+ const who=curve?select([...new Set(x.map(r=>r[0]))]):null;
+ const metric=curve?select(['Completion %','Successful speed (m/s)']):null;
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('viewBox','0 0 760 284');const label=node('p');
+ box.append(bar,svg,label);card.append(box);
+ function mark(kind,attrs,txt){const n=document.createElementNS(svg.namespaceURI,kind);for(const k in attrs)n.setAttribute(k,attrs[k]);if(txt!==undefined)n.textContent=txt;svg.append(n);return n}
+ function plot(){
+  svg.replaceChildren();const pts=[],seen=new Set();
+  for(const r of x){
+   if(String(r[curve?3:at('m')])!==dist.value||r[curve?4:at('Panel')]!==tier.value)continue;
+   if(curve){
+    if(r[0]!==who.value)continue;
+    const value=metric.selectedIndex?r[6]:r[5]*100;
+    if(Number.isFinite(value))pts.push([r[1]/1e6,value,r[2]]);
+   }else{
+    const id=r[at('Policy')];if(seen.has(id)||!Number.isFinite(r[speed]))continue;
+    seen.add(id);const [n,N]=r[fin].split('/').map(Number);pts.push([r[speed],100*n/N,id])
+   }
+  }
+  label.textContent=curve?'Training decisions (millions) · '+metric.value+' · Each line is one training seed.':'Successful speed (m/s) versus completion (%). Orange points trace the observed frontier in this displayed field only. Athletes without finishes remain in the table. Hover for identities.';
+  if(!pts.length){label.textContent='No supported points for this selection.';return}
+  const top=Math.max(...pts.map(r=>r[0]),.1)*1.04, cap=curve&&metric.selectedIndex?Math.max(...pts.map(r=>r[1]),1)*1.04:100;
+  const px=v=>48+675*v/top,py=v=>252-227*v/cap;
+  for(let i=0;i<=4;i++){let v=cap*i/4;
+   mark('line',{x1:48,y1:py(v),x2:723,y2:py(v),stroke:'#cdd9e9'});
+   mark('text',{x:5,y:py(v)+4},Number(v.toFixed(1)));mark('text',{x:px(top*i/4)-7,y:276},Number((top*i/4).toFixed(2)))}
+  const trail=(group,color)=>mark('polyline',{points:group.slice().sort((a,b)=>a[0]-b[0]).map(r=>px(r[0])+','+py(r[1])).join(' '),fill:'none',stroke:color,'stroke-width':2});
+  const colors=['#1772bd','#de5f1c','#843acc'];
+  if(curve){for(let i=0;i<3;i++){let seed=209101+i;trail(pts.filter(r=>r[2]===seed),colors[i]);mark('text',{x:90+195*i,y:14,style:'fill:'+colors[i]},'Seed '+seed)}}
+  const edge=r=>!pts.some(t=>t[0]>=r[0]&&t[1]>=r[1]&&(t[0]>r[0]||t[1]>r[1]));
+  if(!curve)trail(pts.filter(edge),'#ef802f');
+  for(const r of pts){const p=mark('circle',{cx:px(r[0]),cy:py(r[1]),r:5,fill:curve?colors[r[2]-209101]:edge(r)?'#e16918':'#076da5',stroke:'white'});
+   const title=document.createElementNS(svg.namespaceURI,'title');title.textContent=r[2]+' · '+r[0].toFixed(2)+' / '+r[1].toFixed(2);p.append(title)}
+ }plot()
+}
+function details(b){
+ const area=node('div');area.append(node('p',b.note));
+ if(b.image){const img=node('img');img.alt=b.title;img.src=info.images[b.image];area.append(img)}
+ draw(b,area);
+ if(b.rows.length)area.append(table(b.columns,b.rows));
+ if(b.sources.length){const d=node('details');d.append(node('summary','Evidence and verification'));for(const v of b.sources)d.append(node('code',v));area.append(d)}
+ return area
+}
+function render(){
+ for(const key in buttons)buttons[key].setAttribute('aria-pressed',String(key===mode));
+ byId('body').replaceChildren();
+ byId('status').textContent=mode==='Supplement'?info.supplement:
+  mode==='Pending'?info.status+' Incomplete comparisons support no scientific conclusion.':
+  'Evidence snapshot · '+info.status+' Historical metres and corrected legal finishes use different rules. Completion differences are in percentage points.';
+ const query=search.value.toLowerCase();
+ const filters={'Story':b=>b.story,'Confirmed':b=>b.status==='verified','Learning curves':b=>b.status==='development','Pending':b=>b.status==='pending','Backup':b=>b.backup,'Supplement':b=>b.supplement};
+ const blocks=info.blocks.filter(b=>filters[mode](b)&&(!query||JSON.stringify([b.title,b.rows,b.note]).toLowerCase().includes(query)));
+ for(const b of blocks){
+  let card=node('article');card.append(node('span',names[b.status],'tag '+b.status));
+  card.append(node('small',b.version));
+  if(mode==='Story'||mode==='Pending'||mode==='Backup'){card.append(node('h2',b.title));card.append(details(b))}
+  else{let d=node('details');d.append(node('summary',b.title));d.ontoggle=()=>{if(d.open&&d.childElementCount===1)d.append(details(b))};card.append(d)}
+  byId('body').append(card);
+ }
+ if(!blocks.length)byId('body').append(node('p','No complete matching comparison is available in this view.'));
+}
+render();
+</script></body></html>
