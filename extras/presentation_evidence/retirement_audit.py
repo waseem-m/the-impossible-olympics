@@ -29,12 +29,38 @@ CLEANUP = Path("storage-cleanup-20261225/deleted.jsonl")
 CLEANUP_SHA = "ddef91563b01e6afe61ff3b49086c89ed7f091c85889edc1a3316aa767c23ca8"
 
 
-def _publish(path, content):
+def _guard(permit):
+    """Check at most a second apart while making progress, and at each commit."""
+    due = 0.
+
+    def check(*, force=False):
+        nonlocal due
+        now = time.monotonic()
+        if force or now >= due:
+            require(permit(), "Retirement audit lease revoked")
+            due = now + 1.
+
+    return check
+
+
+def _hash(path, check):
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        while True:
+            check()
+            block = f.read(4 << 20)
+            if not block:
+                return h.hexdigest()
+            h.update(block)
+
+
+def _publish(path, content, check):
     """Publish a private Linux copy exactly once, allowing identical retries."""
     with tempfile.NamedTemporaryFile(dir=path.parent) as stream:
         stream.write(content)
         stream.flush()
         os.fsync(stream.fileno())
+        check(force=True)
         try:
             os.link(stream.name, path)
         except FileExistsError:
@@ -48,18 +74,21 @@ def _stat(path):
     return st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns
 
 
-def _inventory(root):
+def _inventory(root, check):
     """Reject path redirection or changes during the final scan."""
+    check(force=True)
     paths = list(root.glob("*.json"))
     for folder in ("runs", "requests", "athletes", "confirmed", "invalid"):
         group = root / folder
         require(not group.is_symlink(), "Redirected campaign directory")
         for path in group.rglob("*"):
+            check()
             require(not path.is_symlink(), "Redirected job evidence")
             if not path.is_dir():
                 paths.append(path)
     files = {}
     for path in paths:
+        check()
         require(path.is_file() and not path.is_symlink() and
                 path.suffix in (".pt", ".json", ".jsonl"), "Unresolved artifact " + str(path))
         if path.suffix == ".pt":
@@ -68,16 +97,18 @@ def _inventory(root):
     return files
 
 
-def _check_cleanup(workspace, root, careers, files):
+def _check_cleanup(workspace, root, careers, files, check):
     """A missing older rolling file must have an actual deletion receipt."""
     path = workspace / CLEANUP
-    require(sha(path) == CLEANUP_SHA, "Changed cleanup history")
+    require(_hash(path, check) == CLEANUP_SHA, "Changed cleanup history")
     retired = {}
     for line in path.read_bytes().splitlines():
+        check()
         item = json.loads(line)
         if item["category"] == "superseded HPO rolling recovery":
             retired[Path(item["path"])] = item
     for key, run in careers.items():
+        check()
         for side in run["retired_sidecars"]:
             meta = root / "runs" / key / side
             record = retired.get(meta.with_suffix(".pt").resolve())
@@ -89,13 +120,14 @@ def _check_cleanup(workspace, root, careers, files):
                     files[kept] == record["retained_sha"], "Missing retained anchor " + key)
 
 
-def _log_checks(log, root, files, careers, targets, receipts):
+def _log_checks(log, root, files, careers, targets, receipts, check):
     require(log.endswith(b"\n") and hashlib.sha256(log[:LOG_PREFIX]).hexdigest() == LOG_SHA,
             "Incomplete or changed historical worker ledger")
     scores = Counter()
     fits = set()
     failures = Counter()
     for line in log.splitlines():
+        check()
         row = json.loads(line)
         task = row["task"]
         require(row["seconds"] >= 0 and row["at"], "Incomplete worker exit")
@@ -116,19 +148,22 @@ def _log_checks(log, root, files, careers, targets, receipts):
     return dict(unlogged_historical_receipts=sorted(gaps), failed_attempts=dict(failures))
 
 
-def _audit(workspace, out_dir):
+def _audit(workspace, out_dir, permit):
+    check = _guard(permit)
+    check(force=True)
     root = workspace / recovery.BASE
     ledger = workspace / recovery.LOG
     require(not ledger.is_symlink() and not out_dir.is_symlink() and
             not out_dir.resolve().is_relative_to(root.resolve()), "Unsafe retirement path")
     out_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
-    initial = _inventory(root)
+    initial = _inventory(root, check)
     files = {}
     started = last = time.monotonic()
     checked = 0
 
     def progress():
         nonlocal last
+        check()
         if time.monotonic() - last >= 10:
             atomic(out_dir / "audit-progress.json", dict(at=time.time(), checked=checked,
                    total=len(initial), elapsed=time.monotonic()-started))
@@ -143,26 +178,29 @@ def _audit(workspace, out_dir):
     runs = {p.name: p for p in (root / "runs").iterdir() if p.is_dir()}
     require(runs.keys() <= jobs.keys(), "Unregistered training careers")
     for path in sorted(initial):
-        files[path] = sha(path)
+        files[path] = _hash(path, check)
         checked += 1
         progress()
     careers = {}
     for name, path in sorted(runs.items()):
+        check()
         careers[name] = recovery._run(path, jobs[name], targets[name], files)
         progress()
-    _check_cleanup(workspace, root, careers, files)
+    _check_cleanup(workspace, root, careers, files, check)
     for item in queue["nominations"].values():
+        check()
         require(item["run"] in careers, "Missing nominated career")
     receipts = {}
     for path in files:
+        check()
         if path.parent.parent.name in ("runs", "athletes") and path.name.startswith(
                 ("dev-", "validation-", "independent-", "stress-")):
             key = recovery._receipt(root, path, reg, files)
             require(key not in receipts, "Duplicate receipt " + key)
             receipts[key] = files[path]
             progress()
-    status = _log_checks(log, root, files, careers, targets, receipts)
-    require(log == ledger.read_bytes() and initial == _inventory(root),
+    status = _log_checks(log, root, files, careers, targets, receipts, check)
+    require(log == ledger.read_bytes() and initial == _inventory(root, check),
             "Generic evidence changed during retirement")
     log_sha = hashlib.sha256(log).hexdigest()
     queue_sha = files[root / "queue.json"]
@@ -176,20 +214,30 @@ def _audit(workspace, out_dir):
     for filename in ("queue.json", "registration.json"):
         raw = (root / filename).read_bytes()
         require(hashlib.sha256(raw).hexdigest() == files[root / filename], "Changed " + filename)
-        _publish(out_dir / filename, raw)
-    _publish(out_dir / ledger.name, log)
-    _publish(out_dir / "manifest.json", encode(manifest))
+        _publish(out_dir / filename, raw, check)
+    _publish(out_dir / ledger.name, log, check)
+    _publish(out_dir / "manifest.json", encode(manifest), check)
+    _sync(out_dir)
+    return dict(summary, manifest_sha=digest(manifest))
+
+
+def _sync(out_dir):
     fd = os.open(out_dir, os.O_DIRECTORY | os.O_RDONLY)
     try:
         os.fsync(fd)
     finally:
         os.close(fd)
-    return dict(summary, manifest_sha=digest(manifest))
 
 
-def audit(workspace, out_dir):
+def commit_proof(path, result, *, permit):
+    # Recheck after flushing the temporary bytes, immediately before the link.
+    _publish(path, encode(result), _guard(permit))
+    _sync(path.parent)
+
+
+def audit(workspace, out_dir, *, permit):
     """Run only under accounted ownership after drain. Never authorize execution."""
     try:
-        return _audit(Path(workspace), Path(out_dir))
+        return _audit(Path(workspace), Path(out_dir), permit)
     except (OSError, KeyError, TypeError, ValueError, IndexError, zipfile.BadZipFile) as exc:
         raise Hold(f"Incomplete generic evidence: {exc}") from exc

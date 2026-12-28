@@ -318,6 +318,12 @@ class LeaseTests(unittest.TestCase):
             scoring.simulator_binding(w,"forged",raw)
 
     def test_counted_pilot_trial_and_full_progression(self):
+        self._progression()
+
+    def test_failed_pilot_cannot_authorize_after_cooldown(self):
+        self._progression(fail_after_proposal=True)
+
+    def _progression(self,fail_after_proposal=False):
         """Real subprocess and SQLite boundaries, with a disposable deterministic physics fixture."""
         from . import qualification
         (self.root/"approved.json").unlink()
@@ -347,12 +353,16 @@ class LeaseTests(unittest.TestCase):
         def launch(w,m,g,key,script="worker_v2.py"):
             handler=qualification.perform if script=="qualification.py" else worker_v2.run
             def run():
-                raise SystemExit(handler(w,key))
+                rc=handler(w,key)
+                if fail_after_proposal and not children and rc==0:
+                    os._exit(17)  # Proposal was fsynced but the child's final exit failed.
+                raise SystemExit(rc)
             child=multiprocessing.get_context("fork").Process(target=run)
             child.start()
             children.append(child)
             return SimpleNamespace(pid=child.pid,poll=lambda:child.exitcode,terminate=child.terminate)
-        def archive(workspace,root,retired):
+        def archive(workspace,root,retired,*,permit):
+            self.assertTrue(permit())
             atomic(root/"archive-verified.json",{"test":True})
             return sha(root/"archive-verified.json")
         def join(i):
@@ -382,11 +392,37 @@ class LeaseTests(unittest.TestCase):
             ctl.tick()
             self.assertEqual(len(children),1)
             self.assertEqual(data(self.local/"grant.json")["supplementary"],1)
+            if fail_after_proposal:
+                children[0].join(12)
+                self.assertEqual(children[0].exitcode,17)
+                key=ctl.verifier[1]
+                folder=qualification.attempt(self.root,key)
+                self.assertTrue((folder/"proposal.json").exists())
+                # Even an old-style clearance cannot bootstrap the failed trial.
+                atomic(self.root/"clearance.json",data(folder/"proposal.json"))
+                ctl.tick()
+                self.assertEqual(data(folder/"exit.json")["returncode"],17)
+                self.assertFalse(qualification.successful(self.root))
+                self.assertFalse(ctl.active)
+                self.assertFalse((self.root/"approved.json").exists())
+                self.assertEqual(dispatch.remaining(self.work),2268)
+                atomic(self.root/"retry.json",dict(attempts=1,after=0))
+                ctl.tick()
+                self.assertEqual(len(children),2)
+                self.assertEqual(spawn.call_args.kwargs["script"],"qualification.py")
+                self.assertNotEqual(ctl.verifier[1],key)
+                self.assertFalse((self.root/"approved.json").exists())
+                join(1)
+                for child in children:child.close()
+                return
             join(0)
             self.assertFalse((self.root/"approved.json").exists())
             self.assertEqual(dispatch.remaining(self.work),2268)
-            self.assertEqual(data(self.root/"clearance.json")["pilot"]["checks"],120)
+            self.assertFalse(qualification.successful(self.root))
+            self.assertFalse((self.root/"clearance.json").exists())
             ctl.tick()
+            self.assertTrue(qualification.successful(self.root))
+            self.assertEqual(data(self.root/"clearance.json")["pilot"]["checks"],120)
             self.assertEqual(len(children),2,data(self.root/"status.json"))
             self.assertEqual(ctl.pool.stage,"trial")
             join(1)
@@ -401,3 +437,47 @@ class LeaseTests(unittest.TestCase):
             self.assertEqual(len(ctl.active),2)
             self.assertEqual(data(self.local/"grant.json")["generic_budget"],0)
             for child in children:child.close()
+
+    def test_archive_permit_revocation(self):
+        from . import qualification as q
+        worker=leases.identity(os.getpid())
+        key="e"*32
+        slot=dict(token=key,worker=worker,owner=worker,epoch=self.pool.epoch,at=self.now)
+        atomic(self.root/"verifier.json",slot)
+        base=dispatch.grant_view(dict(signal(self.now),pid=os.getpid()),self.pool.epoch,1)
+        atomic(self.local/"grant.json",base)
+        check=lambda:q.permit(self.work,self.root,key)
+        self.enterContext(patch.object(q.arena,"held",return_value=True))
+        self.enterContext(patch.object(q,"scoring_stop",return_value=self.now+60))
+        self.assertTrue(check())
+        for marker in (self.root/"protected-only",self.root/"terminal.json",self.local/"hold"):
+            with self.subTest(marker=marker.name):
+                marker.touch()
+                with self.assertRaises(Hold):check()
+                marker.unlink()
+        for change in (dict(epoch="other"),dict(at=self.now-30),dict(supplementary=0),
+                       dict(target=1),dict(visual=1),dict(usage=dict(base["usage"],memory=1)),
+                       dict(usage=dict(base["usage"],temperature=95)),dict(usage=dict(base["usage"],local=1))):
+            atomic(self.local/"grant.json",dict(base,**change))
+            with self.subTest(change=change),self.assertRaises(Hold):check()
+        atomic(self.local/"grant.json",base)
+        with patch.object(leases.shutil,"disk_usage",return_value=SimpleNamespace(free=0)),self.assertRaises(Hold):
+            check()
+        with patch.object(q,"scoring_stop",return_value=self.now-1),self.assertRaises(Hold):
+            check()
+        self.assertTrue(check())
+
+    def test_archive_stops_on_release_change(self):
+        from . import qualification as q
+        atomic(self.root/"retired.json",{"test":True})
+        atomic(self.root/"transferred",b"ok")
+        def audit(workspace,root,retired,*,permit):
+            self.assertTrue(permit())
+            permit()
+            self.fail("should have denied the second check")
+        with patch.object(q,"permit",return_value=True),patch.object(q,"verified_tests",return_value="tests"), \
+                patch.object(q.handover,"release",side_effect=["ok","ok","changed"]), \
+                patch.object(q.dispatch,"closed",return_value=(0,True,True)), \
+                patch.object(q,"inventory",side_effect=audit),self.assertRaisesRegex(Hold,"authorization changed"):
+            q.perform(self.work,"b"*32)
+        self.assertFalse((self.root/"archive-verified.json").exists())

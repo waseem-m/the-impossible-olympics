@@ -18,15 +18,22 @@ def main():
     w=Path(__file__).resolve().parents[3]
     root=leases.directory(w)
     require(not (root/"drain.json").exists() and not (root/"retired.json").exists(),"Transfer underway")
+    tested=run_suite(w)
+    require(not (root/"drain.json").exists() and not (root/"retired.json").exists(),"Transfer underway")
+    handover.durable(root/"tested.json",tested)
+    print("Tested build",qualification.verified_tests(w,root))
+
+
+def run_suite(w):
+    """Return a verified binding without changing the installed monitor's files."""
     before=dispatch.revisions(w)
     suite=unittest.defaultTestLoader.discover("presentation_evidence",top_level_dir=".")
     result=unittest.TextTestRunner(resultclass=Results).run(suite)
     require(result.wasSuccessful() and not result.skipped and before==dispatch.revisions(w),
             "All deployment checks must pass on the same sources")
     require(qualification.REQUIRED<={s.split(".")[-1] for s in result.ids},"Missing mandatory test")
-    handover.durable(root/"tested.json",dict(registration=scoring.REGISTRATION,at=time.time(),
-        tests=result.ids,success=result.wasSuccessful(),skips=result.skipped,count=result.testsRun,drivers=before))
-    print("Tested build",qualification.verified_tests(w,root))
+    return dict(registration=scoring.REGISTRATION,at=time.time(),
+        tests=result.ids,success=result.wasSuccessful(),skips=result.skipped,count=result.testsRun,drivers=before)
 
 
 if __name__=="__main__":

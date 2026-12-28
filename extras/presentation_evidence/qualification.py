@@ -1,6 +1,7 @@
 """One accounted, non-scoring job. A successful rehearsal only unlocks the trial."""
 from pathlib import Path
 import os
+import shutil
 import sys
 import time
 
@@ -16,6 +17,10 @@ from .freeze import scoring_stop
 from .safety import LOCAL, Hold, data, digest, require, sha
 
 REQUIRED = {
+    "test_watchdog_retains_flock_on_lookup_failure","test_watchdog_requires_pinned_owner",
+    "test_revocation_during_archive_hash_and_manifest_commit","test_archive_proof_requires_current_permission",
+    "test_archive_permit_revocation","test_archive_stops_on_release_change",
+    "test_failed_pilot_cannot_authorize_after_cooldown","test_exit_binding_and_lost_reap",
     "test_counted_pilot_trial_and_full_progression","test_exact_script_import_precedence","test_release_denies_stale_revoked_and_wrong_package",
     "test_restricted_authorization_sequence","test_natural_reboot_no_generic_entry",
     "test_identical_rewrites","test_disposable_shared_filesystem",
@@ -49,19 +54,21 @@ def validate_pilot(result,binding):
             and len(result["roster"])==len(result["namespace"])==64,"Incomplete simulator rehearsal")
 
 
-def inventory(workspace, root, retired):
+def inventory(workspace, root, retired, *, permit):
     from . import retirement_audit
     folder=root/"archive"
     done=root/"archive-verified.json"
-    result=data(done) if done.exists() else retirement_audit.audit(workspace,folder)
+    require(permit(), "Retirement audit unavailable")
+    result=data(done) if done.exists() else retirement_audit.audit(workspace,folder,permit=permit)
     q=retired["persistence"]
     require(q["proof"] in ("static","live") and result["queue_sha"]==q["queue_sha"]==
             sha(workspace/recovery.BASE/"queue.json")==sha(folder/"queue.json")
             and result["registration_sha"]==q["registration_sha"]==sha(folder/"registration.json")
             and result["log_sha"]==retired["log_sha"]==sha(workspace/recovery.LOG)==sha(folder/"worker-time.jsonl")
             and result["manifest_sha"]==sha(folder/"manifest.json"),"Unreconciled retirement inventory")
+    require(permit(), "Retirement proof revoked")
     if not done.exists():
-        handover.durable(done,result)
+        retirement_audit.commit_proof(done,result,permit=permit)
     return digest(result)
 
 
@@ -76,9 +83,13 @@ def permit(workspace, root, key):
             and grant["supplementary"]==1 and not any(grant[k] for k in
             ("critic_requested","visual","corrected","target","count"))
             and not (workspace/LOCAL/"hold").exists() and arena.held(workspace)
-            and not (root/"terminal.json").exists(),"Verification lease unavailable")
+            and not (root/"protected-only").exists() and not (root/"terminal.json").exists(),
+            "Verification lease unavailable")
+    shared=Path("/mnt/shared")
+    require(shared.is_mount(),"Mount unavailable")
     leases.bounds(grant,data(workspace/LOCAL/"status.json"),now,scoring_stop(root.parent),
-                  grant["usage"]["shared"],grant["usage"]["local"])
+                  min(grant["usage"]["shared"],shutil.disk_usage(shared).free),
+                  min(grant["usage"]["local"],shutil.disk_usage(workspace).free))
     return True
 
 
@@ -97,7 +108,14 @@ def perform(workspace, key):
     tested=verified_tests(workspace,root)
     authority=handover.release(workspace)
     retired=data(root/"retired.json")
-    archive=inventory(workspace,root,retired)
+
+    def archive_permit():
+        require(authority==handover.release(workspace) and dispatch.closed(workspace)==(0,True,True)
+                and tested==verified_tests(workspace,root) and retired==data(root/"retired.json")
+                and (root/"transferred").is_file(), "Retirement authorization changed")
+        return permit(workspace,root,key)
+
+    archive=inventory(workspace,root,retired,permit=archive_permit)
     permit(workspace,root,key)
     binding=dispatch.compatible(workspace)
     # Both admission and the proof lease are rechecked during simulation.
@@ -107,21 +125,76 @@ def perform(workspace, key):
     require(tested==verified_tests(workspace,root) and binding==dispatch.compatible(workspace)
             and authority==handover.release(workspace) and permit(workspace,root,key),
             "Verification changed during rehearsal")
-    handover.durable(root/"clearance.json",dict(binding=binding,tests=tested,release=authority,
+    handover.durable(attempt(root,key)/"proposal.json",dict(binding=binding,tests=tested,release=authority,
         inventory=archive,retirement=digest(retired),pilot=result,at=time.time(),
         expires=scoring_stop(root.parent),token=key))
     return 0
 
 
-def clearance(workspace,root):
-    c=data(root/"clearance.json")
-    verifier=data(root/"verifier.json")
-    require(c["token"]==verifier["token"] and not leases.live(verifier["worker"])
+def attempt(root,key):
+    require(leases.TOKEN.fullmatch(key), "Invalid verifier token")
+    return root/"attempts"/key
+
+
+def record_exit(root, child, pool, rc):
+    """Only the parent that reaped this process may certify its proposal."""
+    proc,key,worker,started=child
+    folder=attempt(root,key)
+    proposal=folder/"proposal.json"
+    slot=data(root/"verifier.json")
+    finished=time.time()
+    expected=dict(token=key,owner=pool.owner,epoch=pool.epoch,worker=worker)
+    require(not (folder/"exit.json").exists(), "Duplicate verifier exit")
+    accepted=None
+    if (type(rc) is int and rc==0 and worker and proc.pid==worker[0]
+            and all(slot[k]==v for k,v in expected.items()) and not leases.live(worker)
+            and pool.owner==leases.identity(os.getpid()) and started<=slot["at"]<=finished
+            and proposal.is_file()):
+        c=data(proposal)
+        if c.get("token")==key and started<=c.get("at",0)<=finished:
+            accepted=digest(c)
+    handover.durable(folder/"exit.json",dict(expected,started=started,finished=finished,
+                                             returncode=rc,proposal=accepted))
+    return bool(accepted)
+
+
+def successful(root):
+    # A dead child, unpaired proposal or previous attempt is never evidence of success.
+    path=root/"verifier.json"
+    return path.exists() and _accepted(root,data(path))
+
+
+def _accepted(root,slot):
+    folder=attempt(root,slot["token"])
+    if not (folder/"exit.json").is_file():
+        return False
+    receipt=data(folder/"exit.json")
+    if type(receipt["returncode"]) is not int or receipt["returncode"]!=0 or not receipt["proposal"]:
+        return False
+    require(all(receipt[k]==slot[k] for k in ("owner","worker","epoch","token"))
+            and not leases.live(slot["worker"]) and receipt["started"]<=slot["at"]<=receipt["finished"]
+            and sha(folder/"proposal.json")==receipt["proposal"], "Unverified verifier exit")
+    return True
+
+
+def _verified_proposal(workspace,root):
+    slot=data(root/"verifier.json")
+    require(_accepted(root,slot), "Missing successful verifier exit")
+    key=slot["token"]
+    folder=attempt(root,key)
+    c=data(folder/"proposal.json")
+    require(c["token"]==key and digest(c)==data(folder/"exit.json")["proposal"]
             and c["at"]<=time.time()<min(c["expires"],scoring_stop(root.parent))
             and c["release"]==handover.release(workspace) and c["tests"]==verified_tests(workspace,root)
             and c["inventory"]==sha(root/"archive-verified.json") and c["retirement"]==sha(root/"retired.json")
             and c["binding"]["registration"]==scoring.REGISTRATION,"Stale qualification")
     validate_pilot(c["pilot"],c["binding"])
+    return c
+
+
+def clearance(workspace,root):
+    c=_verified_proposal(workspace,root)
+    require(sha(root/"clearance.json")==digest(c),"Changed clearance")
     return c["binding"]
 
 
@@ -135,8 +208,12 @@ def retry(root,reason,now):
 
 def authorize(workspace,root):
     """Read back the proof after the child has exited. No generic restart on failure."""
-    binding=clearance(workspace,root)
+    proposal=_verified_proposal(workspace,root)
     approved=root/"approved.json"
+    if not approved.exists():
+        handover.durable(root/"clearance.json",proposal)
+    binding=proposal["binding"]
+    require(sha(root/"clearance.json")==digest(proposal),"Changed clearance")
     if approved.exists():
         require(data(approved)==binding,"Changing trial binding")
     else:

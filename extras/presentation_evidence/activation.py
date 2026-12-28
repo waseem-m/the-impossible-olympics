@@ -76,16 +76,22 @@ def sync_directory(path):
 
 
 def guard_exit(root, owner, transfer):
-    """The watchdog keeps the admission fence until this exact owner stops."""
-    if not leases.live(owner) or service_owner()!=owner:
-        return
+    """Return true only when this observer can safely release its inherited fd."""
+    if not leases.live(owner):
+        return True  # The pinned generation exited. Never signal its successor.
+    if service_owner()!=owner:
+        return False  # MainPID=0 or a mismatch does not prove the old owner exited.
     if (root/"retired.json").exists():
         transfer()
     elif (root/"drain.json").exists():
         notify(owner, signal.SIGSTOP)
-        await_true(lambda: stopped(owner),3)
     else:
+        # No durable drain intent. The legacy loop may resume.
         notify(owner, signal.SIGCONT)
+        return True
+    # A successful signal syscall alone does not establish the stop. Validate
+    # both generation and stop again after the potentially slow manager query.
+    return not leases.live(owner) or (stopped(owner) and service_owner()==owner and stopped(owner))
 
 
 def stopped(owner):
@@ -96,17 +102,17 @@ def watchdog(owner, fence):
     os.write(1,b"ready\n")
     if sys.stdin.buffer.read(1)==b"1":
         return
-    root = leases.directory(WORKSPACE)
-    # Never restart a unit with children. The timer verifies the inventory and
-    # the drop-in afresh before taking over. Retain the lock until stopped.
-    while leases.live(owner) and service_owner()==owner:
+    # On EOF this process can hold the only remaining alias of the locked
+    # description. All manager lookups, including the first, must be retryable.
+    delay=.1
+    while True:
         try:
-            guard_exit(root, owner, lambda: notify(owner,signal.SIGSTOP))
-            if not (root/"retired.json").exists() or stopped(owner):
+            if guard_exit(leases.directory(WORKSPACE),owner,lambda: notify(owner,signal.SIGSTOP)):
                 return
-        except (OSError,Hold,subprocess.SubprocessError):
+        except (OSError,Hold,subprocess.SubprocessError,ValueError,IndexError):
             pass
-        time.sleep(.1)
+        time.sleep(delay)
+        delay=min(1.,delay*2)
 
 
 class Service:
@@ -192,7 +198,10 @@ class Service:
         self.watcher = subprocess.Popen([sys.executable,"-B","-m",__package__+".activation",
                     "watch",json.dumps(self.parent),str(fd)], cwd=BOOT.parents[1], pass_fds=(fd,),
                     stdin=subprocess.PIPE,stdout=subprocess.PIPE,start_new_session=True)
-        require(self.watcher.stdout.readline()==b"ready\n","Missing independent drain watchdog")
+        # Before any signal, recheck ownership in the controller. A lookup
+        # failure here aborts the attempt while the controller still owns its fd.
+        require(self.watcher.stdout.readline()==b"ready\n" and service_owner()==self.parent,
+                "Missing independent drain watchdog or changed dispatcher")
 
     def fence(self):
         pid = self.parent[0]
@@ -444,7 +453,7 @@ def main():
     if args.action=="watch":
         require(len(args.internal)==2 and os.path.samestat(os.fstat(int(args.internal[1])),
                 (WORKSPACE/"rl-distill-hpo-local/capacity/lock").stat()) and
-                json.loads(args.internal[0])==service_owner(), "No inherited fence")
+                leases.live(json.loads(args.internal[0])), "No inherited fence or live owner")
         return watchdog(json.loads(args.internal[0]),int(args.internal[1]))
     service = Service()
     if args.action=="probe":

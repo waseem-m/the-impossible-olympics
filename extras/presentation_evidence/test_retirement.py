@@ -1,6 +1,7 @@
 """Exercise deployment boundaries on private copies with no real unit mutation."""
 from contextlib import closing
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 import hashlib
 import json
@@ -67,15 +68,24 @@ class RetirementTests(unittest.TestCase):
         cert=dict(at=now,expires=now+300,token=token,tests="tests",binding=binding,
                   retirement=sha(self.root/"retired.json"),release=handover.release(self.w),
                   inventory=sha(self.root/"archive-verified.json"),pilot=pilot)
-        atomic(self.root/"verifier.json",dict(token=token,worker=[9999999,"old","boot"]))
+        pool=SimpleNamespace(owner=leases.identity(os.getpid()),epoch="epoch")
+        worker=[9999999,"old","boot"]
+        proc=SimpleNamespace(pid=worker[0])
+
+        def reap(key,proposal):
+            atomic(self.root/"verifier.json",dict(token=key,worker=worker,owner=pool.owner,epoch=pool.epoch,at=now))
+            atomic(qualification.attempt(self.root,key)/"proposal.json",proposal)
+            return qualification.record_exit(self.root,(proc,key,worker,now-1),pool,0)
+
         with patch.object(qualification,"verified_tests",return_value="tests"), \
                 patch.object(qualification,"scoring_stop",return_value=now+600):
-            for changes in [dict(expires=now-1),dict(tests="other"),dict(inventory="missing"),
-                            dict(retirement="old"),dict(pilot=dict(pilot,checks=119)),dict(token="a"*32)]:
-                atomic(self.root/"clearance.json",dict(cert,**changes))
+            for i,changes in enumerate([dict(expires=now-1),dict(tests="other"),dict(inventory="missing"),
+                            dict(retirement="old"),dict(pilot=dict(pilot,checks=119)),dict(token="a"*32)]):
+                key=f"{i:032x}"
+                reap(key,dict(dict(cert,token=key),**changes))
                 with self.assertRaises(Hold):qualification.authorize(self.w,self.root)
                 self.assertFalse((self.root/"approved.json").exists())
-            atomic(self.root/"clearance.json",cert)
+            self.assertTrue(reap(token,cert))
             qualification.authorize(self.w,self.root)
             self.assertEqual(data(self.root/"approved.json"),binding)
             self.assertFalse((self.root/"first-verified.json").exists())
@@ -118,6 +128,7 @@ class RetirementTests(unittest.TestCase):
             subprocess.run([sys.executable,"-B","-c", """
 import sys, runpy, importlib.util
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 from presentation_evidence import dispatch
 from presentation_evidence.safety import Hold
@@ -136,3 +147,35 @@ assert Path(importlib.util.find_spec('arena').origin)==Path(sys.argv[2])/'arena.
                 patch.object(activation,"stopped",return_value=True),patch.object(activation,"notify") as notify:
             activation.guard_exit(self.root,who,lambda:self.fail("unsafe transfer"))
             notify.assert_called_once_with(who,activation.signal.SIGSTOP)
+
+    def test_exit_binding_and_lost_reap(self):
+        pool=SimpleNamespace(owner=leases.identity(os.getpid()),epoch="launch")
+        worker=[9999999,"old","boot"]
+        proc=SimpleNamespace(pid=worker[0])
+        now=time.time()
+        path=self.root/"verifier.json"
+        for i,(rc,changes) in enumerate([(-9,{}),(0,dict(epoch="other")),(0,dict(worker=[1,"new","boot"])),
+                                         (0,dict(owner=worker)),(0,{})]):
+            key=f"{i:032x}"
+            slot=dict(token=key,worker=worker,owner=pool.owner,epoch=pool.epoch,at=now)
+            atomic(path,dict(slot,**changes))
+            folder=qualification.attempt(self.root,key)
+            proposal=dict(at=now,token=key)
+            atomic(folder/"proposal.json",proposal)
+            # The dead process is insufficient when the parent never observed the exit.
+            self.assertFalse(qualification.successful(self.root))
+            child=(proc,key,worker,now-1)
+            ok=qualification.record_exit(self.root,child,pool,rc)
+            self.assertEqual(ok,rc==0 and not changes)
+            self.assertEqual(qualification.successful(self.root),ok)
+            with self.assertRaises(Hold):
+                qualification.record_exit(self.root,child,pool,0)
+        # The last attempt was reaped successfully. Recovery can read it back
+        # without a live owner, but no other grant or proposal may reuse it.
+        atomic(path,dict(slot,epoch="different"))
+        with self.assertRaises(Hold):qualification.successful(self.root)
+        atomic(path,slot)
+        atomic(folder/"proposal.json",dict(proposal,at=now-1))
+        with self.assertRaises(Hold):qualification.successful(self.root)
+        atomic(folder/"proposal.json",proposal)
+        self.assertTrue(qualification.successful(self.root))

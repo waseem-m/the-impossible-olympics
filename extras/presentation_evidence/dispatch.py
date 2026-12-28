@@ -212,9 +212,10 @@ def dispatcher(workspace, module):
                     if now-last>900 and leases.live(who):
                         proc.terminate()   # the isolated verifier only
                     return False
+                child=self.verifier
                 self.verifier=None
                 self.active=self.pool.children
-                if rc!=0 or not (root/"clearance.json").is_file():
+                if not q.record_exit(root,child,self.pool,rc):
                     q.retry(root,f"Verification child exit {rc}",now)
             if (root/"approved.json").exists() or not (root/"transferred").exists():
                 return False
@@ -228,7 +229,7 @@ def dispatcher(workspace, module):
             if closed(workspace)!=(0,True,True) or (module.LOCAL/"hold").exists():
                 return False
             handover.release(workspace)
-            if (root/"clearance.json").exists():
+            if q.successful(root):
                 q.authorize(workspace,root)
                 return False
             return True
