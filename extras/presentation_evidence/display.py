@@ -93,6 +93,13 @@ def _activity(root, seal, now, counts):
     """The scheduler's heartbeat describes operations. It can never authorize a result."""
     path=root/"execution-v2/status.json"
     if not path.exists():
+        monitor=path.with_name("monitor.json")
+        if monitor.exists():
+            record=data(monitor)
+            if 0<=now.timestamp()-record["at"]<=120:
+                return ("Waiting for verified mandatory completion. Retirement monitor active."
+                        if record["result"]=="mandatory work pending" else
+                        "Handover checks pending. Supplementary scoring withheld.")
         return "Deferred. No verified scheduler lease."
     try:
         record=data(path)
@@ -118,6 +125,8 @@ def _activity(root, seal, now, counts):
         eta=record.get("eta")
         estimate=(" · ETA "+datetime.fromtimestamp(eta,TZ).strftime("%d %b %H:%M Israel")
                   if eta and now.timestamp()<=eta<=freeze.scoring_stop(root) else "")
+        if record.get("retired"):
+            state+=" · generic HPO retired"
         return (f"{state} · {active} active · {residual} residual slots · {generic} generic"
                 f"{estimate}. {reason}")
     except ERRORS:

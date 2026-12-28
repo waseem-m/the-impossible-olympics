@@ -13,193 +13,142 @@ from . import activation as ops, handover as h, leases, recovery
 from .safety import Hold, atomic, data, digest, require, sha
 
 
-def proof(path, binding):
-    doc = dict(at=time.time()-1,expires=time.time()+120,compatibility=digest(binding),checks={})
-    for name in h.GATES:
-        p = path/"tests"/(name+".json")
-        result = dict(gate=name, compatibility=digest(binding), passed=True, skips=0, checks=1)
-        if name=="zero-delay":
-            result.update(protected_wait_increase=0,unaccounted=0,over_limit=0,refill_after_fence=0)
-        if name=="recovery":
-            result.update(actual_ppo=True,age_regressions=0,families=4,exact=True)
-        if name=="pilot":
-            result.update(completed_cohorts=1,generic_starts=0,actual_simulator=True,
-                          events=4,both_lengths=True)
-        atomic(p,result)
-        doc["checks"][name] = dict(report=str(p),sha=sha(p))
-    return doc
+from . import qualification as q, test_queue_proof
 
 
 class Original:
-    """An always-refilling dispatcher, a protected queue and a transfer owner."""
-    def __init__(self, workspace):
-        self.workspace = workspace
-        self.root = leases.directory(workspace)
-        self.revision = dict(registration="fixture", drivers=1)
-        self.report = proof(workspace,self.revision)
-        self.generic = 21
-        self.held = self.fenced = self.guard_active = self.staged = False
-        self.protected = self.spent = self.refill = 0
-        self.delivery = self.commit = False
-        self.fail = None
-        self.history = []
+    def __init__(self,workspace):
+        self.workspace=workspace
+        self.root=leases.directory(workspace)
+        self.generic=21
+        self.held=self.fenced=self.locked=self.committed=False
+        self.protected=self.refill=0
+        self.fail=None
 
-    def event(self, phase):
-        self.history.append(phase)
+    def event(self,phase):
         if self.fail==phase:
             self.fail=None
             raise OSError(phase)
 
-    def tick(self):
-        if not self.fenced and not self.commit:
-            self.refill += 21-self.generic
-            self.generic = 21
-
     def eligible(self):
         require(not self.protected,"Pending protected admissions")
 
-    def compatibility(self):
-        return self.revision.copy()
-
-    def clearance(self):
-        return self.report
+    def stage_fallback(self):
+        self.event("install")
 
     @contextmanager
     def guard(self):
-        self.guard_active = True
-        try:
-            yield
-        finally:
-            self.guard_active = False
+        self.locked=True
+        try: yield
+        finally:self.locked=False
 
     def fence(self):
-        assert self.guard_active and not self.protected
-        self.fenced = True
-        return {"tasks":self.generic}
+        assert self.locked and not self.protected
+        self.fenced=True
+        return {"count":self.generic}
 
-    def drain(self, initial):
-        assert not self.guard_active and self.fenced
-        for _ in range(initial["tasks"]):
-            self.generic-=1
-            self.tick()
+    def recover_fence(self,initial):
+        self.fenced=True
+
+    def drain(self,initial):
+        assert not self.locked and self.fenced
         self.event("drain")
+        while self.generic:
+            self.generic-=1
+            if not self.fenced:self.refill+=1
 
-    def reconcile(self, initial):
-        assert self.generic==0
-        self.event("collect")
-        self.spent=initial["tasks"]
+    def reconcile(self,initial):
+        assert not self.generic
+        self.event("reconcile")
+        return {"proof":"live"}
 
-    def snapshot(self):
-        assert not self.guard_active and self.spent==21
-        return dict(count=self.spent, bytes="checkpoint")
+    def empty(self,initial):
+        assert not self.generic and self.fenced
 
-    def verify(self, x):
-        assert x==self.snapshot()
-        self.event("verify")
+    def commit(self,initial,proof):
+        self.event("commit")
+        atomic(self.root/"retired.json",proof)
 
-    def stage_fallback(self):
-        self.staged = True
-
-    def empty(self, initial):
-        assert self.staged and self.generic==0 and self.guard_active
-        self.event("empty")
-
-    def transfer(self):
-        assert not self.guard_active and (self.root/"suspended.json").exists()
+    def finish_retired(self):
         self.event("transfer")
-        self.commit = True
-
-    def protect(self):
-        self.commit = self.held = True
-        self.delivery = False
-        self.tick()
-
-    def verify_owner(self):
-        assert self.held and self.commit
-        self.event("owner")
-
-    def enable(self,binding):
-        assert binding==self.revision and self.held
-        self.delivery=True
+        self.held=True
+        return True
 
     def abandon(self):
-        self.staged=self.fenced=False
-        self.tick()
+        self.fenced=(self.root/"drain.json").exists()
 
 
 class HandoffTests(unittest.TestCase):
     def setUp(self):
-        t=tempfile.TemporaryDirectory()
-        self.addCleanup(t.cleanup)
-        self.w=Path(t.name)
+        self.w=Path(self.enterContext(tempfile.TemporaryDirectory()))
 
-    def test_drains_continuously_refilling_queue_and_never_reopens_after_commit(self):
-        d=Original(self.w)
-        machine=h.Transaction(d)
-        self.assertTrue(machine.transition())
-        self.assertEqual((d.generic,d.refill,d.spent,d.delivery),(0,0,21,True))
-        self.assertEqual(data(d.root/"suspended.json")["inventory"],digest(d.snapshot()))
-        machine.rollback("fixture")
-        for _ in range(20):
-            d.tick()
-        self.assertEqual((d.generic,d.delivery,d.refill),(0,False,0))
-        self.assertFalse(machine.transition())
-        self.assertEqual(data(d.root/"transition.json")["phase"],"protected-only")
+    def test_no_protected_side_effects(self):
+        owner=Original(self.w)
+        owner.protected=1
+        with self.assertRaises(Hold):
+            h.Transaction(owner).transition()
+        self.assertFalse(owner.root.exists())
+        self.assertFalse(owner.fenced)
+        with patch.object(ops,"service_owner",return_value=None), \
+                patch.object(ops.dispatch,"closed",return_value=(1,True,True)), \
+                patch.object(q,"verified_tests"),patch.object(ops,"ctl") as ctl:
+            self.assertEqual(ops.monitor(ops.Service(self.w)),"mandatory work pending")
+            ctl.assert_not_called()
 
-    def test_crash_points(self):
-        for phase in ("prepared","admission-fenced","drain","collect","generic-drained","verify",
-                      "recovery-verified","empty","transfer","ownership-transferred","protected-only",
-                      "owner","presentation"):
+    def test_post_commit_failures_never_refill(self):
+        for phase in ("install","admission-fenced","drain","reconcile","generic-drained","commit","transfer"):
             with self.subTest(phase=phase):
-                d=Original(self.w/phase)
-                d.fail=phase
-                with self.assertRaisesRegex(OSError,phase):
-                    h.Transaction(d).transition()
-                self.assertFalse(d.delivery)
-                d.tick()
-                if (d.root/"suspended.json").exists():
-                    self.assertEqual((d.generic,d.refill,d.held),(0,0,True))
-                    self.assertTrue((d.root/"protected-only").exists())
-                else:
-                    self.assertFalse(d.fenced)
-                    self.assertEqual(d.generic,21)
+                owner=Original(self.w/phase)
+                owner.fail=phase
+                with self.assertRaises(OSError):
+                    h.Transaction(owner).transition()
+                if phase!="install":
+                    self.assertTrue(owner.fenced)
+                self.assertTrue(h.Transaction(owner).transition())
+                self.assertTrue(owner.held)
+                self.assertEqual((owner.generic,owner.refill),(0,0))
+                h.terminal(owner.root,"fixture")
+                self.assertTrue((owner.root/"retired.json").exists())
+                self.assertFalse((owner.root/"approved.json").exists())
 
-    def test_no_early_side_effects_or_uncovered_mutations(self):
-        d=Original(self.w)
-        d.protected=1
-        with self.assertRaises(Hold):
-            h.Transaction(d).transition()
-        self.assertFalse(d.root.exists())
-        d.protected=0
-        d.stage_fallback=lambda:d.revision.update(drivers=2)
-        with self.assertRaises(Hold):
-            h.Transaction(d).transition()
-        self.assertFalse(d.fenced)
-        self.assertEqual(d.generic,21)
-
-    def test_each_clearance_required(self):
-        d=Original(self.w)
-        for k in h.GATES:
-            section=d.report["checks"][k]
-            path=Path(section["report"])
-            old=data(path)
-            for field, value in [("passed",False),("checks",0),("skips",1)]+{
-                    "zero-delay":[("protected_wait_increase",1),("refill_after_fence",1)],
-                    "pilot":[("actual_simulator",False),("both_lengths",False)],
-                    "recovery":[("exact",False),("families",3)]}.get(k,[]):
-                atomic(path,{**old,field:value})
-                section["sha"]=sha(path)
-                with self.assertRaises(Hold):
-                    h.Transaction(d).transition()
-                self.assertFalse(d.root.exists())
-            atomic(path,old)
-            section["sha"]=sha(path)
-        for now in (d.report["at"]-1,d.report["expires"]):
+    def test_no_scoring_without_verification(self):
+        root=leases.directory(self.w)
+        sample=dict(gate="pilot",passed=True,compatibility=digest({}),actual_simulator=True,
+            both_lengths=True,completed_cohorts=4,events=4,generic_starts=0,skips=0,checks=120,
+            roster="a"*64,namespace="b"*64)
+        q.validate_pilot(sample,{})
+        for key,v in (("checks",119),("events",3),("passed",False),("generic_starts",1),
+                      ("both_lengths",False),("actual_simulator",False),("compatibility","b")):
             with self.assertRaises(Hold):
-                h.verify_clearance(d.report,d.revision,now)
-        atomic(path,b"tamper")
-        with self.assertRaises(Hold):
-            h.Transaction(d).transition()
+                q.validate_pilot(dict(sample,**{key:v}),{})
+        with self.assertRaises(FileNotFoundError):q.authorize(self.w,root)
+        self.assertFalse((root/"approved.json").exists())
+        for n in range(3):
+            q.retry(root,"temporary",1000)
+            self.assertFalse((root/"terminal.json").exists())
+        q.retry(root,"retries exhausted",1000)
+        self.assertTrue((root/"terminal.json").exists())
+
+    def test_late_retirement(self):
+        w=self.w
+        with patch.object(ops,"service_owner",return_value=None):
+            svc=ops.Service(w)
+            (w/recovery.LOG).parent.mkdir(parents=True)
+            (w/recovery.LOG).touch()
+            (w/recovery.LOG).with_name("runner.lock").touch()
+            svc.queue=test_queue_proof.fixture(svc.queue.parent)
+            svc.cap.mkdir(parents=True)
+            (svc.cap/"generic-cgroup").write_text("/sys/fs/cgroup/fixture/"+ops.UNIT)
+            (svc.cap/"sd-finished").touch()
+            svc.path=w/"dropin"
+            svc.path.write_text(str(ops.BOOT))
+            info=lambda *a:"inactive" if "ActiveState" in a else str(ops.BOOT)
+            with patch.object(ops,"ctl",side_effect=info) as cmd,patch.object(svc,"stage_fallback"), \
+                    patch.object(q,"verified_tests"),patch.object(ops.time,"time",return_value=recovery.WINDOW_END+1):
+                self.assertTrue(ops.monitor(svc))
+                self.assertTrue(data(svc.root/"retired.json")["persistence"]["proof"]=="static")
+                self.assertTrue((svc.root/"terminal.json").exists())
+                self.assertTrue(all(c.args[0]=="show" for c in cmd.call_args_list))
 
     def test_all_protected_demands_veto(self):
         args=[0,0,0,0,True,True,True,0,False]
@@ -225,52 +174,80 @@ class HandoffTests(unittest.TestCase):
         with patch.object(ops,"notify") as notify, patch.object(ops,"service_owner",return_value=who):
             ops.guard_exit(self.w,who,lambda:calls.append("restart"))
             notify.assert_called_once()
-            atomic(self.w/"suspended.json",{})
+            atomic(self.w/"retired.json",{})
             ops.guard_exit(self.w,who,lambda:calls.append("restart"))
             ops.guard_exit(self.w,[who[0],"different",who[2]],lambda:calls.append("stale"))
             notify.assert_called_once()
         self.assertEqual(calls,["restart"])
 
-    def test_real_flock_drain_and_legacy_collect_boundary(self):
-        # A private Python parent exercises the critical Linux wait state. It
-        # owns no simulation or services. Only this test child receives a signal.
-        cap=self.w/"capacity"
-        cap.mkdir()
+    def test_nonempty_linux_transition(self):
+        # A real disposable process tree, fake trainers, Linux flock and inotify.
+        # No service signals or campaign imports. Simulate grant lag before launches.
+        w=self.w
+        cap=w/"rl-distill-hpo-local/capacity"
+        (cap/"yield").mkdir(parents=True)
         (cap/"lock").touch()
-        log=self.w/recovery.LOG
+        log=w/recovery.LOG
         log.parent.mkdir()
         log.touch()
-        queue=self.w/"queue"
-        queue.touch()
-        child = subprocess.Popen([sys.executable,"-B","-c", """
-import fcntl, os, pathlib, time
-path=pathlib.Path
-path('ready').touch()
-time.sleep(.35)
-path('tmp').write_text('persist')
-os.replace('tmp','queue')
-with open('capacity/lock','rb') as m:
+        queue=test_queue_proof.fixture(w/recovery.BASE)
+        (w/"hpo").mkdir()
+        (w/"hpo/__init__.py").touch()
+        for kind in ("fit","score"):
+            (w/f"hpo/{kind}.py").write_text("""
+from pathlib import Path
+import time
+end=time.monotonic()+8
+while not Path('rl-distill-hpo-local/capacity/yield/fit-x-4').exists():
+    if time.monotonic()>end:raise SystemExit(1)
+    time.sleep(.01)
+""")
+        script="""
+from pathlib import Path
+import subprocess, json, time, os, sys, fcntl, tempfile
+q=Path(sys.argv[1])
+cap=Path('rl-distill-hpo-local/capacity').resolve()
+a=subprocess.Popen([sys.executable,'-m','hpo.fit',str(q.parent/'runs/x'),'4','999',str(cap/'yield/fit-x-4')])
+b=subprocess.Popen([sys.executable,'-m','hpo.score',str(q.parent/'requests/k.json'),str(q.parent/'confirmed/r')])
+Path('ready').touch()
+time.sleep(1.5)
+for p,name in ((a,'fit-x-4'),(b,'k')):
+    with open('rl-hpo-local/worker-time.jsonl','a') as stream:
+        print(json.dumps(dict(task=name,seconds=1,exit=p.wait(),at='test')),file=stream)
+for i in range(2):
+    with tempfile.NamedTemporaryFile(dir=q.parent,prefix='.writing-',delete=False) as f:
+        f.write(q.read_bytes());f.flush();os.fsync(f.fileno())
+    os.replace(f.name,q)
+with open(cap/'lock','rb') as m:
     fcntl.flock(m,fcntl.LOCK_EX)
-    path('refilled').touch()
-"""],cwd=self.w)
+    Path('refilled').touch()
+"""
+        proc=subprocess.Popen([sys.executable,"-B","-c",script,str(queue)],cwd=w,
+            env=dict(os.environ,PYTHONPATH=str(w),PYTHONDONTWRITEBYTECODE="1"))
         try:
-            ops.await_true(lambda:(self.w/"ready").exists(),3)
-            d=object.__new__(ops.Service)
-            d.parent=leases.identity(child.pid)
-            d.workspace,d.queue,d.cap=self.w,queue,cap
-            d.group_pids=lambda:set()
-            d.barrier=(cap/"lock").open("rb")
-            initial=dict(start=0,members={},queue=queue.stat().st_ino)
-            ops.notify(d.parent,ops.signal.SIGSTOP)
-            d.reconcile(initial)
-            self.assertFalse((self.w/"refilled").exists())
-            self.assertTrue(leases.live(d.parent))
-            d.barrier.close()
-            child.wait(timeout=3)
-            self.assertTrue((self.w/"refilled").exists())
+            with patch.object(ops,"service_owner",return_value=leases.identity(proc.pid)):
+                d=ops.Service(w)
+                def group():
+                    kids=Path(f"/proc/{proc.pid}/task/{proc.pid}/children")
+                    return {int(p) for p in kids.read_text().split() if leases.identity(p)}
+                d.group_pids=group
+                d.arm_watch=lambda:setattr(d,"barrier",(cap/"lock").open("rb"))
+                ops.await_true(lambda:(w/"ready").exists() and len(group())==2 and
+                               "nanosleep" in Path(f"/proc/{proc.pid}/wchan").read_text(),4)
+                with d.guard():
+                    initial=d.fence()
+                self.assertEqual(set(initial["members"]),{"fit-x-4","k"})
+                d.drain(initial)
+                proof=d.reconcile(initial)
+                self.assertEqual(proof["proof"],"live")
+                self.assertEqual(len(proof["replacements"]),2)
+                self.assertFalse((w/"refilled").exists())
+                d.empty(initial)
+                d.commit(initial,proof)
+                self.assertEqual(data(d.root/"retired.json")["log_sha"],sha(log))
+                self.assertTrue(leases.live(d.parent))
         finally:
-            if child.poll() is None:
-                child.kill()
-                child.wait()
-            if "d" in locals() and hasattr(d,"barrier"):
-                d.barrier.close()
+            if proc.poll() is None:proc.kill()
+            proc.wait(timeout=3)
+            if "d" in locals():d.finish_watch()
+        self.assertFalse((w/"refilled").exists())

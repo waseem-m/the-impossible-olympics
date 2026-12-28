@@ -5,6 +5,9 @@ import sys
 import time
 
 if __name__ == "__main__" and not __package__:
+    # An absolute script invocation otherwise shadows the simulator's core/arena.py.
+    if sys.path and Path(sys.path[0]).resolve()==Path(__file__).resolve().parent:
+        sys.path.pop(0)
     sys.path.append(str(Path(__file__).resolve().parents[1]))
     __package__ = "presentation_evidence"
 
@@ -39,7 +42,7 @@ def run(workspace, token):
     while True:
         heartbeat.touch()
         recover_abandoned(workspace, lease)
-        if not scoring.run_one(workspace, lease):
+        if not scoring.run_one(workspace, lease) or lease.stage == "trial":
             return 0
 
 

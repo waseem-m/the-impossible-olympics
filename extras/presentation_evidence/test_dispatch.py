@@ -3,13 +3,14 @@ from contextlib import closing, nullcontext
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
+import multiprocessing
 import os
 import sqlite3
 import tempfile
 import time
 import unittest
 
-from . import dispatch, leases, scoring, worker_v2, simulation_fixture
+from . import dispatch, first_batch, leases, scoring, worker_v2, simulation_fixture
 from .safety import LOCAL, Hold, atomic, data, sha
 from .test_scoring import disposable
 
@@ -40,8 +41,9 @@ class LeaseTests(unittest.TestCase):
         self.enterContext(patch.object(Path,"is_mount",return_value=True))
         self.enterContext(patch.object(leases.shutil,"disk_usage",return_value=SimpleNamespace(free=SPACE)))
         self.enterContext(patch("presentation_evidence.freeze.scoring_stop",return_value=self.now+1000))
-        atomic(self.root/"approved.json",dict(test=True))
+        atomic(self.root/"approved.json",dict(registration=self.seal,permission=self.permit))
         self.pool=leases.Pool(self.work,self.seal,sha(self.root/"approved.json"))
+        self.pool.stage=first_batch.stage(self.work,self.root)
         self.child=SimpleNamespace(pid=os.getpid(),poll=lambda:None)
         self.db=self.enterContext(closing(sqlite3.connect(self.root.parent/"supplement/work.sqlite")))
 
@@ -51,16 +53,98 @@ class LeaseTests(unittest.TestCase):
         atomic(self.local/"grant.json",row)
         return leases.Lease(self.work,next(iter(self.pool.children)))
 
+    def complete_trial(self):
+        # Linux worker with the disposable fixture's stateless judge. Exercise
+        # actual lease IDs, SQLite commit, OS exit, reap and grant settlement.
+        children=[]
+        (self.root/"beats").mkdir()
+        def launch(key):
+            def run():
+                raise SystemExit(worker_v2.run(self.work,key))
+            proc=multiprocessing.get_context("fork").Process(target=run)
+            proc.start()
+            children.append(proc)
+            return SimpleNamespace(pid=proc.pid,poll=lambda:proc.exitcode)
+        self.pool.renew(21,self.permit,time.time(),launch)
+        self.assertEqual(len(children),1)
+        row=dispatch.grant_view(dict(signal(time.time()),pid=os.getpid()),self.pool.epoch,1)
+        atomic(self.local/"grant.json",row)
+        children[0].join(15)
+        self.assertEqual(children[0].exitcode,0)
+        children[0].close()
+        self.assertEqual(dispatch.remaining(self.work),2267)
+        self.assertEqual(first_batch.stage(self.work,self.root),"drain")
+        # Model a dispatcher restart after the worker committed its packet.
+        self.pool=leases.Pool(self.work,self.seal,sha(self.root/"approved.json"))
+        self.pool.stage=first_batch.stage(self.work,self.root)
+        self.pool.renew(21,self.permit,time.time(),lambda _:self.fail("duplicate trial"))
+        atomic(self.local/"grant.json",dict(row,supplementary=0,epoch=self.pool.epoch))
+
+    def test_real_first_receipt_restart_then_scale(self):
+        self.complete_trial()
+        self.pool.stage=first_batch.stage(self.work,self.root)
+        self.assertEqual(self.pool.stage,"full")
+        proof=data(self.root/"first-verified.json")
+        self.assertEqual(proof["batch"],self.db.execute(
+            "SELECT id FROM batches WHERE status='done'").fetchone()[0])
+        self.pool.renew(2,self.permit,time.time(),lambda _:self.child)
+        self.assertEqual(len(self.pool.children),2)
+        self.assertEqual(first_batch.stage(self.work,self.root),"full")
+        self.assertEqual(dispatch.remaining(self.work),2267)
+        atomic(self.root/"approved.json",dict(registration=self.seal,permission=["new","grant"]))
+        with self.assertRaisesRegex(Hold,"Stale trial"):
+            first_batch.stage(self.work,self.root)
+
+    def test_corrupt_trial_cannot_scale(self):
+        self.complete_trial()
+        packet=self.db.execute("SELECT packet FROM batches WHERE status='done'").fetchone()[0]
+        receipt=self.root.parent/"supplement/receipts"/(packet+".json")
+        bad=data(receipt)
+        bad["rows"][0]["time"]=1234.
+        atomic(receipt,bad)
+        with self.assertRaisesRegex(Hold,"Changed first receipt"):
+            first_batch.stage(self.work,self.root)
+        # Even a recomputed content hash must fail independent adjudication.
+        new=sha(receipt)
+        atomic(receipt.with_name(new+".json"),bad)
+        with self.db:
+            self.db.execute("UPDATE batches SET packet=? WHERE status='done'",(new,))
+        with self.assertRaisesRegex(Hold,"Trial finish"):
+            first_batch.stage(self.work,self.root)
+        self.assertFalse((self.root/"first-verified.json").exists())
+        self.assertEqual(dispatch.remaining(self.work),2267)
+
+    def test_trial_adjudication_and_nominal_cat_timing(self):
+        registration=data(self.root.parent/"supplement/registration.json")
+        rows=[dict(c, distance=110,metres=45,finish=False,failure="fall",time=None,physics="fixture",
+                   sections=[],start="fixture",dt=.01,elapsed=2.,fall_onset=190,fall_confirmation=200)
+              for c in registration["panel"][:16]]
+        rows[0].update(failure="progressing_timeout", elapsed=40,fall_onset=None,fall_confirmation=None)
+        first_batch._validate_rows(rows,registration)
+        rows[1]["fall_onset"] += 1
+        with self.assertRaisesRegex(Hold,"Trial fall"):
+            first_batch._validate_rows(rows,registration)
+
+    def test_restricted_scope_required_on_partial_recovery_and_commit(self):
+        worker=self.grant()
+        task=scoring.ResidualBatch(self.work,worker)
+        job=task.claim()
+        with self.assertRaisesRegex(Hold,"Outside restricted"):
+            task.progress(dict(job,id="another"))
+        marker=self.root/"first-trial.json"
+        atomic(marker,dict(data(marker),batch="wrong"))
+        with self.assertRaisesRegex(Hold,"Changed authorization"):
+            task.progress(job)
+        with self.assertRaisesRegex(Hold,"First authorization changed"):
+            first_batch.stage(self.work,self.root)
+
     def test_zero_generic_real_residual_and_revocations(self):
         worker=self.grant()
         self.assertTrue(scoring.run_one(self.work,worker))
         self.assertEqual(dispatch.remaining(self.work),2267)
-        job=scoring.ResidualBatch(self.work,worker).claim()
-        self.assertEqual(len(leases.stale_tokens(self.work)),1)
-        worker_v2.recover_abandoned(self.work,worker)
-        self.assertEqual(leases.stale_tokens(self.work),[job["token"]])
-        with self.assertRaises(Hold):
-            scoring.recover(self.work,worker,job["token"])
+        with self.assertRaisesRegex(Hold,"Outside restricted"):
+            scoring.ResidualBatch(self.work,worker).claim()
+        self.assertEqual(leases.stale_tokens(self.work),[])
         for grant in (dict(generic=1),dict(generic_budget=1),dict(epoch="lost"),
                       dict(supplementary=2),dict(pid=-1),dict(at=time.time()-16)):
             old=data(self.local/"grant.json")
@@ -109,21 +193,22 @@ class LeaseTests(unittest.TestCase):
 
         mod.Campaign=Protected
         with patch.dict(os.environ,OLYMPICS_CAPACITY_DIR="fixture"), \
+                patch.object(dispatch,"visual_open",return_value=False), \
                 patch.object(dispatch,"permitted",return_value=self.permit), \
                 patch.object(dispatch,"launch",side_effect=start):
             ctl=dispatch.dispatcher(self.work,mod)
             self.addCleanup(ctl.lock.close)
             ctl.tick()
-            self.assertEqual(len(starts),2)
+            self.assertEqual(len(starts),1)
             worker=leases.Lease(self.work,starts[0])
             self.assertTrue(scoring.run_one(self.work,worker))
             self.assertEqual(dispatch.remaining(self.work),2267)
             current=data(self.local/"grant.json")
             self.assertEqual(current,data(other/"grant.json"))
-            self.assertEqual((current["generic"],current["generic_budget"],current["supplementary"]),(0,0,2))
+            self.assertEqual((current["generic"],current["generic_budget"],current["supplementary"]),(0,0,1))
             ctl.requested=21
             ctl.tick()
-            self.assertEqual(len(ctl.active),2)
+            self.assertEqual(len(ctl.active),1)
             with self.assertRaises(Hold):
                 worker.validate()
             with patch.object(leases,"live",return_value=False):
@@ -135,6 +220,11 @@ class LeaseTests(unittest.TestCase):
     def test_dead_owner_and_stale_recovery(self):
         worker=self.grant()
         job=scoring.ResidualBatch(self.work,worker).claim()
+        self.assertEqual(len(leases.stale_tokens(self.work)),1)
+        worker_v2.recover_abandoned(self.work,worker)
+        self.assertEqual(leases.stale_tokens(self.work),[job["token"]])
+        with self.assertRaises(Hold):
+            scoring.recover(self.work,worker,job["token"])
         owner=self.root/"owners"/(job["token"]+".json")
         doc=data(owner)
         doc.update(lease="f"*32)
@@ -226,3 +316,88 @@ class LeaseTests(unittest.TestCase):
         self.assertTrue(scoring.simulator_binding(w,doc["semantics"],raw))
         with self.assertRaises(Hold):
             scoring.simulator_binding(w,"forged",raw)
+
+    def test_counted_pilot_trial_and_full_progression(self):
+        """Real subprocess and SQLite boundaries, with a disposable deterministic physics fixture."""
+        from . import qualification
+        (self.root/"approved.json").unlink()
+        (self.root/"first-trial.json").unlink()
+        atomic(self.root/"retired.json",dict(retired=True))
+        atomic(self.root/"transferred",{"retired":sha(self.root/"retired.json")})
+        atomic(self.local/dispatch.VERSION/"protocol.json",dict(semantics="synthetic",confirmation={"x":[[42]]}))
+        fake=self.work/"group"
+        atomic(fake/"cgroup.procs",str(os.getpid()).encode())
+        atomic(self.work/"group-file",str(fake).encode())
+        (self.work/"rl-hpo-local").mkdir()
+        children=[]
+        gate=SimpleNamespace(generic_cgroup=self.work/"group-file",lock=nullcontext,demand=lambda:0,
+            workers=lambda:sum(p.is_alive() for p in children))
+        other=self.work/"population"
+        mod=SimpleNamespace(Gate=lambda w:gate,Board=lambda:None,LOCAL=self.local,
+                            pop=SimpleNamespace(LOCAL=other),atomic=atomic)
+        class Protected:
+            def resources(self):
+                pass
+            def allocate(self,upstream):
+                for folder in (mod.LOCAL,other):
+                    mod.atomic(folder/"grant.json",dict(signal(time.time()),pid=os.getpid(),
+                               generic=len(self.active),generic_budget=21))
+                return 0
+        mod.Campaign=Protected
+        def launch(w,m,g,key,script="worker_v2.py"):
+            handler=qualification.perform if script=="qualification.py" else worker_v2.run
+            def run():
+                raise SystemExit(handler(w,key))
+            child=multiprocessing.get_context("fork").Process(target=run)
+            child.start()
+            children.append(child)
+            return SimpleNamespace(pid=child.pid,poll=lambda:child.exitcode,terminate=child.terminate)
+        def archive(workspace,root,retired):
+            atomic(root/"archive-verified.json",{"test":True})
+            return sha(root/"archive-verified.json")
+        def join(i):
+            children[i].join(12)
+            self.assertEqual(children[i].exitcode,0)
+        revision=self.work/"runner"
+        atomic(revision/"run",b"fixture")
+        atomic(self.local/"r41/active.json",dict(path=str(revision)))
+        binding=dict(registration=self.seal,permission=self.permit,drivers={},launcher=sha(revision/"run"))
+        with patch.dict(os.environ,OLYMPICS_CAPACITY_DIR="fixture"), \
+                patch.object(dispatch,"closed",return_value=(0,True,True)), \
+                patch.object(dispatch,"visual_open",return_value=False), \
+                patch.object(dispatch,"revisions",return_value={}), \
+                patch.object(dispatch,"compatible",return_value=binding), \
+                patch.object(dispatch,"science",return_value=self.permit), \
+                patch.object(dispatch.handover,"release",return_value={"test":True}), \
+                patch.object(simulation_fixture,"science",return_value=tuple(self.permit)), \
+                patch.object(qualification,"inventory",side_effect=archive), \
+                patch.object(qualification,"verified_tests",return_value="tests"), \
+                patch.object(qualification.arena,"held",return_value=True), \
+                patch.object(dispatch,"scoring_stop",return_value=time.time()+600), \
+                patch.object(qualification,"scoring_stop",return_value=time.time()+600), \
+                patch.object(dispatch,"launch",side_effect=launch) as spawn:
+            atomic(self.work/"rl-distill-hpo-local/capacity/sd-finished",b"")
+            ctl=dispatch.dispatcher(self.work,mod)
+            self.addCleanup(ctl.lock.close)
+            ctl.tick()
+            self.assertEqual(len(children),1)
+            self.assertEqual(data(self.local/"grant.json")["supplementary"],1)
+            join(0)
+            self.assertFalse((self.root/"approved.json").exists())
+            self.assertEqual(dispatch.remaining(self.work),2268)
+            self.assertEqual(data(self.root/"clearance.json")["pilot"]["checks"],120)
+            ctl.tick()
+            self.assertEqual(len(children),2,data(self.root/"status.json"))
+            self.assertEqual(ctl.pool.stage,"trial")
+            join(1)
+            ctl.tick()
+            self.assertEqual(ctl.pool.stage,"drain")
+            self.assertEqual(len(children),2)
+            self.assertEqual(dispatch.remaining(self.work),2267)
+            # Stop at full authorization. No need to simulate the remaining races.
+            spawn.side_effect=lambda *a:self.child
+            ctl.tick()
+            self.assertEqual(ctl.pool.stage,"full",data(self.root/"status.json"))
+            self.assertEqual(len(ctl.active),2)
+            self.assertEqual(data(self.local/"grant.json")["generic_budget"],0)
+            for child in children:child.close()

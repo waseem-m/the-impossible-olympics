@@ -1,9 +1,8 @@
-"""Disposable generic HPO pause and resume evidence tests. No ML imports."""
+"""Disposable generic HPO archive evidence tests. No ML imports."""
 import pickle
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
 import zipfile
 
 from . import recovery as r
@@ -60,11 +59,6 @@ class Recovery(unittest.TestCase):
         atomic(self.run / "progress.json", dict(age=8, started_age=4, increment=4,
                                                 packet_bytes=self.latest.stat().st_size))
 
-    def test_parity_requires_an_accounted_slot_before_importing_ml(self):
-        from .recovery_fixture import prove
-        with self.assertRaises(Hold):
-            prove(self.work, permit=lambda: False, compatibility={})
-
     def test_drain(self):
         self.assertTrue(r.verify_exits(self.work, 0, self.tasks))
         tail = r.log_offset(self.work)
@@ -79,29 +73,15 @@ class Recovery(unittest.TestCase):
             with self.assertRaises(Hold):
                 r.verify_exits(self.work, tail, ["f"])
 
-    def test_final_inventory_and_resume_window(self):
+    def test_final_inventory_without_resume(self):
         frozen = r.snapshot(self.work)
         self.assertTrue(r.verify(self.work, frozen))
         self.assertEqual(len(frozen["unstarted"]), 1)
         self.assertEqual(frozen["careers"][self.name]["retired_sidecars"], ["state-rolling-0.json"])
-        window = dict(opens=r.AFTER_PRESENTATION, closes=r.AFTER_PRESENTATION + 100)
-        with patch.object(r.time, "time", return_value=r.WINDOW_END) as clock:
-            with self.assertRaises(Hold):
-                r.arm(self.work, frozen, approved_digest=digest(frozen), **window)
-            clock.return_value = window["opens"]
-            with self.assertRaises(Hold):
-                r.arm(self.work, frozen, approved_digest="wrong", **window)
-            restore = r.arm(self.work, frozen, approved_digest=digest(frozen), **window)
-            self.assertEqual(restore(self.run), (8, self.latest))
-            with self.assertRaises(Hold):
-                restore(self.run.parent / frozen["unstarted"][0])
-            clock.return_value = window["closes"]
-            with self.assertRaises(Hold):
-                restore(self.run)
-            clock.return_value = window["opens"]
-            atomic(self.latest, b"bad")
-            with self.assertRaises(Hold):
-                restore(self.run)
+        self.assertFalse(hasattr(r,"arm"))
+        atomic(self.latest, b"bad")
+        with self.assertRaises(Hold):
+            r.verify(self.work, frozen)
 
     def test_no_regression_or_zero_restart(self):
         for target in [self.latest, self.run / "job.json", self.run / "progress.json",

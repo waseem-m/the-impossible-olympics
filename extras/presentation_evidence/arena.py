@@ -124,7 +124,7 @@ def reason_to_restore(workspace, now):
             return "Measured verification reserve"
     except (OSError,KeyError,TypeError,ValueError):
         pass
-    if (root/"protected-only").exists() and (root/"approved.json").exists():
+    if (root/"terminal.json").exists() or ((root/"protected-only").exists() and (root/"approved.json").exists()):
         return "Scoring disabled"
     try:
         status=read(root/"status.json")

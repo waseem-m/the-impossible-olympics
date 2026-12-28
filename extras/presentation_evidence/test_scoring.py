@@ -59,7 +59,7 @@ def _synthetic(batch, entry, length):
     def judge(case):
         k = case["key"]
         return dict(key=k, distance=line, start=f"pose-{k}", physics="synthetic", sections=[],
-                    metres=line, time=line/5, finish=True, failure=None)
+                    metres=line, time=line/5, elapsed=line/5, dt=.01, finish=True, failure=None)
     return judge
 
 
@@ -87,6 +87,7 @@ def disposable(workspace, auth=("build", "permit")):
 class FakeLease:
     def __init__(self, registration):
         self.registration = registration
+        self.scope = "fixture"
         self.token = None
         self.released = set()
         self.valid = True
@@ -95,7 +96,10 @@ class FakeLease:
         if not self.valid:
             raise Hold("revoked")
 
-    def bind(self, token):
+    def allow(self, batch):
+        self.validate()
+
+    def bind(self, token, batch):
         self.validate()
         self.token = token
 

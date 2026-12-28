@@ -15,7 +15,7 @@ import subprocess
 import sys
 import time
 
-from . import dispatch, handover, leases, recovery, scoring
+from . import dispatch, handover, leases, recovery, scoring, queue_proof
 from .freeze import scoring_stop
 from .safety import LOCAL, Hold, atomic, data, digest, require, sha
 
@@ -76,33 +76,37 @@ def sync_directory(path):
 
 
 def guard_exit(root, owner, transfer):
-    """Called with the same open file description as the admission fence."""
-    if not leases.live(owner):
+    """The watchdog keeps the admission fence until this exact owner stops."""
+    if not leases.live(owner) or service_owner()!=owner:
         return
-    if (root/"suspended.json").exists() or (root/"committed").exists():
-        if service_owner()==owner:
-            transfer()
+    if (root/"retired.json").exists():
+        transfer()
+    elif (root/"drain.json").exists():
+        notify(owner, signal.SIGSTOP)
+        await_true(lambda: stopped(owner),3)
     else:
-        notify(owner,signal.SIGCONT)
+        notify(owner, signal.SIGCONT)
+
+
+def stopped(owner):
+    return leases.live(owner) and Path(f"/proc/{owner[0]}/stat").read_text().rsplit(")",1)[1].split()[0]=="T"
 
 
 def watchdog(owner, fence):
-    # Inherit the admission fence so a crash between commitment and takeover
-    # cannot admit any legacy work. Only this pipe's writer signals completion.
     os.write(1,b"ready\n")
     if sys.stdin.buffer.read(1)==b"1":
         return
     root = leases.directory(WORKSPACE)
-    for attempt in range(3):
+    # Never restart a unit with children. The timer verifies the inventory and
+    # the drop-in afresh before taking over. Retain the lock until stopped.
+    while leases.live(owner) and service_owner()==owner:
         try:
-            guard_exit(root,owner,lambda:ctl("restart",UNIT))
-            return
-        except Exception:
-            time.sleep(1)
-    # An old process must never escape a committed fence on a manager error.
-    if (root/"suspended.json").exists() and leases.live(owner):
-        notify(owner,signal.SIGSTOP)
-    raise Hold("Handoff needs operator recovery")
+            guard_exit(root, owner, lambda: notify(owner,signal.SIGSTOP))
+            if not (root/"retired.json").exists() or stopped(owner):
+                return
+        except (OSError,Hold,subprocess.SubprocessError):
+            pass
+        time.sleep(.1)
 
 
 class Service:
@@ -114,14 +118,13 @@ class Service:
         self.queue = workspace/recovery.BASE/"queue.json"
         self.parent = service_owner()
         self.watcher = self.barrier = None
-        self.owned_dropin = False
         self.parked = False
         self.path = Path.home()/".config/systemd/user"/(UNIT+".d")/"zzzz-presentation-v2.conf"
 
     def event(self, phase):
         if phase in ("admission-fenced","generic-drained","recovery-verified"):
             atomic(self.root/"status.json",dict(at=time.time(),active=0,residual=0,
-                generic=len(self.group_pids()),reason=phase,registration=scoring.REGISTRATION,
+                generic=len(self.group_pids()) if self.parent else 0,reason=phase,registration=scoring.REGISTRATION,
                 mode="draining" if phase=="admission-fenced" else "recovering"))
 
     def group_pids(self):
@@ -136,37 +139,42 @@ class Service:
         now = time.time()
         g = data(self.local/"grant.json")
         remaining,sealed,closure = dispatch.closed(w)
+        retired = (self.root/"retired.json").exists()
         visual = dispatch.visual_open(w,now)
+        draining = (self.root/"drain.json").exists()
         healthy = (g["healthy"] and not (self.local/"hold").exists() and
                    leases.live(self.parent) and g["pid"]==self.parent[0] and
-                   (self.parked or 0<=now-g["at"]<leases.TTL))
-        why = handover.decision(remaining, g["corrected"]+g["visual"],
-                                g["critic_requested"],g["count"]+g["target"],healthy,
-                                sealed,closure,not (self.cap/"sd-finished").exists(),visual)
-        if now>=scoring_stop(self.root.parent):
-            why = "Presentation verification reserve in force"
-        elif not why and now+1800>=scoring_stop(self.root.parent):
-            why = "Insufficient time for a verified transition and fallback"
+                   (self.parked or draining or 0<=now-g["at"]<leases.TTL))
+        # A released Arena is allowed to stay *open*. Never park its dispatcher
+        # with outstanding demand, or start a long drain during its return.
+        why = handover.decision(remaining,g["corrected"]+g["visual"],
+                g["critic_requested"],g["count"]+g["target"],healthy,sealed,closure,
+                not (self.cap/"sd-finished").exists(),False)
+        if retired:
+            why = "Generic retired"
         return dict(owner=self.parent,unfinished=remaining,release=sealed,conditional_closed=closure,
-                    visualization_open=visual,workers={k:g[k] for k in
-                    ("critic_requested","visual","corrected","generic")},reason=why)
+                    retired=retired,visualization_open=visual,scoring_closed=now>=scoring_stop(self.root.parent),
+                    workers={k:g[k] for k in ("critic_requested","visual","corrected","generic")},reason=why)
 
     def eligible(self):
         result = self.probe()
         require(not result["reason"],result["reason"])
-        require(not (self.root/"committed").exists() and self.parent==service_owner(),
-                "Existing handoff or owner change")
-        args = arguments(self.parent[0])
-        require(args[1:]==[str(dispatch.source(self.workspace)), "--local",str(self.workspace/"rl-hpo-local"),
-                            "--workers","21"], "Unexpected legacy dispatcher")
-        require((self.cap/"sd-finished").exists() and not (self.local/"hold").exists(),
-                "Upstream work may return")
-
-    def compatibility(self):
-        return dispatch.compatible(self.workspace)
-
-    def clearance(self):
-        return data(self.root/"clearance.json")
+        require(self.parent==service_owner() and self.parent, "Dispatcher owner changed")
+        require(arguments(self.parent[0])[1:]==[str(dispatch.source(self.workspace)), "--local",
+            str(self.workspace/"rl-hpo-local"),"--workers","21"], "Unexpected legacy dispatcher")
+        if not (self.root/"drain.json").exists():
+            if result["visualization_open"]:
+                from contextlib import closing
+                from .safety import readonly
+                with closing(readonly(self.workspace/"rl-population-local/board.sqlite")) as db:
+                    require(not db.execute("""SELECT 1 FROM jobs WHERE status IN ('pending','busy')
+                      AND EXISTS(SELECT 1 FROM refs WHERE job=jobs.id) LIMIT 1""").fetchone(),
+                            "Waiting for active Arena demand")
+            # When the Arena returns, only use a short empty boundary. A long
+            # drain must have enough time for historical score durations.
+            now=time.time()
+            if result["visualization_open"] or now+1800>=scoring_stop(self.root.parent):
+                require(not self.group_pids(),"Waiting for a short late retirement boundary")
 
     @contextmanager
     def guard(self):
@@ -178,85 +186,132 @@ class Service:
                 fcntl.flock(handle,fcntl.LOCK_EX|fcntl.LOCK_NB)
                 yield
 
-    def fence(self):
-        pid = self.parent[0]
-        path = Path(f"/proc/{pid}/wchan")
-        require("nanosleep" in path.read_text(),"Outside legacy post-persist sleep")
-        # The forked observer holds an alias of this open file description.
-        # No producer requiring this mutex may remain when it becomes a barrier.
+    def arm_watch(self):
         self.barrier = (self.cap/"lock").open("rb")
         fd = self.barrier.fileno()
         self.watcher = subprocess.Popen([sys.executable,"-B","-m",__package__+".activation",
                     "watch",json.dumps(self.parent),str(fd)], cwd=BOOT.parents[1], pass_fds=(fd,),
                     stdin=subprocess.PIPE,stdout=subprocess.PIPE,start_new_session=True)
-        require(self.watcher.stdout.readline()==b"ready\n" and "nanosleep" in path.read_text(),
-                "Lost transition opportunity")
+        require(self.watcher.stdout.readline()==b"ready\n","Missing independent drain watchdog")
+
+    def fence(self):
+        pid = self.parent[0]
+        path = Path(f"/proc/{pid}/wchan")
+        require("nanosleep" in path.read_text(),"Outside legacy post-persist sleep")
+        self.arm_watch()
+        require("nanosleep" in path.read_text(),"Lost transition opportunity")
         notify(self.parent,signal.SIGSTOP)
         self.parked = True
-        await_true(lambda: Path(f"/proc/{pid}/stat").read_text().rsplit(")",1)[1].split()[0]=="T",1)
+        await_true(lambda: stopped(self.parent),2)
         group = self.group_pids()
-        require(len(group)==data(self.local/"grant.json")["generic"],"Physical occupancy changed")
+        # grant.generic was measured *before* the launches on the last tick.
+        # A zombie absent from cgroup.procs may still have an uncollected exit.
+        children = Path(f"/proc/{pid}/task/{pid}/children")
+        require(len(group)<=leases.LIMIT and group==set(map(int,children.read_text().split())),
+                "Uncollected process or changed membership")
         members = {}
         for child in group:
             who = leases.identity(child)
             name, marker = classify(self.workspace,arguments(child))
             require(who and leases.live(who) and name not in members, "Uncertain child identity")
             members[name] = dict(identity=who, marker=marker)
-        require(group==self.group_pids(), "Membership changed")
+        require(group==self.group_pids(),"Membership changed")
+        log = self.workspace/recovery.LOG
         return dict(parent=self.parent,members=members,start=recovery.log_offset(self.workspace),
-                    queue=self.queue.stat().st_ino)
+                    log_sha=sha(log),at=time.time())
+
+    def recover_fence(self,initial):
+        require(self.parent==initial["parent"] and stopped(self.parent),"Drain ownership unresolved")
+        self.arm_watch()
+        self.parked=True
 
     def drain(self, initial):
         for entry in initial["members"].values():
-            if entry["marker"]:
+            if entry["marker"] and leases.live(entry["identity"]):
                 Path(entry["marker"]).touch()
-        known = {v["identity"][0] for v in initial["members"].values()}
-        def drained():
+        known = {v["identity"][0]:v["identity"] for v in initial["members"].values()}
+        since = beat = time.monotonic()
+        observed={}
+        while True:
             running = self.group_pids()
-            require(not running-known,"Unexpected new worker")
-            return not running and all(not leases.live(v["identity"]) for v in initial["members"].values())
-        await_true(drained,180)
+            require(running<=known.keys() and all(leases.live(known[p]) for p in running),
+                    "Unexpected worker generation")
+            if not running and not any(map(leases.live,known.values())):
+                return
+            if time.monotonic()-beat>10:
+                self.event("admission-fenced")
+                try:
+                    current={p:Path(f"/proc/{p}/stat").read_text().rsplit(")",1)[1].split()[11:13]
+                             for p in running}
+                    if observed!=current:
+                        observed=current
+                        since=time.monotonic()
+                except FileNotFoundError:
+                    pass # an exit racing the read will be reconciled next tick
+                beat=time.monotonic()
+            if time.monotonic()-since>=900:
+                # Never kill a slow worker or free its slot on a wall timeout.
+                print("Drain extended, waiting for verified physical exits",sorted(running),flush=True)
+                since=time.monotonic()
+            time.sleep(.2)
 
     def reconcile(self, initial):
-        # The existing loop collects all exits, atomically persists the queue
-        # and validates before flock. Keep it at that exact admission boundary.
+        # No admissions can occur between the two final saves and the transfer.
         fcntl.flock(self.barrier,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        notify(self.parent,signal.SIGCONT)
-        def collected():
-            require(leases.live(self.parent) and not self.group_pids(),"Lost exclusive fence")
-            locks = Path("/proc/locks").read_text().splitlines()
-            inode = str(os.fstat(self.barrier.fileno()).st_ino)
-            return any("-> FLOCK" in line and line.split()[5]==str(self.parent[0])
-                       and line.split()[6].endswith(":"+inode) for line in locks)
-        await_true(collected,30)
-        require(self.queue.stat().st_ino!=initial["queue"],"Missing final queue write")
-        self.empty(initial)
+        proof = None
+        try:
+            try:
+                proof=queue_proof.QueueProof(self.queue)
+            except (OSError,Hold) as error:
+                # The queue still needs its actual final flush. Lost proof can
+                # retire a generic owner but can never authorize science.
+                handover.terminal(self.root, str(error))
+            handover.durable(self.root/"collecting.json",dict(parent=self.parent,at=time.time()))
+            notify(self.parent,signal.SIGCONT)
+            def collected():
+                require(leases.live(self.parent) and not self.group_pids(),"Lost exclusive fence")
+                inode = str(os.fstat(self.barrier.fileno()).st_ino)
+                return any("-> FLOCK" in line and line.split()[5]==str(self.parent[0])
+                           and line.split()[6].endswith(":"+inode)
+                           for line in Path("/proc/locks").read_text().splitlines())
+            await_true(collected,90)
+            try:
+                self.empty(initial)
+                require(proof is not None,"Absent persistence proof")
+                return proof.verify()
+            except (Hold,OSError) as error:
+                require(collected(),"Lost exclusive owner during reconciliation")
+                handover.terminal(self.root,"Unverified final collection: "+str(error))
+                return {"proof":"unreconciled","error":str(error)}
+        finally:
+            if proof is not None:
+                proof.close()
 
     def empty(self, initial):
         require(not self.group_pids(), "Unreconciled ownership")
-        recovery.verify_exits(self.workspace,initial["start"],initial["members"])
+        self.verify_log(initial)
 
-    def snapshot(self):
-        return recovery.snapshot(self.workspace)
-
-    def verify(self, inventory):
-        recovery.verify(self.workspace,inventory)
+    def verify_log(self,initial):
+        with (self.workspace/recovery.LOG).open("rb") as f:
+            import hashlib
+            require(hashlib.sha256(f.read(initial["start"])).hexdigest()==initial["log_sha"],
+                    "Replaced exit log prefix")
+        recovery.verify_exits(self.workspace,initial["start"],initial["members"].keys())
 
     def stage_fallback(self):
-        # Uncommitted wrapper routes to the original exact argv, including on reboot.
-        require(not self.path.exists() and not self.path.is_symlink() and
-                not self.path.parent.is_symlink() and ctl("show",UNIT,"-p","KillMode","--value")=="control-group",
-                "Unexpected service overrides")
+        # Only installed after verified closure. Every future start is now
+        # permanently incapable of generic admission, regardless of scoring.
+        require(not self.path.is_symlink() and not self.path.parent.is_symlink() and
+                ctl("show",UNIT,"-p","KillMode","--value")=="control-group","Unexpected service overrides")
         cmd = f'{self.workspace}/rl-hpo/extras/run {BOOT}'
-        require(not any(c in cmd for c in "\n%$") and cmd.split()==cmd.split(" ") and len(cmd.split())==2,
-                "Unsafe unit paths")
+        require(not any(c in cmd for c in "\n%$") and len(cmd.split())==2,"Unsafe unit paths")
         self.override = ("[Service]\nExecStart=\nExecStart="+cmd+"\n").encode()
-        atomic(self.path,self.override)
-        self.owned_dropin = True
-        sync_directory(self.path.parent)
-        ctl("daemon-reload")
-        require(cmd in ctl("show",UNIT,"-p","ExecStart","--value"),"Fallback not installed")
-        atomic(self.root/"protected-only",dict(reason="Ownership verification",at=time.time()))
+        if not self.path.exists():
+            handover.durable(self.path,self.override)
+        require(self.path.read_bytes()==self.override, "Foreign service override")
+        if cmd not in ctl("show",UNIT,"-p","ExecStart","--value"):
+            ctl("daemon-reload")
+        require(cmd in ctl("show",UNIT,"-p","ExecStart","--value"),"Protected entry unavailable")
 
     def finish_watch(self):
         if self.watcher is not None:
@@ -267,67 +322,145 @@ class Service:
             self.barrier = None
 
     def abandon(self):
-        # A precommit rollback can only restore the unchanged original service.
+        # With a durable intent the next tick resumes the drain. Never release
+        # the flock with a legacy owner still able to admit jobs.
         if self.parked and leases.live(self.parent):
-            notify(self.parent,signal.SIGCONT)
-        self.finish_watch()
-        if self.owned_dropin and self.path.read_bytes()==self.override:
-            self.path.unlink()
-            ctl("daemon-reload")
-
-    def transfer(self):
-        sync_directory(self.root)
-        atomic(self.root/"committed",b"v2\n")
-        sync_directory(self.root)
-        require(self.path.read_bytes()==self.override and not self.group_pids(),"Lost takeover safety")
-        ctl("restart",UNIT)
-        await_true(lambda:not leases.live(self.parent),15)
+            if (self.root/"drain.json").exists():
+                notify(self.parent,signal.SIGSTOP)
+                await_true(lambda:stopped(self.parent) or not leases.live(self.parent),3)
+            else:
+                notify(self.parent,signal.SIGCONT)
         self.finish_watch()
 
-    def protect(self):
-        if self.watcher and leases.live(self.parent):
-            self.transfer()
+    def commit(self, initial, proof):
+        handover.durable(self.root/"retired.json",dict(
+            at=time.time(),legacy=self.parent,inventory=digest(initial),persistence=proof,
+            log_sha=sha(self.workspace/recovery.LOG),registration=scoring.REGISTRATION))
+        self.event("generic-drained")
 
-    def verify_owner(self):
-        def ready():
-            p = self.root/"status.json"
-            if not p.exists():
-                return False
-            state = data(p)
-            return (state["mode"]=="protected-only" and state.get("owner")==service_owner()
-                    and state.get("owner") and state["owner"]!=self.parent
-                    and state["generic"]==state["active"]==0 and
-                    data(self.local/"grant.json").get("epoch")==state.get("epoch"))
-        await_true(ready,30)
+    def inactive(self):
+        # A natural exit cannot produce a witnessed two-save proof. Never
+        # pretend it did, or start the legacy service just to force one.
+        state=ctl("show",UNIT,"-p","ActiveState","--value")
+        require(state in ("inactive","failed") and not service_owner(),"Manager restart pending")
+        group=Path((self.cap/"generic-cgroup").read_text().strip())
+        require(group.name==UNIT and group.is_relative_to("/sys/fs/cgroup") and
+                (not group.exists() or not (group/"cgroup.procs").read_text().split()),"Orphan children")
+        with (self.workspace/"rl-hpo-local/runner.lock").open("rb") as lock:
+            fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+            self.stage_fallback()
+            require(not service_owner() and ctl("show",UNIT,"-p","ActiveState","--value")
+                    in ("inactive","failed"),"Owner appeared during inactive transition")
+            if not (self.root/"retired.json").exists():
+                history=self.root/"drain.json"
+                initial=data(history) if history.exists() else {}
+                try:
+                    if initial:
+                        self.verify_log(initial)
+                    proof=queue_proof.stable_queue(self.queue)
+                except (Hold,ValueError,OSError,KeyError) as exc:
+                    proof={"proof":"unreconciled"}
+                    handover.terminal(self.root,"Inactive retirement: "+str(exc))
+                self.commit(initial,proof)
+        return self.finish_retired()
 
-    def enable(self, binding):
-        self.verify_owner()
-        require(digest(binding)==data(self.root/"suspended.json")["implementation"],
-                "Lost approval")
-        atomic(self.root/"approved.json",binding)
-        (self.root/"protected-only").unlink()
-        sync_directory(self.root)
+    def finish_retired(self):
+        # A service restart is allowed exactly once, with the verified empty
+        # legacy owner. Do not restart a new owner or its Arena workers.
+        record=data(self.root/"retired.json")
+        owner=service_owner()
+        require(self.path.is_file() and str(BOOT) in ctl("show",UNIT,"-p","ExecStart","--value"),
+                "Installed protected entry missing")
+        if owner and owner==record["legacy"]:
+            require(owner==self.parent and not self.group_pids() and
+                    (self.parked or stopped(owner)), "Unsafe ownership transfer")
+            ctl("restart",UNIT)
+            await_true(lambda:not leases.live(owner),15)
+        elif not owner and time.time()<recovery.WINDOW_END:
+            require(ctl("show",UNIT,"-p","ActiveState","--value") in ("failed","inactive"),
+                    "Owner still starting")
+            ctl("start",UNIT)
+        self.finish_watch()
+        if time.time()<recovery.WINDOW_END:
+            def ready():
+                p=self.root/"status.json"
+                if not p.exists():return False
+                state=data(p)
+                return (state.get("owner")==service_owner() and state.get("owner")
+                        and state["owner"]!=record["legacy"] and state["generic"]==0
+                        and data(self.local/"grant.json").get("epoch")==state.get("epoch"))
+            await_true(ready,45)
+        handover.checkpoint(self.root,"ownership-transferred",owner=service_owner())
+        handover.durable(self.root/"transferred",dict(at=time.time(),retired=sha(self.root/"retired.json")))
+        return True
+
+
+def monitor(service):
+    root=service.root
+    if (root/"transferred").exists():
+        return "retired"
+    from .qualification import verified_tests
+    if (root/"retired.json").exists():
+        verified_tests(service.workspace,root)
+        return service.finish_retired()
+    # Close a campaign that naturally stopped at the operational deadline
+    # without granting new scoring permissions or claiming science completed.
+    if not service.parent and time.time()>=recovery.WINDOW_END:
+        verified_tests(service.workspace,root)
+        handover.terminal(root,"Legacy execution window closed")
+        return service.inactive()
+    if dispatch.closed(service.workspace)!=(0,True,True):
+        return "mandatory work pending"
+    verified_tests(service.workspace,root)
+    handover.release(service.workspace)
+    if not service.parent:
+        require((service.cap/"sd-finished").exists(),"Shared coordinator pending")
+        return service.inactive()
+    if BOOT.as_posix() in arguments(service.parent[0]):
+        # A natural service restart after the protected drop-in was installed.
+        # The new controller owns no generic writer and cannot prove the old exit.
+        grant=data(service.local/"grant.json")
+        require(grant["pid"]==service.parent[0] and grant.get("epoch") and
+                not (grant["generic"] or grant["generic_budget"]) and
+                time.time()-grant["at"]<leases.TTL, "Waiting for exclusive protected owner")
+        service.parent=None
+        try:
+            require(not (root/"drain.json").exists(),"Interrupted drain after service exit")
+            proof=queue_proof.stable_queue(service.queue)
+        except Hold as exc:
+            handover.terminal(root,str(exc))
+            proof={"proof":"unreconciled"}
+        service.commit({},proof)
+        return service.finish_retired()
+    return handover.Transaction(service).transition()
 
 
 def main():
     os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action",choices=["probe","activate","rollback","watch"],default="probe",nargs="?")
+    parser.add_argument("action",choices=["probe","tick","rollback","watch"],default="probe",nargs="?")
     parser.add_argument("internal",nargs="*")
     args = parser.parse_args()
     if args.action=="watch":
-        require(len(args.internal)==2 and os.fstat(int(args.internal[1])).st_ino==
-                (WORKSPACE/"rl-distill-hpo-local/capacity/lock").stat().st_ino and
+        require(len(args.internal)==2 and os.path.samestat(os.fstat(int(args.internal[1])),
+                (WORKSPACE/"rl-distill-hpo-local/capacity/lock").stat()) and
                 json.loads(args.internal[0])==service_owner(), "No inherited fence")
         return watchdog(json.loads(args.internal[0]),int(args.internal[1]))
     service = Service()
     if args.action=="probe":
         print(json.dumps(service.probe(),indent=2))
     elif args.action=="rollback":
-        handover.Transaction(service).rollback("Operator protected-only rollback")
+        require((service.root/"retired.json").exists(),"No retiree")
+        handover.terminal(service.root,"Operator protected-only rollback")
     else:
-        require(not (service.root/"suspended.json").exists(), "Already committed")
-        handover.Transaction(service).transition()
+        with (service.root/"monitor.lock").open("a") as handle:
+            fcntl.flock(handle,fcntl.LOCK_EX|fcntl.LOCK_NB)
+            try:
+                result=monitor(service)
+            except (OSError,Hold,subprocess.SubprocessError,ValueError,KeyError) as exc:
+                result="waiting: "+str(exc)
+            atomic(service.root/"monitor.json",dict(at=time.time(),result=result,owner=service.parent))
+            print(result)
 
 
 if __name__=="__main__":

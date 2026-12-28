@@ -11,8 +11,9 @@ import os
 import subprocess
 import sys
 import time
+import uuid
 
-from . import arena, followups, leases, recovery, scoring
+from . import arena, followups, leases, recovery, scoring, first_batch, handover
 from .freeze import scoring_stop
 from .safety import LOCAL, VERSION, Hold, atomic, data, digest, readonly, require, science, sha
 
@@ -57,7 +58,9 @@ def revisions(workspace):
                  workspace/"rl-depth/extras/fixed_race/admitted_hpo.py",
                  workspace/"rl-depth/extras/fixed_race/worker_capacity.py",
                  workspace/"rl-population/extras/population/backfill.py",
-                 source(workspace).with_name("ledger.py")]
+                 source(workspace).with_name("ledger.py"),workspace/"rl-hpo/extras/tier1/common.py",
+                 workspace/"rl-hpo/extras/hpo/fit.py",workspace/"rl-hpo/extras/hpo/design.py",
+                 workspace/"rl-hpo/extras/hpo/score.py",workspace/"rl-hpo/extras/hpo/queue.py"]
     return dict(local={p.name:sha(p) for p in sorted(here.glob("*.py"))},
                 upstream={str(p.relative_to(workspace)):sha(p) for p in protected})
 
@@ -81,15 +84,16 @@ def grant_view(original, epoch, count):
 
 
 def permitted(workspace, root, now):
-    require((root/"suspended.json").is_file() and not (root/"protected-only").exists(),
+    from .qualification import clearance
+    require((root/"retired.json").is_file() and (root/"transferred").is_file()
+            and not (root/"terminal.json").exists() and not (root/"protected-only").exists(),
             "Protected-only mode")
     require((workspace/"rl-distill-hpo-local/capacity/sd-finished").is_file()
             and not visual_open(workspace,now) and closed(workspace)==(0,True,True)
             and not (workspace/LOCAL/"hold").exists(), "Open protected work")
     require(now < scoring_stop(root.parent), "Scoring closed")
     approval = data(root/"approved.json")
-    suspended = data(root/"suspended.json")
-    require(digest(approval)==suspended["implementation"] and
+    require(approval==clearance(workspace,root) and
             approval["drivers"]==revisions(workspace) and
             approval["registration"]==scoring.REGISTRATION and
             approval["launcher"]==sha(Path(data(workspace/LOCAL/"r41/active.json")["path"])/"run")
@@ -128,10 +132,10 @@ def target(info, available, todo, now, status, stop):
     return max(0,min(available,leases.LIMIT,todo))
 
 
-def launch(workspace, module, group, key):
+def launch(workspace, module, group, key, *, script="worker_v2.py"):
     root = leases.directory(workspace)
     revision = data(workspace/LOCAL/"r41/active.json")
-    cmd = [str(Path(revision["path"])/"run"), str(Path(__file__).with_name("worker_v2.py")),
+    cmd = [str(Path(revision["path"])/"run"), str(Path(__file__).with_name(script)),
            key, "hpo.score"]
     env = dict(os.environ, OLYMPICS_PYTHON=str(workspace/".venv/bin/python"),
                OLYMPICS_STORAGE="local", PYTHONUNBUFFERED="1", PYTHONDONTWRITEBYTECODE="1")
@@ -187,75 +191,152 @@ def dispatcher(workspace, module):
             self.active = self.pool.children
             (root/"beats").mkdir(exist_ok=True)
             self.previous = None
+            self.verifier = None
+            self.holds = 0
+            self.stall_since = None
+            self.last_todo = None
 
         def yield_training(self, count):
             # The original allocator still handles protected yield markers.
             self.pool.renew(0,None,time.time(),None)
 
+        def qualification(self, now):
+            """The verifier is a counted child, never a scoring worker."""
+            from . import qualification as q
+            if self.verifier:
+                proc,key,who,started=self.verifier
+                rc=proc.poll()
+                if rc is None:
+                    progress=root/"archive/audit-progress.json"
+                    last=max(started,progress.stat().st_mtime if progress.exists() else 0)
+                    if now-last>900 and leases.live(who):
+                        proc.terminate()   # the isolated verifier only
+                    return False
+                self.verifier=None
+                self.active=self.pool.children
+                if rc!=0 or not (root/"clearance.json").is_file():
+                    q.retry(root,f"Verification child exit {rc}",now)
+            if (root/"approved.json").exists() or not (root/"transferred").exists():
+                return False
+            if (root/"terminal.json").exists() or (root/"protected-only").exists():
+                return False
+            if now>=scoring_stop(root.parent) or visual_open(workspace,now):
+                handover.terminal(root,"Supplementary window closed")
+                return False
+            if (root/"retry.json").exists() and now<data(root/"retry.json")["after"]:
+                return False
+            if closed(workspace)!=(0,True,True) or (module.LOCAL/"hold").exists():
+                return False
+            handover.release(workspace)
+            if (root/"clearance.json").exists():
+                q.authorize(workspace,root)
+                return False
+            return True
+
         def tick(self):
+            from . import qualification as q
             now = time.time()
             self.pool.reap(now)
             self.resources()
-            todo, auth, reason = 0, None, ""
+            todo,auth,reason,verify=0,None,"",False
             try:
-                auth = permitted(workspace,root,now)
-                self.pool.approval = sha(root/"approved.json")
-                todo = remaining(workspace)
-                next_cohort = cohort_remaining(workspace)
-                if not todo:
-                    reason = "Panel complete"
+                verify=self.qualification(now)
+                if self.verifier or verify:
+                    reason="Isolated verification"
+                elif (root/"terminal.json").exists():
+                    reason=data(root/"terminal.json")["reason"]
+                elif (root/"protected-only").exists():
+                    handover.terminal(root,"Protected-only rollback")
+                    reason="Protected-only rollback"
+                elif not (root/"approved.json").exists():
+                    reason="Waiting for verified handover or qualification retry"
+                elif now>=scoring_stop(root.parent) or visual_open(workspace,now):
+                    handover.terminal(root,"Scoring closed")
+                    reason="Scoring closed"
+                else:
+                    permission=permitted(workspace,root,now)
+                    self.pool.approval=sha(root/"approved.json")
+                    self.pool.stage=first_batch.stage(workspace,root)
+                    todo=remaining(workspace)
+                    next_cohort=cohort_remaining(workspace)
+                    auth=permission
+                    if not todo:
+                        reason="Panel complete"
+                    elif self.pool.stage!="full":
+                        reason="First registered batch: "+self.pool.stage
+                    if todo!=self.last_todo:
+                        self.last_todo=todo
+                        self.stall_since=now
+                    elif todo and self.stall_since and now-self.stall_since>900 and not self.active:
+                        handover.terminal(root,"No committed batch after 15 minutes of retries")
+                        auth=None
+                        reason="Repeated scoring failure"
+                self.holds=0
             except Exception as exc:
-                auth,reason = None,str(exc)
+                auth,reason=None,str(exc)
+                if now>=self.pool.blocked_until:
+                    self.holds+=1
+                    self.pool.blocked_until=now+min(300,15*2**min(self.holds,4))
+                    if self.holds>=6:
+                        handover.terminal(root,reason)
             with self.gate.lock():
                 info.clear()
-                available = leases.LIMIT-self.allocate(self.gate.demand())
-                base = info[module.LOCAL/"grant.json"]
-                count = 0
-                if auth and todo:
+                available=leases.LIMIT-self.allocate(self.gate.demand())
+                base=info[module.LOCAL/"grant.json"]
+                count=0
+                if verify or (auth and todo):
                     try:
                         require(self.gate.workers()==len(self.active)+len(self.children)+len(self.visual),
                                 "Unreconciled worker count")
-                        count = target(grant_view(base,self.pool.epoch,len(self.active)),
-                                       available,next_cohort,time.time(),data(module.LOCAL/"status.json"),
-                                       scoring_stop(root.parent))
+                        count=target(grant_view(base,self.pool.epoch,len(self.active)),
+                                     available,1 if verify else next_cohort,time.time(),data(module.LOCAL/"status.json"),
+                                     scoring_stop(root.parent))
+                        if not verify and self.pool.stage!="full":
+                            count=min(count,1 if self.pool.stage=="trial" else 0)
                     except Exception as exc:
-                        reason = str(exc)
+                        reason=str(exc)
                 try:
-                    # Bound process creation per critical section. No optional work
-                    # admits a protected task or changes the upstream demand file.
-                    self.pool.renew(min(count,len(self.active)+2),auth,time.time(),
-                                    lambda k:launch(workspace,module,self.group,k),
-                                    protected=leases.LIMIT-available)
+                    if verify and count and not self.active and not self.verifier:
+                        key=uuid.uuid4().hex
+                        proc=launch(workspace,module,self.group,key,script="qualification.py")
+                        self.verifier=(proc,key,leases.identity(proc.pid),time.time())
+                        self.active={key:self.verifier}
+                    if self.verifier:
+                        proc,key,who,_=self.verifier
+                        atomic(root/"verifier.json",dict(token=key,worker=who,owner=self.pool.owner,
+                                                       epoch=self.pool.epoch,at=time.time()))
+                    else:
+                        self.pool.renew(min(count,len(self.active)+2),auth,time.time(),
+                                        lambda k:launch(workspace,module,self.group,k),
+                                        protected=leases.LIMIT-available)
                 except Exception as exc:
-                    reason = str(exc)
+                    reason=str(exc)
                     self.pool.renew(0,None,time.time(),None)
-                    atomic(root/"protected-only",dict(reason=reason,at=now))
-                fresh = grant_view(base,self.pool.epoch,len(self.active))
+                    q.retry(root,reason,time.time())
+                fresh=grant_view(base,self.pool.epoch,len(self.active))
                 for path in info:
                     original(path,fresh)
-            running = sum(1 for _,_,a in self.active.values() if a)
-            # Measured ETA only after a stable population has actually completed work.
+            running=sum(1 for _,_,a in self.pool.children.values() if a)
             if not self.previous or self.previous[2]!=running or not running:
-                self.previous = (now,todo,running)
-            since, earlier, _ = self.previous
-            eta = now+todo*(now-since)/(earlier-todo) if running and earlier>todo and now-since>60 else None
+                self.previous=(now,todo,running)
+            since,earlier,_=self.previous
+            eta=now+todo*(now-since)/(earlier-todo) if running and earlier>todo and now-since>60 else None
             atomic(root/"status.json",dict(at=time.time(),registration=scoring.REGISTRATION,
-                   mode="presentation" if auth and not (root/"protected-only").exists() else "protected-only",
+                   mode="presentation" if auth else "protected-only",retired=True,
                    reason=reason,active=len(self.active),residual=count,generic=0,eta=eta,
-                   owner=self.pool.owner,epoch=self.pool.epoch))
+                   stage=self.pool.stage,owner=self.pool.owner,epoch=self.pool.epoch))
 
     return Controller()
 
 
 def serve(workspace):
-    root = leases.directory(workspace)
-    require((root/"suspended.json").exists(), "Missing suspension")
-    controller = dispatcher(workspace,load(workspace))
-    while time.time() < recovery.WINDOW_END:
+    # Installed only after mandatory closure. A crash before handover completion
+    # must still service protected work but cannot issue a scoring capability.
+    controller=dispatcher(workspace,load(workspace))
+    while time.time()<recovery.WINDOW_END:
         controller.tick()
         time.sleep(3)
     controller.yield_training(0)
-    # Preserve physical ownership until every admitted process has exited.
     while controller.active or controller.children or controller.visual:
         controller.tick()
         time.sleep(3)

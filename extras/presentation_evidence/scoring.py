@@ -111,7 +111,7 @@ class ResidualBatch(panel.Batch):
                     row["id"] == digest([self.seal, row["athlete"], row["length"], row["offset"]]),
                     "Invalid claim identity")
             token = uuid.uuid4().hex
-            self.lease.bind(token)
+            self.lease.bind(token, row["id"])
             changed = db.execute("UPDATE batches SET token=?,status='running' WHERE id=? "
                                  "AND status IN ('deferred','retry') AND token IS NULL", (token, row["id"]))
             require(changed.rowcount == 1, "Lost claim")
@@ -120,6 +120,7 @@ class ResidualBatch(panel.Batch):
 
     def progress(self, job, row=None):
         """Append one checked result or return the previous owner's committed prefix."""
+        self.lease.allow(job["id"])
         self.resources()
         with closing(sqlite3.connect(self.root / "work.sqlite")) as db, db:
             db.execute("BEGIN IMMEDIATE")
@@ -127,7 +128,7 @@ class ResidualBatch(panel.Batch):
                                (job["id"],)).fetchone() == (job["token"], "running", self.seal),
                     "Released or foreign owner")
             previous = db.execute("SELECT content,sha FROM progress_v2 WHERE batch=?", (job["id"],)).fetchone()
-            identity = [REVISION, self.seal, job["id"], list(self.auth)]
+            identity = [REVISION, self.seal, job["id"], list(self.auth), self.lease.scope]
             rows = []
             if previous:
                 stored = json.loads(previous[0])
@@ -157,6 +158,7 @@ def recover(workspace, lease, token):
                          (token, batch.seal)).fetchone()
     if not row:
         return False
+    lease.allow(row[0])
     batch.recover(row[0], token)
     return True
 
@@ -241,5 +243,6 @@ def run_one(workspace, lease):
     require(sha(source) == entry["sha256"] and all(r["distance"] == line for r in rows),
             "Checkpoint or distance changed")
     summary.metrics(rows, rows)  # Validate finish, failure, support and finite values.
+    lease.allow(job["id"])
     batch.finish(job, rows)
     return True

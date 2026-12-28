@@ -1,17 +1,10 @@
-"""Generic HPO pause evidence. No scheduling, queue changes or checkpoint writes.
-
-After ownership reconciliation, collect() and its final queue persist, run
-verify_exits(workspace, pre_drain_byte_offset, pre_drain_task_names). In a spare
-accounted slot run snapshot(workspace) and bind its digest outside this module.
-verify(workspace, manifest) re-reads every retained byte. No background scans.
-arm() requires an externally approved *new* window. It returns a first-resume
-reader for a future isolated runner. It cannot enable the historical dispatcher.
-"""
+"""Read-only checkpoint and exit verification for the retired generic campaign."""
 from collections import Counter
 import json
+import math
+import os
 from pathlib import Path
 import pickletools
-import time
 import zipfile
 
 from .safety import Hold, data, digest, require, sha
@@ -19,7 +12,6 @@ from .safety import Hold, data, digest, require, sha
 BASE = Path("rl-hpo/extras/results/artifacts/deadline-ppo-hpo-v1")
 LOG = Path("rl-hpo-local/worker-time.jsonl")
 WINDOW_END = 1798698600  # 2026-12-31 08:30 Israel. Never extended here.
-AFTER_PRESENTATION = 1798754400  # 2027-01-01 00:00 Israel
 REVISION = "generic-freeze-v1"
 REQUIRED = {"lanes", "physics", "policy", "optimizer", "random", "numpy", "torch",
             "obs", "starts", "age", "updates", "stats", "job_sha"}
@@ -31,17 +23,31 @@ def log_offset(workspace):
 
 def verify_exits(workspace, starting_log_bytes, tasks):
     """Require one acknowledged clean exit per captured task and no arrivals."""
-    expected = Counter(tasks)
-    require(all(n == 1 for n in expected.values()), "Duplicate active task")
-    with (workspace / LOG).open("rb") as stream:
-        require(0 <= starting_log_bytes <= log_offset(workspace), "Exit log truncated")
-        stream.seek(starting_log_bytes)
+    expected = Counter(iter(tasks))  # mappings contain metadata, never counts
+    require(all(isinstance(k, str) and k and n == 1 for k, n in expected.items()),
+            "Invalid or duplicate active task")
+    path = workspace / LOG
+    with path.open("rb") as stream:
+        opened = os.fstat(stream.fileno())
+        require(0 <= starting_log_bytes <= opened.st_size, "Exit log truncated")
+        if starting_log_bytes:
+            stream.seek(starting_log_bytes-1)
+            require(stream.read(1) == b"\n", "Incomplete pre-drain record")
         seen = Counter()
         for line in stream:
             require(line.endswith(b"\n"), "Uncommitted exit record")
-            row = json.loads(line)
-            require(row["exit"] == 0 and row["seconds"] >= 0 and row["at"], "Unclean exit")
+            try:
+                row = json.loads(line)
+            except ValueError as exc:
+                raise Hold("Malformed exit record") from exc
+            require(isinstance(row, dict) and isinstance(row.get("task"), str)
+                    and type(row.get("exit")) is int and row["exit"] == 0 and row.get("at")
+                    and type(row.get("seconds")) in (int, float) and 0 <= row["seconds"] < math.inf,
+                    "Unclean exit")
             seen[row["task"]] += 1
+        final = path.lstat()
+        require(os.path.samestat(opened, final) and opened.st_size == final.st_size == stream.tell()
+                and opened.st_mtime_ns == final.st_mtime_ns, "Exit log changed during reconciliation")
     require(expected == seen, "Missing, unexpected or repeated exits")
     return True
 
@@ -237,37 +243,3 @@ def snapshot(workspace: Path) -> dict:
 def verify(workspace, manifest):
     require(digest(snapshot(workspace)) == digest(manifest), "Generic inventory mismatch")
     return True
-
-
-def strict_latest(path, entry):
-    """First resume only. Never call hpo.fit.latest for a suspended career."""
-    source = path / entry["file"]
-    require(digest(data(path / "job.json")) == entry["job_sha"] and
-            source.parent == path and sha(source) == entry["sha"] and
-            data(source.with_suffix(".json")) == dict(age=entry["age"], sha=entry["sha"]) and
-            data(path / "progress.json")["age"] == entry["age"] and
-            _packet(source, entry["age"], entry["job_sha"]) == entry["updates"],
-            "Strict restore rejected")
-    return entry["age"], source
-
-
-def arm(workspace, manifest, *, approved_digest, opens, closes):
-    """Return a strict first-resume reader, never a permit to launch any job.
-
-    The future runner must hold exclusive ownership, supply the separately
-    authorized digest + window and persist subsequent progress in a new epoch.
-    Unknown, unstarted and already advanced careers cannot use this reader.
-    """
-    def window():
-        require(AFTER_PRESENTATION <= opens <= time.time() < closes, "Resume window closed")
-    window()
-    require(digest(manifest) == approved_digest, "Unapproved inventory")
-    verify(workspace, manifest)
-    root = workspace / BASE / "runs"
-
-    def read(path):
-        window()
-        require(path.parent == root and path.name in manifest["careers"], "Unknown career")
-        require(digest(manifest) == approved_digest, "Resume manifest changed")
-        return strict_latest(path, manifest["careers"][path.name])
-    return read

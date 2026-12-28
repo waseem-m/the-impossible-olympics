@@ -179,7 +179,7 @@ def change(workspace, *, remove=False):
     expected=(*check,gates["matrix"],gates["delivery"])
     if remove:
         # No live rollback while the presentation runner relies on this deferral.
-        require(not (output(workspace).parent/"suspended.json").exists(),
+        require(not (output(workspace).parent/"retired.json").exists(),
                 "Reconcile the exclusive owner first")
     with closing(sqlite3.connect((local/"work.sqlite").as_uri()+"?mode=rw",
                 uri=True,isolation_level=None,timeout=0)) as db:

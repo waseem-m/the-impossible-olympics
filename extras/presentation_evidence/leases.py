@@ -13,7 +13,7 @@ import time
 import uuid
 
 from .safety import (LOCAL, atomic, data, readonly, require,
-                     sha, _binding)
+                     sha, digest, _binding)
 
 LIMIT = 21
 TTL = 15
@@ -96,6 +96,16 @@ def stale_tokens(workspace):
         return [q[0] for q in conn.execute("SELECT token FROM batches WHERE status='running'")]
 
 
+def scope(root, stage, registration, approval):
+    require(stage in ("trial", "full"), "Unauthorized lease stage")
+    path = root/("first-trial.json" if stage == "trial" else "first-verified.json")
+    doc = data(path)
+    require(doc["registration"] == registration and doc["approval"] == approval
+            and not (stage == "trial" and (root/"first-verified.json").exists()),
+            "Stale scoring scope")
+    return doc
+
+
 class Lease:
     def __init__(self, workspace, token):
         require(TOKEN.fullmatch(token), "Malformed lease")
@@ -104,6 +114,10 @@ class Lease:
         state = data(self.root/"leases.json")
         self.registration = state["registration"]
         self.epoch = state["epoch"]
+        self.stage = state["stage"]
+        self.scope = state["scope"]
+        self.approval = state["approval"]
+        self.limit = None
         self.who = identity(os.getpid())
         self.validate()
 
@@ -116,15 +130,27 @@ class Lease:
         job = state["leases"].get(self.token)
         require(job and job["active"] and job["worker"] == self.who and live(self.who)
                 and len(state["leases"]) <= LIMIT, "No active slot for this process")
+        require((state["stage"], state["scope"], state["approval"]) ==
+                (self.stage, self.scope, self.approval), "Changed lease scope")
+        proof = scope(self.root, self.stage, self.registration, self.approval)
+        require(digest(proof) == self.scope, "Changed authorization proof")
+        if self.stage == "trial":
+            require(len(state["leases"]) == 1, "Concurrent trial lease")
+            self.limit = proof["batch"]
         production_check(self.workspace, state, now)
 
-    def bind(self, token):
+    def allow(self, batch):
+        require(self.limit is None or self.limit == batch, "Outside restricted first batch")
+
+    def bind(self, token, batch):
+        self.allow(batch)
         self.validate()
         require(TOKEN.fullmatch(token), "Malformed batch token")
         path = self.root/"owners"/(token+".json")
         require(not path.exists(), "Token already owned")
         atomic(path, dict(epoch=self.epoch, registration=self.registration, token=token,
-                          lease=self.token, worker=self.who))
+                          lease=self.token, worker=self.who, approval=self.approval,
+                          batch=batch, stage=self.stage, scope=self.scope))
         self.validate()
 
     def verify_released(self, token):
@@ -132,7 +158,9 @@ class Lease:
         require(TOKEN.fullmatch(token), "Malformed batch token")
         previous = data(self.root/"owners"/(token+".json"))
         state = data(self.root/"leases.json")
+        self.allow(previous["batch"])
         require(previous["registration"]==self.registration and previous["token"]==token and
+                previous["approval"]==self.approval and previous["scope"]==self.scope and
                 previous["lease"] not in state["leases"] and not live(previous["worker"]),
                 "Previous worker not reconciled")
 
@@ -148,6 +176,8 @@ class Pool:
         self.workspace = workspace
         self.registration = registration
         self.approval = approval
+        self.stage = "trial"
+        self.scope = None
         self.epoch = uuid.uuid4().hex
         self.owner = identity(os.getpid())
         self.children = {}
@@ -177,6 +207,12 @@ class Pool:
             target = min(target,len(self.children))
         if (self.root/"protected-only").exists() or not permission:
             target = 0
+        if self.stage == "drain":
+            target = 0
+        if target:
+            self.scope = digest(scope(self.root, self.stage, self.registration, self.approval))
+            if self.stage == "trial":
+                target = min(target, 1)
         # Never give a revoked slot back to the same worker.
         for j,(token,(proc,who,enabled)) in enumerate(self.children.items()):
             marker = self.root/"beats"/token
@@ -206,4 +242,5 @@ class Pool:
         grants = {t:dict(worker=w,active=a) for t,(_,w,a) in self.children.items()}
         atomic(self.root/"leases.json",dict(version=VERSION,epoch=self.epoch,owner=self.owner,
               at=now,mode="presentation" if any(x["active"] for x in grants.values()) else "protected-only",
-              permission=permission,approval=self.approval,registration=self.registration,leases=grants))
+              stage=self.stage,scope=self.scope,permission=permission,approval=self.approval,
+              registration=self.registration,leases=grants))

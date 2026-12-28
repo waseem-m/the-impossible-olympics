@@ -1,22 +1,17 @@
-"""Explicit service override. An uncommitted installation runs the original command."""
-import os
+"""Installed only after protected closure. No generic startup path, even on rollback."""
 from pathlib import Path
 import sys
 
 
 def main():
     module = Path(__file__).resolve()
-    workspace = module.parents[3]
-    saved = workspace/"rl-presentation-local/execution-v2"
-    if not any(os.path.lexists(saved/p) for p in ("suspended.json","committed")):
-        program = workspace/"rl-correction/extras/correction/backfill.py"
-        os.execv(sys.executable,[sys.executable,str(program),"--local",str(workspace/"rl-hpo-local"),
-                                "--workers","21"])
-    # Even if the private registration or control file is damaged, never fall
-    # through to the generic runner after the commit.
+    # Append, preserving the legacy run script's registered module search order.
+    # An absolute script invocation otherwise shadows the simulator's core/arena.py.
+    if sys.path and Path(sys.path[0]).resolve()==Path(__file__).resolve().parent:
+        sys.path.pop(0)
     sys.path.append(str(module.parents[1]))
     from presentation_evidence.dispatch import serve
-    serve(workspace)
+    serve(module.parents[3])
 
 
 if __name__ == "__main__":
