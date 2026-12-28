@@ -41,6 +41,8 @@ def lock(out, roster, nominations):
     return seal
 
 
+BLOCK_SIZE=176
+
 def combined(xs):
     return dict(metric(xs), completion_ci=ci([int(r['finish']) for r in xs]),
                 speed_ci=ci([r['distance']/r['time'] for r in xs if r['finish']]))
@@ -70,7 +72,7 @@ def assess(out, seal, *, verify=verify_rows):
                 xs.extend(verify(out,stage,n,i,r))
                 path = data.receipt(out,stage,n,i)
                 manifest[str(path.relative_to(out))] = sha(path)
-            assert len(xs) == len({q['key'] for q in xs}) == 528
+            assert len(xs) == len({q['key'] for q in xs}) == 3*BLOCK_SIZE
             evidence[i][n] = xs
             table[i][n] = {t:combined(selection.split(xs,t)) for t in data.TIERS}
     data.freeze(out/'confirmed-receipts.json',manifest)
@@ -115,6 +117,15 @@ def assess(out, seal, *, verify=verify_rows):
         j = seal['nominees'][family+'-64']
         deployments[key] = dict(candidate=i, best64=j,
                                 contrast={n:summary(q) for n,q in compare(i,j).items()})
+    historical_deployments=deployments
+    if 'deployment' in seal:
+        deployments={}
+        for key,i in seal['deployment'].items():
+            family,width=key.split('-')
+            if width=='64':continue
+            j=seal['deployment'][family+'-64']
+            deployments[key]=dict(candidate=i,best64=j,contrast=None if not i or not j else
+                                  {n:summary(q) for n,q in compare(i,j).items()})
     # Follow-ups can include new control athletes and paired start/end contrasts.
     for i,j in seal.get('endpoints', {}).items():
         targets.setdefault(i,set())
@@ -174,6 +185,8 @@ def assess(out, seal, *, verify=verify_rows):
                     overall &= supported(q,adj)
         claims[i] = dict(parent=parent, parent_gain=parent in wins, beats_control=sorted(controls & set(wins)),
                          supported_wins=wins, frontier=front, champion=overall)
-    save(out/'verdict.json',dict(at=stamp(),primary=seal.get('primary','Mix2-128-fixed'),groups=groups,
+    from correction.qualification import authorize
+    authorize(claims,seal)
+    save(out/'verdict.json',dict(at=stamp(),registered_deployments=historical_deployments,primary=seal.get('primary','Mix2-128-fixed'),groups=groups,
          deployments=deployments,metrics=table,claims=claims,pairs=pairs,previous={n:sorted(v) for n,v in old.items()},
          frontier={n:sorted(v) for n,v in new.items()},manifest=sha(out/'confirmed-receipts.json')))

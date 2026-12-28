@@ -4,7 +4,7 @@ from pathlib import Path
 from itertools import product
 from unittest.mock import patch
 import os,time
-from . import contracts as c,graph,ancestry
+from . import contracts as c,graph,ancestry,qualification
 from .provenance import OUT,TRAIN_END,check,digest,checksum,semantics
 from .inventory import read,F,PREVIOUS,resolve,valid_source,prior_run
 from .ledger import Board,atomic
@@ -35,7 +35,11 @@ def parents(book):
             r['parent']=records['Living']
     data.interpolate(ROOT/'mix',records)
     for i,r in records.items():
-        if i.startswith('Mix'):r['registered_parent']='Living'
+        if i.startswith('Mix'):
+            r['registered_parent']='Living'
+            r['contributors']={k:records[k]['checksum'] for k in ('Living','Fast')}
+            r['fraction_fast']=int(i[-1])/4
+            r.pop('source_v1',None)
         elif i!='Living':r['registered_parent']='Living'
         valid_source(r)
         put(i,r)
@@ -75,7 +79,8 @@ def archive(book):
     old=read(F/'shortlist.json')['records']
     # The development scan defines eligibility. Do not replay historical test scores.
     names=[]
-    for i,rec in old.items():
+    roles=qualification.archive_roles(old)
+    for i,rec in sorted(old.items(),key=lambda q:0 if q[0]=='Wide' else 1 if q[0]=='Geometry' else 2):
         if rec.get('experiment'):continue
         if i in ('Living','Fast','Living2','Mix1','Mix2','Mix3'):
             r=info(i)
@@ -84,13 +89,17 @@ def archive(book):
             if rec['group'] in ('hpo-wide','frozen-geometry-pilot','tier1','continuation') and not r.get('source_v1'):
                 raise RuntimeError('unresolved ancestor '+i)
             if r.get('parent'):r=dict(r,parent=resolve(book,r['parent']))
+            if i in roles:r=qualification.bind(i,r,roles[i],old,info(roles[i]))
             put(i,r)
         names.append(i)
     check(set(selection.REFS)-set(names),set(),'anchor coverage')
+    names.sort()
+    freeze(ROOT/'parent-roles.json',roles)
     freeze(ROOT/'archive.json',names)
     return names
 
-def score(i,t,n,out=ROOT,stage=None):
+def score(i,t,n,out=None,stage=None):
+    if out is None:out=ROOT
     path=data.receipt(out,t,n,i)
     rec=info(i)
     panel=partial(c.cases,stage) if stage else core.cases
@@ -163,7 +172,16 @@ def qualified_final():
     entrants=set(original['names'])|{MIX_B,principal['qualified'],'Living','Fast','Living2','Geometry','Wide','Mix2'}
     for pick in picks.values():entrants.update((pick['registered'],pick['qualified']))
     entrants.update(records[i]['base_id'] for i in list(entrants) if 'base_id' in records[i])
-    return dict(choices=picks,principal=principal,original=original),sorted(entrants)
+    families=qualification.families(records,table)
+    for item in families.values():entrants.add(item['registered'])
+    for i in list(entrants):
+        if records[i].get('registered_parent'):entrants.add(records[i]['registered_parent'])
+    # Even when a strong descriptive specialist wins a role, it cannot bypass validation.
+    allowed=sorted(i for i in entrants if i!='Living' and c.final_quality(table,i)[0]
+                   and (records[i].get('experiment') or i in ('Mix1','Mix2','Mix3') or
+                        any(v['deployment']==i for v in families.values())))
+    if not principal['eligible']:allowed=[]
+    return dict(choices=picks,principal=principal,original=original,families=families,allowed=allowed),sorted(entrants)
 
 def sealed(stage):
     out=work(stage)
@@ -175,13 +193,22 @@ def sealed(stage):
 
 def seal(stage):
     out=work(stage)
-    if (out/'confirmation-lock.json').is_file():return sealed(stage)
+    if (out/'confirmation-lock.json').is_file():
+        from . import evidence
+        lock=sealed(stage)
+        evidence.structure(stage,lock)
+        check(evidence.validation(stage),read(out/'selection-inputs.json'),'immutable selection evidence')
+        return lock
     if any((out/'races').glob('fresh*')):raise RuntimeError('unsealed confirmation rows')
+    from . import evidence
+    inputs=evidence.validation(stage)
+    freeze(out/'selection-inputs.json',inputs)
     prior=None
     if stage=='Final':
         selection_data,ids=qualified_final()
         fields=dict(selection_data['original'])
-        fields.update(names=ids,references=fields['historical'])
+        fields.update(names=ids,references=fields['historical'],allowed=selection_data['allowed'],
+                      qualified_primary=selection_data['principal']['qualified'])
         extra=dict(original_arms=ORIGINAL)
     else:
         previous=STUDIES[STUDIES.index(stage)-1]
@@ -205,7 +232,9 @@ def seal(stage):
         entrants.update(endpairs);entrants.update(endpairs.values())
         ids=sorted(entrants)
         fields=dict(references=refs,primary=PRIMARY[stage],methods=methods,
-                    nominees=selection_data['nominees'],endpoints=endpairs)
+                    nominees=selection_data['nominees'],endpoints=endpairs,
+                    deployment=selection_data['deployment'],
+                    allowed=sorted(i for i in selection_data['deployment'].values() if i))
     from .baselines import comparators
     anchors=comparators(stage,ids,info,put)
     ids=sorted(set(ids)|set(anchors))
@@ -218,9 +247,10 @@ def seal(stage):
     freeze(out/'protocol.json',dict(stage=stage,registration=checksum(OUT/'protocol.json'),prior=prior,primary=PRIMARY[stage]))
     freeze(out/'extension.json',extra)
     freeze(out/'selection.json',selection_data)
-    lock=dict(study=stage,**fields,records=records,keys=[c.race_keys(stage,b) for b in range(3)],
+    lock=dict(study=stage,inputs=checksum(out/'selection-inputs.json'),**fields,records=records,keys=[c.race_keys(stage,b) for b in range(3)],
               identities={i:data.identity(r) for i,r in records.items()},
               **{k:checksum(out/f'{k}.json') for k in ('protocol','selection','extension')})
+    evidence.structure(stage,lock)
     freeze(out/'confirmation-lock.json',lock)
     return sealed(stage)
 
@@ -237,7 +267,7 @@ def confirmed(stage):
             for b,t in enumerate(core.STAGES):
                 rows.extend(verify(out,t,n,i,r))
                 checks[f'{i}/{n}/{b}']=checksum(data.receipt(out,t,n,i))
-            check(len({x['key'] for x in rows}),528,'fresh replications')
+            check(len({x['key'] for x in rows}),3*study.BLOCK_SIZE,'fresh replications')
             if stage=='Final':
                 evidence[i][n]=rows
                 metrics[i][n]={k:study.combined(selection.split(rows,k)) for k in data.TIERS}
@@ -255,7 +285,9 @@ def confirmed(stage):
             from critic_matrix import confirmation
             with patch.object(confirmation,'LABEL',lambda r,a:c.label(*r,a)):
                 confirmation.interactions(out)
-    proof=dict(study=stage,seal=digest(lock),receipts=checks,verdict=checksum(out/'verdict.json'))
+    proof=dict(study=stage,seal=digest(lock),receipts=checks,verdict=checksum(out/'verdict.json'),
+               decisions=lock['selection'],manifest=checksum(out/'confirmed-receipts.json'))
+    if stage in ('II','III'):proof['interactions']=checksum(out/'interactions.json')
     c.validate_previous(stage,lock,proof)
     freeze(out/'complete.json',proof)
     return lock,proof
@@ -298,7 +330,7 @@ def run(task,kind,book,q,pause):
     if kind=='complete':
         stage=q['stage'];lock,proof=confirmed(stage)
         ext=read(ROOT/'extension.json')['extend'] if stage!='Final' else []
-        with b.transaction():graph.register_child(b,stage,lock,proof,ext)
+        graph.register_child(b,stage,lock,proof,ext)
         with b.transaction():
             b.add('publication/'+stage,'publish',14,dict(stage=stage),[task])
             if stage=='III':

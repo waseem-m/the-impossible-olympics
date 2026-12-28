@@ -1,6 +1,7 @@
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 from . import graph,contracts as spec
 from .ledger import Board
 from .provenance import digest
@@ -14,6 +15,7 @@ def fake(stage,n):
     return seal,proof
 
 class Handoff(unittest.TestCase):
+    @patch.object(graph,'validate_previous',spec.validate_shape)
     def test_admission_and_execution(self):
         for extend in [[],['Fast',128],['Living2',128],['Mix2',128],['Mix2',256]]:
             with self.subTest(extend=extend),TemporaryDirectory() as tmp:

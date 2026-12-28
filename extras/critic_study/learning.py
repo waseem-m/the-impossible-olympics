@@ -99,6 +99,8 @@ def errors(predicted, observed):
                 explained_variance=float(1.-np.var(diff)/v) if v>1e-10 else None)
 
 
+PROBE_COUNT=16
+
 def probe(path, age, target):
     """On-policy Monte Carlo under frozen noisy actors. Never a routing metric."""
     start = time.monotonic()
@@ -118,7 +120,7 @@ def probe(path, age, target):
                 if k.startswith(fit.ACTOR_PREFIXES))**.5
     results = []
     with torch.no_grad():
-        for i in range(16):
+        for i in range(PROBE_COUNT):
             lane = practice.Practice(job, i%8)
             lane.key = PROBE+i
             lane.tier = 'hard' if i%2 else 'ordinary'

@@ -50,14 +50,18 @@ def measure_grid(stage,extend=()):
         for a in (GRID if stage!='I' or (extend and r[0]==extend[0] and r[1] in (64,extend[1])) else FIRST)]
 
 def register_child(b,prior,seal,proof,extend=()):
+    # Read and hash the evidence before the short writer transaction. There
+    # is deliberately no caller-supplied "verified" flag or digest shortcut.
+    from contextlib import nullcontext
     validate_previous(prior,seal,proof)
     if prior=='III':return
     stage=STUDIES[STUDIES.index(prior)+1]
-    register_grid(b,stage,extend)
-    if stage=='I':
-        b.add('decide/I','depth',3,{},['complete/Final',*measure_grid('I')])
-    else:
-        b.add('seal/'+stage,'seal',3,dict(stage=stage),['complete/'+prior,*measure_grid(stage)])
+    with nullcontext() if b.db.in_transaction else b.transaction():
+        register_grid(b,stage,extend)
+        if stage=='I':
+            b.add('decide/I','depth',3,{},['complete/Final',*measure_grid('I')])
+        else:
+            b.add('seal/'+stage,'seal',3,dict(stage=stage),['complete/'+prior,*measure_grid(stage)])
 
 def admit_depth(b,extension):
     register_grid(b,'I-depth',extension)

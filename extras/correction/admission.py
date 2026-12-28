@@ -8,7 +8,8 @@ from .contracts import GRID
 # 'ready' is the only runnable status in both eligible() and claim().
 VIEW = """CREATE VIEW IF NOT EXISTS r41_status AS
  SELECT id, CASE
- WHEN (kind IN ('seal','confirm','complete','legacy-test','publish','report-end')
+ WHEN (kind IN ('seal','confirm','complete','legacy-test','publish','report-end',
+    'branch-advance','branch-confirm','branch-end','legacy-finals','earlier')
     OR (kind='native' AND json_extract(params,'$.group.split')='independent')
     OR (kind LIKE 'event-%' AND json_extract(params,'$.split')='independent'))
    AND (SELECT science FROM r41_permit WHERE k=1) IS NULL THEN 'wait-science'
@@ -27,6 +28,9 @@ def install(board):
         db=board.db
         db.execute('CREATE TABLE IF NOT EXISTS r41_permit (k INTEGER PRIMARY KEY CHECK(k=1),science TEXT,matrix TEXT,delivery TEXT)')
         db.execute('INSERT OR IGNORE INTO r41_permit(k) VALUES(1)')
+        for name in ('insert','requeue','claim'):
+            db.execute('DROP TRIGGER IF EXISTS r41_'+name)
+        db.execute('DROP VIEW IF EXISTS r41_status')
         db.execute(VIEW)
         for name,op in [('insert','INSERT'),('requeue','UPDATE OF status')]:
             db.execute(f"""CREATE TRIGGER IF NOT EXISTS r41_{name} AFTER {op} ON task

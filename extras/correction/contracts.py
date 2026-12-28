@@ -66,7 +66,7 @@ def jobs(study,extend=()):
             deps=[prev]+([f'fit/{career}/{s}/{earlier}'] if earlier else [])
             yield f'fit/{career}/{s}/{a}',deps,dict(career=career,seed=s,age=a,owner=study)
 
-def validate_previous(prior,seal,proof):
+def validate_shape(prior,seal,proof):
     # Test structural completeness, never a particular old winner or a roster length.
     check(proof['study'],prior,'predecessor')
     check(proof['seal'],digest(seal),'predecessor seal')
@@ -78,6 +78,11 @@ def validate_previous(prior,seal,proof):
     if not all(proof['receipts'].values()):raise ValueError('missing proof')
     check(seal['keys'],[race_keys(prior,b) for b in range(3)],'registered keys')
     return sorted(ids)
+
+def validate_previous(prior,seal,proof):
+    from .evidence import verify_predecessor
+    validate_shape(prior,seal,proof)
+    return verify_predecessor(prior,seal,proof)
 
 def pick(ids,parent,grade,incumbent=None):
     """Keep the original max including failure ties. Fallback uses no other seed."""
@@ -102,7 +107,7 @@ def width_selection(study,table,out,extend=(),quality=None):
     from critic_study.route import quality as original
     quality=quality or partial(original,out,table)
     grid=FIRST if study=='I' else GRID
-    selection={}; methods={};nominees={}
+    selection={}; methods={};nominees={};deployment={}
     runs=RUNS+(NEW if study=='III' else ())
     for p,w,s in runs:
         options=[label(p,w,s,a) for a in grid]
@@ -112,6 +117,8 @@ def width_selection(study,table,out,extend=(),quality=None):
         for w in widths:
             choices=[selection[f'{p}-{w}-{s}']['registered'] for s in SEEDS]
             nominees[f'{p}-{w}']=max(choices,key=partial(quality,p))
+            passed=[i for i in choices if quality(p,i)[0]]
+            deployment[f'{p}-{w}']=max(passed,key=partial(quality,p)) if passed else None
             for ref in (widths if study=='III' else [64]):
                 if ref>=w:continue
                 ages={'fixed':START if study=='I' else END,'selected':None}
@@ -124,4 +131,4 @@ def width_selection(study,table,out,extend=(),quality=None):
                             return label(p,v,s,age) if age else selection[f'{p}-{v}-{s}'][rule]
                         methods[key+('-eligible' if rule=='qualified' else '')]=[
                             dict(parent=p,seed=s,treatment=get(w,s),control=get(ref,s)) for s in SEEDS]
-    return dict(choices=selection,methods=methods,nominees=nominees)
+    return dict(choices=selection,methods=methods,nominees=nominees,deployment=deployment)

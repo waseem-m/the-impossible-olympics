@@ -15,7 +15,17 @@ def main():
         os.environ['V2_PAUSE']=str(pause)
         os.environ['V2_HEARTBEAT']=str(LOCAL/'beats'/token)
         try:
-            if r['kind']=='canary':
+            if r['kind']=='audit41':
+                from .checks import execute_check
+                try:result=execute_check(**json.loads(r['params']))
+                except Exception:
+                    if not pause.exists():raise
+                    traceback.print_exc()
+                    result=None
+            elif r['kind']=='exhibit41':
+                from .viewer import consume41
+                result=consume41(**json.loads(r['params']))
+            elif r['kind']=='canary':
                 from .canary import probe
                 result=probe(slot,pause)
             elif r['kind']=='gate':
@@ -28,7 +38,9 @@ def main():
                 if not pause.is_file():raise RuntimeError('missing durable receipt')
                 b.end(token,'yield')
             else:
-                atomic(keyfile(LOCAL/'receipts',r['id'],'.json'),dict(task=r['id'],token=token,result=result))
+                active=LOCAL/'r41/active.json'
+                atomic(keyfile(LOCAL/'receipts',r['id'],'.json'),dict(task=r['id'],token=token,result=result,
+                       writer_build='r41',source_manifest=checksum(active) if active.exists() else None))
                 b.end(token,'done',checksum(keyfile(LOCAL/'receipts',r['id'],'.json')))
         except Exception:
             b.end(token,'error',traceback.format_exc())
