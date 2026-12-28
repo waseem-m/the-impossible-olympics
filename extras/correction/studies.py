@@ -302,7 +302,7 @@ def run(task,kind,book,q,pause):
         with b.transaction():
             b.add('publication/'+stage,'publish',14,dict(stage=stage),[task])
             if stage=='III':
-                b.add('conditional','branch-start',55,{},[task,'verified/legacy-finals','verified/earlier','spacing/complete',
+                b.add('conditional','branch-start',55,{},[task,'review/package','verified/legacy-finals','verified/earlier','spacing/complete',
                          'events/v1/independent','events/v2/independent'])
         return dict(stage=stage,seal=digest(lock),proof=checksum(work(stage)/'complete.json'))
     raise ValueError(kind)

@@ -75,3 +75,9 @@ Use the campaign worktree and the registered sibling archives. The GitHub source
 - Once the corrected fields are available, run `correction/play` and open the [corrected player](http://127.0.0.1:8730/?field=width1ordinary). The [original Population Arena](http://127.0.0.1:8729/) retains its own service and storage. Exhibitions use actual recorded motion on separate starts. Never include them in the scientific panels.
 
 An experiment remains pending until its mandatory jobs, exact budgets, native evaluations, confirmation locks and published evidence all verify. The final machine-readable completion record is `reports/verification.json`.
+
+### Verification and release boundary
+
+The local forecast reads the ledger every three minutes. It records the two contingency checks on December 29 at 18:00 and December 30 at 06:00, then records a separate presentation snapshot at 18:00. Confirmation and the mandatory matched blocks have priority over any newly triggered training. The global training and evaluation cutoffs remain December 31 at 06:30 and 08:30 Israel time.
+
+A machine-local release authorization can pin this branch and revision for unattended closeout. Without that explicit file the publisher is inert. After full verification it checks the 510 × 12 learning-curve cells, registered seeds, independent strata, selection coverage and evidence digests. It can post only the vetted summary columns and Markdown to this feature branch. The job refuses unrelated changes, a different branch, unexpected remote history or unverified content. There is no force push or merge operation. The raw receipts, optimizer states, scenarios and machine paths stay local.

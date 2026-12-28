@@ -62,6 +62,8 @@ def can_fit(age,previous,lanes):
     import shutil
     a=read(LOCAL/'grant.json')
     if not a['healthy'] or time.time()-a['at']>120:return False
+    # Protect the final review window if the original blocks needed the contingency day.
+    if (LOCAL/'contingency-2.json').exists() and not (ROOT.parent/'reports/verification.json').exists():return False
     if not allowed(shutil.disk_usage('/mnt/shared').free,shutil.disk_usage(LOCAL).free,
                    a['usage']['projected'],8,(0,2<<30)):return False
     slots=max(1,21-a['critic_requested']-a['visual'])

@@ -20,6 +20,7 @@ def write(p,s):
     tmp.replace(p)
 def run():
     now=time.time()
+    if now>CLOSE+600 and (LOCAL/'close-window.json').exists():return
     b=read(OUT/'lineage.json')
     started=read(OUT/'protocol.json')['at']
     grant=read(LOCAL/'grant.json')
@@ -159,6 +160,13 @@ def run():
     risk,_=forecast(lower,1.15)
     phase=('contingency' if now>=when(30,6) else 'protect confirmation' if now>=when(29,18) else 'normal')
     if not ready or failures:phase='attention required'
+    if 'review/package' in done:phase='mandatory studies verified'
+    if now>=CLOSE:phase='execution closed'
+    for stage in STUDIES:
+        if 'complete/'+stage in done:
+            eta[stage]=risk[stage]=t['complete/'+stage]['finish']
+    if 'review/package' in done:
+        eta['all']=risk['all']=t['review/package']['finish']
     expected=sum(q[1] for q in prog.values())
     finished=sum(q[0] for q in prog.values())
     free=[round(shutil.disk_usage(p).free/(1<<30),2) for p in (LOCAL,'/mnt/shared')]
@@ -184,5 +192,23 @@ def run():
         'Escalate Dec 29 18:00 and Dec 30 06:00. Preserve matched blocks, drop optional work first. Training stops Dec 31 06:30 and scoring 08:30.']
     write(LOCAL/'STATUS.md','\n\n'.join(lines[:6])+'\n\n'+'\n'.join(lines[6:])+'\n')
     with (LOCAL/'forecast.jsonl').open('a') as f:f.write(json.dumps(snapshot,separators=(',',':'))+'\n')
+    for at,label in [(when(29,18),'contingency-1'),(when(30,6),'contingency-2'),
+                     (when(30,18),'presentation'),(CLOSE,'close-window')]:
+        if now>=at and not (LOCAL/(label+'.json')).exists():
+            atomic(LOCAL/(label+'.json'),dict(status=snapshot,verified_studies=[
+                k for k in STUDIES if 'complete/'+k in done],required_remaining={
+                kind:sum(v['kind']==kind and i not in done for i,v in t.items())
+                for kind in ('prior','access','measure','fit','confirm','event-race','native')}))
+    if (failures or not ready) and now<CLOSE:
+        alarm=LOCAL/'attention.json'
+        if not alarm.exists() or read(alarm)['blocked']!=failures:
+            atomic(alarm,dict(at=now,blocked=failures,healthy=ready))
+            import subprocess
+            if shutil.which('notify-send'):
+                subprocess.run(['notify-send','Olympics correction needs attention',
+                    'Check STATUS.md and attempt receipts in rl-correction-local.'],timeout=10,check=False)
+    if 'review/package' in done:
+        from .closeout import maybe
+        maybe(snapshot)
 
 if __name__=='__main__':run()
