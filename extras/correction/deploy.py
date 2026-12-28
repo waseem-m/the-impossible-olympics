@@ -41,6 +41,11 @@ def stage():
             if key.startswith('proof/'):continue
             tasks[key]=tag
     prev=guard.HOME/'check-build.json'
+    before=read(guard.HOME/'chain-build.json')['files']
+    # A change confined to the operator's deployment command or prose cannot
+    # affect the verification process. Only workers with a runtime change yield.
+    resume=any(before.get(k)!=cfg['files'].get(k) for k in set(before)|set(cfg['files'])
+               if k!='correction/deploy.py')
     if prev.exists():
         saved=read(prev)
         for key in tasks:
@@ -62,7 +67,7 @@ def stage():
             if tasks[key]==tag:
                 b.add(guard.task_name(key,cfg),'audit41',0,dict(name=key.split('/')[-1]))
         for r in b.db.execute("select token from task where kind='audit41' and id like 'audit41/proof/%' and status='active'"):
-            (LOCAL/'yield'/r[0]).touch(exist_ok=True)
+            if resume:(LOCAL/'yield'/r[0]).touch(exist_ok=True)
     b.db.close()
     print('Verification staged',tag)
 
