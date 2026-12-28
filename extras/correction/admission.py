@@ -11,9 +11,10 @@ VIEW = """CREATE VIEW IF NOT EXISTS r41_status AS
  WHEN (kind IN ('seal','confirm','complete','legacy-test','publish','report-end',
     'branch-advance','branch-confirm','branch-end','legacy-finals','earlier')
     OR (kind='native' AND json_extract(params,'$.group.split')='independent')
+    OR (kind='event-collect' AND json_extract(params,'$.split')='validation')
     OR (kind LIKE 'event-%' AND json_extract(params,'$.split')='independent'))
    AND (SELECT science FROM r41_permit WHERE k=1) IS NULL THEN 'wait-science'
- WHEN kind IN ('seal','confirm','complete') AND
+ WHEN kind IN ('seal','confirm','complete','publish','catalogue','report') AND
    (json_extract(params,'$.stage')='III' OR id='seal/III' OR id LIKE 'confirm/III/%' OR id='complete/III')
    AND (SELECT matrix FROM r41_permit WHERE k=1) IS NULL THEN 'wait-matrix'
  WHEN kind='report-end' AND (SELECT delivery FROM r41_permit WHERE k=1) IS NULL THEN 'wait-delivery'
@@ -28,6 +29,8 @@ def install(board):
         db=board.db
         db.execute('CREATE TABLE IF NOT EXISTS r41_permit (k INTEGER PRIMARY KEY CHECK(k=1),science TEXT,matrix TEXT,delivery TEXT)')
         db.execute('INSERT OR IGNORE INTO r41_permit(k) VALUES(1)')
+        db.execute("CREATE TABLE IF NOT EXISTS r41_arm (k INTEGER PRIMARY KEY CHECK(k=1), build TEXT)")
+        db.execute("INSERT OR IGNORE INTO r41_arm VALUES(1,NULL)")
         for name in ('insert','requeue','claim'):
             db.execute('DROP TRIGGER IF EXISTS r41_'+name)
         db.execute('DROP VIEW IF EXISTS r41_status')
@@ -46,6 +49,20 @@ def change(board,name,value):
     if name not in ('science','matrix','delivery'):raise ValueError(name)
     with board.transaction():
         board.db.execute(f"UPDATE r41_permit SET {name}=? WHERE k=1",(value,))
+        refresh(board.db)
+
+def arm(board,build=None):
+    # Revoke first, including when a new build replaces a previously approved one.
+    with board.transaction():
+        board.db.execute('UPDATE r41_arm SET build=?',(build,))
+        board.db.execute('UPDATE r41_permit SET science=NULL,delivery=NULL')
+        refresh(board.db)
+
+def grant(board,build,science,delivery):
+    with board.transaction():
+        check(board.db.execute('SELECT build FROM r41_arm').fetchone()[0],build,'current admission build')
+        if not build:raise ValueError('disarmed')
+        board.db.execute('UPDATE r41_permit SET science=?,delivery=?',(science,delivery))
         refresh(board.db)
 
 def matrix_ready(path):
@@ -75,7 +92,6 @@ if __name__=='__main__':
     b=Board()
     if sys.argv[1]=='install':install(b)
     elif sys.argv[1]=='rollback':
-        change(b,'science',None)
-        change(b,'delivery',None)
+        arm(b)
     else:raise ValueError('install | rollback')
     print(tuple(b.db.execute('SELECT * FROM r41_permit').fetchone()))

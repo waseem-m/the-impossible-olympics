@@ -81,3 +81,39 @@ An experiment remains pending until its mandatory jobs, exact budgets, native ev
 The local forecast reads the ledger every three minutes. It records the two contingency checks on December 29 at 18:00 and December 30 at 06:00, then records a separate presentation snapshot at 18:00. Confirmation and the mandatory matched blocks have priority over any newly triggered training. The global training and evaluation cutoffs remain December 31 at 06:30 and 08:30 Israel time.
 
 A machine-local release authorization can pin this branch and revision for unattended closeout. Without that explicit file the publisher is inert. After full verification it checks the 510 × 12 learning-curve cells, registered seeds, independent strata, selection coverage and evidence digests. It can post only the vetted summary columns and Markdown to this feature branch. The job refuses unrelated changes, a different branch, unexpected remote history or unverified content. There is no force push or merge operation. The raw receipts, optimizer states, scenarios and machine paths stay local.
+
+## Revision 4.1 review
+
+The registered training revision remains `450a37f`. The first deployment was `883c101`. [The writer contract](compatibility.json) authorizes exactly its 32 scientific source hashes and runtime as a predecessor. A checked continuation can load that state, reconstruct the observation and verify the next update. This does not authorize a v1 training ancestor or an old score. Only new processes use the new writer. Parent, optimizer, random streams, public clock, rewards, race rules, budgets and seed blocks stay fixed.
+
+### What qualifies as a win?
+
+The registered choice always keeps its descriptive comparison. The same-seed eligibility analysis retains the qualified incumbent within the opportunity set, or falls back to that arm's own frozen parent when nobody qualifies. If all seeds fail, the width has no deployable nominee. The same rule applies to Academy and Clinic family representatives. A rejected Final principal retains Living and cannot earn a challenger claim. All three training seeds remain in method summaries, including any shared parent fallbacks. A single actor can serve several roles.
+
+[Archive bindings](qualification.py) check full inference identities on both sides of reconstruction. Among 457 inputs with nested parents, 252 map to Wide, 154 to Living and 51 to Geometry. These counts describe exposed inputs, not the size of confirmation. Even a separately trained bonus arm can share identical weights while the speed reward is inactive. Only a proven equivalence at matching arm, parent, seed and age can alias a bonus variant to its standard counterpart. We preserve all training and selection records and score that inference identity once.
+
+[The handoff](evidence.py) verifies the sealed choices, identities, parent roles, controls, stage-specific endpoints, paired seeds, raw matched rows and receipt digests. A positive Critic I extension owns six deep series directly. Critic II adds only the rest. Critic III must inherit all 21 prior choices intact. Final Robustness and each critic study have three separate blocks of 176 fresh cases per distance. Earlier campaigns retain their own designs and sizes.
+
+### Admission, recovery and evidence
+
+The already-running scheduler sees a persistent SQL barrier in both its ready query and its conditional claim. New tasks and requeues inherit it. A held task has no process, lease, attempt or charged retry. Historical Critic III completion is checked read-only by the existing status timer. Absence keeps the dependent work waiting. A corrupt or changed manifest raises an alert. No worker sleeps in a waiting job.
+
+| Gate | Required proof |
+|---|---|
+| G1 | Physics, event, critic and policy suites |
+| G2 | Interrupted writes, clock recovery, older writer parity, Cat recovery, matched pilots and ancestry |
+| G3 | Eligibility through final verdict, all-failed and mixed families, archive identity |
+| G4 | Registered grids, allocation of deep jobs, native panels and evidence verification |
+| G5 | Unchanged scheduler visibility, capacity, stale claims, restart, wait and rollback |
+| G6–G7 | [Reduced four-stage campaigns](chain.py) on disjoint diagnostic keys with negative and positive extension decisions, real PPO and simulation, interrupted confirmation and verified handoffs |
+| G8–G10 | Export integrity and tamper tests, corrected Arena interaction test and complete correction suite |
+
+Confirmation requires G1–G7 together. Export also requires G8–G10, verification of each completed stage, the exact 6,120 learning-curve rows, immutable outputs and matching review-branch authorization. The timer does not grant access merely because a validation job has started. A failed integration fixture remains test evidence only. No demonstration score enters selection.
+
+The local operator uses `python3 -B -m correction.deploy` from the isolated deployment checkout only after verifying the review head, bridge and release tests. The first step disarms admission before installing the versioned manifest. To revoke, run `python3 -B -m correction.admission rollback`. This preserves the SQL barriers, existing training and compatible state reader, and disarms the timer across recovery. Never point a newer checkpoint at an earlier writer. Inspect the bounded attempt log and repair the affected consumer before rearming. Never start a second service or copy an old database over the live ledger.
+
+[The checkpoint journal](journal.py) records a prepared tensor digest, previous and next log digests, a timing interval and the training specification. Recovery replays the transaction idempotently and publishes the state marker last. Missing historical durations are restored only from exact saved spans or marked unavailable. A failed adapter is an implementation error.
+
+The [report](presentation.py) separates historical and corrected baselines, the mean curve from per-seed losses, and the trained-only peak from the peak including the frozen parent. It shows last-four variability, normalized area, decline, recovery, failure locations and nominal retention and hard-condition warnings. Width × duration uses the same four finishers per scenario, comparing the wider critic's change to its reference from 12.58M to 25.17M. Pace requires 20 four-way finishes within a seed and support in all three seeds for a mean. The 97.5% intervals describe matched scenarios within a seed. The public package excludes raw keys and local paths.
+
+The corrected player has separate storage and identities. Its fixed-budget and selection views include registered picks, eligible fallbacks, qualified width deployments and frozen parents. At each major budget the repeated-start view holds the hurdle layout fixed and uses four distinct reset keys per policy. Custom exhibitions and cancellation share the admission system. Historical playback remains independent. A custom trajectory is an illustration, never a confirmation result.

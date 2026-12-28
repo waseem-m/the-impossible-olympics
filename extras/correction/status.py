@@ -21,6 +21,8 @@ def write(p,s):
 def run():
     now=time.time()
     if now>CLOSE+600 and (LOCAL/'close-window.json').exists():return
+    from . import guard
+    review=guard.tick()
     b=read(OUT/'lineage.json')
     started=read(OUT/'protocol.json')['at']
     grant=read(LOCAL/'grant.json')
@@ -30,6 +32,7 @@ def run():
     done={k for k,q in t.items() if q['status']=='done'}
     failures=[k for k,q in t.items() if q['status']=='blocked']
     ready=grant['healthy'] and now-grant['at']<120 and not (LOCAL/'hold').exists()
+    audit_times={k:v for k,v in conn.execute("SELECT t.id,sum(coalesce(a.finish,?)-a.start) FROM task t LEFT JOIN attempt a ON t.id=a.id WHERE kind='audit41' GROUP BY t.id",(now,))}
     times={k:v for k,v in conn.execute('select t.kind,sum(coalesce(a.finish,?)-a.start) from attempt a join task t on t.id=a.id where a.start>=? group by t.kind',(now,started))}
     conn.close()
     common=OUT/'common'
@@ -132,18 +135,37 @@ def run():
         costs[st]=dict(measurements=nm,blocks=nr,sealed=bool(roster),worker_seconds=per*nm+nr*confirm)
         episodes+=nm*496+nr*352
     episodes+=144*leftdev+352*leftval
+    # Do not count the historical coordinator's requested workers twice.
+    # Forecast the test chain separately, with a lower bound at its dependency barrier.
+    pending=0;guard_tail=0
+    for job,elapsed in audit_times.items():
+        if job in done:continue
+        seconds=180
+        if '/chain-' in job:
+            directory=LOCAL/'r41'/('pipeline-'+job.rsplit('-',1)[-1])
+            seconds=13200
+            if (directory/'work.sqlite').exists():
+                test=sqlite3.connect('file:'+str(directory/'work.sqlite')+'?mode=ro',uri=True)
+                part=dict(test.execute("select kind,count(*) from task where status='done' group by kind"))
+                test.close()
+                # Minimum size from the two-age design, adjusted once confirmed durations arrive.
+                per_block=20*(duration('confirm',195)/352.)
+                seconds=8*(69-part.get('fit',0))+16*(69-part.get('measure',0))+per_block*max(0,3*220-part.get('confirm',0))+900
+        pending+=seconds
+        guard_tail=max(guard_tail,seconds)
     def forecast(speed,scale):
         cursor=0;carry=0;result={};hours=0
         for st in STUDIES:
             work=(prog[st][1]-prog[st][0])/speed
             if st=='Final':
                 work+=sum((d-a)/speed for a,d in (prog['upstream'],prog['living']))
-                work+=(checks+2400)*scale+lost
+                work+=(checks+2400+pending)*scale+lost
             analysis=costs[st]['blocks']*confirm*scale
             finish=costs[st]['measurements']*per*scale
             hours+=(work+analysis+finish)/3600
             tail=((running_age if st=='Final' else 0)+compare[st])/speed
             # Longer-width run chains need their own full serial duration, then the fresh panels.
+            if st=='Final' and not review.get('science'):tail=max(tail,guard_tail*scale)
             if st=='I' and not (common/'extension.json').exists():tail=max(tail,compare[st]/speed)
             stage=max((work+finish)/slots,tail+(per*scale if finish else 0))+analysis/slots
             if 'complete/'+st not in done:
@@ -159,6 +181,7 @@ def run():
     eta,worker_h=forecast(rate,1)
     risk,_=forecast(lower,1.15)
     phase=('contingency' if now>=when(30,6) else 'protect confirmation' if now>=when(29,18) else 'normal')
+    if review.get('matrix_error') or review.get('failure'):failures.append('admission evidence · see r41/status41.json')
     if not ready or failures:phase='attention required'
     if 'review/package' in done:phase='mandatory studies verified'
     if now>=CLOSE:phase='execution closed'
@@ -170,7 +193,7 @@ def run():
     expected=sum(q[1] for q in prog.values())
     finished=sum(q[0] for q in prog.values())
     free=[round(shutil.disk_usage(p).free/(1<<30),2) for p in (LOCAL,'/mnt/shared')]
-    snapshot=dict(at=now,elapsed=now-started,version=OUT.name,grant={k:grant[k] for k in ('critic_requested','visual','corrected','generic')},
+    snapshot=dict(review=review,at=now,elapsed=now-started,version=OUT.name,grant={k:grant[k] for k in ('critic_requested','visual','corrected','generic')},
         health=ready,free=free,phase=phase,blocked=failures,done=prog,decisions=finished,total=expected,
         learned_rivals_done=sum(k.startswith('tier/rival-') for k in done)*32768,
         completed_tasks=len(done),training_rates=[lower,rate],measurements=count('measure'),
@@ -190,6 +213,12 @@ def run():
     lines+=['Projected all required blocks by '+fmt(eta['all'])+' • slower case '+fmt(risk['all'])+'.',
         'Forecast uses measured decision rates, live III reservations, development, validation and confirmation tasks and the longest serialized career in each stage. No future selections are assumed known.',
         'Escalate Dec 29 18:00 and Dec 30 06:00. Preserve matched blocks, drop optional work first. Training stops Dec 31 06:30 and scoring 08:30.']
+    lines.extend(['','### Revision 4.1 admission',
+       'Independent confirmation '+('enabled' if review.get('science') else 'held before claim')+
+       '. Historical III '+('verified' if review.get('matrix') else 'pending')+
+       '. Final export '+('checks passed, requires verified package' if review.get('delivery') else 'held')+'.',
+       'Gates passed '+(', '.join(review.get('passed',[])) or 'pending')+'. Deferred jobs consume zero leases and attempts.',
+       'Pending checks '+(', '.join(review.get('pending',[])) or 'see r41/status41.json')+'.'])
     write(LOCAL/'STATUS.md','\n\n'.join(lines[:6])+'\n\n'+'\n'.join(lines[6:])+'\n')
     with (LOCAL/'forecast.jsonl').open('a') as f:f.write(json.dumps(snapshot,separators=(',',':'))+'\n')
     for at,label in [(when(29,18),'contingency-1'),(when(30,6),'contingency-2'),
@@ -207,7 +236,7 @@ def run():
             if shutil.which('notify-send'):
                 subprocess.run(['notify-send','Olympics correction needs attention',
                     'Check STATUS.md and attempt receipts in rl-correction-local.'],timeout=10,check=False)
-    if 'review/package' in done:
+    if 'review/package' in done and review.get('delivery'):
         from .closeout import maybe
         maybe(snapshot)
 

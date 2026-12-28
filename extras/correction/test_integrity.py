@@ -67,3 +67,38 @@ class Integrity(TestCase):
         evidence.attached(choices,choices)
         with self.assertRaises(ValueError):evidence.attached(choices,dict(choices,**{next(iter(choices)):None}))
         with self.assertRaises(ValueError):evidence.attached({},choices)
+        # A forged second mapping cannot count as a second entrant.
+        lock=dict(study='I',records={},keys=[c.race_keys('I',b) for b in range(3)])
+        ref=read(F/'shortlist.json')['records']['Fast']
+        lock['records']={'A':ref,'B':ref}
+        lock['identities']={i:data.identity(v) for i,v in lock['records'].items()}
+        with self.assertRaisesRegex(ValueError,'one evaluation per policy'):
+            evidence.design('I',lock,{},[])
+    def test_alias_requires_exact_identity_and_seed(self):
+        rows=read(F/'shortlist.json')['records']
+        canonical=c.label('Fast',64,c.SEEDS[0],c.START)
+        alt=canonical.replace('speed0.1-','speed0.5-')
+        record=dict(rows[canonical],arm='B',base_id='Fast',parent=rows['Fast'])
+        pair={canonical:record,alt:dict(record)}
+        self.assertEqual(q.equivalent_bonuses(pair,pair.get),{alt:canonical})
+        pair[alt]=dict(record,view='different')
+        self.assertEqual(q.equivalent_bonuses(pair,pair.get),{})
+        pair[alt]=dict(record,seed=0)
+        with self.assertRaises(ValueError):q.equivalent_bonuses(pair,pair.get)
+
+    def test_locked_hash_change(self):
+        from . import studies
+        from .ledger import atomic
+        from .provenance import checksum
+        from unittest.mock import patch
+        with TemporaryDirectory() as tmp,patch.object(studies,'OUT',Path(tmp)):
+            root=studies.work('Final')
+            hashes={}
+            for name in ('protocol','selection','extension'):
+                path=root/(name+'.json')
+                atomic(path,{})
+                hashes[name]=checksum(path)
+            atomic(root/'confirmation-lock.json',dict(records={},identities={},**hashes))
+            studies.sealed('Final')
+            atomic(root/'selection.json',{'changed':True})
+            with self.assertRaises(ValueError):studies.sealed('Final')

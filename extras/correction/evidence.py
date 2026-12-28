@@ -3,7 +3,9 @@ from itertools import product
 from functools import partial
 from . import contracts as c
 from .inventory import read, valid_source, PREVIOUS
-from .provenance import check,checksum,digest,OUT,semantics
+from .provenance import check,checksum
+from .ledger import keyfile
+from fixed_race.report import metric
 from finish_line import data,selection
 from critic_study import core
 
@@ -26,7 +28,10 @@ def design(stage,lock,plan,extension):
         check(lock['primary'],plan['principal']['registered'],'registered principal')
         check(lock['methods'],sorted(f'Fast-{a}-speed0.1-gae0.995-kl0-{s}-{c.START}'
                                       for a,s in product('BC',c.SEEDS)),'paired Fast controls')
-        check(sorted(allowed),plan['allowed'],'Final permissions')
+        aliases=lock.get('aliases',{})
+        check(set(aliases)&roles,set(),'alias cannot occupy a second role')
+        check(set(aliases.values())-roles,set(),'alias target')
+        check(allowed,{aliases.get(i,i) for i in plan['allowed']},'Final permissions')
         if not plan['principal']['eligible']:
             check(lock['qualified_primary'],'Living','principal fallback')
             check(allowed,set(),'no eligible challenger')
@@ -75,6 +80,9 @@ def design(stage,lock,plan,extension):
         need.update((q['registered'],q['qualified']))
         check(q['eligible'],q['registered'] in q['passed'],'validation decision')
         if not q['eligible']:check(q['qualified'],p,'same-career fallback')
+    if stage=='Final':
+        check(set(aliases)-need,set(),'unregistered alias')
+        need={aliases.get(i,i) for i in need}
     check((need|allowed)-roles,set(),'mandatory actors and controls')
     check(set(lock['historical_comparators'])-roles,set(),'aliases')
     aliases=[a for vals in lock['historical_comparators'].values() for a in vals]
@@ -115,6 +123,10 @@ def structure(stage,lock):
         for i,key in old['identities'].items():check(lock['identities'][i],key,'inherited actor')
         if stage=='III':attached(read(base/'selection.json')['choices'],plan['choices'])
     design(stage,lock,plan,ext.get('extend',[]))
+    if stage=='Final':
+        from .qualification import equivalent_bonuses
+        named=set(lock['records'])|set(lock['aliases'])
+        check(lock['aliases'],equivalent_bonuses(named,s.info),'equivalence proof')
     if not read(s.OUT/'protocol.json').get('test_only'):
         from .baselines import comparators
         base=[i for i,r in lock['records'].items() if r.get('original_campaign')!=stage]
@@ -166,14 +178,32 @@ def verify_predecessor(stage,lock,proof):
         check_effects(stage,read(out/'interactions.json'))
     manifests=read(out/'confirmed-receipts.json')
     actual={}
+    # Test chains have their own Board and receipt root. Open a read-only
+    # connection so no retry, repair or mutation can be triggered by verification.
+    import sqlite3, contextlib
+    ledger=s.OUT if read(s.OUT/'protocol.json').get('test_only') else s.OUT.parent
+    with contextlib.closing(sqlite3.connect(('file:'+str(ledger/'work.sqlite')+'?mode=ro'),uri=True)) as db:
+        tasks={i:(t,h) for i,t,h in db.execute("SELECT id,token,receipt FROM task WHERE kind='confirm' AND status='done'")}
     for i,rec in lock['records'].items():
         for n in (1,2):
+            rows=[]
             for b,t in enumerate(core.STAGES):
                 p=data.receipt(out,t,n,i)
                 key=f'{i}/{n}/{b}'
                 check(checksum(p),proof['receipts'][key],'confirmation receipt')
-                core.verify_rows(out,t,n,i,rec,panel=partial(c.cases,stage))
+                job=f'confirm/{stage}/{i}/{b}'
+                token,expected=tasks[job]
+                ticket=keyfile(ledger/'receipts',job,'.json')
+                check(checksum(ticket),expected,'worker receipt')
+                signed=read(ticket)
+                check((signed['task'],signed['token'],signed['result'][str(n)]),
+                      (job,token,proof['receipts'][key]),'scoring task result')
+                rows.extend(core.verify_rows(out,t,n,i,rec,panel=partial(c.cases,stage)))
                 actual[key if stage=='Final' else str(p.relative_to(out))]=proof['receipts'][key]
+            for tier in data.TIERS:
+                reported=verdict['metrics'][i][str(n)][tier]
+                for col,x in metric(selection.split(rows,tier)).items():
+                    check(reported[col],x,'score rebuilt from sealed starts')
         s.beat()
     check(manifests,actual,'receipt manifest')
     return sorted(lock['records'])

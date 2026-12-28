@@ -82,3 +82,31 @@ class Durability(TestCase):
                 save(p/k/'job.json',job)
                 for a in grid:interventions.fit(p/k,a,float('inf'),p/'pause')
             check_packets(p/'whole/state-128.pt',p/'split/state-128.pt')
+
+    def test_early_history_clocks(self):
+        from . import probe
+        from .continuity import learn
+        import torch
+        # Reuse an already completed matched ancestry probe, never a running lane.
+        root=Path(read(OUT/'gates.json')['release-ancestry']['result']['root'])
+        q=torch.load(root/'split/recover/4096.pt',map_location='cpu',weights_only=False)
+        self.assertEqual(q['steps'],4096)
+        for legacy in (True,False):
+            with self.subTest(legacy=legacy),TemporaryDirectory() as tmp,patch.dict(os.environ,CORRECTION_RESUME='probe'):
+                path=Path(tmp)/'recover'
+                path.mkdir()
+                clocks=dict(seconds=25.,optimizer_s=2.)
+                q['rows']=[clocks]
+                m=dict(file='4096.pt',steps=4096,semantics=compatibility()['legacy'])
+                if not legacy:
+                    q['clocks']=clocks
+                    m.update(semantics=semantics(),writer=writer())
+                torch.save(q,path/m['file'])
+                save(path/'4096.json',dict(m,sha=checksum(path/m['file'])))
+                vec=probe.DummyVecEnv([lambda i=i:probe.Lesson('biped',probe.card('spring')['cfg'],84112,i,'randomized',
+                     choices=probe.courses('biped',3)) for i in range(8)])
+                learner=probe.PPO('MlpPolicy',vec,seed=84112,**probe.SETTINGS)
+                elapsed=[]
+                learn(learner,4096,path.parent,[],lambda wall,worker:elapsed.append((wall,worker)))
+                self.assertEqual(elapsed,[(25.,2.)])
+                vec.close()

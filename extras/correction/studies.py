@@ -209,6 +209,12 @@ def seal(stage):
         fields=dict(selection_data['original'])
         fields.update(names=ids,references=fields['historical'],allowed=selection_data['allowed'],
                       qualified_primary=selection_data['principal']['qualified'])
+        aliases=qualification.equivalent_bonuses(ids,info)
+        if fields['primary'] in aliases or fields['qualified_primary'] in aliases:
+            raise ValueError('noncanonical principal')
+        fields['aliases']=aliases
+        fields['allowed']=sorted({aliases.get(i,i) for i in fields['allowed']})
+        ids=[i for i in ids if i not in aliases]
         extra=dict(original_arms=ORIGINAL)
     else:
         previous=STUDIES[STUDIES.index(stage)-1]
