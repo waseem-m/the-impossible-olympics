@@ -1,56 +1,65 @@
 #!/bin/bash
-# Install only the read-only metadata companion for this checkout.
-set -eu
+# Modify the dashboard timer only. The existing service and timer files stay intact.
+set -euo pipefail
 umask 077
 cd "$(dirname "$0")/.."
 extras=$PWD
 output=$(realpath "$extras/../../rl-presentation-local")
+name=olympics-presentation-evidence
+units="$HOME/.config/systemd/user"
+svc="$units/$name.service"
+timer="$units/$name.timer"
+drop=80-presentation-refresh-v2.conf
+action=${1:-install}
+case "$action" in
+    install|rollback) ;;
+    *) echo "Specify install or rollback" >&2; exit 1 ;;
+esac
+# Refuse a machine without the approved v1 base units or with relaxed resource controls.
 test -s "$output/supplement/registration.sha256"
 test -s "$output/index.html"
 test ! -e "$output/sealed"
-units="$HOME/.config/systemd/user"
-name=olympics-presentation-evidence
-mkdir -p "$units"
+for line in "Type=oneshot" "CPUQuota=5%" "CPUWeight=idle" "Nice=19" "IOSchedulingClass=idle" \
+            "ExecStart=/usr/bin/python3 -B -m presentation_evidence refresh" \
+            "ConditionPathExists=!$output/sealed"; do
+    grep -Fxq "$line" "$svc"
+done
+grep -Fxq "Unit=$name.service" "$timer"
+grep -Fxq "OnUnitActiveSec=10min" "$timer"
+for base in "$timer" "$svc"; do
+    test ! -L "$base" && test ! -L "$base.d" || exit 1
+    test ! -L "$base.d/$drop"
+done
 stage=$(mktemp -d)
-trap 'rm -f "$stage/$name.service" "$stage/$name.timer"; rmdir "$stage"' EXIT
-cat > "$stage/$name.service" <<EOF
-[Unit]
-Description=Read-only Olympics presentation summaries
-ConditionPathExists=!$output/sealed
-
-[Service]
-Type=oneshot
-WorkingDirectory=$extras
-ExecStart=/usr/bin/python3 -B -m presentation_evidence refresh
-UMask=0077
-NoNewPrivileges=yes
-Nice=19
-CPUWeight=idle
-CPUQuota=5%
-IOSchedulingClass=idle
-TimeoutStartSec=480
-EOF
-cat > "$stage/$name.timer" <<EOF
-[Unit]
-Description=Refresh verified presentation summaries
-
+trap 'unlink "$stage/service"; unlink "$stage/timer"; rmdir "$stage"' EXIT
+printf '[Service]\nWorkingDirectory=%s\n' "$extras" > "$stage/service"
+cat > "$stage/timer" <<'EOF'
 [Timer]
-OnActiveSec=10s
-OnUnitActiveSec=10min
-AccuracySec=10s
-Unit=$name.service
-
-[Install]
-WantedBy=timers.target
+OnCalendar=2026-12-29 17:15,30,45,51,56:00 Asia/Jerusalem
+OnCalendar=2026-12-29 18:00:00 Asia/Jerusalem
+OnCalendar=2026-12-30 05:30,45,51,56:00 Asia/Jerusalem
+OnCalendar=2026-12-30 06:00:00 Asia/Jerusalem
+OnCalendar=2026-12-30 17:00,30,45,51,56:00 Asia/Jerusalem
+OnCalendar=2026-12-30 18:00:00 Asia/Jerusalem
+OnCalendar=2026-12-31 08:00,15,21,26,30:00 Asia/Jerusalem
+AccuracySec=1s
+Persistent=true
 EOF
-for f in "$name.timer" "$name.service"; do
-    if test -e "$units/$f" || test -L "$units/$f"; then
-        cmp "$stage/$f" "$units/$f"
+for kind in service timer; do
+    dest="$units/$name.$kind.d/$drop"
+    if test -e "$dest"; then cmp "$stage/$kind" "$dest"; fi
+done
+# Roll back only drop-ins created by this exact checkout.
+for kind in service timer; do
+    dest="$units/$name.$kind.d/$drop"
+    if [ "$action" = install ]; then
+        mkdir -p "$(dirname "$dest")"
+        install -m 600 "$stage/$kind" "$dest.tmp.$$"
+        mv "$dest.tmp.$$" "$dest"
+    elif test -e "$dest"; then
+        unlink "$dest"
     fi
 done
-for f in "$name.timer" "$name.service"; do
-    if ! test -e "$units/$f"; then
-        install -m 600 "$stage/$f" "$units/$f"
-    fi
-done
-systemctl --user enable --now "$name.timer"
+systemctl --user daemon-reload
+systemctl --user restart "$name.timer"
+systemctl --user is-active "$name.timer"

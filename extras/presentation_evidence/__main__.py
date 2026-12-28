@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 import shutil
 
-from . import display, panel, roster
+from . import display, freeze, panel, roster
 from .safety import data, local_output, require, sha
 
 WORKSPACE = Path(__file__).resolve().parents[3]
@@ -27,7 +27,14 @@ def main():
     parser.add_argument("action", choices=["prepare","refresh","status"])
     cmd=parser.parse_args().action
     if cmd=="status":
-        result=data(WORKSPACE/"rl-presentation-local/status.json")
+        root=WORKSPACE/"rl-presentation-local"
+        result=data(root/"status.json")
+        result["scoring_stop"]=freeze.scoring_stop(root)
+        result["snapshots"]=freeze.outcomes(root)
+        if (root/"research/status.json").is_file():
+            result["research"]=data(root/"research/status.json")
+        if (root/"sealed").is_file():
+            result["sealed"]=data(root/"sealed")
     else:
         # Small metadata updates only. Keep a burst margin on the Linux partition.
         require(shutil.disk_usage(WORKSPACE).free > 26*(1<<30),"Preserve operational reserves")

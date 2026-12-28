@@ -169,6 +169,8 @@ class Tests(unittest.TestCase):
         self.assertNotIn("academy",str(d).lower())
         self.assertTrue(all(x["status"]!="verified" for x in d["blocks"]))
         self.assertNotIn(b"</script><bad>",display.html(dict(d,time="</script><bad>")))
+        display.refresh(self.work,first.replace(hour=17,minute=45))
+        raw=(root/"index.html").read_bytes()
         display.refresh(self.work,first.replace(hour=19))
         self.assertEqual(raw,(root/"snapshots/20261229-1800.html").read_bytes())
         display.refresh(self.work,display.CUTS[-1])
