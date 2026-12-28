@@ -220,7 +220,11 @@ def train(body, arm, seed):
     assert all(getattr(model, k) == v for k, v in SETTINGS.items()
                if k not in ("device", "clip_range"))
     from correction.continuity import learn
-    learn(model,rounds*2048,d,progress)
+    def resume_clock(elapsed,spent):
+        nonlocal started,update_s
+        started-=elapsed
+        update_s=spent
+    learn(model,rounds*2048,d,progress,resume_clock)
     assert model.num_timesteps == sum(e.commands for e in env.envs) == rounds*2048
     assert model._n_updates == 6*rounds
     steps = int(next(iter(p.optimizer.state.values()))["step"].item())

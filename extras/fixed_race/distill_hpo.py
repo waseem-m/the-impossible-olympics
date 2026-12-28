@@ -725,7 +725,8 @@ def transfer_profiles(root,benchmark,pool,workers):
                 save(receipt,dict(at=stamp(),admitted=True,profile=vars(profile),anchor=anchor,
                                   proof={str(p.relative_to(root)):sha(p) for p in packets}))
             except Exception:
-                save(receipt,dict(admitted=False,reason=traceback.format_exc()))
+                save(receipt.with_suffix(".adapter-error.json"),dict(status="implementation-error",reason=traceback.format_exc()),replace=True)
+                raise
         decision=read(receipt)
         if decision["admitted"]:
             p=decision["profile"]

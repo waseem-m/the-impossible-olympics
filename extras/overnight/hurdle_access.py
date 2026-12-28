@@ -249,7 +249,11 @@ def fit(job, *, ages=AGES):
         persist(0)
         try:
             from correction.continuity import learn
-            learn(m,ages[-1]*STRIDE,path,data)
+            def resume_clock(elapsed,spent):
+                nonlocal clock,optimizer_time
+                clock-=elapsed
+                optimizer_time=spent
+            learn(m,ages[-1]*STRIDE,path,data,resume_clock)
         except Cutoff:
             pass
         save(path/"updates.json",data)

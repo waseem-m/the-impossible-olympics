@@ -28,7 +28,7 @@ def sources():
              'fixed_race/lengths.py fixed_race/interventions.py fixed_race/coach.py '
              'overnight/hurdle_access.py overnight/stress.py overnight/academy_access.py overnight/self_starts.py correction/continuity.py overnight/control.py '
              'refinement/residual.py athlete_audit/benchmark.py athlete_audit/handoff.py '
-             'athlete_audit/cat_falls.py finish_line/practice.py finish_line/data.py correction/kl.py correction/provenance.py').split()
+             'athlete_audit/cat_falls.py finish_line/practice.py finish_line/data.py correction/kl.py correction/provenance.py correction/journal.py fixed_race/distill_transfer.py').split()
     return {f:checksum(EXTRAS/f) for f in files}
 
 @lru_cache(None)
@@ -42,9 +42,36 @@ def check(actual, expected, what):
         raise ValueError(f"Rejected {what}: {actual!r} != {expected!r}")
 
 def packet_ok(data):
-    check(data.get('semantics'),semantics(),'sensor, simulator or training revision')
+    if data.get('semantics')==semantics():
+        if 'writer' in data:check(data['writer'],writer(),'writer')
+        return
+    check(data.get('semantics'),compatibility()['legacy'],'unregistered recovery state')
+    if 'writer' in data:raise ValueError('incorrect predecessor format')
 
 def validate_obs(expected, actual):
     import numpy as np
     if not np.array_equal(expected,actual) or not np.isfinite(actual).all():
         raise ValueError('Saved observation disagrees with reconstructed physical state')
+
+@lru_cache(None)
+def compatibility():
+    """One read-only predecessor. The bridge is part of the tested source tree."""
+    import mujoco, torch, stable_baselines3, numpy
+    link=json.loads((EXTRAS/'correction/compatibility.json').read_text())
+    check(sources(),link['consumer'],'registered writer build')
+    check(digest([VERSION,link['producer'],mujoco.__version__,torch.__version__,
+                  stable_baselines3.__version__,numpy.__version__]),link['legacy'],'runtime parity')
+    return link
+
+def writer():
+    return digest(compatibility()['consumer'])
+
+def registration(record):
+    if record['semantics']==semantics():
+        check(record['sources'],sources(),'native registration')
+        return
+    cert=compatibility()
+    check(record['revision'],cert['revision'],'predecessor code')
+    check(record['sources'],cert['producer'],'predecessor sources')
+    check(record['semantics'],cert['legacy'],'predecessor semantics')
+    check(digest(record),cert['registration'],'frozen registration')

@@ -8,7 +8,7 @@ from time import monotonic, time
 from unittest.mock import patch
 
 import cloudpickle
-from correction import provenance
+from correction import provenance, journal
 import gymnasium as gym
 import numpy as np
 import torch
@@ -131,7 +131,7 @@ def physics_state(env):
 def packet(model):
     vec=model.env
     envs=underlying(vec).envs
-    return dict(semantics=provenance.semantics(),lanes=cloudpickle.dumps(envs),physics=[physics_state(e) for e in envs],
+    return dict(semantics=provenance.semantics(),writer=provenance.writer(),lanes=cloudpickle.dumps(envs),physics=[physics_state(e) for e in envs],
         policy=model.policy.state_dict(),optimizer=model.policy.optimizer.state_dict(),
         random=random.getstate(), numpy=np.random.get_state(), torch=torch.get_rng_state(),
         obs=model._last_obs.copy(), starts=model._last_episode_starts.copy(),
@@ -157,7 +157,8 @@ def restore(model, data):
         if hasattr(lane,"space") and hasattr(lane.space,"sensor"):
             x=lane.space.sensor.obs()
         else:
-            x=lane.obs()
+            from fixed_race.distill_transfer import CatHurdles
+            x=lane.track.e.obs() if isinstance(lane,CatHurdles) else lane.obs()
         obs.append(x)
     fresh=np.stack(obs)
     if isinstance(vec,Proprioception):
@@ -283,9 +284,10 @@ def fit(path, end, cutoff, pause):
     stride=cfg["lanes"]*cfg["steps"]
     assert end%stride==0
     m=create(job)
+    journal.recover(path,digest(job))
     age, source=latest(path)
     if source:
-        provenance.packet_ok(read(source.with_suffix(".json")))
+        journal.verify(path,read(source.with_suffix(".json")))
         archived=torch.load(source,weights_only=False,map_location="cpu")
         assert archived["job_sha"]==digest(job)
         restore(m,archived)
@@ -294,6 +296,7 @@ def fit(path, end, cutoff, pause):
     def publish_policy(steps, data):
         weights=path/f"policy-{steps}.pt"
         if weights.with_suffix(".json").is_file():
+            provenance.check(sha(weights),read(weights.with_suffix(".json"))["sha"],"saved policy")
             return
         safe_write(weights,lambda f:torch.save(dict(policy=data["policy"],
             moments=None if data["stats"] is None else (data["stats"].mean,data["stats"].var)),f),replace=True)
@@ -312,30 +315,20 @@ def fit(path, end, cutoff, pause):
     last_save=began
     marks=set(milestones(job["family"],end))
     history=[]
+    committed=age
     def persist(steps, keep):
-        nonlocal last_save
+        nonlocal last_save,committed,began
         data=packet(m)
         data["job_sha"]=digest(job)
         slots=sorted(path.glob("state-rolling-*.json"),key=lambda x:read(x)["age"])
         rolling=0 if not slots else 1-int(slots[-1].stem[-1])
         token=f"state-{steps}" if keep else f"state-rolling-{rolling}"
-        recovery=path/(token+".pt")
-        safe_write(recovery,lambda f:torch.save(data,f),replace=recovery.exists())
-        save(recovery.with_suffix(".json"),dict(age=steps,sha=sha(recovery),semantics=provenance.semantics()),replace=True)
+        journal.commit(path,token,steps,digest(job),lambda f:torch.save(data,f),history,committed,began)
         if keep:
             publish_policy(steps,data)
-        log=path/"updates.jsonl"
-        import json
-        with log.open("a") as f:
-            for item in history:
-                f.write(json.dumps(item,allow_nan=False)+"\n")
         history.clear()
-        last_save=monotonic()
-        part=dict(age=steps,increment=steps-age,seconds=last_save-began,
-                  packet_bytes=recovery.stat().st_size,started_age=age)
-        save(path/"progress.json",part,replace=True)
-        # Each new durable state closes a disjoint cost interval. Preserve the whole history.
-        save(path/"segments"/f"{steps}.json",part,replace=True)
+        committed=steps
+        last_save=began=monotonic()
         import os
         if os.environ.get("V2_HEARTBEAT"):
             Path(os.environ["V2_HEARTBEAT"]).touch()

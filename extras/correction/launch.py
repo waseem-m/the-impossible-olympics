@@ -35,7 +35,8 @@ def verify(b):
 def manifest():
     p=OUT/'protocol.json'
     record=read(p)
-    check(semantics(),record['semantics'],'scientific revision')
+    from .provenance import registration
+    registration(record)
     check(checksum(OUT/'lineage.json'),record['lineage'],'training inputs')
     check(checksum(OUT/'gates.json'),record['gates'],'release gates')
     return read(OUT/'lineage.json')

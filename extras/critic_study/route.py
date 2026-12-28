@@ -43,6 +43,8 @@ def extension(out):
                 for seed in SEEDS:
                     career = folder(out,p,width,seed,END)
                     packet = read(career/f'cost-{END}.json')
+                    if packet['seconds'] is None:
+                        raise ValueError('Verify the historical cost interval before making a time-based routing decision')
                     seconds.append(2*packet['seconds'])
             forecast = 1.35*max(seconds) + 7200
             fits = time.time()+forecast <= min(TRAIN_STOP,TARGET)
