@@ -1,0 +1,77 @@
+# Olympic replication • v2
+
+How quickly and reliably can the same policy finish when a course changes? A corrected observation and an earlier terminal reward can change training. This branch preserves the original evidence, reconstructs the affected lineages and rejudges both distances. A change in validation ranking alone cannot establish an improvement.
+
+## Three evidence streams
+
+| Stream | Meaning | Role |
+|---|---|---|
+| A | Original training, original judge | Read-only historical evidence. Matched development and validation curves use the original scenarios. |
+| B | Frozen original competitors, corrected judge | Published frontiers, deployment nominees, parent benchmarks and the historical Mix2-B. Match by inference identity. Never load an old score. |
+| C | Corrected training, corrected judge | Repeat the registered careers, including unsuccessful branches and intermediate checkpoints. Rebuild parents, teachers, opponent policies and donor banks first. |
+
+All comparisons within a corrected panel share the same judge, start keys and physical layouts. Identical actors use a single receipt where the interface and entire scenario panel match. A versus C includes both the training and evaluation changes. It cannot attribute a difference to either change in isolation. No v1 receipt is a v2 cache entry.
+
+## What changed
+
+- The public Biped clock still caps at 1,500 commands. Recovery fades according to elapsed physical time since the relevant passage, including after 12 seconds. The 413-feature interface and reward definitions remain fixed.
+- A disqualifying substep ends the strict Biped race immediately. The enclosing command receives the terminal reward. Academy's separately registered command-boundary training proxy retains its original semantics. The independent judge uses the corrected rule. Native blindness and categorical training contracts remain explicit. Instrumented continuous-physics runners and residual controllers receive measured strength consistently.
+- Cat running distinguishes onset from confirmation of contact. Cat hurdles distinguish physical overlap from detection. Finish adjudication uses the registered event order, including near the line.
+- The admission gates pin simulator, adapter, learning code, runtime versions, configurations and weight hashes. Restore verifies the reconstructed first observation and the optimizer trajectory. A version change cannot turn an affected checkpoint into a clean ancestor.
+- Reporting requires full seed support, joint-finisher counts, nominal retention and a hard-condition warning. Loss from the peak of the seed mean and the mean loss from each seed's own peak are separate columns. Interrupted intervals contribute to training time once.
+
+## Registered scope
+
+| Cohort | Careers | Downstream dependency |
+|---|---:|---|
+| Living | 9 | Three learned rivals, rebuilt fit and practice menus, seed 74112 randomized as donor |
+| Approach and recovery banks | 14 | Whole, mixed and competence arms, self and borrowed states, Academy |
+| Wide | 63 | Every frozen age inside the registration snapshot, including matched configurations |
+| Geometry and follow-ups | 6 + 30 | Layout rival, KL, speed, curriculum and continuous dynamics |
+| Hurdle self-distillation | 117 | Reconstruct the actual actor and teacher paths for Wide, Geometry and Living |
+| Final Robustness | 24 | Two main arms and the historical speed branches |
+| Critic I | 12 new | Nine 64-wide controls come from Final |
+| Critic II | 21 extended | Any six deep careers already owned by I count once |
+| Critic III | 6 new and extended | Fast Living and Living2 with width 256 |
+
+There are 281 unique motor training careers, 1,977,764,736 motor decisions and 98,304 learned-rival decisions. The last four rows give 42 base careers, 27 extensions and 510 checkpoints. A continuation is part of the same training history. The six Spring-running SD-HPO careers used the 413-feature masked walk interface without hurdle passages or a strength channel. Their original weights are reusable. Running and Cat evaluation repairs do not justify retraining unaffected policies.
+
+Fast Living starts from Living with seed 208041, KL 0, LR multiplier 0.5 at 12,582,912 decisions. Living2 uses seed 208042, KL 0, LR multiplier 1.0 at 6,291,456. The original SHA-256 prefixes are ffbca9f3546b and 798f6dba4939. See [contracts.py](contracts.py) for full configuration and source hashes. Corrected hashes may change.
+
+## From development to confirmation
+
+1. Rebuild the training lineage and test the corrected parents. Recompute the original two-stage spacing diagnosis. An inconclusive second block routes to the duration comparison. Always execute the historically trained arms and budgets.
+2. Reproduce development nominations, equal validation opportunities and the original registered choices. Independently flag eligibility. Final uses its Living-relative ordinary completion, pace and nominal checks. Critics require each distance to have at least 20 paired ordinary finishes, at least 97% of parent pace and no greater than five percentage points lost in ordinary or nominal completion. These validation rules are separate from confirmation.
+3. An incumbent must be an eligible checkpoint from the same parent, width or arm, training seed and allowed grid. Retain the original ranking including ties. When all choices fail, the same-grid incumbent has also failed, so use that career's own frozen parent. Never substitute another seed. Publish both the historical choice and the eligibility-aware result.
+4. Apply the original Critic I development rule before opening its confirmation. Use the replication calendar for feasibility. A positive decision owns the paired deep trajectories in I. II accepts the completed increments and runs the complement after I has closed. Downstream admission checks the actual roster, locks, identities, full coverage and scenario keys. Neither a particular winner nor a roster length is a prerequisite.
+5. Final and each of I, II and III have distinct fresh panels. Each distance receives three matched blocks of 176 starts, each with 32 nominal, 96 ordinary and 48 hard. Keep validation, development and confirmation apart. Repeated scenarios do not increase the number of independently trained seeds. Report completion over all attempts, speed among successes, paired speed with joint counts, progress, failure modes, uncertainty and multiplicity controls. Distinguish parent gain, matched control gain, frontier movement and an overall champion.
+6. Earlier studies retain their own registrations and fresh confirmation keys. Living has 96 starts per ordinary panel and the trained arms have 96 attacked starts. Reset studies have 12 development and 24 independent starts on each of four panels. Wide uses 24 development and 96 independent starts per panel where previously admitted. The geometry pilot has 48 validation and 144 independent cases. Follow-ups have 72 development and 144 independent cases. Native SD-HPO retains its single 176-case confirmation where registered. Each fixed-distance field uses 32 development, 48 validation and 224 independent scenarios. No restricted Tier 1 evaluation bank is required.
+7. Additional decisions use only development data. New arms wait behind mandatory replication. They use a separate output tree and fresh supplementary starts. They do not alter the principal results.
+
+## Initial audit evidence
+
+The first nine rebuilt Living actors matched all nine original actor checksums. This establishes parity at that point only. For one development fall on Fast Living 64, seed 209101 at 20,447,232 decisions, the corrected terminal reward is delivered at command 642 on both distances. The first illegal physical tick is 2,565.
+
+The historical validation audit found no ineligible top choice in the 24 Final arm-by-seed lists, six in 21 Critic I careers, and three in 21 Critic II careers. The studies reuse training histories. Treat the counts separately. For the three affected Critic II choices, replacing the original pick with the same frozen parent on ordinary 48 m validation gives the following changes.
+
+| Career | Completion change | Joint speed change | Joint finishes |
+|---|---:|---:|---:|
+| Living2 128 • 209101 | −9.38 pp | +6.19% | 87 |
+| Living2 64 • 209102 | −9.38 pp | +5.80% | 87 |
+| Mix2 256 • 209102 | −11.46 pp | +12.39% | 83 |
+
+Falling back to the parent protects pace here at a cost in finishes. This table is a descriptive audit of historical validation. Independent confirmation of the new selections is a separate result.
+
+The Critic II transition ledger supplies 20 missing intervals covering 23,244,800 decisions. Adding 5.006 worker-hours to the endpoint sum of 53.916 yields 58.922 training worker-hours. The elapsed time on a multiworker machine differs.
+
+## Local execution and review
+
+Use the campaign worktree and the registered sibling archives. The GitHub source distribution does not contain private training artifacts. From the repository's extras directory, commands use the project interpreter and one numerical thread per worker.
+
+- Inspect the existing deployment with `cat ../../rl-correction-local/STATUS.md`. Do not invoke a second scheduler. The service uses the generic HPO gate. Historical Critic III and Population Arena retain priority. Every worker is visible in the original accounting mechanism, including checkpoint yields. Keep more than 25 GiB on shared storage and 21 GiB on Linux, plus projected bursts.
+- For an isolated reproduction, see [release.py](release.py), [launch.py](launch.py) and [supplements.py](supplements.py). Use the accounting gate and both slot probes. `correction/go -m correction.enqueue physics races critics defects pilot ancestry` runs release suites and pilots in that pool. Only a new, empty namespace that has passed those checks may be admitted. Never reset the evidence in an active namespace. The launch and supplementary graph commands are `correction/go -m correction.launch` and `python3 -B -m correction.supplements`.
+- The production directory is `../../rl-correction-local/scientific-correction-v2/`. Inspect `protocol.json`, `gates.json`, `lineage.json`, the versioned task receipts and `studies/<stage>/complete.json`. The sealed rosters, named checkpoints, raw results and checksums live alongside those files.
+- Open `reports/timing.html` for the implementation examples. `reports/index.html` updates on complete seed blocks. The CSV files give paired results and both loss-from-peak definitions. The UI and report do not admit training jobs.
+- Once the corrected fields are available, run `correction/play` and open the [corrected player](http://127.0.0.1:8730/?field=width1ordinary). The [original Population Arena](http://127.0.0.1:8729/) retains its own service and storage. Exhibitions use actual recorded motion on separate starts. Never include them in the scientific panels.
+
+An experiment remains pending until its mandatory jobs, exact budgets, native evaluations, confirmation locks and published evidence all verify. The final machine-readable completion record is `reports/verification.json`.

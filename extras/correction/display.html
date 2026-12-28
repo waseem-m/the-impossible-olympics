@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Impossible Olympics • Replication</title>
+<style>
+body{background:#0d1a31;color:#f2f5fd;font:17px/1.5 system-ui;margin:4% auto;max-width:1110px;padding:0 2%}h1,h2{line-height:1.06;letter-spacing:-.03em}h1{font-size:clamp(35px,6vw,66px);margin:.45em 0}.kicker,strong{color:#56e7d7}.kicker{letter-spacing:.13em;font-size:15px;font-weight:800}a{color:#9cd9ff}small,label{color:#c3cfe2}label{display:inline-grid;margin:6px 14px 6px 0;gap:4px;font-size:.88em}select{max-width:88vw;color:#fff;background:#142947;border:1px solid #617590;border-radius:7px;padding:.55em;font:inherit}svg{max-width:100%;display:block;background:#102341;border-radius:15px;margin:14px 0}text{font:16px system-ui;fill:#c9d6ec}article{border-top:1px solid #4e5b79;margin-top:30px}td,th{font-variant-numeric:tabular-nums;text-align:right;padding:.38em .7em;border-bottom:1px solid #273c5b}td:first-child,th:first-child{text-align:left}table{border-collapse:collapse;min-width:78%}section{overflow:auto}summary{cursor:pointer;margin:12px 0}em{color:#feb872;font-style:normal}
+</style>
+<body>
+<div class="kicker">THE IMPOSSIBLE OLYMPICS &nbsp; / &nbsp; CORRECTED REPLICATION V2</div>
+<h1>Can the runners keep their speed?</h1>
+<p id="count"></p>
+<a href="timing.html">Why the timing fix matters</a> &nbsp; <a href="trajectory.csv">Matched races</a> &nbsp; <a href="stability.csv">Peak and endpoint losses</a>
+<h2>Training history</h2>
+<label>Career<select id="career"></select></label>
+<label>Panel<select id="split"><option value="dev">Development</option><option value="validation">Validation</option></select></label>
+<label>Distance<select id="metres"><option>24</option><option>48</option></select></label>
+<label>Course<select id="tier"><option>ordinary</option><option>hard</option><option>nominal</option></select></label>
+<label>Measure<select id="measure"><option value="rate">Completion (%)</option><option value="speed">Finisher speed (m/s)</option><option value="paired_change">Joint speed change (%)</option><option value="progress">Mean progress (%)</option></select></label>
+<div id="figure"></div>
+<section id="table"></section>
+<p><small>The solid line is the mean across three training seeds at each budget. Thin lines follow individual seeds. Dashes show historical results on matched starts where available. A joint pace change requires 20 or more paired finishes per seed. Missing support leaves a gap. Finisher speed alone can favor an unreliable athlete.</small></p>
+<h2>Independent confirmation</h2>
+<div id="findings"></div>
+<p><small>Unseen scenarios are paired within each stage and unavailable to the training and selection rules. The confirmation scenario counts measure policy robustness. There are only three paired training seeds for method comparisons. A frontier position is descriptive. It cannot establish an overall champion.</small></p>
+<script>
+const db=/*RESULTS*/;
+const el=id=>document.getElementById(id), put=(i,v)=>el(i).innerHTML=v,
+avg=a=>a.length===3&&a.every(Number.isFinite)?a.reduce((b,c)=>b+c,0)/3:null,
+pct=v=>Number.isFinite(v)?(v*100).toFixed(1)+'%':'—',val=v=>Number.isFinite(v)?v.toFixed(2):'—',
+names=Array.from(new Set(db.curves.map(q=>q.career))).sort();
+names.forEach(x=>el('career').add(new Option(x,x)));
+el('count').textContent=(db.curves.length/12)+' of 510 checkpoint records in complete seed blocks · '+db.findings.length+' of four confirmation stages verified';
+function draw(){
+const candidates=db.curves.filter(q=>['career','split','metres','tier'].every(k=>String(q[k])===el(k).value));
+const measure=el('measure').value, prior={speed:'historical_speed',rate:'historical_rate'}[measure],f=measure==='speed'?1:100;
+const ages=[...new Set(candidates.map(q=>q.age))].sort((a,b)=>a-b), rows=ages.map(a=>candidates.filter(z=>z.age===a));
+const max=Math.max(...ages,1572864),vals=candidates.map(q=>q[measure]*f),lo=measure==='paired_change'?Math.min(-5,...vals):0,
+hi=measure==='speed'?Math.max(1,...vals,...candidates.map(q=>q.historical_speed)):measure==='paired_change'?Math.max(5,...vals):100;
+const X=t=>68+898*t/max,Y=y=>335-280*(y*f-lo)/(hi-lo);
+let img='<svg viewBox="0 0 1010 408"><text x="64" y="28">'+el("measure").selectedOptions[0].text+' · '+el("tier").value+' · '+el("metres").value+' m · '+el("split").value+'</text>';
+for(let i=0;i<=4;i++){let n=(lo+(hi-lo)*i/4)/f;img+='<path d="M65 '+Y(n)+'H970" stroke="#405471"/><text x="5" y="'+(Y(n)+5)+'">'+(n*f).toFixed(1)+'</text><text text-anchor="middle" x="'+X(max*i/4)+'" y="365">'+(max*i/4e6).toFixed(2)+'M</text>'}
+function line(data,color,width,dash=''){let prev;data.forEach((v,j)=>{if(Number.isFinite(v)){let x=X(ages[j]),y=Y(v);
+if(prev)img+='<path fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'" d="M'+prev[0]+' '+prev[1]+'L'+x+' '+y+'"/>';
+img+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="'+color+'"><title>'+ages[j]+' decisions · '+(v*f).toFixed(2)+'</title></circle>';prev=[x,y]}else prev=null})}
+db.seeds.forEach((s,i)=>line(rows.map(r=>r.find(x=>x.seed===s)?.[measure]),['#679cde','#be94e9','#9fc8f7'][i],1.45));
+if(prior)line(rows.map(r=>avg(r.map(q=>q[prior]))),'#f8ab65',3,'6 6');
+line(rows.map(r=>avg(r.map(q=>q[measure]))),'#56e7d7',4);
+put('figure',img+'<text x="420" y="397">Continuation decisions</text></svg><strong>Corrected mean</strong> '+(prior?' · <em>Historical mean</em>':''));
+put('table','<table><tr><th>Decisions</th><th>Seed</th><th>Finishes</th><th>m/s</th><th>Historical</th><th>Joint n</th><th>Δ pace</th><th>Δ parent pace</th></tr>'+rows.flat().map(r=>'<tr><td>'+r.age.toLocaleString()+'</td><td>'+r.seed+'</td><td>'+r.finishes+'/'+r.n+'</td><td>'+val(r.speed)+'</td><td>'+pct(r.historical_rate)+'</td><td>'+(r.joint??'—')+'</td><td>'+pct(r.paired_change)+'</td><td>'+pct(r.parent_paired_speed)+' ('+r.parent_joint+')</td></tr>').join('')+'</table>')}
+document.querySelectorAll('select').forEach(s=>s.onchange=draw);draw();
+put('findings',db.findings.map(q=>'<article><h2>'+q.stage+' · '+q.size+' frozen policies</h2><p>Three blocks of 176 per distance. Primary comparison <strong>'+q.primary+'</strong>. '+q.ineligible.length+' of '+q.n+' career selections required a fallback.</p><p>Supported overall champion · '+(q.champions.join(', ')||'none established')+'</p><p><a href="'+q.stage+'-confirmation.csv">All results</a> · <a href="'+q.stage+'-selection.csv">Eligibility and fallback</a> · <a href="'+q.stage+'-finding.json">Paired estimates</a></p><details><summary>Frontier and ineligible careers</summary><p>24 m · '+q.frontier[1].join(', ')+'</p><p>48 m · '+q.frontier[2].join(', ')+'</p><p>Fallback · '+(q.ineligible.join(', ')||'none')+'</p></details></article>').join('')||'Confirmation is pending. Training results above remain provisional.');
+</script></body></html>

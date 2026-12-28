@@ -156,7 +156,8 @@ function filters() {
     study = $("study").value;
 
   rows = playlist.members.filter(
-    (r) => !c || ((!fam || r.parent === fam) && !(study === "II" && r.study === "III")),
+    (r) => !c || ((!fam || r.parent === fam) && !(study !== "III" && r.study === "III")
+         && !(study === "I" && r.age > 12582912)),
   );
   if (c && fam) rows.push(...playlist.members.filter((r) => ["Mix2B", "Living"].includes(r.id)));
   ages = playlist.history
@@ -173,7 +174,7 @@ function filters() {
   list("#gaps button").forEach((b) => b.classList.toggle("active", b.dataset.key === playlist.key));
   $("sample")
     .querySelectorAll("option")
-    .forEach((o) => (o.disabled = ["selected", "nominees"].includes(o.value) && !evidence.selection[study]));
+    .forEach((o) => (o.disabled = ["selected", "nominees","qualified"].includes(o.value) && !evidence.selection[study]));
   if ($("sample").selectedOptions[0].disabled) $("sample").value = "fixed";
   visible("training", isTraining());
   if (c && $("panel").value === "confirm" && !evidence[study + "1"]) $("panel").value = "validation";
@@ -629,7 +630,7 @@ async function openRace(key, { idx, stay = false } = {}) {
     $("previous").classList.remove("active");
     $("sample").value = "fixed";
     $("parent").value = "";
-    $("study").value = evidence.selection.III ? "III" : "II";
+    $("study").value = evidence.selection.III ? "III" : evidence.selection.II || !evidence.selection.I ? "II" : "I";
     $("panel").value = "dev";
     $("measure").value = mode === "crit" ? "rate" : "progress";
   }
@@ -948,7 +949,17 @@ async function start() {
   requestAnimationFrame(tick);
   await refresh();
   const fieldKey = url.searchParams.get("field");
+  if (evidence.corrected) {
+    document.title = "Corrected Population Arena · v2";
+    document.querySelector(".brand small").textContent = "CORRECTED ARENA · V2";
+    for (const id of ["director","custom","help"]) visible(id,false);
+    list("[data-mode]").forEach(el => el.hidden = !catalog.lists.some(q=>q.mode===el.dataset.mode));
+    $("study").add(new Option("I","I"));
+    $("sample").querySelector("[value=selected]").textContent = "Registered pick / seed";
+    $("sample").add(new Option("Eligible or parent · distinct policies","qualified"));
+  }
   if (fieldKey && catalog.lists.some((q) => q.key === fieldKey)) await openRace(fieldKey);
+  else if (evidence.corrected) await openRace(catalog.lists.find(q=>q.key==="width1ordinary")?.key || catalog.lists[0].key);
   else if (catalog.lists.some((q) => q.mode === "evo" && q.ready === q.size)) selectMode("evo");
   else await openRace("archive-biped-hurdles-primary-1722500000");
   document.fonts.ready.then(() => {

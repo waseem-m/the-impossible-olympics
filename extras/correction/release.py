@@ -9,7 +9,7 @@ GROUPS={
  'races':['fixed_race','finish_line','hpo','arena_runtime'],
  'critics':['critic_study','critic_depth','critic_matrix','population'],
  'defects':['correction'],
- 'integration':['correction']
+ 'integration':['correction'], 'delivery':['correction']
 }
 
 def suite(name):

@@ -112,7 +112,7 @@ def advance_extra(task,number,j,used):
     # Only a completed, equally exposed block can enter fresh assessment.
     ids={research.member(g,s,FIRST[j]) for g in group for s in SEEDS}|{g['parent'] for g in group}
     lock=dict(age=FIRST[j],arms=group,records={i:info(i) for i in ids},status='supplementary, separate from mandatory studies',
-              keys=[list(range(2133000000+10000*number+1000*b,2133000176+10000*number+1000*b)) for b in range(3)])
+              keys=[list(range(2131800000+10000*number+1000*b,2131800176+10000*number+1000*b)) for b in range(3)])
     freeze(path/'lock.json',lock)
     b=Board()
     with b.transaction():
