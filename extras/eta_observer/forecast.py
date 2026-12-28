@@ -73,7 +73,7 @@ def estimate(s):
             trials.append(times)
     ends,cost = baseline
     bands = {k:[s['now']+e for e in (ends[k],min(r[k] for r in trials),max(r[k] for r in trials))]
-             for k in LABELS}
+             for k in (*LABELS, *('train/'+st for st in graph.STUDIES))}
     return bands,central,cost,ends['short_rate']
 
 
@@ -147,6 +147,59 @@ def post(s, result, warnings):
     return [max(t,s['now'],retry)+gap for t,gap in zip(result,(210,45,480))], 'conditional'
 
 
+def feasibility(stages, bands, now, stop):
+    """Propagate binding windows, not preparation targets, through the two paths.
+
+    Keep durations as unconstrained what-ifs. An acknowledged prerequisite
+    closes that gate, even if an earlier projection was pessimistic.
+    """
+    by_name = {row['name']: row for row in stages}
+    constraints = {}
+
+    def check(name, limit, depends=(), train=None):
+        row = by_name[name]
+        if row['state']=='complete' or row['eta'] is None:
+            row['feasibility'] = row['state']
+            constraints[name] = []
+            return
+        rules = [rule for parent in depends for rule in constraints[parent]]
+        if train in bands:
+            eta, _, high = bands[train]
+            # An empty training barrier releases at t=0.
+            if high > now:
+                rules.append((name+' training', TRAIN, eta if eta>now else None, high))
+        rules.append((name, limit, row['eta'], row['high']))
+        constraints[name] = rules
+        row['feasibility'] = 'feasible'
+        for index, status in ((2, 'infeasible'), (3, 'at risk')):
+            hit = next((r for r in rules if r[index] is not None and r[index] >= r[1]), None)
+            if hit:
+                row['feasibility'] = status
+                row['constraint'] = dict(stage=hit[0], cutoff=hit[1])
+                if status=='infeasible':
+                    row['state'] = 'hypothetical'
+                    row['note'] += ' · Missed window for ' + hit[0]
+                else:
+                    row['note'] += ' · Late bound misses window for ' + hit[0]
+                break
+
+    for k in ('training','upstream','reset'):
+        check(LABELS[k], TRAIN)
+    check(LABELS['native'], CLOSE, [LABELS['upstream'], LABELS['reset']])
+    prior = []
+    for study, name in graph.NAMES.items():
+        check(name, CLOSE, prior, 'train/'+study)
+        prior = [name]
+    check(PACKAGE, CLOSE, [TRAINING, *prior, LABELS['native']])
+    # Publication and the supplementary path are siblings. A private scoring
+    # miss never blocks publication or changes the campaign's actual cutoff.
+    check(PUBLISH, TALK, [PACKAGE])
+    check('Panel scoring', stop, [PACKAGE])
+    check(PANEL, FREEZE, ['Panel scoring'])
+    check('Diagnostic scoring', stop, [PANEL])
+    check(DIAG, stop, ['Diagnostic scoring'])
+
+
 def report(s, rows, history, scores):
     warnings = []
     actual = observed_milestones(s,history,warnings)
@@ -178,8 +231,6 @@ def report(s, rows, history, scores):
         if key in actual:
             eta = lo = hi = actual[key]
             state = 'complete'
-        elif eta and eta > (TRAIN if key in ('training','reset','upstream') else CLOSE):
-            state = 'outside window'
         notes = {'upstream':'Includes mandatory HPO-derived replications', 'reset':'14 individual reset histories',
                  'training':'Last motor update · checkpoint timing', 'native':'Native, legacy and fixed-distance blocks',
                  'review/package':f"{len(s['gates'].get('passed',[]))}/10 checks · {snap['measurements']}/510 points · verified package required"}
@@ -198,6 +249,7 @@ def report(s, rows, history, scores):
                        note='Release authorization and remote acknowledgement'))
     after,stop = evidence(s,result if s['slots'] else [None]*3,warnings)
     stages.extend(after)
+    feasibility(stages, bands, now, stop)
     for stage in stages:
         if stage["state"] == "complete":
             stage["actual"] = stage["eta"]
@@ -206,8 +258,9 @@ def report(s, rows, history, scores):
                ('Evidence freeze',FREEZE,PANEL),('Evidence freeze',FREEZE,DIAG),
                ('Official evidence',FREEZE,PACKAGE),('Training stops',TRAIN,TRAINING),
                ('Scoring stops',CLOSE,PACKAGE),('Presentation',TALK,PUBLISH)]
-    if result[0] and result[0]>CLOSE:
-        warnings.append('Unconstrained projection exceeds the official window. Later stages cannot be assumed to run.')
+    vetoes = dict.fromkeys(j['constraint']['stage'] for j in stages if j['feasibility']=='infeasible')
+    if vetoes:
+        warnings.append('Hypothetical times only for work depending on a missed window · '+', '.join(vetoes))
     prev = history[-1] if history else None
     delta = attribute(s,prev,result[0]) if controls or s['package_at'] else {}
     if prev and prev['stages'][0]['eta'] and result[0]:
@@ -229,19 +282,21 @@ def report(s, rows, history, scores):
                     warnings.append(f'{name} moved {shift/60:+.0f} min · {base_delta/60:+.0f} from mandatory timing'
                                     f' and {(shift-base_delta)/60:+.0f} from its own waits and remaining work.')
     observed = accuracy.predict(rows,'previous')
-    pred = accuracy.predict(rows,scores['chosen'])
+    short = accuracy.predict(rows,scores['chosen'])
+    pred = short
     if soon is not None:
         # Do not predict training through a scoring barrier or a newly empty queue.
         pred = soon if pred is None or soon==0 or pred==0 else max(.8*soon,min(pred,1.2*soon))
     else:
         pred = 0 if s['package_at'] else None
-    return dict(at=now, asof=snap['at'],decision_model='eta-v1',warnings=warnings,
+    return dict(at=now, asof=snap['at'],decision_model='eta-v2',warnings=warnings,
                 throughput=s['throughput'],routing=s['route'],
                 provisional=[k for k in graph.STUDIES if k not in s['blocks']],
                 residual_slots=g.get('supplementary',0),
                 grant={k:g.get(k,0) for k in ('critic_requested','visual','generic','corrected','supplementary')},
                 decisions=snap['decisions'],total=snap['total'],legacy=base,rate=observed,prediction=pred,
-                graph_30m=soon,controls=controls,stages=stages,scenarios=scenarios,attribution=delta,
+                short_30m=short,short_method=scores['chosen'],legacy_30m=accuracy.predict(rows,'legacy'),
+                rate_sources=s.get('rate_sources',{}),graph_30m=soon,controls=controls,stages=stages,scenarios=scenarios,attribution=delta,
                 costs={k:v/3600 for k,v in budget.items() if v>0},
                 deadlines=[dict(label=l,at=t,stage=k) for l,t,k in targets],
                 telemetry=dict(panel=s['after']['count'],diagnostic_batches=s['after']['endpoint'].get('done',0),

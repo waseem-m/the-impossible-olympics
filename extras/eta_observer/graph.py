@@ -140,7 +140,9 @@ def build(s, route, roster_factor=1.):
         jobs.append(Job(key, rank, duration, tuple(deps), count, src, train))
         return key
 
-    upstream, main = [], []
+    upstream, main, parents = [], [], []
+    refs = {'sd/living-randomized/k0.000000-lr0.50/208041': START,
+            'sd/living-randomized/k0.000000-lr1.00/208042': 4*BASE}
     for name, row in s['prior'].items():
         prev = [d for d in row['requires'] if d.startswith('prior/')]
         age = s['ages'].get(name, 0)
@@ -151,6 +153,8 @@ def build(s, route, roster_factor=1.):
                 age = point
             else:
                 add(key, 0)
+            if refs.get(name) == point:
+                parents.append(key)
             prev = [key]
         upstream.append(key)
         if row['kind'] != 'follow' or 'prior-policy-kl' in name:
@@ -164,20 +168,29 @@ def build(s, route, roster_factor=1.):
         add('reset',0,tasks)
     else:
         add('reset',39,count=n,train=access/n,rate='access')
-    add('roster', 6, main, sec=60)
+    # The supported snapshot has already passed the Tier and bank prerequisites.
+    add('parents', 2, parents, sec=45)
+    add('release-integration', 0)
+    add('audit/historical', 17, ['release-integration'], sec=17)
+    anchors = [add('anchor/'+p, 12, ['parents'], kind='catalogue') for p in ('Living', *PARENTS)]
+    add('view/anchors', 17, anchors, sec=45)
+    add('roster', 6, ['parents', *main], sec=60)
     add('earlier', 41, ['roster','upstream'], sec=60)
     add('legacy-finals', 48, ['reset'], sec=10)
     aux = []
     for module in ('earlier','legacy-finals'):
         work = []
-        for k,(unit, count) in enumerate(s['native'][module]):
-            work.append(add(f'{module}/{k}', 46, [module], sec=unit, count=count))
+        for k,(unit, count, reuse) in enumerate(s['native'][module]):
+            # Only the reused SD development tasks (one second) require screens.
+            # Group their per-entrant prerequisites into one conservative barrier.
+            needs = [module, 'screens'] if reuse else [module]
+            work.append(add(f'{module}/{k}', 46, needs, sec=unit, count=count))
         if module == 'legacy-finals':
             add('tier-layout', 42, [module], sec=248)
             work.append(add('tier-score', 43, ['tier-layout'], count=s['tier'], kind='legacy-test'))
         aux.append(add('verified/'+module, 32, [module,*work], sec=100))
     for version, phases in s['events'].items():
-        last = 'earlier'
+        last = add('events/'+version, 37, ['earlier'], sec=45)
         for phase, (unit, count) in phases.items():
             key = f'events/{version}/{phase}'
             tasks = add(key+'/jobs', 51, [last], sec=unit, count=count)
@@ -185,14 +198,21 @@ def build(s, route, roster_factor=1.):
         aux.append(last)
     add('native', 0, aux)
     add('screens', 19, ['roster'], count=s['screen'], kind='screen')
-    add('spacing', 18, ['roster'], count=s['gap'], kind='branch-gap')
-    add('spacing/complete', 12, ['spacing'], sec=10)
+    second = s.get('gap_block', 0)
+    add('spacing', 18, ['roster'], count=0 if second else s['gap'], kind='branch-gap')
+    route_task = add('spacing/route-0', 11, ['spacing'], sec=15)
+    if second:
+        add('spacing/1', 18, [route_task], count=s['gap'], kind='branch-gap')
+        route_task = add('spacing/route-1', 11, ['spacing/1'], sec=15)
+    add('spacing/complete', 12, [route_task], sec=10)
+    add('view/spacing', 20, ['spacing/complete'], sec=45)
+    fits = defaultdict(list)
     measurements = defaultdict(list)
     curves = defaultdict(list)
     fixed = {career(p, 64) for p in PARENTS}
     for part, name, w, points in grid(route):
         stage = 'I' if part == 'depth' else part
-        before = {'Final': None, 'I':'complete/Final','depth':'decide/I',
+        before = {'Final': 'parents', 'I':'complete/Final','depth':'decide/I',
                   'II':'complete/I','III':'complete/II'}[part]
         rate = ('II' if part == 'depth' else part) + '-' + str(w)
         rank = (5 if name in fixed else 11) if part == 'Final' else {128:7,256:6,64:8}[w]
@@ -202,32 +222,42 @@ def build(s, route, roster_factor=1.):
                 who = f'{name}/{seed}'
                 age = s['ages'].get(who, 0)
                 prev = (0, *FIRST, *DEEP)[(FIRST + DEEP).index(point)]
-                deps = [before] if before else []
+                deps = [before]
                 if prev:
                     deps.append(f'fit/{who}/{prev}')
                 left = max(0, point-max(prev,age))
                 task = add(f'fit/{who}/{point}', rank, deps, train=left, rate=rate)
+                if point == points[-1]:
+                    fits[stage].append(task)
                 key = f'measure/{name}-{seed}-{point}'
                 triple.append(add(key, 13, [task], kind='measure'))
                 measurements[part].append(key)
+                if part=='Final' and name in fixed:
+                    measurements['shared'].append(key)
             owner = 'II' if part=='depth' else stage
-            curves[owner].append(add(f'curve/{name}/{point}', 23, triple, kind='report'))
+            curves[owner].append(add(f'curve/{name}/{point}', 23, ['view/anchors', *triple], kind='report'))
     add('nominate', 9, ['screens',*measurements['Final']], sec=90)
     nv = s['validation']
     if not s['nominated']:
         nv = round(nv * roster_factor)
     add('validations', 15, ['nominate'], count=nv, kind='validate')
     add('final-routing', 10, ['spacing/complete','nominate'], sec=90)
-    add('decide/I', 3, ['complete/Final', *measurements['I']], sec=45)
-    seals = {'Final':['validations','final-routing'], 'I':['decide/I',*measurements['depth']],
-             'II':['complete/I', *measurements['II']], 'III':['complete/II', *measurements['III']]}
-    reports = []
+    first = [*measurements['shared'], *measurements['I']]
+    add('decide/I', 3, ['complete/Final', *first], sec=45)
+    full = [*first, *measurements['depth'], *measurements['II']]
+    seals = {'Final':['nominate','validations','final-routing'],
+             'I':['decide/I', *first, *measurements['depth']],
+             'II':['complete/I', *full], 'III':['complete/II', *full, *measurements['III']]}
+    reports, all_curves, training = [], [], list(main)
     for st in STUDIES:
+        training.extend(fits[st])
+        add('train/'+st, 0, training)
         seal = add('seal/'+st, 3, seals[st], sec=90)
         n = s['blocks'].get(st, round(ROSTERS[st] * roster_factor)*3)
         confirm = add('panels/'+st, 4, [seal], count=n, kind='confirm')
         finish = add('complete/'+st, 2, [confirm], sec=240)
         pub = add('publication/'+st, 14, [finish], sec=180)
-        reports.append(add('catalogue/'+st, 24, [pub,*curves[st]], kind='catalogue'))
-    add('review/package', 28, ['native', *reports], sec=420)
+        all_curves.extend(curves[st])
+        reports.append(add('catalogue/'+st, 24, [pub, *all_curves], kind='catalogue'))
+    add('review/package', 28, [*aux, 'audit/historical', 'view/spacing', *reports, *all_curves], sec=420)
     return jobs

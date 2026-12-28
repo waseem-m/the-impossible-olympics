@@ -67,9 +67,11 @@ def timeline(p, now, origin, capacity, factor):
     verified = p['drain'] and p['cohorts']==12 and p['refresh'] >= p['drain']
     clocks[PANEL] = p['refresh'] if verified else max(now,clocks['Panel scoring'])+420*factor
     t = max(now,clocks[PANEL],p['restore'] or (clocks['Panel scoring']+60))
-    if not ep.get('done') and not ep.get('stage','').startswith(('score','report','complete')):
+    start_done = ep.get('done')
+    if start_done is None:
+        start_done = p.get('last_known_batches') or 0
+    if not start_done and not ep.get('stage','').startswith(('score','report','complete')):
         t = window(t,(45 if ep.get('stage')=='trial' else 480)*factor,p['reserve'])
-    start_done = ep.get('done',0)
     dcap = min(8,max(1,cap-8))  # Reserve eight Arena slots as well as capping scorers.
     unit = p.get('diagnostic_unit',1.338*3600/528 + 1.5)
     for group, completed in enumerate(p['reports'],1):
@@ -82,7 +84,7 @@ def timeline(p, now, origin, capacity, factor):
             clocks['Diagnostic scoring'] = t
         t = window(t,75*factor,p['reserve'])
     clocks.setdefault('Diagnostic scoring',p['reports'][-1] or t)
-    clocks[DIAG] = (p['reports'][-1] or ep['at']) if ep.get('stage')=='complete' else t
+    clocks[DIAG] = (p['reports'][-1] or t) if ep.get('stage')=='complete' else t
     return clocks
 
 
@@ -94,13 +96,13 @@ def evidence(s, forecasts, warnings):
     endpoint = p['endpoint']
     ep_stage = endpoint.get('stage','waiting')
     verified = p['drain'] and p['cohorts']==12 and p['refresh'] >= p['drain']
-    demo_done = ep_stage == 'complete' and all(p['reports']) and endpoint.get('done')==528
+    demo_done = not p.get('invalid') and ep_stage == 'complete' and all(p['reports']) and endpoint.get('done')==528
     # The dashboard refresh timestamp advances after success. Use the first observed one.
     if verified:
         p['refresh'] = p.get('checked_at',p['refresh'])
     has_panel = p['count'] is not None
     panel_hold = p['veto'] or available<=0 or p['count'] is None and not p['drain']
-    ep_hold = p['withdrawn'] or p['veto'] or bool(p['restore'] and
+    ep_hold = p.get('invalid') or p['withdrawn'] or p['veto'] or bool(p['restore'] and
                 (p['reason']!='Scoring drained' or not p['drain'] or p['restore']<p['drain']))
     if s.get('package_at') and not demo_done:
         if any(g.get(k,0) for k in ('visual','critic_requested','target','count','corrected')):
@@ -147,13 +149,17 @@ def evidence(s, forecasts, warnings):
     outcomes = [timeline(p,now,t,available,f) if t and available>0 else {}
                 for t,f in zip(forecasts,(1.,.75,1.65))]
     rows = []
+    batches = endpoint.get('done',0)
+    count_note = 'Progress pending' if batches is None else f'{batches*16:,} / 8,448'
+    if batches is None and p.get('last_known_batches') is not None:
+        count_note += f" · last observed {16*p['last_known_batches']:,}"
     details = [
         ('Panel scoring',p['drain'],panel_hold,
          f"{p['count']:,} / 36,288 committed · {stage}" if has_panel else 'Progress unavailable'),
         (PANEL, p['refresh'] if verified else None, panel_hold,
          f"{p['cohorts']} / 12 cohorts verified · after drain and dashboard refresh"),
         ('Diagnostic scoring',p['reports'][-1] if demo_done else None,ep_hold or panel_hold,
-         f"{endpoint.get('done',0)*16:,} / 8,448 · {ep_stage} · up to eight slots"),
+         f"{count_note} · {ep_stage} · up to eight slots"),
         (DIAG,p['reports'][-1] if demo_done else None,ep_hold or panel_hold,
          f"{sum(bool(x) for x in p['reports'])} / 4 cumulative reports · requires normal Arena restoration"),
     ]
@@ -164,7 +170,7 @@ def evidence(s, forecasts, warnings):
             state = 'complete'
         elif held or not eta:
             state,eta,lo,hi = 'blocked',None,None,None
-        elif now>=stop or eta>=stop:
+        elif eta >= (FREEZE if name==PANEL else stop):
             state='outside window'
         else:
             state='conditional'

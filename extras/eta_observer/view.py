@@ -69,11 +69,14 @@ def _deadlines(row):
         eta, high, at = stage.get("eta"), stage.get("high"), target["at"]
         if eta is None:
             risk = stage.get("state") or "No forecast"
+        elif stage.get("feasibility") == "infeasible":
+            yield (target["label"], target["stage"], _date(at), "Hypothetical", "Hypothetical", "Infeasible")
+            continue
         elif eta > at:
             risk = "Miss"
         elif high is None:
             risk = "No range"
-        elif high > at:
+        elif high > at or stage.get("feasibility") == "at risk":
             risk = "At risk"
         else:
             risk = "Within deadline"
@@ -102,6 +105,14 @@ def _tables(row, accuracy):
               for name, score in accuracy.get("metrics", {}).items()]
     if "prospective" in accuracy:
         trials.append(("As issued", accuracy["prospective"]))
+    models = {"graph":"Discrete-event simulator", "short":"Short-term predictor",
+              "legacy":"Legacy estimator", "issued":"Combined"}
+    for key, stats in accuracy.get("prospective_by_model", {}).items():
+        if key != "issued":
+            trials.append(("Prospective · " + models[key], stats))
+    for key, stats in accuracy.get("prospective_matched", {}).items():
+        if stats["n"]:
+            trials.append(("Same origins · " + models[key], stats))
     yield "30 min throughput errors", ("Method", "Samples", "MAE (decisions/s)", "MAPE"), [
         (name, str(score["n"]), _number(score["mae"]), _number(score["mape"], "%"))
         for name, score in trials]
@@ -161,7 +172,7 @@ def _table(title, headers, rows, tracks=None):
         mark = next(tracks) if tracks else ""
         parts.append(f'<tr><th scope="row">{escape(cells[0])}{mark}</th>')
         for cell in cells[1:]:
-            flag = ' class="risk"' if cell.lower() in {"miss", "at risk", "blocked", "stale"} else ""
+            flag = ' class="risk"' if cell.lower() in {"miss", "at risk", "blocked", "stale", "infeasible", "hypothetical"} else ""
             parts.append(f"<td{flag}>{escape(cell)}</td>")
         parts.append("</tr>")
     return "".join(parts) + "</tbody></table></div>"

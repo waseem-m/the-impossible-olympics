@@ -36,6 +36,11 @@ def update_panel(s,cache,history):
     p = s['after']
     if p['drain'] and p['cohorts']==12 and p['refresh']>=p['drain']:
         p['checked_at'] = cache.setdefault('panel_checked',p['refresh'])
+    if p['endpoint'] and p['endpoint'].get('done') is None:
+        # Reuse a count solely to project remaining work. Never report it as live.
+        p['last_known_batches'] = next((v for row in reversed(history)
+                if type(v := row.get('telemetry',{}).get('diagnostic_batches')) is int
+                and 0 <= v <= 528), None)
     # Work seconds per batch from actual, steady progress. Count the first
     # batch once and avoid extrapolating gaps caused by a veto or handover.
     for dest, key, unit, slots, at in (

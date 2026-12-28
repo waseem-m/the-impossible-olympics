@@ -164,26 +164,48 @@ def _audit(rows):
 
 
 def _prospective(rows, history):
-    # Actuals may come from a later production snapshot or the observer's
-    # retained copy. Only a saved, timely prediction is eligible for scoring.
-    if not history:
-        return _metrics([])
+    """Score only forecasts saved before the observation. Never rerun today's
+    model on historical inputs or confuse a legacy finish date with a rate.
+    """
+    names = ('issued', 'graph', 'short', 'legacy')
+    pairs = {k: [] for k in names}
+    matched = {k: [] for k in names}
+    revisions = {}
     totals = {r["asof"]: r["decisions"] for r in history}
     totals.update((r["at"], r["decisions"]) for r in rows)
     actuals = [{"at": t, "decisions": totals[t]} for t in sorted(totals)]
-    pairs = []
+    baseline = {r["at"]: _legacy(r) for r in rows}
     for row in history:
-        target = row["asof"] + 1800
-        if row.get("prediction") is None or target > actuals[-1]["at"]:
-            continue
-        if not 0 <= row["at"] - row["asof"] <= _TOLERANCE:
+        origin = row["asof"]
+        target = origin + 1800
+        if target > actuals[-1]["at"] or not 0 <= row["at"] - origin <= _TOLERANCE:
             continue
         j = _nearest(actuals, target)
-        if j is not None:
-            observed = _rate({"at": row["asof"], "decisions": row["decisions"]}, actuals[j])
-            if observed is not None:
-                pairs.append((row["prediction"], observed))
-    return _metrics(pairs)
+        if j is None:
+            continue
+        observed = _rate({"at": origin, "decisions": row["decisions"]}, actuals[j])
+        if observed is None:
+            continue
+        # v1 retained graph and combined estimates. A legacy forecast is
+        # recoverable only from that exact archived production snapshot.
+        forecasts = dict(issued=row.get("prediction"), graph=row.get("graph_30m"),
+                         short=row.get("short_30m"),
+                         legacy=row.get("legacy_30m", baseline.get(origin)))
+        version = row.get("decision_model", "eta-v1")
+        if version not in revisions:
+            revisions[version] = {k: [] for k in names}
+        for name, prediction in forecasts.items():
+            if prediction is not None:
+                pair = (prediction, observed)
+                pairs[name].append(pair)
+                revisions[version][name].append(pair)
+                if None not in forecasts.values():
+                    matched[name].append(pair)
+
+    def scores(data):
+        return {name: _metrics(items) for name, items in data.items()}
+
+    return scores(pairs), scores(matched), {v: scores(values) for v, values in revisions.items()}
 
 
 def _milestones(history):
@@ -228,8 +250,11 @@ def backtest(rows, history):
     train = horizons["30"]["train"]
     valid = [k for k in _METHODS if train[k]["n_pct"] >= 3]
     chosen = min(valid, key=lambda k: (train[k]["median_ape"], train[k]["mae"])) if valid else "previous"
+    by_model, matched, revisions = _prospective(rows, history)
     return {
         "chosen": chosen, "split": split, "metrics": horizons["30"]["holdout"],
         "horizons": horizons, "audit": _audit(rows),
-        "prospective": _prospective(rows, history), "milestones": _milestones(history),
+        "prospective": by_model["issued"], "prospective_by_model": by_model,
+        "prospective_matched": matched, "prospective_by_revision": revisions,
+        "milestones": _milestones(history),
     }

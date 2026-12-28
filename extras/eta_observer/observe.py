@@ -10,7 +10,6 @@ import math
 import os
 from pathlib import Path
 import re
-from statistics import median
 
 from .graph import CORE, END, PARENTS, RATES, SEEDS, START, STUDIES, TIMES, grid
 
@@ -103,50 +102,94 @@ def access_progress(base):
 
 
 def read_training(s, base, cache, now):
-    """Refresh only unfinished histories. Prefer deltas spanning multiple saves."""
+    """Only intervals from careers still advancing in the same phase are peers."""
     prior = lineage(base,cache)
     targets = {k:(base/'ancestry'/k, v['ages'][-1], v['kind']) for k,v in prior.items()}
     for part, name, width, points in grid(()):
         for seed in SEEDS:
             key = f'{name}/{seed}'
             targets[key] = base/'common/training'/key, points[-1], f'{part}-{width}'
+
+    # Old (time, decisions, seconds) triples cannot establish active ownership.
+    # Keep the independent age and receipt caches, discard only anonymous rates.
+    cache.pop('rate_samples', None)
+    peers = cache.setdefault('career_rates', {})
     seen = cache.setdefault('seen', {})
-    samples = defaultdict(list)
+    active = {}
+
+    def record(key, kind, ts, age, limit, previous, packet=None, phase_start=0):
+        old_ts, old_age = previous
+        if age <= phase_start or age >= limit or not 0 <= now-ts < 900:
+            return
+        past = peers.get(key, {})
+        same_phase = past.get('kind') == kind and ts-old_ts < 900
+        recent = past['samples'] if same_phase else []
+        if ts>old_ts and age>old_age:
+            d, sec = 0, 0
+            if old_age>phase_start and 60 <= ts-old_ts <= 540:
+                d, sec = age-old_age, ts-old_ts
+            elif packet:
+                d, sec = packet['increment'], packet['seconds'] or 0
+            if 0 < d <= age-phase_start and sec>0 and 100 < d/sec < 5000:
+                recent.append((ts,d,sec))
+        recent = [q for q in recent if 0 <= now-q[0] < 3600][-12:]
+        if recent:
+            active[key] = dict(kind=kind, samples=recent)
+
     for key,(p,limit,kind) in targets.items():
-        ts,age = seen.get(key, (0,0))
+        ts,age = previous = seen.get(key, (0,0))
         path = p/'progress.json'
+        packet = None
         if age < limit and (latest := stamp(path)) > ts:
-            r = load(path)
-            updated = r['age']
-            if not 0 <= updated <= limit or updated < age:
+            packet = load(path)
+            updated = packet['age']
+            if not age <= updated <= limit:
                 raise ValueError('Receding or invalid training age')
-            if key not in prior and updated <= START and kind.startswith('II-'):
+            seen[key] = ts,age = latest,updated
+        # The same checkpoint directory can serve two distinct phases.
+        # At START no rate from the first phase can price the second.
+        start = 0
+        if key not in prior and kind.startswith('II-'):
+            if age <= START:
                 kind = ('Final-' if kind=='II-64' else 'I-') + kind.split('-')[1]
-            # Short final writes must not keep a stale rate in the live sample.
-            d,sec = r['increment'],r['seconds']
-            if ts and 60 <= latest-ts <= 540 and updated > age and updated < limit:
-                d,sec = updated-age,latest-ts
-            if 0 <= now-latest < 900 and d>0 and sec>0 and 100 < d/sec < 5000:
-                samples[kind].append((latest,d,sec))
-            seen[key] = latest,updated
-    recent = cache.setdefault('rate_samples', {})
-    s['rates'] = {}
-    s['scatter'] = []
-    for kind, ref in RATES.items():
-        group = recent.get(kind,[])+samples[kind]
-        group = [q for q in group if now-q[0] <= 3600][-180:]
-        recent[kind] = group
-        if group:
-            inc = sum(d for _,d,_ in group)
-            sec = sum(t for _,_,t in group)
-            # Two worker-hours of prior information, fading as peers accumulate.
-            s['rates'][kind] = (inc + 7200*ref)/(sec+7200)
+                limit = START
+            else:
+                start = START
+        record(key, kind, ts, age, limit, previous, packet, start)
+
     s['prior'] = prior
     s['ages'] = {k:v[1] for k,v in seen.items()}
     s['access'] = remaining(s['snap'], 'reset')
     s['access_count'] = 14
     if s['access'] and s['snap']['done']['reset'][1]==56623104:
         s['access_left'] = access_progress(base)
+        markers = cache.setdefault('access_seen', {})
+        for (rel,limit),left in zip(access_paths(),s['access_left'],strict=True):
+            if 0 < left < limit:
+                age = limit-left
+                ts = stamp(base/'ancestry/access'/rel/'recover'/f'{age}.json')
+                if ts:
+                    record('access/'+rel,'access',ts,age,limit,markers.get(rel,(0,0)))
+                    markers[rel] = ts,age
+
+    cache['career_rates'] = active
+    samples = defaultdict(list)
+    for v in active.values():
+        samples[v['kind']].extend(v['samples'])
+    s['rates'], s['rate_sources'] = {}, {}
+    residuals = defaultdict(list)
+    for kind, group in samples.items():
+        inc = sum(d for _,d,_ in group)
+        sec = sum(t for _,_,t in group)
+        # Two worker-hours of matching prior information, fading as peers accumulate.
+        s['rates'][kind] = (inc + 7200*RATES[kind])/(sec+7200)
+        s['rate_sources'][kind] = dict(careers=sum(v['kind']==kind for v in active.values()),
+                                       intervals=len(group), latest=max(q[0] for q in group))
+        # Resample shared five-minute buckets of within-workload variation.
+        for ts,d,t in group:
+            residuals[int(ts//300)].append((t, d*sec/inc))
+    s['scatter'] = [max(.75,min(1.32,sum(t for t,_ in b)/sum(expected for _,expected in b)))
+                    for _,b in sorted(residuals.items())]
     return s
 
 
@@ -191,29 +234,6 @@ def timings(s, rows):
         elapsed = snap['at']-prev['at']
         if elapsed>0 and abs(elapsed-minutes*60)<=185:
             s['throughput'][str(minutes)]=(snap['decisions']-prev['decisions'])/elapsed
-    samples = []
-    for i in range(len(rows)-1, 9, -5):
-        old,new = rows[i-10],rows[i]
-        seconds = lambda k:new['worker_seconds'].get(k,0)-old['worker_seconds'].get(k,0)
-        work = sum(seconds(k) for k in ('access','fit','prior'))
-        made = new['decisions']-old['decisions']
-        if 1300 < new['at']-old['at'] < 2400 and work > 3600 and made > 0:
-            samples.append((made/work,work,seconds('access'),seconds('prior')))
-    # Recent worker-second ratios, never extrapolate aggregate idle time as speed.
-    for kind,col in [('access',2),('wide',3)]:
-        peers = [q for q in samples[:5] if q[col] > .85*q[1]]
-        if peers and (kind == 'access' or s['wide_only']):
-            s['rates'][kind] = median(p[0] for p in peers)
-    if len(rows)>10 and s['access']:
-        first=rows[-11]
-        spent=snap['worker_seconds'].get('access',0)-first['worker_seconds'].get('access',0)
-        decisions=remaining(first,'reset')-s['access']
-        if spent>1800 and 200 < decisions/spent < 3000:
-            s['rates']['access']=decisions/spent
-    vals = [q[0] for q in samples[:18]]
-    if vals:
-        mid = median(vals)
-        s['scatter'] = [max(.75,min(1.32,mid/x)) for x in vals]
     s['times'] = times
 
 
@@ -225,19 +245,20 @@ def native(module, root, cache, seen):
     path = root/'native'/(module+'.json')
     if not stamp(path):
         races,cost = (104536,.25) if module=='earlier' else (5904,.39)
-        return [(cost*96, races//96),(cost*(races%96),int(bool(races%96)))]
-    if module not in cache:
+        return [(cost*96, races//96, False), (cost*(races%96), int(bool(races%96)), False)]
+    index = cache.setdefault('native_tasks', {})
+    if module not in index:
         entries = {}
         for g in load(path,limit=12*MiB)['design'].values():
             meta = {k:v for k,v in g.items() if k not in ('entries','seal')}
             # The existing SD development score is reused and still checked.
             unit = (0.9 if g.get('sport')=='running' else .41)*g['count']
-            if g['mode']=='sd' and g['split']=='dev':
-                unit = 1
+            reuse = g['mode']=='sd' and g['split']=='dev'
             for v in g['entries'].values():
-                entries['native/'+signature([meta,v])] = unit
-        cache[module] = entries
-    return list(Counter(v for k,v in cache[module].items() if not seen(k)).items())
+                entries['native/'+signature([meta,v])] = (1 if reuse else unit, reuse)
+        index[module] = entries
+    groups = Counter(tuple(v) for k,v in index[module].items() if not seen(k))
+    return [(unit, count, reuse) for (unit, reuse), count in groups.items()]
 
 
 def workload(s, local, root, cache):
@@ -257,7 +278,9 @@ def workload(s, local, root, cache):
 
     for key in ('roster','nominate','spacing/complete','spacing/route-0','final-routing',
                 'earlier','legacy-finals','tier-layout','verified/legacy-finals','verified/earlier',
-                'decide/I','review/package','view/spacing'):
+                'decide/I','review/package','view/spacing','spacing/route-1','release-integration',
+                'audit/historical','parents','view/anchors','anchor/Living','anchor/Fast',
+                'anchor/Living2','anchor/Mix2','events/v1','events/v2'):
         seen(key)
     for stage in STUDIES:
         for prefix in ('seal','complete','publication','catalogue'):
@@ -283,8 +306,11 @@ def workload(s, local, root, cache):
     s['validation'] = (332 if vals is None else
         sum(not seen('validate/'+i) for i in set(vals).intersection(ids or [])))
     s['nominated'] = vals is not None
-    block = int('spacing/route-0' in done)
-    s['gap'] = 0 if 'spacing/complete' in done else sum(
+    # Only the existence of a finalized route matters. Never read its results.
+    routed = bool(stamp(common/'route.json'))
+    block = int('spacing/route-1' in done or ('spacing/route-0' in done and not routed))
+    s['gap_block'] = block
+    s['gap'] = 0 if routed or 'spacing/complete' in done else sum(
         not seen(f'spacing/{block}/{i}/{j}') for i in ('Living','Fast','Living2','Geometry','Grad')
         for j in range(0,24,6))
     s['native'] = {k:[] if 'verified/'+k in done else native(k,root,cache,seen)
@@ -326,14 +352,20 @@ def presentation(base, now):
     completed = int(m[1].replace(',','')) if m else None
     if completed is not None and (completed > 36288 or completed%16):
         raise ValueError('Unknown panel size')
-    if not 0 <= endpoint.get('done',0) <= 528 or endpoint.get('total',528) != 528:
-        raise ValueError('Unknown diagnostic count')
+    # The dispatcher emits a waiting status before opening the ledger, also
+    # after restart. Null is neither a zero-count receipt nor a reset.
+    batches = endpoint.get('done')
+    waiting = endpoint.get('stage') == 'waiting' and batches is None
+    invalid = bool(endpoint) and (endpoint.get('total',528) != 528 or
+                (not waiting and (type(batches) is not int or not 0 <= batches <= 528)))
+    if invalid:
+        endpoint = dict(endpoint, done=None, reason='Invalid diagnostic counter')
     return dict(panel=panel, monitor=load(ex/'monitor.json',{}).get('result',''),
                 deferred=load(ex/'final-followups/status.json',{}).get('state','pending'),
                 count=completed, cohorts=dashboard.get('blocks',{}).get('supplementary',0),
                 refresh=dashboard.get('at',0), drain=drain.get('at'), restore=restored.get('at'),
                 reason=restored.get('reason'), reserve=max(900,3*(math.ceil(peak)+30)),
-                endpoint=endpoint, veto=any(stamp(p) for p in [ex/'terminal.json',ex/'protected-only']),
+                endpoint=endpoint, invalid=invalid, veto=any(stamp(p) for p in [ex/'terminal.json',ex/'protected-only']),
                 withdrawn=any(stamp(diag/p) for p in ('withdrawn','protected-only')),
                 retired=bool(stamp(ex/'retired.json')), qualified=bool(stamp(ex/'approved.json')), trial=bool(stamp(ex/'first-verified.json')),
                 reports=[stamp(diag/'reports'/str(k)/'verified.json') for k in range(1,5)])
@@ -359,8 +391,6 @@ def read_inputs(source, cache, now):
              intent=bool(stamp(local/'r41/publication-intent.json')),
              failure=load(local/'post-failure.json',{}))
     read_training(s,root,cache,now)
-    s['wide_only'] = all(s['ages'].get(k,0)==v['ages'][-1]
-                         for k,v in s['prior'].items() if v['kind'] != 'wide')
     timings(s,rows)
     workload(s,local,root,cache)
     s['after'] = presentation(source/'rl-presentation-local',now)
