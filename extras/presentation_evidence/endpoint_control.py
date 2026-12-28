@@ -92,7 +92,7 @@ def authorize(workspace,stage,base):
             from .endpoint_data import validate
             spec=data(root/"registration.json")
             require(trial["result"]["packet"]==ledger.verify_trial(root,spec,validate,
-                    lambda:ep.veto(workspace,time.time())),"First diagnostic receipt changed")
+                    lambda:ledger.check_lease(ep.veto,workspace,time.time())),"First diagnostic receipt changed")
 
 
 class DiagnosticLease:
@@ -112,6 +112,9 @@ class DiagnosticLease:
         self.validate()
 
     def validate(self):
+        return ledger.check_lease(self._validate)
+
+    def _validate(self):
         root=self.root
         now=time.time()
         ep.veto(self.workspace,now)

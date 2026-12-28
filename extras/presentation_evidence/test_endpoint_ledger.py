@@ -197,6 +197,35 @@ class EndpointLedger(unittest.TestCase):
         self.assertFalse(self.one(Grant(True,exited)))
         self.assertEqual(self.state()["failed"],1)
 
+    def test_endpoint_transient_callback_preserves_hard_budget(self):
+        # Inject one-shot holds without keeping the lease revoked.
+        exhausted=[]
+        for index in range(5):
+            grant=Grant(True,exhausted)
+            attempts=0
+            def pending():
+                nonlocal attempts
+                attempts+=1
+                if attempts==5:
+                    raise Hold("Transient grant replacement")
+            grant.validate=pending
+            with self.assertRaises(el.SchedulingHold):
+                self.one(grant)
+            self.assertEqual(attempts,5)
+            exhausted.append((grant.token,grant.who))
+        with sqlite3.connect(self.root/"work.sqlite") as db:
+            self.assertEqual(db.execute("SELECT sum(errors) FROM batches").fetchone(),(0,))
+        db.close()
+        self.assertFalse(self.calls)
+        # A failed row check is still hard even though require() also uses Hold.
+        for index in range(el.LIMIT):
+            grant=Grant(True,exhausted)
+            with self.assertRaisesRegex(Hold,"Foreign race") as invalid:
+                self.one(grant,lambda *args:lambda case:dict(case,finish=False))
+            self.assertNotIsInstance(invalid.exception,el.SchedulingHold)
+            exhausted.append((grant.token,grant.who))
+        self.assertEqual(self.state()["failed"],1)
+
     def test_registration_rejects_missing_queue_and_wrong_trial(self):
         with self.assertRaises(Hold):
             el.initialize(self.root,dict(self.spec,groups=[["second"],[el.TRIAL]]))

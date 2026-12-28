@@ -49,13 +49,21 @@ class EndpointSafety(unittest.TestCase):
                 patch.object(ep,"inventory",return_value="packets"), \
                 patch.object(worker.summary,"collect",side_effect=lambda *_:[dict(c) for c in cards]):
             self.assertEqual(review()["cohorts"],12)
+            def refresh(*_):
+                atomic(self.base/"status.json",dict(stamp,at=now-1))
+                return [dict(c) for c in cards]
+            with patch.object(worker.summary,"collect",side_effect=refresh):
+                with self.assertRaises(worker.ledger.SchedulingHold):
+                    review()
+            self.assertEqual(review()["cohorts"],12)
             for changes in (dict(at=now-4),dict(blocks={"supplementary":11}),dict(content="invalid"),
                             dict(html="invalid"),dict(verified_at=now+60)):
                 with self.assertRaises(Hold):
                     review(**changes)
             cards[0]["rows"]=[[99]]
-            with self.assertRaises(Hold):
+            with self.assertRaises(Hold) as corrupted:
                 review()
+            self.assertNotIsInstance(corrupted.exception,worker.ledger.SchedulingHold)
 
     def test_endpoint_early_restore_and_freeze_veto(self):
         # Same inode, correct content, wrong restoration cause.
@@ -93,6 +101,40 @@ class EndpointSafety(unittest.TestCase):
                 control.idle(self.work)
         control.idle(self.work)
 
+    def test_endpoint_registration_survives_verified_rebind(self):
+        def archive(tests,engine="old",upstream="stable"):
+            drivers=dict(local={"endpoint.py":str(tests),"endpoint_data.py":engine},
+                         upstream={"allocator":upstream})
+            record=dict(registration=ep.scoring.REGISTRATION,success=True,skips=[],
+                        tests=tests,count=len(tests),drivers=drivers)
+            key=digest(record)
+            atomic(self.ctrl/"bindings"/key/"tested.json",record)
+            return key
+        old=archive(["previous"])
+        current=archive(["previous","new"])
+        spec=dict(tests=old,version=ep.VERSION,groups=ep.GROUPS,smoke=ep.SMOKE,
+                  panel=ep.scoring.REGISTRATION,semantics="same")
+        entry=dict(tests=old,version=ep.VERSION,registration=digest(spec),panel=spec["panel"])
+        atomic(self.ctrl/ep.ENTRY,entry)
+        atomic(self.out/"registration.json",spec)
+        atomic(self.out/"registration.sha256",digest(spec).encode())
+        atomic(self.work/ep.LOCAL/"r41/active.json",dict(semantics="same"))
+        binding=self.ctrl/"bindings"/current/"endpoint-binding.json"
+        with patch.object(ep.qualification,"verified_tests",return_value=current):
+            with self.assertRaises(Hold):
+                ep.spec_for(self.work)
+            record=ep.binding_record(self.ctrl,entry,current)
+            atomic(binding,record)
+            self.assertEqual(ep.spec_for(self.work),spec)
+            atomic(binding,dict(record,enrollment="wrong"))
+            with self.assertRaises(Hold):
+                ep.spec_for(self.work)
+        for proposed in (archive(["new"]),archive(["previous"],engine="new"),
+                         archive(["previous"],upstream="new")):
+            with self.assertRaises(Hold):
+                ep.binding_record(self.ctrl,entry,proposed)
+        self.assertEqual(sha(self.out/"registration.json"),entry["registration"])
+
     def test_endpoint_failed_verifier_not_authorized(self):
         pool=control.Pool(self.work)
         pool.stage="review"
@@ -122,6 +164,8 @@ class EndpointSafety(unittest.TestCase):
         proof=dict(registration=digest(spec),original_packets=spec["original_packets"],
                    authority=sha(self.out/"authorization/trial.json"),rows=digest(cases),group=0,
                    summary=dict(checkpoints=1,matched_rows=1056,races=352,cells=6,contrasts=18,files=files))
+        proof["summary"]["evidence_cutoff"]=worker.snapshot(report,
+                {k:v for k,v in proof.items() if k!="summary"},lease.validate)
         atomic(report/"verified.json",proof)
         with patch.object(worker.ledger,"read_group",return_value=rows), \
                 patch.object(worker.inputs,"reference",return_value=[]), \
@@ -132,3 +176,17 @@ class EndpointSafety(unittest.TestCase):
             with self.assertRaises(Hold):
                 worker.report(lease,spec,0)
             commit.assert_called_once()
+
+    def test_endpoint_evidence_snapshot_survives_recovery(self):
+        folder=self.out/"reports/2"
+        folder.parent.mkdir()
+        body={"rows":"frozen","group":1}
+        cutoff=worker.snapshot(folder,body,lambda:True)
+        with patch.object(worker,"datetime",wraps=worker.datetime) as clock:
+            self.assertEqual(worker.snapshot(folder,body,lambda:True),cutoff)
+            clock.now.assert_not_called()
+        with self.assertRaises(Hold):
+            worker.snapshot(folder,dict(body,rows="other"),lambda:True)
+        atomic(folder.parent/"2-inputs.json",dict(body,evidence_cutoff="2099-01-01T00:00:00+02:00"))
+        with self.assertRaises(Hold):
+            worker.snapshot(folder,body,lambda:True)

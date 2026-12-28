@@ -24,7 +24,7 @@ def short(config):
     return parent+"  "+bonus.split("-")[0]
 
 
-def figures(out, caption, conditions, pairs, common, check):
+def figures(out, caption, conditions, pairs, common, check, cutoff):
     from matplotlib import pyplot as plt
     import matplotlib as mpl
     from matplotlib.colors import LinearSegmentedColormap
@@ -61,6 +61,7 @@ def figures(out, caption, conditions, pairs, common, check):
                 for i,label in enumerate(legend):
                     fig.text(.612+i*.126,.906,label,color=COLORS[i],weight="bold",fontsize=12)
             fig.text(.038,.028,caption,fontsize=10,color=SECOND)
+            fig.text(.977,.028,"Evidence cutoff "+cutoff,ha="right",fontsize=10,color=SECOND)
             if key=="movement":
                 fig.text(.038,.063,"     ".join(f"{i+1}   {label}" for i,label in enumerate(keys)),
                          fontsize=10,color=INK)
@@ -160,16 +161,19 @@ def figures(out, caption, conditions, pairs, common, check):
             for ext in ("png","svg"):
                 check()
                 path=out/f"{key}.{ext}"
-                fig.savefig(path,dpi=120,metadata={"Date":None} if ext=="svg" else {})
+                metadata={"Description":"Evidence cutoff "+cutoff}
+                if ext=="svg":
+                    metadata["Date"]=None
+                fig.savefig(path,dpi=120,metadata=metadata)
                 require(path.stat().st_size>4096, "Incomplete figure")
             plt.close(fig)
 
-def _csv(out,name,rows,caption):
+def _csv(out,name,rows,caption,cutoff):
     with (out/f"{name}.csv").open("w",newline="",encoding="utf-8") as f:
-        writer=csv.DictWriter(f,fieldnames=["study",*rows[0]])
+        writer=csv.DictWriter(f,fieldnames=["study","evidence_cutoff",*rows[0]])
         writer.writeheader()
         for row in rows:
-            writer.writerow(dict(study=caption,**row))
+            writer.writerow(dict(study=caption,evidence_cutoff=cutoff,**row))
 
 
 def table(title, rows, scope):
@@ -243,7 +247,7 @@ Conditional finishing speeds use each condition's own finishers. They are descri
     (out/'index.html').write_text(html,encoding='utf-8')
 
 
-def build(out,spec,cases,check):
+def build(out,spec,cases,check,*,cutoff):
     """Write a verified standalone report into an empty private staging folder."""
     check()
     out.mkdir(parents=True,exist_ok=True)
@@ -256,7 +260,7 @@ def build(out,spec,cases,check):
               | {"common_joint":z['joint'],"common_min":z['min_joint'],"common_supported":z['supported']}
               for r,z in zip(pairs,common,strict=True)]
     require(len(seed)==18*len(cases)==3*len(aggregate),"Incomplete contrasts")
-    summary=dict(configurations=len(cases)//3,checkpoints=len(cases),races=len(cases)*352,
+    summary=dict(evidence_cutoff=cutoff,configurations=len(cases)//3,checkpoints=len(cases),races=len(cases)*352,
                  matched_rows=len(cases)*352*3,cells=len(seed)//3,contrasts=len(seed),
                  eligibility={k:sum(r["supported"] for r in aggregate if r["contrast"]==k)
                               for k in PAIRS})
@@ -265,22 +269,23 @@ def build(out,spec,cases,check):
             "common-finishes":common}
     for name,rows in tables.items():
         check()
-        _csv(out,name,rows,caption)
+        _csv(out,name,rows,caption,cutoff)
     with (out/"races.csv").open("w",newline="",encoding="utf-8") as f:
         fields=("key","tier","start","physics","layout","dt","distance","repeats","commands",
                 "finish","failure","prefix","time","elapsed","metres","peak")
         writer=csv.writer(f)
-        writer.writerow(("study","endpoint","condition",*fields))
+        writer.writerow(("study","evidence_cutoff","endpoint","condition",*fields))
         for key,arms in sorted(cases.items()):
             check()
             for arm in "ABC":
                 for length in (24,48):
                     for r in arms[arm][length]:
-                        writer.writerow((caption,key,arm,*(r[k] for k in fields)))
-    figures(out,caption,conditions,pairs,common,check)
-    dashboard(out,caption,pairs,common,summary,[*tables,"races"],spec.get("historical_overrun"))
+                        writer.writerow((caption,cutoff,key,arm,*(r[k] for k in fields)))
+    figures(out,caption,conditions,pairs,common,check,cutoff)
+    dashboard(out,caption+" · Evidence cutoff "+cutoff,pairs,common,summary,[*tables,"races"],
+              spec.get("historical_overrun"))
     report=dict(study=caption,registration=digest(spec),bootstrap=dict(draws=2000,seed=648,interval=0.975),
-                verification="Matched counts, direct speed arithmetic and decomposition identities reconciled",
+                verification="Matched transitions, speed counts, interval bounds and decomposition identities reconciled",
                 **summary)
     (out/"verification.json").write_text(json.dumps(report,indent=2,allow_nan=False),encoding="utf-8")
     check()

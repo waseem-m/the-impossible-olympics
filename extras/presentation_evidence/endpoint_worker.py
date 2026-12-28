@@ -1,7 +1,9 @@
 """Counted post-panel verification, retrospective B scoring and private reports."""
 from pathlib import Path
+from datetime import datetime
 from functools import lru_cache
 import os
+import sqlite3
 import sys
 import tempfile
 import time
@@ -24,8 +26,9 @@ def review_panel(workspace,check):
     seal=scoring.REGISTRATION
     stamp=data(base/"status.json")
     drained=data(base/"execution-v2"/ep.PANEL)
-    require(stamp["at"]>=drained["at"] and stamp["at"]<=stamp["verified_at"]<=time.time()
-            and stamp["blocks"].get("supplementary")==12,"No full verified dashboard")
+    if stamp["at"]<drained["at"] or stamp["blocks"].get("supplementary")!=12:
+        raise ledger.SchedulingHold("Waiting for full dashboard")
+    require(stamp["at"]<=stamp["verified_at"]<=time.time(),"Invalid dashboard timestamp")
     require(scoring.verify(workspace)["registration"]==seal,"Panel changed")
     check()
     cards=summary.collect(workspace,seal)
@@ -33,13 +36,20 @@ def review_panel(workspace,check):
     spec=data(base/"supplement/registration.json")
     for card in cards:
         card.update(supplement=True,version=f"{spec['protocol']} · {spec['revision']}")
+    # The timer replaces the document, page and status in that order. Even a
+    # whole refresh between two checks is a yield, not a damaged publication.
+    check()
     doc=data(base/"summary.json")
     page=(base/"index.html").read_bytes()
+    page_sha=sha(base/"index.html")
+    if data(base/"status.json")!=stamp:
+        raise ledger.SchedulingHold("Dashboard was refreshed during review")
+    check()
     freeze.checked_page(doc,page)
     by_title=lambda rows:sorted(rows,key=lambda r:r["title"])
     published=[b for b in doc["blocks"] if b["status"]=="supplementary"]
     require(digest(by_title(published))==digest(by_title(cards)) and digest(doc["blocks"])==stamp["content"]
-            and sha(base/"index.html")==stamp["html"] and data(base/"status.json")==stamp
+            and page_sha==stamp["html"]
             and ep.inventory(base/"supplement")==drained["packets"],"Panel readback changed")
     check()
     return dict(cohorts=12,dashboard=stamp["html"],content=stamp["content"],
@@ -64,6 +74,23 @@ def parity(workspace,spec,check):
     return dict(smoke_races=len(tests),replays=tests)
 
 
+def snapshot(folder,body,check):
+    """Freeze the time the verified input set closed, before rendering or retries."""
+    path=folder.parent/(folder.name+"-inputs.json")
+    if not path.exists():
+        check()
+        cutoff=datetime.now(freeze.TZ).isoformat(timespec="seconds")
+        ledger._publish(path,encode(dict(body,evidence_cutoff=cutoff)))
+    record=data(path)
+    value=record["evidence_cutoff"]
+    observed=datetime.fromisoformat(value)
+    require(not path.is_symlink() and record==dict(body,evidence_cutoff=value)
+            and observed.tzinfo is not None and observed.timestamp()<=time.time()
+            and observed.astimezone(freeze.TZ).isoformat(timespec="seconds")==value,
+            "Changed diagnostic input snapshot")
+    return value
+
+
 def report(lease,spec,group):
     out=ep.directory(lease.workspace)
     check=lease.validate
@@ -78,11 +105,12 @@ def report(lease,spec,group):
     registration=digest(spec)
     body=dict(registration=registration,original_packets=spec["original_packets"],
               authority=sha(out/"authorization/trial.json"),rows=digest(cases),group=group)
+    cutoff=snapshot(folder,body,check)
     if not folder.exists():
         from . import endpoint_report
         with tempfile.TemporaryDirectory(dir=folder.parent) as tmp:
             stage=Path(tmp)/"result"
-            result=endpoint_report.build(stage,spec,cases,check)
+            result=endpoint_report.build(stage,spec,cases,check,cutoff=cutoff)
             check()
             handover.durable(stage/"verified.json",dict(body,summary=result))
             check()
@@ -90,7 +118,8 @@ def report(lease,spec,group):
             ledger.sync_parent(folder)
     manifest=data(folder/"verified.json")
     result=manifest["summary"]
-    require(manifest==dict(body,summary=result) and result["checkpoints"]==len(rows)
+    require(manifest==dict(body,summary=result) and result["evidence_cutoff"]==cutoff
+            and result["checkpoints"]==len(rows)
             and result["matched_rows"]==1056*len(rows) and result["races"]==len(rows)*352
             and result["cells"]==len(rows)*6 and result["contrasts"]==len(rows)*18,
             "Mismatched cumulative report")
@@ -114,7 +143,7 @@ def work(lease):
     root=ep.directory(workspace)
     check=lease.validate
     check()
-    require(lease.authority==ep.basis(workspace,full=True),"Changed prerequisites")
+    require(lease.authority==ledger.check_lease(ep.basis,workspace,full=True),"Changed prerequisites")
     ec.authorize(workspace,lease.stage,lease.authority)
     require(digest(spec)==lease.authority["registration"],"Wrong diagnostic lease")
     if lease.stage=="review":
@@ -150,19 +179,24 @@ def run(workspace,key):
         try:
             lease=ec.DiagnosticLease(workspace,key)
             break
-        except (Hold,FileNotFoundError):
+        except (Hold,FileNotFoundError,BlockingIOError,ProcessLookupError):
             if time.monotonic()-start>=5:
                 return 75
             time.sleep(.05)
+        except sqlite3.OperationalError as exc:
+            if ledger.contention(exc):
+                return 75
+            raise
     try:
         work(lease)
-    except Hold as error:
-        # Only an intact, live lease can charge an evidence failure. Withdrawal
-        # is recoverable and never costs a scientific trial.
-        try:
-            lease.validate()
-        except (Hold,OSError,KeyError,ValueError):
+    except ledger.SchedulingHold:
+        return 75
+    except sqlite3.OperationalError as exc:
+        if ledger.contention(exc):
             return 75
+        raise
+    except Hold as error:
+        # Unclassified Holds here are from scientific checks, not admission.
         print("Diagnostic integrity check failed",error,flush=True)
         return 1
     return 0

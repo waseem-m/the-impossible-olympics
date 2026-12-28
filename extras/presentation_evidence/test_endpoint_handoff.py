@@ -1,5 +1,6 @@
 """Real dispatcher ticks and leased forked children on disposable boards only."""
 from contextlib import closing, nullcontext
+import fcntl
 import multiprocessing
 import os
 from pathlib import Path
@@ -240,6 +241,55 @@ class EndpointHandoff(unittest.TestCase):
         self.ctl.tick()
         self.assertEqual(len(self.children),3)
         self.assertEqual(self.stamp,arena.stamp(self.file))
+
+    def test_endpoint_repeated_transient_holds_resume_exactly_once(self):
+        """The next validation after each injected denial would succeed."""
+        self.restore()
+        self.step("review")
+        self.step("trial")
+        real_record, real_check = ledger._record, leases.production_check
+        faults=("counts","dashboard","epoch","counts","dashboard","epoch")
+        for i,kind in enumerate(faults,1):
+            inject=False
+            def record(*args,**kwargs):
+                nonlocal inject
+                result=real_record(*args,**kwargs)
+                if not kwargs.get("finish") and len(args[4]["rows"])==i:
+                    inject=True
+                return result
+            def check(w,state,now):
+                nonlocal inject
+                if not inject:
+                    return real_check(w,state,now)
+                inject=False
+                if kind=="dashboard":
+                    with (self.root.parent/"refresh.lock").open("w") as lock:
+                        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+                        worker.ec.idle(w)
+                elif kind=="epoch":
+                    real_check(w,dict(state,epoch="previous"),now)
+                else:
+                    real_check(w,dict(state,leases={}),now)
+                raise AssertionError("Transient fault was ignored")
+            with patch.object(ledger,"_record",record),patch.object(leases,"production_check",check):
+                self.step("score-0",75)
+            self.ctl.tick()  # reap and retain a physical zero grant during backoff
+            self.assertEqual(self.ctl.pool.failures,0)
+            self.assertFalse((self.output/"protected-only").exists())
+            self.assertEqual(data(self.local/"grant.json")["supplementary"],0)
+            with closing(sqlite3.connect(self.output/"work.sqlite")) as db:
+                self.assertEqual(db.execute("SELECT sum(errors) FROM batches").fetchone(),(0,))
+            self.assertEqual(len(list(self.work.glob("attempt-48-*"))),i)
+            # Fast-forward only this fixture's 10 s cooldown.
+            self.ctl.pool.blocked_until=0
+        self.restart()
+        self.step("score-0")
+        self.step("report-0")
+        self.ctl.tick()
+        self.assertEqual(ledger.state(self.output,self.spec)["done"],2)
+        self.assertTrue(ledger.state(self.output,self.spec)["complete"])
+        # judge() uses exclusive files for each key. Re-simulation would fail.
+        self.assertEqual(len(list(self.work.glob("attempt-*"))),32)
 
     def test_endpoint_rollback_overrides_successful_restore(self):
         self.restore()

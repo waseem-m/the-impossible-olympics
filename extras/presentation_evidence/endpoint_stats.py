@@ -119,8 +119,67 @@ def _same(x,y):
     require(isclose(x,y,rel_tol=1e-10,abs_tol=1e-10), "Endpoint arithmetic disagreement")
 
 
+def _verify_intervals(raw, distance, tables):
+    """Replay the registered keys directly, independently of the frequency-weighted estimator."""
+    conditions, pairs, common = tables
+    times = np.asarray(raw, dtype=float)
+    n = times.shape[-1]
+    # One index matrix for every policy, seed and mask. Failures stay in the sampling frame.
+    draws = np.random.default_rng(648).integers(n, size=(2000,n))
+    finished = np.isfinite(times)
+
+    def replay(values, mask):
+        total = np.where(mask, values, 0.)[:, draws].sum(axis=-1)
+        count = mask[:, draws].sum(axis=-1)
+        each = np.divide(total, count, out=np.full_like(total,np.nan), where=count>0)
+        # An empty draw in one seed also invalidates the equal-seed interval.
+        return (*each, (each[0]+each[1]+each[2])/3)
+
+    def bounds(rows, field, samples, mask=None):
+        for j,(row,values) in enumerate(zip(rows,samples,strict=True)):
+            eligible = mask is None or all(np.count_nonzero(m)>=20 for m in
+                                           (mask[j:j+1] if j<3 else mask))
+            available = eligible and np.isfinite(values).all()
+            if available:
+                ordered = np.sort(values)
+            # Linear 1.25th and 98.75th percentiles with exact rational ranks.
+            for suffix,numerator in (("_lo",1),("_hi",79)):
+                key = field+suffix
+                require(key in row, "Missing endpoint interval "+key)
+                value = row[key]
+                if not available:
+                    require(value is None, "Unsuppressed endpoint interval "+key)
+                    continue
+                rank,rem = divmod((len(ordered)-1)*numerator,80)
+                expected = (ordered[rank]*(80-rem)+ordered[rank+1]*rem)/80
+                require(type(value) in (int,float) and isfinite(value), "Invalid endpoint interval "+key)
+                _same(value,expected)
+
+    rates = []
+    for i in range(3):
+        rows = conditions[4*i:4*i+4]
+        ok = finished[:,i]
+        rate = ok[:,draws].sum(axis=-1)*(100/n)
+        rates.append((*rate, (rate[0]+rate[1]+rate[2])/3))
+        bounds(rows,"completion_pct",rates[-1])
+        bounds(rows,"finisher_mps",replay(distance/times[:,i],ok),ok)
+
+    triple = finished.all(axis=1)
+    abc = [replay(distance/times[:,i],triple) for i in range(3)]
+    for k,(x,y) in enumerate(((0,1),(1,2),(0,2))):
+        block = slice(4*k,4*k+4)
+        joint = finished[:,x] & finished[:,y]
+        bounds(pairs[block],"change_pp",[b-a for a,b in zip(rates[x],rates[y],strict=True)])
+        bounds(pairs[block],"delta_seconds",replay(times[:,y]-times[:,x],joint),joint)
+        for rows,mask,(before,after) in (
+                (pairs[block],joint,[replay(distance/times[:,i],joint) for i in (x,y)]),
+                (common[block],triple,[abc[x],abc[y]])):
+            bounds(rows,"delta_mps",[b-a for a,b in zip(before,after,strict=True)],mask)
+            bounds(rows,"change_pct",[100*(b-a)/a for a,b in zip(before,after,strict=True)],mask)
+
+
 def verify(raw, distance, tables):
-    """Recount observed results directly from row times, without weighted arrays."""
+    """Recount observed results and replay every interval from the underlying times."""
     conditions, pairs, common = tables
     require(all(len(rows)==12 for rows in tables),"Incomplete table")
     for j,seed in enumerate((*SEEDS,ALL)):
@@ -164,13 +223,18 @@ def verify(raw, distance, tables):
                     _same(got,expected)
                 if not shared:
                     _same(r['delta_seconds'],fmean(fmean(v[y]-v[x] for v in s) for s in both))
-                    require(r['joint']==r['faster']+r['slower']+r['tied'],"Joint outcomes")
+                    faster = sum(v[y]<v[x] for s in both for v in s)
+                    slower = sum(v[y]>v[x] for s in both for v in s)
+                    tied = sum(v[y]==v[x] for s in both for v in s)
+                    require(all(type(r.get(field)) is int and r[field]==expected for field,expected in
+                                (("faster",faster),("slower",slower),("tied",tied))),"Joint outcomes")
         a,b,c = pairs[j::4]
         _same(a["change_pp"]+b["change_pp"],c["change_pp"])
         a,b,c = common[j::4]
         if c["supported"]:
             _same(a["delta_mps"]+b["delta_mps"],c["delta_mps"])
             _same((1+a["change_pct"]/100)*(1+b["change_pct"]/100),1+c["change_pct"]/100)
+    _verify_intervals(raw,distance,tables)
 
 
 def analyse(spec, cases, check):

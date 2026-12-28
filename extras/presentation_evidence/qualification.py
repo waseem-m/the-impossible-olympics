@@ -17,6 +17,11 @@ from .freeze import scoring_stop
 from .safety import LOCAL, Hold, data, digest, require, sha
 
 REQUIRED = {
+    "test_endpoint_registration_survives_verified_rebind",
+    "test_endpoint_repeated_transient_holds_resume_exactly_once",
+    "test_endpoint_transient_callback_preserves_hard_budget",
+    "test_interval_bound_tampering","test_interval_suppression_and_shared_draws",
+    "test_joint_outcome_redistribution","test_endpoint_evidence_snapshot_survives_recovery",
     "test_endpoint_drain_restoration_and_restart","test_endpoint_arena_preemption_and_rollback",
     "test_endpoint_rollback_overrides_successful_restore","test_endpoint_refresh_and_evidence_readback",
     "test_endpoint_early_restore_and_freeze_veto","test_endpoint_dashboard_never_waits_on_leases",

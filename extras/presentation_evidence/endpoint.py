@@ -2,6 +2,7 @@
 from contextlib import closing
 from pathlib import Path
 import os
+import re
 import time
 
 from . import arena, dispatch, first_batch, freeze, handover, leases, qualification, scoring
@@ -19,6 +20,15 @@ GROUPS = [[f"{c}-gae0.995-kl0-{s}-{AGES}" for c in CONFIGS[j:j+2] for s in SEEDS
           for j in range(0, 8, 2)]
 # Existing C rows. Two legal finishes (including a late 48 m finish) and a fall.
 SMOKE = [[24, 1744101000], [48, 1744101000], [24, 1744101128]]
+
+# Only these operational/verification sources may change across this update.
+# The registered clocks, scenario builder, judges and prior panel stay pinned.
+REVIEW_FILES = {
+    "endpoint.py", "endpoint_control.py", "endpoint_ledger.py", "endpoint_report.py",
+    "endpoint_stats.py", "endpoint_worker.py", "qualification.py",
+    "test_endpoint_handoff.py", "test_endpoint_intervals.py", "test_endpoint_ledger.py",
+    "test_endpoint_safety.py", "test_endpoint_stats.py",
+}
 
 
 def directory(workspace):
@@ -62,6 +72,29 @@ def register(workspace):
     return entry
 
 
+def binding_record(root,entry,current):
+    """Require both preserved test receipts and an exact enrollment-specific link."""
+    before=entry["tests"]
+    def archived(key):
+        require(re.fullmatch("[0-9a-f]{64}",key),"Unsafe binding key")
+        path=root/"bindings"/key/"tested.json"
+        record=data(path)
+        require(not path.is_symlink() and sha(path)==key==digest(record)
+                and record["success"] and not record["skips"]
+                and record["registration"]==entry["panel"]==scoring.REGISTRATION
+                and record["count"]==len(record["tests"])==len(set(record["tests"])),
+                "Changed deployment receipt")
+        return record
+    a,b=archived(before),archived(current)
+    old,new=a["drivers"]["local"],b["drivers"]["local"]
+    changed={p for p in set(old)|set(new) if old.get(p)!=new.get(p)}
+    require(a["drivers"]["upstream"]==b["drivers"]["upstream"]
+            and set(a["tests"])<=set(b["tests"]) and set(old)<=set(new)
+            and changed<=REVIEW_FILES,"Unreviewed source change or lost regression coverage")
+    return dict(enrollment=digest(entry),registration=entry["registration"],
+                original=before,active=current,changed=sorted(changed))
+
+
 def spec_for(workspace):
     root = leases.directory(workspace)
     out = directory(workspace)
@@ -71,10 +104,16 @@ def spec_for(workspace):
             (out/"registration.sha256").read_text().strip()
             and spec["version"] == entry["version"] == VERSION
             and spec["panel"] == entry["panel"] == scoring.REGISTRATION
-            and spec["tests"] == entry["tests"] == qualification.verified_tests(workspace,root)
+            and spec["tests"] == entry["tests"]
             and spec["groups"] == GROUPS and spec["smoke"] == SMOKE
             and spec["semantics"] == data(workspace/LOCAL/"r41/active.json")["semantics"],
             "Diagnostic registration changed")
+    current=qualification.verified_tests(workspace,root)
+    if current!=entry["tests"]:
+        record=binding_record(root,entry,current)
+        link=root/"bindings"/current/"endpoint-binding.json"
+        require(link.is_file() and not link.is_symlink() and sha(link)==digest(record),
+                "Missing or stale diagnostic compatibility proof")
     return spec
 
 

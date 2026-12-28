@@ -8,13 +8,33 @@ import time
 import uuid
 
 from . import leases
-from .safety import atomic, digest, encode, readonly, require, sha
+from .safety import Hold, atomic, digest, encode, readonly, require, sha
 
 VERSION = "final-endpoint-diagnostic-v1"
 BATCH = 16
 LIMIT = 3
 HASH = re.compile(r"[a-f0-9]{64}")
 TRIAL = "Fast-B-speed0.1-gae0.995-kl0-209101-12582912"
+
+
+class SchedulingHold(Hold):
+    """A scheduling check denied access. Never debit a scientific failure."""
+
+
+def check_lease(check, *args, **kwargs):
+    """Classify at the scheduling boundary, even if a second read would pass."""
+    try:
+        return check(*args, **kwargs)
+    except SchedulingHold:
+        raise
+    except (Hold, FileNotFoundError, BlockingIOError, ProcessLookupError) as exc:
+        raise SchedulingHold(str(exc)) from exc
+
+
+def contention(exc):
+    # Include extended BUSY/LOCKED codes. Other database errors must surface.
+    return (isinstance(exc, sqlite3.OperationalError) and
+            (getattr(exc, "sqlite_errorcode", 0) & 255) in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED))
 
 
 def _scope(root):
@@ -147,13 +167,13 @@ def state(root, spec):
 
 @contextmanager
 def _write(root, check):
-    check()
+    check_lease(check)
     with closing(sqlite3.connect((root/"work.sqlite").as_uri()+"?mode=rw", uri=True)) as db, db:
         db.row_factory = sqlite3.Row
         db.execute("BEGIN IMMEDIATE")
-        check()
+        check_lease(check)
         yield db
-        check()
+        check_lease(check)
 
 
 def _owner(lease):
@@ -166,7 +186,8 @@ def _claim(root, spec, seal, lease):
         if s["complete"] or s["report"] or s["failed"] or lease.trial == s["trial_done"]:
             return None
         stage = "trial" if lease.trial else f"score-{s['group']}"
-        require(getattr(lease,"stage",stage)==stage, "Foreign diagnostic phase")
+        if getattr(lease,"stage",stage)!=stage:
+            raise SchedulingHold("Foreign diagnostic phase")
         for row in db.execute("SELECT * FROM batches WHERE cohort=? AND packet IS NULL ORDER BY id",
                               (s["group"],)):
             if lease.trial and row["id"] != 0:
@@ -174,7 +195,7 @@ def _claim(root, spec, seal, lease):
             if row["owner"]:
                 old = json.loads(row["owner"])
                 if (old["token"] == lease.token or leases.live(old["worker"])
-                        or not lease.released(old["token"],old["worker"])):
+                        or not check_lease(lease.released,old["token"],old["worker"])):
                     continue
             db.execute("UPDATE batches SET owner=? WHERE id=?", (_owner(lease),row["id"]))
             return row
@@ -203,7 +224,7 @@ def _record(root, job, lease, previous, packet, *, finish=False):
     content = encode(packet)
     key = digest(packet)
     if finish:
-        lease.validate()
+        check_lease(lease.validate)
         _publish(root/"receipts"/(key+".json"),content)
     with _write(root, lease.validate) as db:
         change = db.execute("""UPDATE batches SET progress=?,checksum=?,packet=?
@@ -224,10 +245,10 @@ def run_one(root, spec, lease, judge_factory, validate):
         before = job["checksum"]
         cases = spec["scenarios"][str(job["distance"])]
         if len(packet["rows"]) < BATCH:
-            lease.validate()
+            check_lease(lease.validate)
             race = judge_factory(job["athlete"],job["distance"])
             for j in range(len(packet["rows"]), BATCH):
-                lease.validate()
+                check_lease(lease.validate)
                 case = cases[job["offset"]+j]
                 started = time.monotonic()
                 row = race(case)
@@ -239,10 +260,13 @@ def run_one(root, spec, lease, judge_factory, validate):
         require(_seal(root,spec) == seal, "Registration drift")
         _record(root,job,lease,before,packet,finish=True)
         return True
+    except SchedulingHold:
+        raise
     except Exception as exc:
-        # A revoked lease cannot charge a retry. While the lease is valid,
-        # malformed prefixes or simulator failures consume the bounded budget.
-        # Ownership persists through physical exit in both cases.
+        if contention(exc):
+            raise SchedulingHold(str(exc)) from exc
+        # Only an evidence or simulator error with a still-valid grant may
+        # spend a retry. Preserve ownership until the dispatcher confirms exit.
         with _write(root,lease.validate) as db:
             db.execute("""UPDATE batches SET errors=errors+1,last_error=?
                           WHERE id=? AND owner=? AND packet IS NULL""",

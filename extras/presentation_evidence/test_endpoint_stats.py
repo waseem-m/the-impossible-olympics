@@ -143,7 +143,8 @@ class EndpointStatistics(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             out=Path(temp)
             spec["historical_overrun"]={"key":1744101110}
-            summary=report.build(out,spec,rows,lambda:None)
+            cutoff="2026-12-29T17:44:56+02:00"
+            summary=report.build(out,spec,rows,lambda:None,cutoff=cutoff)
             self.assertEqual((summary['races'],summary['cells'],summary['contrasts']),(8448,144,432))
             for name,h in summary['files'].items():
                 self.assertEqual(h,sha(out/name))
@@ -162,4 +163,22 @@ class EndpointStatistics(unittest.TestCase):
                     self.assertEqual(row['supported'],'False')
                     self.assertEqual(row['delta_mps'],'')
                     self.assertEqual(row['change_pct_lo'],'')
-            with self.assertRaises(Hold):report.build(out,spec,rows,lambda:None)
+            self.assertEqual(data(out/"verification.json")["evidence_cutoff"],cutoff)
+            from PIL import Image
+            from xml.etree import ElementTree
+            for path in out.glob("*.png"):
+                with Image.open(path) as img:
+                    self.assertIn(cutoff,img.info["Description"])
+            for path in out.glob("*.svg"):
+                visible=[node.text for node in ElementTree.parse(path).iter("{http://www.w3.org/2000/svg}text")]
+                self.assertIn("Evidence cutoff "+cutoff,visible)
+            self.assertEqual(len(list(out.glob("*.csv"))),6)
+            for path in out.glob("*.csv"):
+                with path.open() as handle:
+                    self.assertEqual({r["evidence_cutoff"] for r in csv.DictReader(handle)},{cutoff})
+            for tag,count in (("caption",3),("figcaption",6)):
+                captions=html.split("<"+tag+">")[1:]
+                self.assertEqual(len(captions),count)
+                for part in captions:
+                    self.assertIn(cutoff,part.split("</"+tag+">")[0])
+            with self.assertRaises(Hold):report.build(out,spec,rows,lambda:None,cutoff=cutoff)
