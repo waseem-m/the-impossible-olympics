@@ -1,5 +1,7 @@
 """Per-study evaluation. Never use a predecessor test set or an old score as an input."""
 from contextlib import ExitStack
+from collections import Counter
+from .coverage import plan_for, support
 from pathlib import Path
 from time import monotonic
 from unittest.mock import patch
@@ -37,7 +39,11 @@ def isolated_tier(arm,seed):
         p=d/'final'/f'{seed}-{arm}.json'
         data=read(p)
         check(data['sealed'],checksum(d/'sealed.json'),'Living lock')
-        check(len(data['rows']),480 if seed else 384,'native panel')
+        from tier1.obstacles import PANEL
+        check(data['actor'],checksum(examine.resolve('biped',arm,seed)[1]),'Living actor')
+        labels=[(k,p) for k in range(LIVING,LIVING+96) for p in PANEL]
+        if seed:labels.extend((k,'attacked') for k in range(ATTACK,ATTACK+96))
+        check(Counter((r['key'],r['panel']) for r in data['rows']),Counter(labels),'Living starts per actor')
         check({r['key'] for r in data['rows']},set(range(LIVING,LIVING+96)) |
               (set(range(ATTACK,ATTACK+96)) if seed else set()),'fresh Living keys')
         return dict(sha=checksum(p),episodes=len(data['rows']))
@@ -67,10 +73,8 @@ def track_entry(v):
     return r
 
 def races(g,v):
-    from fixed_race.study import cases
     from .studies import ROOT
-    panel=g['cases']
-    if panel=='geometry':panel=cases('validation',(('ordinary',36),('hard',12)),offset=700)
+    panel=plan_for(g)
     r=track_entry(v)
     sd=g['mode']=='sd'
     if sd and g['split']=='dev':
@@ -158,7 +162,8 @@ def conclude(study,registration):
     b=Board()
     for label,g in read(p)['design'].items():
         beat()
-        matched={};summary={}
+        matched={};summary={};design=plan_for(g)
+        check(len(design),g['count'],'registered panel size')
         for i,v in g['entries'].items():
             key=signature(g,v)
             file=path_for(key)
@@ -167,14 +172,17 @@ def conclude(study,registration):
             proof[key]=checksum(file)
             check(proof[key],read(receipt)['result']['sha'],'native packet')
             data=read(file)
-            check(data['registration'],registration,'native registration')
-            times=[]
-            for r in data['rows']:
-                case=r['key'],r.get('case',r.get('panel'))
-                mark=(r.get('start'),r.get('physics'),r.get('layout'),r.get('tape'))
-                check(matched.setdefault(case,mark),mark,'identical physical inputs')
-                if r.get('finish',r.get('legal')):times.append(r.get('time'))
-            check(len(matched),g['count'],'matched starts')
+            check((data['registration'],data['semantics'],data['id'],data['row_hash']),
+                  (registration,semantics(),key,digest(data['rows'])),'native provenance')
+            if g['mode']=='wide':
+                expected=validate(prior_run(v['run']),v['age'])['actor']
+            elif g['mode']=='reset':
+                expected=checksum(valid_source(v['source']) if v['age'] is None else prior_run(v['relative']))
+            else:
+                expected=track_entry(v)['checksum']
+            check(data['actor'],expected,'native actor')
+            support(data['rows'],design,matched,('biped',g['sport'],g) if 'sport' in g else None)
+            times=[r.get('time') for r in data['rows'] if r.get('finish',r.get('legal'))]
             summary[i]=dict(id=key,actor=data['actor'],n=g['count'],finishes=len(times))
         rows[label]=summary
     if study=='legacy-finals':

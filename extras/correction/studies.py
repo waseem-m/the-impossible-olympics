@@ -146,6 +146,11 @@ def nominate():
     return ids-set(kids)
 
 def depth():
+    from .cost import decision_cost
+    with __import__('contextlib').closing(Board().db) as db:
+        admitted=db.execute('SELECT ready FROM r412_cost WHERE k=1').fetchone()[0]
+    if not admitted:raise ValueError('unverified extension cost')
+    check(decision_cost(),admitted,'immutable routing costs')
     # Decision owns any admitted 6x8 depth jobs directly. No call to the II coordinator.
     # Keep the original development decision. Its old calendar date has
     # elapsed in this replication. Both outcomes retain all II budgets.
@@ -197,7 +202,6 @@ def seal(stage):
         from . import evidence
         lock=sealed(stage)
         evidence.structure(stage,lock)
-        check(evidence.validation(stage),read(out/'selection-inputs.json'),'immutable selection evidence')
         return lock
     if any((out/'races').glob('fresh*')):raise RuntimeError('unsealed confirmation rows')
     from . import evidence
@@ -210,10 +214,7 @@ def seal(stage):
         fields.update(names=ids,references=fields['historical'],allowed=selection_data['allowed'],
                       qualified_primary=selection_data['principal']['qualified'])
         aliases=qualification.equivalent_bonuses(ids,info)
-        if fields['primary'] in aliases or fields['qualified_primary'] in aliases:
-            raise ValueError('noncanonical principal')
-        fields['aliases']=aliases
-        fields['allowed']=sorted({aliases.get(i,i) for i in fields['allowed']})
+        qualification.canonical(fields,aliases)
         ids=[i for i in ids if i not in aliases]
         extra=dict(original_arms=ORIGINAL)
     else:

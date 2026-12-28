@@ -36,7 +36,8 @@ class Review(TestCase):
         with self.assertRaises(ValueError):evidence.check_effects('II',rows)
     def test_empty_proof(self):
         with self.assertRaises(ValueError):rc.check_files(dict(tasks={},proof={}))
-    def test_bound_assets(self):
+    @patch('correction.native_proof.verify_release')
+    def test_bound_assets(self, native_check):
         with TemporaryDirectory() as tmp,patch.object(rc,'OUT',Path(tmp)),patch.object(rc,'REPORT',Path(tmp)),patch.object(rc,'LOCAL',Path(tmp)):
             root=Path(tmp)
             def rows(name,cols,cases):
@@ -70,13 +71,14 @@ class Review(TestCase):
                     m=72 if name=='II' else 162
                     rows(name+'-interactions.csv','parent width reference metres tier seed races completion completion_lo completion_hi joint speed speed_lo speed_hi',[{}]*m)
                     rows(name+'-interaction-means.csv','parent width reference metres tier completion completion_seeds speed speed_seeds joint_min joint_max',[{}]*(m//3))
-                atomic(root/(name+'-finding.json'),dict(n=1,ineligible=[],champions=[],primary='X',size=1,deployed='Living',
+                atomic(root/(name+'-finding.json'),dict(n=1,ineligible=[],champions=[],primary='X',size=1,deployed='Living',validation_nominee='Living',confirmation_retention={},recommendation='Retain Living.',
                       interactions_sha=proof.get('studies/'+name+'/interactions.json'),
                       means=dict(fixed={'1':dict(finish=dict(mean=.1),hard=dict(mean=.2),paired_speed=dict(mean=None))}),
                       principal={'1':dict(hard_warning=True,ordinary=dict(joint=0,finish_change=-.2))}))
             atomic(root/'verification.json',dict(tasks=receipt,proof=proof,checkpoints=jobs,outputs=rc.output_hashes(root),
                  build=bind(root/'r41/active.json',{}),lineage=bind(root/'lineage.json',{})))
             self.assertIn('II-interactions.csv',rc.package())
+            native_check.assert_called_once_with(receipt)
             for file,old,new in [('trajectory.csv','a'*64,'b'*64),('trajectory.csv','3.75','5.75'),
                                  ('III-confirmation.csv','example','swapped'),('II-interactions.csv','joint','fake')]:
                 p=root/file

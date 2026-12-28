@@ -12,7 +12,8 @@ def main():
     changes={f for f,v in record['sources'].items() if new.get(f)!=v}
     check(changes,{'correction/provenance.py','hpo/fit.py','tier1/refinement.py','correction/continuity.py',
                    'overnight/hurdle_access.py','overnight/academy_access.py'},'reviewed changes')
-    cert=dict(legacy=record['semantics'],producer=record['sources'],revision=base,consumer=new,
+    old=json.loads(subprocess.check_output(['git','show','363c11a5aa6a76124bdde4303813c9ff1f27871c:extras/correction/compatibility.json'],cwd=EXTRAS))['consumer']
+    cert=dict(r41=old,legacy=record['semantics'],producer=record['sources'],revision=base,consumer=new,
               registration=digest(record),changes=sorted(changes))
     (EXTRAS/'correction/compatibility.json').write_text(json.dumps(cert,indent=2,sort_keys=True)+'\n')
 if __name__=='__main__':main()

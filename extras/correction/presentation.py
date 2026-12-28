@@ -87,10 +87,27 @@ def table(name,rows):
     writer=csv.DictWriter(buf,fieldnames=list(rows[0]))
     writer.writeheader();writer.writerows(rows)
     write(REPORT/name,buf.getvalue())
+def nominee_label(verdict):
+    """The sealed validation decision stays fixed even if confirmation is adverse."""
+    nominee=verdict['deployed']
+    if nominee=='Living':
+        return dict(validation_nominee=nominee,confirmation_retention={},
+                    recommendation='Retain Living. No challenger qualified on validation.')
+    status={n:r['retained'] for n,r in verdict['qualified_principal'].items()}
+    check(set(status),{'1','2'},'retention distances')
+    if not all(status.values()):
+        conclusion='Withheld. The validation nominee failed a confirmation retention check.'
+    else:
+        conclusion='Retention passed at both distances. No automatic promotion.'
+    return dict(validation_nominee=nominee,confirmation_retention=status,recommendation=conclusion)
+
+
 def summary(stage):
     root=work(stage)
     seal=sealed(stage);proof=read(root/'complete.json')
     check(proof['verdict'],checksum(root/'verdict.json'),'publication gate')
+    from . import contracts as c
+    c.validate_previous(stage,seal,proof)
     results=[];effects=None
     if stage in ('II','III'):
         effects=checksum(root/'interactions.json')
@@ -98,6 +115,8 @@ def summary(stage):
         records=read(root/'interactions.json')
         evidence.check_effects(stage,records)
         obs,results=analysis41.summarize_effects(records)
+        from .stats412 import check_means
+        check_means(records,results)
         table(stage+'-interactions.csv',obs)
         table(stage+'-interaction-means.csv',results)
     v=read(root/'verdict.json')
@@ -150,7 +169,16 @@ def summary(stage):
         aliases=seal.get('aliases',{}),interactions=results,interactions_sha=effects,deployment=choices.get('deployment',{}),
         families=choices.get('families',{}),deployed=v.get('deployed'),qualified_principal=v.get('qualified_principal'),
         principal_eligibility=choices.get('principal'),seal_sha=checksum(root/'confirmation-lock.json'))
-    data.freeze(REPORT/f'{stage}-finding.json',compact)
+    if stage=='Final':compact.update(nominee_label(v))
+    target=REPORT/f'{stage}-finding.json'
+    if stage=='Final' and target.exists() and read(root.parents[1]/'protocol.json').get('test_only'):
+        old=read(target)
+        if 'validation_nominee' not in old:
+            # Resumed diagnostic runs keep the entire earlier signed summary.
+            check(old,json.loads(json.dumps({k:v for k,v in compact.items() if k not in ('validation_nominee','confirmation_retention','recommendation')})),
+                  'replayed diagnostic summary')
+            target=REPORT/'Final-finding-412.json'
+    data.freeze(target,compact)
     return compact
 def refresh():
     REPORT.mkdir(exist_ok=True,parents=True)
@@ -224,7 +252,7 @@ def verify_release():
         f=base/'complete.json'
         actual=read(keyfile(LOCAL/'receipts','complete/'+stage,'.json'))['result']
         check(actual['proof'],checksum(f),'completion receipt')
-        c.validate_previous(stage,sealed(stage),read(f))
+        # summary() reruns the complete predecessor and independent arithmetic checks.
         check(evidence.validation(stage),read(base/'selection-inputs.json'),'validation hash set')
         for item in closeout.required_proofs(stage):
             proof[item]=checksum(OUT/item)

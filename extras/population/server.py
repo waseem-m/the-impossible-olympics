@@ -159,6 +159,7 @@ def stream(ids):
 
 class Player(BaseHTTPRequestHandler):
     submit = staticmethod(custom)
+    catalog = staticmethod(listings)
     def log_message(self, *args):
         pass
 
@@ -188,7 +189,7 @@ class Player(BaseHTTPRequestHandler):
                 return self.emit(stream(args))
             return self.emit(s.dump({"api/custom": self.submit, "api/cancel": cancel}[path](args)).encode())
         if path == "api/catalog":
-            return self.emit(s.dump(listings()).encode())
+            return self.emit(s.dump(self.catalog()).encode())
         if path == "api/evidence":
             return self.emit((s.LOCAL / "metrics.json").read_bytes())
         if path.startswith("api/field/"):

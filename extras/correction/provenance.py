@@ -34,7 +34,8 @@ def sources():
 @lru_cache(None)
 def semantics():
     import mujoco, torch, stable_baselines3, numpy
-    return digest([VERSION,sources(),mujoco.__version__,torch.__version__,
+    # Maintain the scientific protocol ID only for explicitly reviewed recovery-only changes.
+    return digest([VERSION,compatibility()['r41'],mujoco.__version__,torch.__version__,
                    stable_baselines3.__version__,numpy.__version__])
 
 def check(actual, expected, what):
@@ -43,7 +44,8 @@ def check(actual, expected, what):
 
 def packet_ok(data):
     if data.get('semantics')==semantics():
-        if 'writer' in data:check(data['writer'],writer(),'writer')
+        if 'writer' in data and data['writer'] not in (writer(),digest(compatibility()['r41'])):
+            raise ValueError('unregistered checkpoint writer')
         return
     check(data.get('semantics'),compatibility()['legacy'],'unregistered recovery state')
     if 'writer' in data:raise ValueError('incorrect predecessor format')
@@ -59,6 +61,9 @@ def compatibility():
     import mujoco, torch, stable_baselines3, numpy
     link=json.loads((EXTRAS/'correction/compatibility.json').read_text())
     check(sources(),link['consumer'],'registered writer build')
+    check(digest(link['r41']), 'aadc2c2087c000ae9018ca2e934d6671dd81c49d2709af1c234cd0f2f5295d67', 'verified 4.1 producer')
+    changed={k for k in set(link['r41'])|set(sources()) if link['r41'].get(k)!=sources().get(k)}
+    check(changed,{'hpo/fit.py','correction/journal.py','correction/provenance.py'},'recovery-only revision')
     check(digest([VERSION,link['producer'],mujoco.__version__,torch.__version__,
                   stable_baselines3.__version__,numpy.__version__]),link['legacy'],'runtime parity')
     return link

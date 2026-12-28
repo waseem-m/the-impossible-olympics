@@ -181,7 +181,7 @@ def run():
     eta,worker_h=forecast(rate,1)
     risk,_=forecast(lower,1.15)
     phase=('contingency' if now>=when(30,6) else 'protect confirmation' if now>=when(29,18) else 'normal')
-    if review.get('matrix_error') or review.get('failure'):failures.append('admission evidence · see r41/status41.json')
+    if review.get('matrix_error') or review.get('failure') or review.get('cost_error'):failures.append('admission evidence · see r41/status41.json')
     if not ready or failures:phase='attention required'
     if 'review/package' in done:phase='mandatory studies verified'
     if now>=CLOSE:phase='execution closed'

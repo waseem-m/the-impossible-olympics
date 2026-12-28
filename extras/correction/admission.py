@@ -8,6 +8,8 @@ from .contracts import GRID
 # 'ready' is the only runnable status in both eligible() and claim().
 VIEW = """CREATE VIEW IF NOT EXISTS r41_status AS
  SELECT id, CASE
+ WHEN kind='depth' AND (SELECT ready FROM r412_cost WHERE k=1) IS NULL THEN 'wait-cost'
+ WHEN kind='audit41' AND (SELECT count(*) FROM task WHERE kind='audit41' AND status='active')>=2 THEN 'wait-slot'
  WHEN (kind IN ('seal','confirm','complete','legacy-test','publish','report-end',
     'branch-advance','branch-confirm','branch-end','legacy-finals','earlier')
     OR (kind='native' AND json_extract(params,'$.group.split')='independent')
@@ -21,7 +23,7 @@ VIEW = """CREATE VIEW IF NOT EXISTS r41_status AS
  ELSE 'ready' END AS wanted FROM task"""
 def refresh(db):
     db.execute("""UPDATE task SET status=(SELECT wanted FROM r41_status WHERE id=task.id)
-      WHERE status IN ('ready','wait-matrix','wait-science','wait-delivery')
+      WHERE status IN ('ready','wait-matrix','wait-science','wait-delivery','wait-slot','wait-cost')
       AND status!=(SELECT wanted FROM r41_status WHERE id=task.id)""")
 
 def install(board):
@@ -31,6 +33,16 @@ def install(board):
         db.execute('INSERT OR IGNORE INTO r41_permit(k) VALUES(1)')
         db.execute("CREATE TABLE IF NOT EXISTS r41_arm (k INTEGER PRIMARY KEY CHECK(k=1), build TEXT)")
         db.execute("INSERT OR IGNORE INTO r41_arm VALUES(1,NULL)")
+        db.execute('CREATE TABLE IF NOT EXISTS r412_expected (k INTEGER PRIMARY KEY CHECK(k=1),sha TEXT NOT NULL)')
+        db.execute('INSERT OR IGNORE INTO r412_expected SELECT k,matrix FROM r41_permit WHERE matrix IS NOT NULL')
+        db.execute('CREATE TABLE IF NOT EXISTS r412_cost (k INTEGER PRIMARY KEY CHECK(k=1),ready TEXT)')
+        db.execute('INSERT OR IGNORE INTO r412_cost VALUES(1,NULL)')
+        # Reconcile transitions from old scheduler connections inside the claim/ack transaction.
+        db.execute("DROP TRIGGER IF EXISTS r412_refresh")
+        db.execute("""CREATE TRIGGER r412_refresh AFTER UPDATE OF status ON task
+                    WHEN NEW.kind='audit41' AND (NEW.status='active' OR OLD.status='active')
+                    BEGIN UPDATE task SET status=(SELECT wanted FROM r41_status WHERE id=task.id)
+                     WHERE kind='audit41' AND status IN ('ready','wait-slot'); END""")
         for name in ('insert','requeue','claim'):
             db.execute('DROP TRIGGER IF EXISTS r41_'+name)
         db.execute('DROP VIEW IF EXISTS r41_status')
@@ -80,12 +92,27 @@ def sync_matrix(board):
     before=board.db.execute('SELECT matrix FROM r41_permit').fetchone()[0]
     try:
         value=matrix_ready(PREVIOUS['III'])
-        if before:check(value,before,'immutable historical III')
+        with board.transaction():
+            if value:
+                board.db.execute('INSERT OR IGNORE INTO r412_expected VALUES(1,?)',(value,))
+            expected=board.db.execute('SELECT sha FROM r412_expected').fetchone()
+            if expected:check(value,expected[0],'immutable historical III')
     except Exception:
         if before:change(board,'matrix',None)
         raise
     if value!=before:change(board,'matrix',value)
     return value
+
+def sync_cost(board):
+    # No decision slot until the predecessor work and its measured spans exist.
+    pending=board.db.execute("SELECT 1 FROM task WHERE kind='depth' AND status='wait-cost'").fetchone()
+    if not pending:return
+    from .cost import decision_cost
+    value=decision_cost()
+    if value:
+        with board.transaction():
+            board.db.execute('UPDATE r412_cost SET ready=? WHERE k=1',(value,))
+            refresh(board.db)
 
 if __name__=='__main__':
     import sys

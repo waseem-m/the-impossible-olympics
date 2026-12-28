@@ -14,18 +14,51 @@ def attached(earlier,latest):
     check(set(earlier),expected,'II registered careers')
     for k in expected:check(latest[k],earlier[k],'inherited II choice '+k)
 
+def ownership(stage,plan):
+    """Derive the complete candidate IDs independently of the selected IDs."""
+    if stage=='Final':
+        careers={f'{arm}/{seed}':(arm.split('-')[0],{f'{arm}-{seed}-{a}' for a in c.FIRST})
+                 for arm,seed in product(c.ORIGINAL,c.SEEDS)}
+    else:
+        grid=c.FIRST if stage=='I' else c.GRID
+        careers={f'{p}-{w}-{s}':(p,{c.label(p,w,s,a) for a in grid})
+                 for p,w,s in c.RUNS+(c.NEW if stage=='III' else ())}
+    check(set(plan['choices']),set(careers),'career coverage')
+    for k,(parent,ids) in careers.items():
+        q=plan['choices'][k]
+        check(q['candidates'],len(ids),'candidate opportunities')
+        if q['registered'] not in ids or not set(q['passed'])<=ids:
+            raise ValueError('wrong seed or configuration '+k)
+        check(q['eligible'],bool(q['passed']),'eligible set')
+        check(q['qualified'],q['registered'] if q['eligible'] else parent,'same-seed selection')
+        check(q['fallback'],None if q['eligible'] else parent,'registered fallback')
+
+def reselect(stage,plan,extension):
+    from . import studies as s
+    if stage=='Final':
+        expected=s.qualified_final()[0]
+    else:
+        ids=[c.label(*run,a) for run in c.RUNS+(c.NEW if stage=='III' else ())
+             for a in (c.FIRST if stage=='I' else c.GRID)]+list(c.ARMS)
+        scores=selection.stats(s.ROOT,'validation',ids)
+        check(set(scores),set(ids),'validation coverage')
+        expected=c.width_selection(stage,scores,s.ROOT,extension)
+    check(plan,expected,'recomputed selection including tie order')
+
 def design(stage,lock,plan,extension):
     roles=set(lock['records'])
     check(lock['study'],stage,'stage')
     check(lock['keys'],[c.race_keys(stage,b) for b in range(3)],'disjoint panel')
     check(lock['identities'],{i:data.identity(v) for i,v in lock['records'].items()},'identity mapping')
     check(len(set(lock['identities'].values())),len(roles),'one evaluation per policy')
+    ownership(stage,plan)
     need={c.MIX_B,'Living','Mix2','Fast','Living2','Geometry','Wide',*lock['references']}
     allowed=set(lock['allowed'])
     if stage=='Final':
         check(set(plan['choices']),{f'{g}/{s}' for g,s in product(c.ORIGINAL,c.SEEDS)},'Final arms')
-        check(lock['qualified_primary'],plan['principal']['qualified'],'deployment')
-        check(lock['primary'],plan['principal']['registered'],'registered principal')
+        for field,col in [('qualified_primary','qualified'),('primary','registered')]:
+            role=plan['principal'][col]
+            check(lock[field],lock.get('aliases',{}).get(role,role),'selected identity')
         check(lock['methods'],sorted(f'Fast-{a}-speed0.1-gae0.995-kl0-{s}-{c.START}'
                                       for a,s in product('BC',c.SEEDS)),'paired Fast controls')
         aliases=lock.get('aliases',{})
@@ -139,6 +172,8 @@ def structure(stage,lock):
         for i,key in old['identities'].items():check(lock['identities'][i],key,'inherited actor')
         if stage=='III':attached(read(base/'selection.json')['choices'],plan['choices'])
     design(stage,lock,plan,ext.get('extend',[]))
+    check(validation(stage),read(out/'selection-inputs.json'),'all sealed selection rows')
+    reselect(stage,plan,ext.get('extend',[]))
     if stage=='Final':
         from .qualification import equivalent_bonuses
         named=set(lock['records'])|set(lock['aliases'])
@@ -168,6 +203,7 @@ def interactions(stage):
 def check_effects(stage,items):
     check(set(items),interactions(stage),'all interaction cells')
     for row in items.values():
+        if not -2<=row['completion']<=2:raise ValueError('interaction range')
         check(row['speed'] is not None,row['joint']>=20,'four-way speed support')
         check(row['speed_ci'] is not None,row['joint']>=20,'four-way speed interval')
         if not row['completion_ci'] or not 0<=row['joint']<=row['races']:raise ValueError('support')
@@ -194,6 +230,7 @@ def verify_predecessor(stage,lock,proof):
         check_effects(stage,read(out/'interactions.json'))
     manifests=read(out/'confirmed-receipts.json')
     actual={}
+    verified={i:{} for i in lock['records']}
     # Test chains have their own Board and receipt root. Open a read-only
     # connection so no retry, repair or mutation can be triggered by verification.
     import sqlite3, contextlib
@@ -216,10 +253,13 @@ def verify_predecessor(stage,lock,proof):
                       (job,token,proof['receipts'][key]),'scoring task result')
                 rows.extend(core.verify_rows(out,t,n,i,rec,panel=partial(c.cases,stage)))
                 actual[key if stage=='Final' else str(p.relative_to(out))]=proof['receipts'][key]
+            verified[i][n]=rows
             for tier in data.TIERS:
                 reported=verdict['metrics'][i][str(n)][tier]
                 for col,x in metric(selection.split(rows,tier)).items():
                     check(reported[col],x,'score rebuilt from sealed starts')
         s.beat()
     check(manifests,actual,'receipt manifest')
+    from .stats412 import verify
+    verify(stage,lock,verdict,verified,read(out/'interactions.json') if interactions(stage) else None,beat=s.beat)
     return sorted(lock['records'])

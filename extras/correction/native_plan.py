@@ -100,4 +100,4 @@ def access_panels(book):
 def volume(g):
     return sum(q['count']*len(q['entries']) for q in g.values())
 def signature(q,v):
-    return digest([q['mode'],v,q['split'],q.get('cases'),q.get('keys'),q.get('line'),q.get('cap')])
+    return digest([{k:x for k,x in q.items() if k not in ('entries','seal')}, v])

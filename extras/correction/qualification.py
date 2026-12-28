@@ -62,16 +62,25 @@ def equivalent_bonuses(ids,lookup):
     """
     from .inventory import valid_source
     aliases={}
-    for i in ids:
-        for v in ('0.25','0.5'):
-            if not i.startswith('Fast-B-speed'+v+'-'):continue
-            j=i.replace('speed'+v+'-','speed0.1-')
-            if j not in ids:continue
-            x,y=lookup(i),lookup(j)
-            if data.identity(x)!=data.identity(y):continue
+    groups={}
+    for i in sorted(ids):
+        for value in ('0.1','0.25','0.5'):
+            if not i.startswith('Fast-B-speed'+value+'-'):continue
+            suffix=i.split('speed'+value+'-',1)[1]
+            x=lookup(i)
+            group=(suffix,data.identity(x))
+            j=groups.setdefault(group,i)
+            if i==j:continue
+            y=lookup(j)
             for r in (x,y):valid_source(r)
             for col in ('age','seed','base_id','arm'):
                 check(x[col],y[col],'identical role '+col)
             check(data.identity(x['parent']),data.identity(y['parent']),'duplicate parent')
             aliases[i]=j
     return aliases
+
+def canonical(fields,aliases):
+    for k in ('primary','qualified_primary'):
+        fields[k]=aliases.get(fields[k],fields[k])
+    fields['aliases']=aliases
+    fields['allowed']=sorted({aliases.get(i,i) for i in fields['allowed']})

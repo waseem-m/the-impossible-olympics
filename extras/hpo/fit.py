@@ -287,9 +287,9 @@ def fit(path, end, cutoff, pause):
     journal.recover(path,digest(job))
     age, source=latest(path)
     if source:
-        journal.verify(path,read(source.with_suffix(".json")))
+        journal.verify(path,read(source.with_suffix(".json")),digest(job),stride)
         archived=torch.load(source,weights_only=False,map_location="cpu")
-        assert archived["job_sha"]==digest(job)
+        provenance.check((archived["job_sha"],archived["age"]),(digest(job),age),"checkpoint specification and age")
         restore(m,archived)
         if job["family"] == "wide":
             print(f"Restored Wide at {age} decisions from {source.name}", flush=True)

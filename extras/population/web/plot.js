@@ -47,7 +47,7 @@ export const metrics = {
   loss: "Loss from peak",
   drawdown: "Max drawdown",
   auc: "Mean completion AUC",
-  late: "Final four SD",
+  late: "Rolling 4-point SD",
 };
 export function curveStats(seq) {
   let high = -Infinity,

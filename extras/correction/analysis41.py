@@ -60,6 +60,8 @@ def summarize_effects(items):
     by=defaultdict(dict)
     obs=[]
     for r in items.values():
+        if not -2<=r['completion']<=2 or not all(-2<=v<=2 for v in r['completion_ci']):
+            raise ValueError('interaction outside the completion difference-of-differences bounds')
         ref=r.get('reference',64)
         k=r['parent'],r['width'],ref,r['distance'],r['tier']
         if r['seed'] in by[k]:raise ValueError('duplicate seed contrast')

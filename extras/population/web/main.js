@@ -397,6 +397,10 @@ function drawChart() {
               : "Mean across available seeds · bars show range. ") +
       (kind === "frontier"
         ? "Right = faster · up = more finishes. "
+        : kind === "late"
+          ? "Last 4 available rates per seed, including the parent in the first window. "
+        : ["auc", "drawdown", "loss"].includes(kind)
+          ? "Each seed starts at its frozen parent. "
         : kind === "pace"
           ? "Gaps require 3 seeds with ≥20 joint finishes each. "
           : !model.simple
@@ -652,6 +656,20 @@ async function openRace(key, { idx, stay = false } = {}) {
 async function refresh() {
   [catalog, evidence] = await Promise.all([api("catalog"), api("evidence")]);
   const q = catalog.counts;
+  if (catalog.cutoff) {
+    const ms = 1000 * catalog.cutoff - Date.now();
+    const playback = () => {
+      visible("custom", false);
+      $("queue").textContent = "Prepared replays only";
+    };
+    if (catalog.offline || ms <= 0) {
+      playback();
+      if (playlist) setMenu(mode, playlist.key);
+      return;
+    }
+    clearTimeout(refresh.expiry);
+    if (ms < 2147483647) refresh.expiry = setTimeout(playback, ms);
+  }
   $("queue").textContent =
     (q.ready || 0).toLocaleString() +
     " cached · " +
@@ -957,7 +975,7 @@ async function start() {
     $("study").add(new Option("I","I"));
     $("sample").querySelector("[value=selected]").textContent = "Registered pick / seed";
     $("sample").querySelector("[value=nominees]").textContent = "Registered width nominee · descriptive";
-    $("sample").add(new Option("Qualified width deployments","deployment"));
+    $("sample").add(new Option("Validation-qualified nominees","deployment"));
     $("sample").add(new Option("Eligible or parent · distinct policies","qualified"));
   }
   if (fieldKey && catalog.lists.some((q) => q.key === fieldKey)) await openRace(fieldKey);

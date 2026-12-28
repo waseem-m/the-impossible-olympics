@@ -38,6 +38,9 @@ def recover(path,job_sha,hook=lambda _:None):
     check(part['age'],age,'end of timing')
     segment=path/'segments'/f'{age}.json'
     put(segment,part)
+    # Rolling markers can be replaced. Retain every committed interval.
+    put(path/'interval-proof'/f'{age}.json',dict(age=age,job=job_sha,
+        state=tx['sha'],segment=checksum(segment),log=tx['log']))
     hook('interval')
     # Commit the whole append as an atomic replacement. Never count an
     # interrupted attempt twice, even if the journal itself is still present.
@@ -66,7 +69,12 @@ def commit(path,name,age,job_sha,write_state,history,origin,started,clock=time.m
     log=path/'updates.jsonl'
     prior=log.read_bytes() if log.exists() else b''
     append=''.join(json.dumps(r,allow_nan=False)+'\n' for r in history)
-    if prior:check(json.loads(prior.splitlines()[-1])['age'],origin,'committed log age')
+    if origin:
+        head=next(q for q in map(read,path.glob('state-*.json')) if q['age']==origin)
+        verify(path,head,job_sha)
+    elif prior:raise ValueError('unowned training log')
+    if not history or history[-1]['age']!=age or history[0]['age']<=origin:
+        raise ValueError('noncontiguous update stream')
     parts=dict(age=age,started_age=origin,increment=age-origin,seconds=clock()-started,
                packet_bytes=tmp.stat().st_size,optimizer_seconds=sum(r['optimizer_seconds'] for r in history))
     tx=dict(name=name,job=job_sha,age=age,semantics=semantics(),writer=writer(),sha=checksum(tmp),
@@ -76,10 +84,43 @@ def commit(path,name,age,job_sha,write_state,history,origin,started,clock=time.m
     hook('journal')
     recover(path,job_sha,hook)
 
-def verify(path,sidecar):
+def span(path,age,job_sha=None):
+    marker=path/'interval-proof'/f'{age}.json'
+    if marker.exists():
+        proof=read(marker)
+        check(proof['age'],age,'interval age')
+        if job_sha:check(proof['job'],job_sha,'interval specification')
+        check(checksum(path/'segments'/f'{age}.json'),proof['segment'],'interval checksum')
+        return proof
+    for k in (f'state-{age}','state-rolling-0','state-rolling-1'):
+        p=path/(k+'.json')
+        if p.exists():
+            v=read(p)
+            if v['age']==age and 'segment' in v:
+                packet_ok(v)
+                if job_sha:check(v['job'],job_sha,'interval job')
+                check(checksum(path/'segments'/f'{age}.json'),v['segment'],'committed interval')
+                return v
+    return None
+
+def verify(path,sidecar,job_sha=None,stride=None):
     """Legacy gaps can use only exact saved spans. Never invent worker time."""
     packet_ok(sidecar)
     age=sidecar['age']
+    log=path/'updates.jsonl'
+    if 'log' in sidecar:
+        check(checksum(log),sidecar['log'],'committed update stream')
+        if job_sha:check(sidecar['job'],job_sha,'committed job')
+        proof=span(path,age,job_sha)
+        if proof and 'state' in proof:
+            check((proof['state'],proof['log']),(sidecar['sha'],sidecar['log']),'cost and state')
+    elif 'writer' in sidecar:raise ValueError('missing committed update stream')
+    if stride or log.exists():
+        if stride and 'log' not in sidecar:
+            ages=[json.loads(t)['age'] for t in log.read_bytes().splitlines()]
+            check(ages,list(range(stride,age+1,stride)),'legacy training ages')
+        else:
+            check(json.loads(log.read_bytes().splitlines()[-1])['age'],age,'committed log age')
     segment=path/'segments'/f'{age}.json'
     if 'segment' in sidecar:
         check(checksum(segment),sidecar['segment'],'committed cost')

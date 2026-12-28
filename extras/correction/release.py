@@ -15,6 +15,18 @@ GROUPS={
 def suite(name):
     return [d+'.'+p.stem for d in GROUPS[name] for p in sorted((EXTRAS/d).glob('test*.py'))]
 
+def tested(test):
+    def names(suite):
+        if isinstance(suite,unittest.TestSuite):
+            for item in suite:yield from names(item)
+        else:yield suite.id()
+    ids=list(names(test))
+    result=unittest.TextTestRunner(verbosity=2).run(test)
+    if not result.wasSuccessful() or not ids or len(ids)!=result.testsRun:
+        raise RuntimeError('regression failure')
+    return dict(count=result.testsRun,skips=len(result.skipped),ids=ids,
+                skipped=[(case.id(),why) for case,why in result.skipped])
+
 def gate(name):
     if name=='ancestry':
         from correction.probe import probe
@@ -24,8 +36,5 @@ def gate(name):
         return pilot()
     mods=suite(name)
     test=unittest.defaultTestLoader.loadTestsFromNames(mods)
-    result=unittest.TextTestRunner(verbosity=2).run(test)
-    if not result.wasSuccessful() or result.testsRun<1:
-        raise RuntimeError(f'{name} failed')
-    return dict(name=name,modules=mods,count=result.testsRun,skips=result.skipped and len(result.skipped),
-                semantics=semantics(),tests={n:checksum(EXTRAS/(n.replace(".","/")+".py")) for n in mods})
+    return dict(name=name,modules=mods,**tested(test),semantics=semantics(),
+                tests={n:checksum(EXTRAS/(n.replace('.','/')+'.py')) for n in mods})

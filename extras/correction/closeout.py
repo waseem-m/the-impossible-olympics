@@ -7,7 +7,7 @@ from .inventory import read
 from .contracts import STUDIES,SEEDS,START,END,GRID,branch
 
 BRANCH='research/scientific-correction-v2'
-LOCAL_BRANCH='research/revision-41-safety'
+LOCAL_BRANCH='research/verification-412'
 REMOTE='git@github.com:waseem-m/the-impossible-olympics.git'
 TARGET='docs/rl-study/corrected-replication'
 REPORT=OUT/'reports'
@@ -72,6 +72,9 @@ def check_files(verification):
     for p,sha in verification['proof'].items():check(checksum(OUT/p),sha,'study evidence')
     for i,sha in verification['tasks'].items():check(checksum(keyfile(LOCAL/'receipts',i,'.json')),sha,'delivery proof')
 
+    from .native_proof import verify_release
+    verify_release(verification['tasks'])
+
 def package(pending=None):
     verification=pending if pending is not None else read(REPORT/'verification.json')
     proof='pending' if pending is not None else checksum(REPORT/'verification.json')
@@ -118,7 +121,10 @@ def package(pending=None):
            '',f'[Confirmation]({stage}-confirmation.csv) · [Selection audit]({stage}-selection.csv)',
            '', 'Overall champion under the registered support rules — '+(', '.join(x['champions']) or 'none established')+'.']
         if stage=='Final':
-            doc+=['','The qualified deployment was **'+x['deployed']+'**. Rejected nominees are descriptive only.',
+            retention=', '.join(f"{24*int(n)} m {'passed' if ok else 'failed'}"
+                               for n,ok in sorted(x['confirmation_retention'].items()))
+            doc+=['','The validation nominee after the eligibility check was **'+x['validation_nominee']+'**.',
+                 '', 'Confirmation retention · '+(retention or 'incumbent retained')+'. '+x['recommendation'],
                  '','The registered validation nominee was '+x['primary']+'. Its ordinary completion and jointly supported speed changes below use frozen Living as reference.']
             for n,q in x['principal'].items():
                 a=q['ordinary']

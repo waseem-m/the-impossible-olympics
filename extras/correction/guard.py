@@ -11,14 +11,14 @@ ACTIVE=HOME/'active.json'
 GATES={
     'G1':['core/physics','core/races','core/critics'],
     'G2':['release/unit-journal','core/pilot','core/ancestry'],
-    'G3':['release/unit-integrity'],
-    'G4':['release/unit-graph','release/unit-integration','release/unit-pipeline'],
-    'G5':['release/unit-admission','release/unit-slots','release/unit-guard'],
+    'G3':['release/unit-integrity','release/unit-repairs412'],
+    'G4':['release/unit-native412','release/unit-seal412','release/unit-graph','release/unit-integration','release/unit-pipeline'],
+    'G5':['release/unit-bind412','release/unit-admission','release/unit-slots','release/unit-guard'],
     'G6':['proof/chain-negative'],
     'G7':['proof/chain-positive'],
-    'G8':['export/unit-closeout','release/unit-delivery'],
+    'G8':['export/unit-stats412','export/unit-closeout','release/unit-delivery'],
     'G9':['visual/unit-player41'],
-    'G10':['release/defects']
+    'G10':['release/unit-interfaces','release/unit-science']
 }
 
 def build_info():
@@ -40,11 +40,36 @@ def receipt(b,task):
     check((d['token'],d['task']),(r['token'],task),'receipt attempt')
     return d['result'],r['receipt']
 
+def verify_launch(answer,config,home):
+    # Never substitute the active manifest for the executable at admission.
+    launch=answer['launch']
+    file=home/'builds'/(launch+'.json')
+    check(checksum(file),launch,'original launch')
+    cfg=read(file)
+    check(cfg['head'],answer['head'],'verified head')
+    required={'correction/checks.py','correction/worker.py','correction/release.py',
+              'correction/guard.py','correction/provenance.py'}
+    name=answer['name']
+    if name.startswith('unit-'):required.add('correction/test_'+name[5:]+'.py')
+    if name.startswith('chain-'):required.update({'correction/chain.py','correction/studies.py',
+        'correction/evidence.py','correction/stats412.py','correction/presentation.py'})
+    if not required<=set(answer['dependencies']):raise ValueError('incomplete dependencies')
+    for item in answer['dependencies']:
+        check(cfg['files'][item],config['files'][item],'changed gate dependency '+item)
+    return True
+
+def task_name(key,config):
+    if key.startswith('proof/'):return 'audit41/'+key
+    return 'audit41/'+config['tasks'][key]+'/'+key.split('/')[-1]
+
 def verify_gate(b,key,config):
-    task='audit41/'+key
+    task=task_name(key,config)
     pair=receipt(b,task)
     if not pair:return None
     d,sha=pair
+    saved=read(keyfile(LOCAL/'receipts',task,'.json'))
+    check((saved['source_manifest'],saved['source_head']),(d['launch'],d['head']),'launch record')
+    verify_launch(d,config,HOME)
     name=key.split('/')[-1]
     check(d['name'],name,'gate name')
     check(d['semantics'],config['semantics'],'verified scientific revision')
@@ -68,6 +93,10 @@ def verify_gate(b,key,config):
         check(len(v['paired']),4,'ancestry')
     else:
         if not v.get('count') or (name.startswith('unit-') and v.get('skips')):raise ValueError(name)
+        check(len(v['ids']),v['count'],'observed test names')
+        check(len(v['skipped']),v['skips'],'recorded skip reasons')
+        if name.startswith('unit-') and not all(t.startswith('correction.test_'+name[5:]+'.') for t in v['ids']):
+            raise ValueError('test names')
         for k,h in v.get('tests',{}).items():
             check(checksum(EXTRAS/(k.replace('.','/')+'.py')),h,'tested code')
     return sha
@@ -108,6 +137,8 @@ def tick():
     try:
         try:state['matrix']=admission.sync_matrix(b)
         except Exception as e:state['matrix_error']=str(e)[:300]
+        try:admission.sync_cost(b)
+        except Exception as e:state['cost_error']=str(e)[:300]
         current=b.db.execute('SELECT build FROM r41_arm').fetchone()[0]
         if current:
             check(checksum(ACTIVE),current,'active build')
@@ -131,7 +162,7 @@ def tick():
         else:admission.arm(b)
         state['failure']=str(e)[:500]
     finally:
-        names=['wait-science','wait-delivery','wait-matrix']
+        names=['wait-science','wait-delivery','wait-matrix','wait-slot','wait-cost']
         state['waiting']={k:b.db.execute("SELECT count(*) FROM task WHERE status=?",(k,)).fetchone()[0] for k in names}
         atomic(HOME/'status41.json',state)
         b.db.close()

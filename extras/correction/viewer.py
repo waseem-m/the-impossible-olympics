@@ -1,7 +1,7 @@
 """Incremental Population Arena export. A different board, asset root, port and identity."""
 import fcntl, os, time, gzip, shutil, json
 from pathlib import Path
-from .provenance import OUT,LOCAL,semantics,digest,checksum,check
+from .provenance import CLOSE,OUT,LOCAL,semantics,digest,checksum,check
 from .inventory import read,HOME
 from .ledger import Board,allowed
 from .contracts import START,END,GRID,RUNS,NEW,ARMS,SEEDS,crit,MIX_B
@@ -9,10 +9,11 @@ from .studies import ROOT,work,info,beat
 from population import store as s, inventory as lib, server, scoring, evidence
 
 SITE=OUT/'arena'
-def configure():
+def configure(offline=False):
     s.LOCAL=SITE
     s.BULK=SITE/'bundles'
     s.FINAL=ROOT
+    if offline:return
     s.init()
     (SITE/'enabled').touch(exist_ok=True)
     for original in (HOME/'rl-population-local').glob('art*-*.jpg'):
@@ -105,7 +106,31 @@ def anchors(ids,spacing=False):
         real=MIX_B if i=='Mix2B' else i
         entries[i]=meta(i,info(real),name=lib.DISPLAY[i],age=0,seed=None,career=i,parent=i,group='frozen',width=0)
     tape_set(entries,spacing)
-    return update(entries,{},spacing)
+    return update(entries,{} if spacing else frozen_panels(entries),spacing)
+
+def frozen_panels(entries,existing=None):
+    """Backfill only from verified source receipts. Never use the spacing demonstrations."""
+    from critic_study import core
+    stats={}
+    for i,entry in entries.items():
+        r,m=entry
+        if m['group']!='frozen':continue
+        actor=MIX_B if i=='Mix2B' else i
+        for t in ('dev','validation'):
+            for n in (1,2):
+                if i in (existing or {}).get(t+str(n),{}):continue
+                core.verify_rows(ROOT,t,n,actor,r)
+                metrics(stats,entry,i,t,n,ROOT)
+                expected=read(ROOT/'races'/t/str(n)/(actor+'.proof'))['sha']
+                check(stats[t+str(n)][i]['receipts'],[expected],'parent evidence')
+    return stats
+
+def backfill():
+    roster=path_or(SITE/'actors.json',{})
+    # A spacing-only export can precede the panel tasks.
+    if not set(ARMS).issubset(roster):return
+    stats=frozen_panels(roster,path_or(SITE/'metrics.json',{}))
+    if stats:update({},stats)
 
 def metrics(table,entry,i,stage,n,root,seal=None):
     r,m=entry
@@ -127,6 +152,7 @@ def checkpoint(career,age):
         if career==MIX_B.rsplit('-',2)[0] and age==GRID[6]:return anchors(['Mix2B'])
         return {}
     p,w=study
+    backfill()
     entries={};stats={'diagnostics':{}}
     for s0 in SEEDS:
         i=f'{career}-{s0}-{age}';r=info(i)
@@ -143,6 +169,7 @@ def checkpoint(career,age):
 def confirmed(stage):
     if stage=='Final':return {}
     configure()
+    backfill()
     root=work(stage)
     selection=read(root/'selection.json')
     lock=read(root/'confirmation-lock.json')
@@ -164,7 +191,6 @@ def confirmed(stage):
     return update({},updates)
 
 def capacity():
-    from .provenance import CLOSE
     return time.time()<CLOSE and Path('/mnt/shared').is_mount() and s.LOCAL==SITE and s.BULK==SITE/'bundles' and \
         allowed(shutil.disk_usage('/mnt/shared').free,shutil.disk_usage(SITE).free,0,visual=1)
 
@@ -218,11 +244,35 @@ def consume41(key,lane):
 class Player(server.Player):
     submit=staticmethod(submit)
 
-def serve():
+    def playback_only(self):
+        return getattr(self.server,'offline',False) or time.time()>=CLOSE
+
+    def catalog(self):
+        data=server.listings()
+        data.update(offline=self.playback_only(),cutoff=CLOSE)
+        if data['offline']:
+            data['lists']=[q for q in data['lists'] if not q.get('custom') and q['ready']==q['size']]
+        return data
+
+    def handle_api(self):
+        if self.playback_only() and self.command=='POST' and self.path.split('?')[0]!='/api/pack':
+            raise ValueError('Playback only. Choose a prepared race.')
+        return super().handle_api()
+
+def serve(offline=False):
     from http.server import ThreadingHTTPServer
-    configure()
+    offline=offline or time.time()>=CLOSE
+    configure(offline=offline)
     if not (SITE/'actors.json').is_file():raise SystemExit('No corrected field is ready yet. Use the historical player.')
-    schedule(Board())
-    print('Corrected Population Arena · http://127.0.0.1:8730/')
-    ThreadingHTTPServer(('127.0.0.1',8730),Player).serve_forever()
-if __name__=='__main__':serve()
+    if not offline:
+        backfill()
+        schedule(Board())
+    with ThreadingHTTPServer(('127.0.0.1',8730),Player) as http:
+        http.offline=offline
+        print('Corrected Population Arena · http://127.0.0.1:8730/', '· prepared playback only' if offline else '')
+        http.serve_forever()
+if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--offline',action='store_true',help='Serve prepared fields without submitting jobs')
+    serve(parser.parse_args().offline)

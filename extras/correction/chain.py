@@ -71,6 +71,14 @@ def exercise(route):
             r=saved[i]
             if i in old:r=qualification.bind(i,r,old[i],saved,saved[old[i]])
             s.put(i,r)
+        # On a new writer, re-attest immutable inputs before any additional race.
+        # Never issue a second trajectory or replace an existing signed decision.
+        for stage in c.STUDIES:
+            directory=s.work(stage)
+            if not (directory/'confirmation-lock.json').exists():break
+            lock=s.seal(stage)
+            if (directory/'complete.json').exists():
+                c.validate_previous(stage,lock,read(directory/'complete.json'))
         b.reconcile()
         # Internal tasks are single-process and are never admitted into production.
         for row in b.db.execute("select token from task where status='active'").fetchall():

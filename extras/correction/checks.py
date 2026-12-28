@@ -4,19 +4,42 @@ from .provenance import EXTRAS,LOCAL,checksum,writer,semantics
 from .inventory import read
 import os,sys,time
 def execute_check(name):
-    from .release import gate
+    from .release import gate,tested
+    from .guard import HOME,verify_launch
+    from .provenance import check
+    launch=os.environ['R41_LAUNCH']
+    snapshot=HOME/'builds'/(launch+'.json')
+    check(checksum(snapshot),launch,'immutable launch')
+    cfg=read(snapshot)
+    check(cfg['path'],str(EXTRAS),'test checkout')
+    check(cfg['head'],os.environ['R41_HEAD'],'checkout identity')
+    for f,h in cfg['files'].items():check(checksum(EXTRAS/f),h,'start '+f)
     if name.startswith('unit-'):
         import unittest
         case=unittest.defaultTestLoader.loadTestsFromName('correction.test_'+name[5:])
-        r=unittest.TextTestRunner(verbosity=2).run(case)
-        if not r.wasSuccessful() or not r.testsRun:raise RuntimeError(name)
-        outcome=dict(count=r.testsRun,skips=len(r.skipped))
+        outcome=tested(case)
     elif name.startswith('chain-'):
         from .chain import exercise
         outcome=exercise(name[6:])
     else:outcome=gate(name)
     if outcome is None:return None
-    return dict(name=name,writer=writer(),semantics=semantics(),result=outcome)
+    files=cfg['files']
+    used=set()
+    for mod in list(sys.modules.values()):
+        path=getattr(mod,'__file__',None)
+        if not path:continue
+        p=__import__('pathlib').Path(path)
+        if p.is_relative_to(EXTRAS) and p.suffix=='.py':
+            key=str(p.relative_to(EXTRAS))
+            if key in files:used.add(key)
+    if name.startswith('chain-') or name in ('unit-player41','unit-delivery','unit-closeout','defects'):
+        used.update(k for k in files if k.startswith('population/web/') or k.endswith('.html'))
+    used.update(['correction/go','correction/router.py','run','correction/compatibility.json'])
+    for f in sorted(used):check(checksum(EXTRAS/f),files[f],'end '+f)
+    answer=dict(name=name,writer=writer(),semantics=semantics(),result=outcome,
+                launch=launch,head=cfg['head'],dependencies=sorted(used))
+    verify_launch(answer,cfg,HOME)
+    return answer
 
 def enqueue(tag,names):
     b=Board()
