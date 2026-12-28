@@ -138,7 +138,10 @@ def nominate():
 
 def depth():
     # Decision owns any admitted 6x8 depth jobs directly. No call to the II coordinator.
-    with patch.object(route,'folder',lambda out,p,w,s,a:folder(c.crit(p,w,s)[0],s)):
+    # Keep the original development decision. Its old calendar date has
+    # elapsed in this replication. Both outcomes retain all II budgets.
+    with patch.object(route,'folder',lambda out,p,w,s,a:folder(c.crit(p,w,s)[0],s)), \
+         patch.object(route,'TARGET',TRAIN_END), patch.object(route,'TRAIN_STOP',TRAIN_END):
         extension=route.extension(ROOT)
     return extension['extend']
 
@@ -203,6 +206,13 @@ def seal(stage):
         ids=sorted(entrants)
         fields=dict(references=refs,primary=PRIMARY[stage],methods=methods,
                     nominees=selection_data['nominees'],endpoints=endpairs)
+    from .baselines import comparators
+    anchors=comparators(stage,ids,info,put)
+    ids=sorted(set(ids)|set(anchors))
+    fields['historical_comparators']=anchors
+    fields['references']=sorted(set(fields['references'])|set(anchors))
+    if stage=='Final':
+        fields.update(names=ids,historical=fields['references'])
     records={i:info(i) for i in ids}
     for r in records.values():valid_source(r)
     freeze(out/'protocol.json',dict(stage=stage,registration=checksum(OUT/'protocol.json'),prior=prior,primary=PRIMARY[stage]))
@@ -251,6 +261,9 @@ def confirmed(stage):
     return lock,proof
 
 def run(task,kind,book,q,pause):
+    if kind.startswith('branch-'):
+        from .conditional import run as conditional
+        return conditional(task,kind,q)
     if kind=='parents':return parents(book)
     if kind=='fit':return fit(book,**q)
     if kind=='measure':return measure(**q)
@@ -265,7 +278,10 @@ def run(task,kind,book,q,pause):
     b=Board()
     if kind=='roster':
         ids=archive(book)
-        with b.transaction():graph.register_archive(b,ids)
+        with b.transaction():
+            graph.register_archive(b,ids)
+            from .conditional import gaps
+            gaps(b,0,'roster')
         return dict(entrants=len(ids))
     if kind=='nominate':
         ids=nominate()
@@ -283,5 +299,10 @@ def run(task,kind,book,q,pause):
         stage=q['stage'];lock,proof=confirmed(stage)
         ext=read(ROOT/'extension.json')['extend'] if stage!='Final' else []
         with b.transaction():graph.register_child(b,stage,lock,proof,ext)
+        with b.transaction():
+            b.add('publication/'+stage,'publish',14,dict(stage=stage),[task])
+            if stage=='III':
+                b.add('conditional','branch-start',55,{},[task,'verified/legacy-finals','verified/earlier','spacing/complete',
+                         'events/v1/independent','events/v2/independent'])
         return dict(stage=stage,seal=digest(lock),proof=checksum(work(stage)/'complete.json'))
     raise ValueError(kind)

@@ -1,0 +1,8 @@
+[Unit]
+Description=Refresh the corrected Olympics forecast
+[Timer]
+OnActiveSec=10s
+OnUnitInactiveSec=3min
+AccuracySec=20s
+[Install]
+WantedBy=timers.target

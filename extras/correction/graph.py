@@ -86,4 +86,5 @@ def validate(b,ids):
     for i in sorted(ids):
         b.add('validate/'+i,'validate',15,dict(i=i),['nominate'])
         deps.append('validate/'+i)
-    b.add('seal/Final','seal',3,dict(stage='Final'),['nominate',*deps])
+    b.add('final-routing','branch-plan',10,{},['spacing/complete','nominate'])
+    b.add('seal/Final','seal',3,dict(stage='Final'),['nominate','final-routing',*deps])

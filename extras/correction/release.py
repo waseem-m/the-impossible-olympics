@@ -8,7 +8,8 @@ GROUPS={
  'physics':['academy','clinic','athlete_audit','tier1','overnight','refinement','sprint80'],
  'races':['fixed_race','finish_line','hpo','arena_runtime'],
  'critics':['critic_study','critic_depth','critic_matrix','population'],
- 'defects':['correction']
+ 'defects':['correction'],
+ 'integration':['correction']
 }
 
 def suite(name):

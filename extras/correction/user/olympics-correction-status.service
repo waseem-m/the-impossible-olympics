@@ -1,0 +1,9 @@
+[Unit]
+Description=Read corrected Olympics progress and maintain the local handover
+[Service]
+Type=oneshot
+WorkingDirectory=%h/Desktop/Semester3/Project_in_RL/rl-correction/extras
+ExecStart=/usr/bin/python3 -B -m correction.status
+Nice=17
+CPUQuota=12%
+IOSchedulingClass=idle

@@ -136,7 +136,7 @@ def assess(out, seal, *, verify=verify_rows):
 
     def supported(q, adj):
         x = q['ordinary']
-        if not q['practical']:
+        if not q['practical'] or x['joint']<20 or not x.get('pace_ci'):
             return False
         # With a positive completion bound, practical_pair implies a safe pace.
         rate = x['finish_ci'][0] > 0 and adj['completion'] < .05
@@ -147,6 +147,11 @@ def assess(out, seal, *, verify=verify_rows):
     for i,controls in targets.items():
         tick()
         wins = sorted(j for j,by_n in pairs[i].items() if all(supported(q,q['holm']) for q in by_n.values()))
+        # A qualified choice can be the unmodified parent. It remains in
+        # paired policy comparisons but is never a new deployment claim.
+        if 'base_id' not in records[i]:
+            if i not in refs:raise ValueError('missing policy ancestry')
+            continue
         parent = records[i]['base_id']
         front = {}
         for n in (1,2):
