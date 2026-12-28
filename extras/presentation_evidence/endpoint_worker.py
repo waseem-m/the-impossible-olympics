@@ -3,7 +3,6 @@ from pathlib import Path
 from datetime import datetime
 from functools import lru_cache
 import os
-import sqlite3
 import sys
 import tempfile
 import time
@@ -179,25 +178,22 @@ def run(workspace,key):
         try:
             lease=ec.DiagnosticLease(workspace,key)
             break
-        except (Hold,FileNotFoundError,BlockingIOError,ProcessLookupError):
+        except Exception as exc:
+            if ledger.contention(exc):
+                return 75
+            if not isinstance(exc,(Hold,FileNotFoundError,BlockingIOError,ProcessLookupError)):
+                raise
             if time.monotonic()-start>=5:
                 return 75
             time.sleep(.05)
-        except sqlite3.OperationalError as exc:
-            if ledger.contention(exc):
-                return 75
-            raise
     try:
         work(lease)
-    except ledger.SchedulingHold:
-        return 75
-    except sqlite3.OperationalError as exc:
-        if ledger.contention(exc):
+    except Exception as exc:
+        if isinstance(exc,ledger.SchedulingHold) or ledger.contention(exc):
             return 75
-        raise
-    except Hold as error:
-        # Unclassified Holds here are from scientific checks, not admission.
-        print("Diagnostic integrity check failed",error,flush=True)
+        if not isinstance(exc,Hold):
+            raise
+        print("Diagnostic integrity check failed",exc,flush=True)
         return 1
     return 0
 

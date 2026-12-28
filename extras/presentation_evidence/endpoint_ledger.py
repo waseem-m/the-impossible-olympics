@@ -32,9 +32,19 @@ def check_lease(check, *args, **kwargs):
 
 
 def contention(exc):
-    # Include extended BUSY/LOCKED codes. Other database errors must surface.
-    return (isinstance(exc, sqlite3.OperationalError) and
-            (getattr(exc, "sqlite_errorcode", 0) & 255) in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED))
+    """Follow explicit causes and implicit wrappers, including safety.science's Hold."""
+    seen=set()
+    while exc is not None and id(exc) not in seen:
+        seen.add(id(exc))
+        if isinstance(exc,sqlite3.Error):
+            # The low byte also identifies extended BUSY and LOCKED codes.
+            code=getattr(exc,"sqlite_errorcode",None)
+            if isinstance(code,int) and (code & 255) in (sqlite3.SQLITE_BUSY,sqlite3.SQLITE_LOCKED):
+                return True
+        # An explicit cause identifies the failure more precisely than an
+        # unrelated exception being handled at the time.
+        exc=exc.__cause__ if exc.__cause__ is not None else exc.__context__
+    return False
 
 
 def _scope(root):

@@ -17,6 +17,8 @@ from .freeze import scoring_stop
 from .safety import LOCAL, Hold, data, digest, require, sha
 
 REQUIRED = {
+    "test_endpoint_panel_busy_repeated_then_recover",
+    "test_endpoint_wrapped_lock_codes_and_resume","test_endpoint_noncontention_stays_hard",
     "test_endpoint_registration_survives_verified_rebind",
     "test_endpoint_repeated_transient_holds_resume_exactly_once",
     "test_endpoint_transient_callback_preserves_hard_budget",

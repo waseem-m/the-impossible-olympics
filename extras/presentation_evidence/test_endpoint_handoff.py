@@ -11,7 +11,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from . import arena, dispatch, endpoint as ep
+from . import arena, dispatch, endpoint as ep, safety
 from . import endpoint_ledger as ledger, endpoint_worker as worker, first_batch, leases
 from .safety import LOCAL, atomic, data, digest, sha
 from .test_dispatch import SPACE, ready, signal
@@ -87,6 +87,7 @@ class EndpointHandoff(unittest.TestCase):
                 layout=[[j,12] for j in range(n//8)],dt=.002,start=str(k),physics="test")
                 for k in range(16)] for n in (24,48)})
         self.spec=dict(inputs,groups=groups,panel=seal,smoke=ep.SMOKE,tests="tests")
+        self.review_panel=worker.review_panel
         registration=ledger.initialize(self.output,self.spec)
         for folder in ("authorization","beats","reports"):
             (self.output/folder).mkdir()
@@ -208,6 +209,57 @@ class EndpointHandoff(unittest.TestCase):
         self.assertFalse((self.root/"protected-only").exists())
         self.assertFalse((self.root/"terminal.json").exists())
         self.assertEqual(len(self.children),5)
+
+    def test_endpoint_panel_busy_repeated_then_recover(self):
+        self.restore()
+        status=self.root.parent/"status.json"
+        atomic(status,dict(data(status),verified_at=time.time()))
+        initial=ep.inventory(self.root.parent/"supplement")
+        with closing(sqlite3.connect(self.local/"work.sqlite")) as db:
+            db.executescript("""CREATE TABLE r41_arm(k,build); INSERT INTO r41_arm VALUES(1,'build');
+                CREATE TABLE r41_permit(k,science); INSERT INTO r41_permit VALUES(1,'permit');""")
+        # Use the real panel reader and science() wrapper in disposable children.
+        # The lock exists only during that call, never during grant rechecks.
+        def contested(w):
+            self.assertEqual(w,self.work)
+            with closing(sqlite3.connect(self.local/"work.sqlite")) as db:
+                db.execute("BEGIN EXCLUSIVE")
+                try:
+                    return safety.science(w)
+                except safety.Hold as failure:
+                    self.assertEqual(failure.__cause__.sqlite_errorcode,sqlite3.SQLITE_BUSY)
+                    (w/("busy-"+str(os.getpid()))).touch()
+                    raise
+
+        with patch.object(worker,"review_panel",self.review_panel), \
+                patch.object(worker.summary,"science",contested):
+            for i in range(ledger.LIMIT+1):
+                self.step("review",75)
+                self.ctl.tick()
+                self.assertEqual(len(list(self.work.glob("busy-*"))),i+1)
+                self.assertEqual(self.ctl.pool.failures,0)
+                self.assertFalse((self.output/"protected-only").exists())
+                self.assertFalse((self.output/"authorization/review.json").exists())
+                self.assertEqual(data(self.local/"grant.json")["supplementary"],0)
+                with closing(sqlite3.connect(self.output/"work.sqlite")) as db:
+                    self.assertEqual(db.execute("SELECT sum(errors),count(owner) FROM batches").fetchone(),(0,0))
+                self.ctl.pool.blocked_until=0  # skip only the disposable cooldown
+        # Require the same permission query to succeed before returning the
+        # usual fixture's verified cohorts to the real parent dispatcher.
+        fixture_review=worker.review_panel
+        def recovered(w,check):
+            self.assertEqual(safety._binding(self.local),tuple(self.permit))
+            return fixture_review(w,check)
+        with patch.object(worker,"review_panel",recovered):
+            self.step("review")
+        self.step("trial")
+        self.step("score-0")
+        self.step("report-0")
+        self.ctl.tick()
+        self.assertEqual(ep.inventory(self.root.parent/"supplement"),initial)
+        self.assertTrue(ledger.state(self.output,self.spec)["complete"])
+        self.assertEqual(len(list(self.work.glob("attempt-*"))),32)
+        self.assertEqual(self.ctl.pool.failures,0)
 
     def test_endpoint_arena_preemption_and_rollback(self):
         self.restore()

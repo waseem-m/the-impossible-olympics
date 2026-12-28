@@ -197,6 +197,56 @@ class EndpointLedger(unittest.TestCase):
         self.assertFalse(self.one(Grant(True,exited)))
         self.assertEqual(self.state()["failed"],1)
 
+    def test_endpoint_wrapped_lock_codes_and_resume(self):
+        exited=[]
+        for code in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED, sqlite3.SQLITE_BUSY_SNAPSHOT,
+                     sqlite3.SQLITE_LOCKED_SHAREDCACHE):
+            grant=Grant(True,exited)
+            def broken(ident,distance):
+                race=self.judge(ident,distance)
+                def attempt(case):
+                    if case["key"]!=5:
+                        return race(case)
+                    try:
+                        try:
+                            error=sqlite3.OperationalError("arbitrary text")
+                            error.sqlite_errorcode=code
+                            raise error
+                        except sqlite3.Error as err:
+                            raise Hold("Evidence unavailable or invalid") from err
+                    except Hold:
+                        raise RuntimeError("implicit wrapper")
+                return attempt
+            with self.assertRaises(el.SchedulingHold):
+                self.one(grant,broken)
+            exited.append((grant.token,grant.who))
+        with sqlite3.connect(self.root/"work.sqlite") as db:
+            self.assertEqual(db.execute("SELECT sum(errors) FROM batches").fetchone(),(0,))
+        db.close()
+        self.assertTrue(self.one(Grant(True,exited)))
+        self.assertEqual(self.calls,[(el.TRIAL,24,i) for i in range(16)])
+
+    def test_endpoint_noncontention_stays_hard(self):
+        unrelated=Hold("database is locked")
+        unrelated.__context__=unrelated
+        self.assertFalse(el.contention(unrelated))
+        fake=RuntimeError("SQLITE_BUSY")
+        fake.sqlite_errorcode=sqlite3.SQLITE_BUSY
+        self.assertFalse(el.contention(fake))
+        db_error=sqlite3.OperationalError("database is locked")
+        self.assertFalse(el.contention(db_error))
+        db_error.sqlite_errorcode=sqlite3.SQLITE_CORRUPT
+        unrelated.__cause__=db_error
+        self.assertFalse(el.contention(unrelated))
+        def broken(*args):
+            raise Hold("Evidence unavailable or invalid") from db_error
+        with self.assertRaises(Hold) as caught:
+            self.one(self.a,broken)
+        self.assertNotIsInstance(caught.exception,el.SchedulingHold)
+        with sqlite3.connect(self.root/"work.sqlite") as db:
+            self.assertEqual(db.execute("SELECT sum(errors) FROM batches").fetchone(),(1,))
+        db.close()
+
     def test_endpoint_transient_callback_preserves_hard_budget(self):
         # Inject one-shot holds without keeping the lease revoked.
         exhausted=[]
