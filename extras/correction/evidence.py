@@ -101,6 +101,21 @@ def validation(stage):
             hashes[f'{i}/{n}']=checksum(data.receipt(s.ROOT,'validation',n,i))
     return hashes
 
+def decision(stage,path,prior,observed):
+    # Do not merge a free-form mapping over verified lineage fields.
+    from hashlib import sha256
+    import json
+    raw=path.read_bytes()
+    d=json.loads(raw)
+    check(d,observed,'unchanged development decision')
+    if d['source'] not in ('dev','dev-fixture') or {'predecessor','source_tag'} & d.keys():
+        raise ValueError('unrecognized decision metadata')
+    extra=dict(extend=d['extend'],predecessor=prior,source=sha256(raw).hexdigest())
+    if stage=='I':
+        extra.update({k:v for k,v in d.items() if k not in ('source','extend')})
+        extra['source_tag']=d['source']
+    return extra
+
 def structure(stage,lock):
     from . import studies as s
     out=s.work(stage)
@@ -117,7 +132,8 @@ def structure(stage,lock):
         check(protocol['prior'],checksum(base/'complete.json'),'predecessor')
         check(ext['predecessor'],protocol['prior'],'previous decision')
         check(ext['source'],checksum(s.ROOT/'extension.json'),'I decision')
-        check(ext['extend'],read(s.ROOT/'extension.json')['extend'],'extension owner')
+        path=s.ROOT/'extension.json'
+        check(ext,decision(stage,path,protocol['prior'],read(path)),'extension metadata')
         old=read(base/'confirmation-lock.json')
         check(set(old['records'])-set(lock['references']),set(),'carry prior controls')
         for i,key in old['identities'].items():check(lock['identities'][i],key,'inherited actor')

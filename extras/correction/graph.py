@@ -67,12 +67,13 @@ def admit_depth(b,extension):
     register_grid(b,'I-depth',extension)
     b.add('seal/I','seal',3,dict(stage='I'),['decide/I',*measure_grid('I',extension)])
 
-def confirmation(b,stage,seal):
+def confirmation(b,stage,seal,sha=None):
+    if sha is None:sha=digest(seal)
     deps=[]
     for i in sorted(seal['records']):
         for block in range(3):
             name=f'confirm/{stage}/{i}/{block}'
-            b.add(name,'confirm',4,dict(stage=stage,i=i,block=block,seal=digest(seal)),['seal/'+stage])
+            b.add(name,'confirm',4,dict(stage=stage,i=i,block=block,seal=sha),['seal/'+stage])
             deps.append(name)
     b.add('complete/'+stage,'complete',2,dict(stage=stage),deps)
 

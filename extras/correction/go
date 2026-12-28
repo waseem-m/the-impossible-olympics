@@ -3,7 +3,7 @@ set -eu
 cd "$(dirname "$0")/.."
 export OLYMPICS_PYTHON="$PWD/../../.venv/bin/python" OLYMPICS_STORAGE=local OLYMPICS_RESERVE_GIB=20 OLYMPICS_WORKER_LIMIT=21
 export PYTHONUNBUFFERED=1
-router="$PWD/../../rl-correction41/extras/correction/router.py"
+router="$PWD/../../rl-correction-seal/extras/correction/router.py"
 if [[ "${2:-}" = correction.worker && -f "$router" && -f "$PWD/../../rl-correction-local/r41/enabled" ]]; then
     exec /usr/bin/python3 -B "$router" "$@"
 fi

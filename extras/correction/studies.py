@@ -222,8 +222,7 @@ def seal(stage):
         refs=c.validate_previous(previous,sealed(previous),proof)
         prior=checksum(work(previous)/'complete.json')
         extension=read(ROOT/'extension.json')
-        extra=dict(extend=extension['extend'],source=checksum(ROOT/'extension.json'),predecessor=prior)
-        if stage=='I':extra.update(extension)
+        extra=evidence.decision(stage,ROOT/'extension.json',prior,extension)
         grid=FIRST if stage=='I' else GRID
         runs=c.RUNS+(c.NEW if stage=='III' else ())
         choices=[c.label(*r,a) for r in runs for a in grid]
@@ -331,8 +330,9 @@ def run(task,kind,book,q,pause):
         return dict(extend=ext)
     if kind=='seal':
         stage=q['stage'];lock=seal(stage)
-        with b.transaction():graph.confirmation(b,stage,lock)
-        return dict(roster=len(lock['records']),seal=digest(lock))
+        sha=digest(lock)
+        with b.transaction():graph.confirmation(b,stage,lock,sha)
+        return dict(roster=len(lock['records']),seal=sha)
     if kind=='complete':
         stage=q['stage'];lock,proof=confirmed(stage)
         ext=read(ROOT/'extension.json')['extend'] if stage!='Final' else []

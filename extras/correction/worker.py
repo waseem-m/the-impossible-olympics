@@ -40,7 +40,7 @@ def main():
             else:
                 active=LOCAL/'r41/active.json'
                 atomic(keyfile(LOCAL/'receipts',r['id'],'.json'),dict(task=r['id'],token=token,result=result,
-                       writer_build='r41',source_manifest=checksum(active) if active.exists() else None))
+                       writer_build='r41',source_manifest=os.environ['R41_LAUNCH'],source_head=os.environ['R41_HEAD']))
                 b.end(token,'done',checksum(keyfile(LOCAL/'receipts',r['id'],'.json')))
         except Exception:
             b.end(token,'error',traceback.format_exc())
