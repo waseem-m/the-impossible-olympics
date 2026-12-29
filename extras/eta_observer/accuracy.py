@@ -10,7 +10,7 @@ from datetime import datetime
 from operator import itemgetter
 from statistics import fmean, median
 
-from .capacity import legacy_private
+from .capacity import legacy_private, private_completion
 
 
 _AT = itemgetter("at")
@@ -330,13 +330,17 @@ def _windows(samples, key):
     return windows
 
 
-def _counts(windows, target, key):
+def _counts(windows, target, key, private_by=None):
     """Bound the cumulative count using observations on both sides of a target.
 
     Use the midpoint of each source window to estimate the trajectory between
     them. The two observed counts remain the error envelope. Do not extrapolate
     across missed refreshes or treat a repeated publication as a new count.
     """
+    # A positive empty-queue observation bounds completion from above.
+    # Do not insert it into the interpolation windows for earlier targets.
+    if key=='panel' and private_by is not None and target>=private_by:
+        return (_TOTALS[key],)*3
     i = bisect_right(windows, target, key=itemgetter(1)) - 1
     j = bisect_left(windows, target, key=itemgetter(0))
     if i < 0:
@@ -415,6 +419,7 @@ def concurrent(history, samples, now, rows=()):
     """
     samples = sorted((s for s in samples if s["at"] <= now), key=_AT)
     windows = {key: _windows(samples, key) for key in _TOTALS}
+    private_by=private_completion(samples,history,now)
     totals = {r["at"]: r["decisions"] for r in rows if r["at"] <= now}
     versions, completed, completion_rows = {}, {}, []
     for row in history:
@@ -465,7 +470,7 @@ def concurrent(history, samples, now, rows=()):
                     if p is None or not issued < target <= now:
                         continue
                     obs = (_workers(samples, issued, target) if key == "workers"
-                           else _counts(windows[key], target, key))
+                           else _counts(windows[key], target, key, private_by))
                     if obs is not None:
                         points.append((p, *obs))
         scores[version] = {k: {m: _interval_metrics(v) for m, v in horizons.items()}

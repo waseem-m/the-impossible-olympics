@@ -16,20 +16,26 @@ mkdir -m 700 -p ../../rl-eta-observer
 ./eta_observer/timer.sh once
 cat ../../rl-eta-observer/health.json
 ./eta_observer/timer.sh start
-systemctl --user list-timers olympics-eta-observer-v311.timer
+systemctl --user list-timers olympics-eta-observer-v312.timer
 ```
 
 Run the isolated tests before using live metadata. The probe uses a disposable fixture and attempts forbidden writes inside its own namespace. An unavailable sandbox must stop installation. Never run the reader directly against the host. The wrapper mounts selected inputs and the source read-only, hides the production database directories, isolates networking and processes, and permits output only under the private observer directory. A Python audit hook also denies database connections, process launches, network sockets and reading checkpoints. The only directory enumeration is a bounded check of numeric marker names for 14 registered Access histories.
 
-### Revision 3.1.1 deployment
+### Revision 3.1.2 deployment
 
 One transient user timer runs at second 20 each minute, Israel time. Every fifth minute it collects a sample and issues the forecast in the same invocation. Other ticks collect just the allocation and dashboard metadata. Each tick gets fresh read-only mounts, including for files replaced by an atomic rename. Samples append to `capacity-samples.jsonl`. They do not enter `forecast.jsonl` or create additional forecast origins. Invocations within 60 seconds of an earlier issue skip the duplicate forecast. Inspect `health.json` and `sampler-health.json` separately.
 
 One service and a nonblocking lock cover both activities. The combined limits are 10% of one CPU, idle CPU weight, nice 19, I/O weight 1, 192 MiB RAM, eight tasks and 45 seconds per invocation. Neither activity consumes a campaign worker slot. The timer expires in the December 31 presentation window. A reboot or user-manager restart requires checking the timer. An interrupted final history line is excluded and delimited on the next append. Existing history remains append-only.
 
-For a live upgrade, leave the previous observer active during testing. In a separate mode-0700 sibling directory `rl-eta-observer-shadow-v311`, seed only a copy of the observer cache, sample history and forecast history between issues. Use `timer.sh shadow-sample` and `timer.sh shadow` between old ticks. These modes reject an active observer invocation. They can start only within the first 12 seconds of the minute timer’s scheduled tick, leaving at least 48 seconds before the next tick for a service capped at 45 seconds. Verify changing allocations, independent publication windows, protected progress, no generic admissions, bounded memory, and CPU consumption for one full issue plus four samples. Retain the existing observer if any check fails.
+For a live upgrade, leave the previous observer active during testing. In a separate mode-0700 sibling directory `rl-eta-observer-shadow-v312`, seed only a copy of the observer cache, sample history and forecast history between issues. Use `timer.sh shadow-sample` and `timer.sh shadow` between old ticks. These modes reject an active observer invocation. They can start only within the first 12 seconds of the minute timer’s scheduled tick, leaving at least 48 seconds before the next tick for a service capped at 45 seconds. Verify changing allocations, independent publication windows, protected progress, no generic admissions, bounded memory, and CPU consumption for one full issue plus four samples. Retain the existing observer if any check fails.
 
 Switch only the observer timer when both services are idle, using the old checkout's `timer.sh stop` followed by this checkout's `timer.sh start`. The new timer refuses an active legacy installation. Optionally seed the new sample history once with verified read-only samples. Keep shadow forecasts outside the live history. Verify the previous history prefix, next automatic issue and next sample. For rollback, stop the new timer, allow any invocation to exit and restart the prior observer timer from the original worktree. Keep both histories. No dispatcher, evaluation, training, verification or presentation service needs to be restarted.
+
+## Reporting corrections in Revision 3.1.2
+
+ETA changes separate the passage of time, progress at previous prices, and revised roster-sealing and verification durations. When comparing estimates, the observer applies the same elapsed service to both sets of duration assumptions. Completed blocks within an already sealed roster count as progress. A separate historical table reconstructs the transition to Revision 3.1.1 from the two archived issues only if the recorded block counts, worker capacities, service costs and unchanged post-study path reproduce both endpoints. Each value is a change in projected completion time. The original issues remain immutable.
+
+The first confirmed private completion bounds all later panel counts at 36,288. A count target at or after this bound requires no dashboard interpolation, even if the latest dashboard has yet to catch up. Earlier targets keep their original observation windows. A zero worker count alone provides no evidence of completion. Private completion never updates the published count, certifies the 12 cohorts or admits the diagnostic. Accuracy estimates use only signals available by the scoring cutoff and retain the original issue times.
 
 ## Timing corrections in Revision 3.1.1
 

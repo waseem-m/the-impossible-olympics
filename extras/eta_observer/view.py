@@ -97,6 +97,12 @@ def _tables(row, accuracy):
         for route, eta in row["scenarios"].items()]
     yield "Why the ETA moved", ("Factor", "Change"), [
         (factor, _change(seconds)) for factor, seconds in row["attribution"].items()]
+    revision=row.get("timing_revision")
+    if revision:
+        title=f"Verification model change · {_date(revision['before'])} to {_date(revision['after'])}"
+        yield title, ("Historical factor","Change in minutes"), [
+            (name,f"{seconds/60:+.2f}") for name,seconds in
+            [*revision['changes'].items(),('Net ETA shift',revision['net'])]]
     yield "Mandatory work remaining", ("Source", "Worker-hours"), [
         (source, _number(hours)) for source, hours in row["costs"].items()]
     yield "Observed throughput", ("Lookback", "Aggregate decisions/s"), [
@@ -126,7 +132,8 @@ def _tables(row, accuracy):
             ("Status file modification",_date(info.get('dashboard_file_at'))),
             ("Publication first observed",_date(info.get('first_observed_at'))),
             ("Dashboard races committed",_number(info.get('direct'))),
-            ("Estimated races now · provisional",_number(info.get('estimated_count'))),
+            ("Private races completed" if info.get("private_seen_at") else "Estimated races now · provisional",
+             _number(info.get('estimated_count'))),
             ("Worker seconds since count midpoint", _number(info.get('since_count',{}).get('seconds'))),
             ("Sensitivity over sampled intervals", " – ".join(_number(info.get('since_count',{}).get(k))
                                                             for k in ('low','high'))),

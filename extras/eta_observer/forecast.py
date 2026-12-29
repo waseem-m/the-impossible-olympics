@@ -1,5 +1,6 @@
 """Conditional milestones, counterfactual attribution, and sensitivity to workloads."""
 import random
+from math import ceil
 
 from . import accuracy, graph, parallel
 from .capacity import VERSION
@@ -120,16 +121,34 @@ def attribute(s, previous, current):
         return {}
     old = previous['controls']
     base = dict(s,**old)
+    # Price the current remaining work at the preceding issue's costs.
+    # Reusing the previous elapsed time would treat service as repricing.
+    current_checks=s.get('barriers',{})
+    prior_checks=previous.get('barriers',{})
+    base['barriers']={k:dict(prior_checks[k],elapsed=v['elapsed'])
+                      for k,v in current_checks.items() if k in prior_checks}
+    # Already sealed blocks that disappeared are actual work completed.
+    # A newly sealed roster remains a change in the estimated workload.
+    base['blocks']={k:min(n,s['blocks'].get(k,n)) for k,n in old['blocks'].items()}
+    if base['route'] is not None:
+        base['route']=tuple(base['route'])
     def finish():
         return s['now']+graph.run(graph.build(base,tuple(base['route'] or ())),base['slots'])[0]['review/package']
     if s.get('package_at'):
         return {'Observed closure':current-then}
     out = {}
     last = finish()
-    out['Elapsed time and progress'] = last-then
+    elapsed=s['now']-previous['at']
+    out['Elapsed time']=elapsed
+    out['Workload progress']=last-then-elapsed
+    if base['barriers']!=current_checks:
+        base['barriers']=current_checks
+        t=finish()
+        out['Revised sealing and verification durations']=t-last
+        last=t
     for label,keys in [('Routing',('route',)),('Screening and rosters',('blocks','screen','validation','gap')),
                        ('Training rates',('rates',)),('Evaluation timings',('times',)),('Worker availability',('slots',))]:
-        if any(old[k] != s[k] for k in keys):
+        if any(base[k] != s[k] for k in keys):
             for k in keys:
                 base[k] = s[k]
             t = finish()
@@ -138,6 +157,42 @@ def attribute(s, previous, current):
     if abs(last-current)>0.001:
         out['Occupancy and dependency reconciliation'] = current-last
     return out
+
+
+def timing_revision(history):
+    """Audit the historical change of model without rewriting its issues.
+
+    Only reconstruct a serial Critic III tail when the archived schedule
+    reproduces both study ETAs and the post-study path is unchanged.
+    """
+    for a,b in zip(history,history[1:]):
+        if (a.get('model_version'),b.get('model_version'))!=('eta-v3.1','eta-v3.1.1'):
+            continue
+        checks=b.get('barriers',{})
+        if set(checks)!={'complete/III'} or checks['complete/III']['elapsed']:
+            continue
+        terms=[]
+        for r,cost in ((a,240.),(b,checks['complete/III']['seconds'])):
+            controls=r.get('controls') or {}
+            n=controls.get('blocks',{}).get('III')
+            unit=controls.get('times',{}).get('confirm')
+            slots=controls.get('slots')
+            eta={v['name']:v.get('eta') for v in r.get('stages',())}
+            finish=eta.get(graph.NAMES['III'])
+            if not all((n,unit,slots,finish,eta.get(PACKAGE))):
+                return
+            waves=ceil(n/slots)
+            if abs(finish-r['at']-waves*unit-cost)>.01:
+                return
+            terms.append((waves,unit,eta[PACKAGE]-finish))
+        (prior,rate,tail),(current,updated,new_tail)=terms
+        if abs(new_tail-tail)>.01 or a['controls']['slots']!=b['controls']['slots']:
+            return
+        changes={'Elapsed time':b['at']-a['at'],
+                 'Completed confirmation work':(current-prior)*rate,
+                 'Revised verification duration':checks['complete/III']['seconds']-240.,
+                 'Confirmation timing update':current*(updated-rate)}
+        return dict(before=a['at'],after=b['at'],changes=changes,net=sum(changes.values()))
 
 
 def observed_milestones(s, history, warnings):
@@ -337,7 +392,7 @@ def report(s, rows, history, scores):
     return dict(at=now, asof=snap['at'],decision_model=VERSION,model_version=VERSION,warnings=warnings,
                 capacity=s.get('capacity',{}),load_effects=s.get('load_effects',[]),
                 projected=s.get('projected',{}),training_15m=capped(0 if s['package_at'] else s.get('train_15'),900),
-                barriers=s.get('barriers',{}),
+                barriers=s.get('barriers',{}),timing_revision=timing_revision(history),
                 throughput=s['throughput'],routing=s['route'],
                 provisional=[k for k in graph.STUDIES if k not in s['blocks']],
                 residual_slots=g.get('supplementary',0),

@@ -14,7 +14,7 @@ case "$mode" in
 esac
 out="$root/rl-eta-observer"
 case "$mode" in
-  shadow|shadow-sample) out="$root/rl-eta-observer-shadow-v311" ;;
+  shadow|shadow-sample) out="$root/rl-eta-observer-shadow-v312" ;;
 esac
 [[ -d $out && ! -L $out && -O $out ]] || exit 66
 [[ $(stat -c %a "$out") == 700 ]] || exit 66

@@ -4,8 +4,8 @@ import time
 
 from . import observe
 
-VERSION = 'eta-v3.1.1'
-SAMPLE_FORMATS = {'eta-v3.1',VERSION}
+VERSION = 'eta-v3.1.2'
+SAMPLE_FORMATS = {'eta-v3.1','eta-v3.1.1',VERSION}
 PRIVATE_DONE = 'Panel scored privately, awaiting verified package'
 PANEL = 36288
 DIAGNOSTIC = 8448
@@ -169,6 +169,25 @@ def legacy_private(old):
         return beat
 
 
+def private_completion(samples,history,now):
+    """Earliest confirmed upper bound, using only evidence available by now."""
+    private=min((r['private_at'] for r in samples
+                 if r.get('version') in SAMPLE_FORMATS and r.get('private_at')
+                 and 0<r['private_at']<=r['at']<=now and not r.get('issue')
+                 and r.get('phase')=='panel' and r.get('workers')==0),default=None)
+    for row in history:
+        if not row['at']<=row.get('issued_at',row['at'])<=now:
+            continue
+        beat=legacy_private(row)
+        if row.get('model_version') in ('eta-v3.1.1',VERSION):
+            # The retained private bound is distinct from a dashboard-only
+            # scored_at. A sampling window may age out sooner than its issues.
+            beat=row.get('capacity',{}).get('private_seen_at')
+        if beat and 0<beat<=row['at']:
+            private=min(private or beat,beat)
+    return private
+
+
 def prepare(s, samples, cache, history=()):
     """Join only evidence already available as of this forecast origin."""
     now,p=s['now'],s['after']
@@ -181,15 +200,7 @@ def prepare(s, samples, cache, history=()):
     p['observed_active']=latest.get('workers')
     # An empty queue reported by the dispatcher can precede publication.
     # A dashboard-only history establishes an upper bound, never an exact finish.
-    private=next((r['private_at'] for r in samples if r.get('private_at') and
-                  r['private_at']<=r['at'] and not r.get('issue')),None)
-    # v3.1 retained the literal dispatcher status with the matched heartbeat
-    # in issued forecasts, before private_at was added to sample records.
-    for old in history:
-        beat=legacy_private(old)
-        if beat and old.get('issued_at',old['at'])<=now:
-            private=min(private or beat,beat)
-            break
+    private=private_completion(samples,history,now)
     pages=windows(samples,'panel',now)
     dashboard=next((r for r in pages if r[2]==PANEL),None)
     upper=dashboard[1] if dashboard else None
@@ -237,4 +248,8 @@ def prepare(s, samples, cache, history=()):
         info['exposure_ok']=work['coverage']>.89
         if work['coverage']<=.89:
             info['estimated_count']=None
+    # This describes computational progress only. Do not change dashboard
+    # counts, training-rate observations, verification or release predicates.
+    if private:
+        p['estimated_count']=info['estimated_count']=PANEL
     s['capacity']=info
