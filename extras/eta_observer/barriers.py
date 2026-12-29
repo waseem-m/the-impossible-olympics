@@ -103,14 +103,39 @@ def _fresh(s,rows):
                 and r.get('health',True) for r in rows[-2:]))
 
 
-def _service(s,rows,values,start,key):
+def _record_receipts(s,*names):
+    """Remember withdrawal time even when no status or price is available."""
+    cache=s.setdefault('timing_cache',{})
+    breaks=cache.setdefault('restarts',{})
+    latest=cache.setdefault('last_receipts',{})
+    for name in names:
+        for stage in (('package',) if name=='review' else STUDIES):
+            key=name+'/'+stage
+            current=s['done'].get(key)
+            # A retained price belongs to the original attempt. Compare with
+            # the latest receipt separately so a second withdrawal also counts.
+            old=cache.get(name,{}).get(key)
+            prior=latest.get(key,old['receipt'] if old and old['asof']<=s['now'] else None)
+            if (key in s.get('receipt_breaks',()) or
+                    prior is not None and prior!=current or
+                    # Older caches used the last status, which may predate withdrawal.
+                    key in breaks and key not in latest):
+                breaks[key]=max(s['now'],breaks.get(key,s['now']))
+            latest[key]=current
+
+
+def _service(s,rows,values,start,key,kind):
     """Never extrapolate a flat aggregate or carry credit over an interruption."""
-    cache=s.setdefault('timing_cache',{}).setdefault('restarts',{})
-    if key in s.get('receipt_breaks',()):
-        cache[key]=rows[-1]['at']
-    if key in cache:
-        reset=bisect_left([r['at'] for r in rows],cache[key])
-        start=max(start or 0,reset)
+    cutoff=s['timing_cache']['restarts'].get(key)
+    if cutoff is not None:
+        # A delayed status can include the whole previous attempt. Neither a
+        # tied timestamp nor an inferred zero establishes the retry baseline.
+        start=next((i for i in range(start or 0,len(rows))
+                    if rows[i]['at']>cutoff and values[i] is not None
+                    and kind in rows[i]['worker_seconds']
+                    and not rows[i].get('blocked') and rows[i].get('health',True)),None)
+        if start is None:
+            return 0.,'missing post-withdrawal baseline'
     issue=_defect(rows,values,start,len(rows)-1)
     if issue:
         # Only the uninterrupted suffix after a known interruption can be
@@ -118,8 +143,9 @@ def _service(s,rows,values,start,key):
         # one sample and avoids reviving service on a stale restart.
         if start is None or start>=len(rows)-1 or values[-1] is None:
             return 0.,issue
+        floor=start
         start=len(rows)-1
-        while start>0 and not _defect(rows,values,start-1,start):
+        while start>floor and not _defect(rows,values,start-1,start):
             prior=rows[start-1]
             if prior.get('blocked') or prior.get('health') is False:
                 break
@@ -207,9 +233,6 @@ def _models(s,rows,name,kind,prior,volumes,result):
         old=saved.get(key)
         if old and old['asof']>s['now']:
             old=None
-        if (key in s.get('receipt_breaks',()) or
-                old and old['receipt']!=done.get(key) and key not in breaks):
-            breaks[key]=times[-1]
         if key in positions:
             pos=positions[key]
             if pos>end:
@@ -237,7 +260,11 @@ def _models(s,rows,name,kind,prior,volumes,result):
             if (not any(k in positions for k in keys[keys.index(key)+1:]) and
                     (kind!='catalogue' or 'publication/Final' in done)
                     and 'receipt ahead of status' not in issues):
-                elapsed,problem=_service(s,rows,values,start,key)
+                # Several withdrawals may share one counter. A replacement
+                # receipt still bounds the service used to restore its task.
+                if key in breaks and positions:
+                    start=max(start or 0,max(positions.values()))
+                elapsed,problem=_service(s,rows,values,start,key,kind)
                 issue=problem or issue
             start=None
         if issue:
@@ -290,6 +317,7 @@ def _volumes(s,rows):
 
 
 def infer(s,rows):
+    _record_receipts(s,'seal','complete')
     rows=[r for r in rows if r['at']<=s['now']]
     result={}
     _wave(s,rows)
@@ -302,6 +330,7 @@ def infer(s,rows):
 
 def closeout(s,rows):
     """Keep completed summary costs separate from remaining publication work."""
+    _record_receipts(s,'publication','catalogue','review')
     rows=[r for r in rows if r['at']<=s['now']]
     if not rows or 'review/package' in s['done']:
         return {}
@@ -334,7 +363,7 @@ def closeout(s,rows):
     cache['rendering']=max(rendering,cache.get('rendering',0))
     costly=max(2*equivalents*slowest,cache['rendering'])
     values=_series(rows,'report-end',cache)
-    elapsed,problem=_service(s,rows,values,_baseline(values),'review/package')
+    elapsed,problem=_service(s,rows,values,_baseline(values),'review/package','report-end')
     if problem:
         _warn(s,f'review/package · {problem}. Earlier attempt time excluded.')
     asof=max(v['asof'] for v in history)

@@ -6,17 +6,52 @@ from .follow import CHECKS, CLOSE, FREEZE, PANEL, DIAG, cut, scoring_stop
 
 SCORE = 'Diagnostic scoring'
 ARENA = 'Arena restoration'
-# Explicit dispatcher failures of immutable proofs. Scheduling holds retain
-# history without certifying any new reports.
-INTEGRITY_FAILURES = (
-    'Changed ', 'Lost ', 'Conflicting ', 'Broken ', 'Damaged or foreign diagnostic prefix',
-    'Diagnostic progress lost', 'Diagnostic registration changed', 'Diagnostic owner or prefix changed',
-    'Invalid report', 'Incomplete diagnostic inventory', 'Missing normal Arena restoration',
-    'Missing panel review', 'Missing batch receipt', 'Missing diagnostic ledger',
-    'Unverified diagnostic', 'Work before first batch verification', 'Trial readback failed',
-    'Closed panel evidence or authority changed', 'First diagnostic receipt changed',
-    'Panel inventory changed', 'Panel registration changed', 'Withdrawal or changed delivery',
+# dispatch.after_panel publishes exceptions alongside the previous stage and
+# count. Only a successful plan can advance the proof. Separate routine waits
+# with a forecast from scheduling holds with no estimate for recovery.
+RESERVE_HOLD = 'Rollback, withdrawal, protected work or time reserve'
+WAITS = (
+    'Dashboard refreshing', 'Waiting for Arena restoration', 'Waiting for post-panel checks',
+    'Waiting for verified full-panel dashboard', 'Unreconciled physical occupancy',
+    'database is locked', 'database table is locked', 'database is busy',
 )
+HOLDS = (
+    'Arena requests have priority', 'Stale scheduling information', 'Scoring held',
+    'Mandatory deadline threatened', 'Generic admission not fenced', 'Resource pressure',
+    'Combined worker ceiling', 'Storage protection', 'Allocation exceeds capacity',
+    'Oversubscribed lease', 'Worker not counted by the upstream coordinator',
+    'Release gates unavailable', 'Stale or inconsistent verification status',
+    'Independent scoring held by G1–G7', 'Evidence unavailable or invalid',
+    'Residual authorization withdrawn', 'Inconsistent physical accounting',
+    'Dispatcher change or hold', 'Higher-priority demand', 'Waiting for full dashboard',
+    'Dashboard was refreshed during review', 'Foreign diagnostic phase',
+)
+# With no history, distinguish explicit proof rejections from an operational
+# exception. Once a proof exists, even an unfamiliar failure must withhold it.
+REJECTIONS = (
+    'Changed ', 'Lost ', 'Conflicting ', 'Broken ', 'Damaged ', 'Invalid ', 'Missing ',
+    'Incomplete ', 'Unverified ', 'Unsafe ', 'Diagnostic progress lost',
+    'Work before first batch verification', 'Trial readback failed', 'Withdrawal or changed delivery',
+    'Different release build', 'Unreviewed source change', 'Unresolved diagnostic failures',
+)
+
+
+def _status(ep):
+    """Classify the dispatcher's reason independently of its retained counters."""
+    stage=ep.get('stage','waiting')
+    reason=str(ep.get('reason',''))
+    if reason in ('',stage) or (stage=='complete' and reason=='All four groups verified'):
+        return 'success'
+    if reason in WAITS or reason=='Draining '+str(stage):
+        return 'wait'
+    if reason==RESERVE_HOLD:
+        return 'reserve'
+    if reason in HOLDS:
+        return 'hold'
+    if reason.startswith(REJECTIONS) or reason.endswith((' changed',' revoked',' mismatch')):
+        return 'rejected'
+    return 'unknown'
+
 
 # OnCalendar in addition to OnUnitActiveSec=10min. A calendar activation
 # starts the next ten-minute cycle. The timer cannot overlap its own service.
@@ -73,10 +108,6 @@ def group(ep):
 def admission_hold(p, now):
     """Allow known waits. An arbitrary dispatcher error has no recovery ETA."""
     ep=p['endpoint']
-    stage=ep.get('stage','waiting')
-    reason=ep.get('reason','')
-    if reason=='All four groups verified' and stage!='complete':
-        return True
     if p.get('invalid') or p.get('panel_gate_issue') or p['withdrawn'] or p['veto'] or p.get('arena_busy'):
         return True
     if (group(ep)<0 or p.get('diagnostic_dispute') or p.get('diagnostic_issue')
@@ -84,15 +115,35 @@ def admission_hold(p, now):
         return True
     if any(type(ep.get(k,0)) is not int or not 0<=ep.get(k,0)<=8 for k in ('active','slots')):
         return True
-    if reason=='Rollback, withdrawal, protected work or time reserve':
+    status=_status(ep)
+    if status=='reserve':
         return now<scoring_stop(p) and not any(c-p['reserve']<=now<c+60 for c in CHECKS)
-    return reason not in ('',stage,'Draining '+stage,'Dashboard refreshing','Waiting for Arena restoration',
-                          'Waiting for post-panel checks','Waiting for verified full-panel dashboard',
-                          'All four groups verified','Unreconciled physical occupancy',
-                          'database is locked','database table is locked','database is busy')
+    return status not in ('success','wait')
 
 
-def acknowledged(p, now, cache=None):
+def _legacy_score(history, handoff, accepted, now):
+    """Recover only the time bound for an already corroborated full receipt.
+
+    Version 3.1.3 saved the registration and acknowledgments in its cache but
+    dated scoring in its issued dashboard. Never infer a new completion from
+    an unscoped count. At worst the final acknowledgment bounds scoring.
+    """
+    if history:
+        row=history[-1]
+        actual={r['name']:r.get('actual') for r in row.get('stages',())
+                if r.get('state')=='complete'}
+        score=actual.get(SCORE)
+        issued=row.get('issued_at',row.get('at',0))
+        if (row.get('model_version')=='eta-v3.1.3'
+                and row.get('telemetry',{}).get('diagnostic_batches')==528
+                and [actual.get('Panel drainage'),actual.get(ARENA)]==handoff
+                and actual.get(DIAG)==accepted and score
+                and handoff[1]<=score<=accepted<=issued<=now):
+            return score
+    return accepted
+
+
+def acknowledged(p, now, cache=None, history=()):
     """Keep the original proof separate from the currently matching prefix.
 
     An ordinary heartbeat rechecks only the final report. No permitted metadata
@@ -110,6 +161,8 @@ def acknowledged(p, now, cache=None):
     registration=ep.get('registration')
     known=old.get('registration')
     reason=str(ep.get('reason',''))
+    status=_status(ep)
+    prior_proof=old.get('scored_at') or any(old.get('accepted',()))
     dispute=old.get('dispute')
     # In-memory projections can use already validated markers. Live readings
     # also require a known scope, explicit registration and current heartbeat.
@@ -121,12 +174,15 @@ def acknowledged(p, now, cache=None):
                             else 'Diagnostic handoff or Arena restoration changed')
     elif old and not normal_restore(p):
         dispute=dispute or 'Missing normal Arena restoration'
-    elif recent and reason.startswith(INTEGRITY_FAILURES):
+    # A dispatcher can stop immediately after a rejection. A newer explicit
+    # veto must still invalidate old proof when its heartbeat has aged out.
+    elif ((recent and (status=='rejected' or (prior_proof and status=='unknown'))) or
+          (status=='rejected' and prior_proof and old.get('at',0)<at<=now)):
         dispute=dispute or reason
     elif old and recent and at>=old.get('at',0) and ep.get('done') is not None and prefix>=0:
         if ep['done']<(old.get('batches') or 0) or prefix<sum(bool(x) for x in old['accepted']):
             dispute=dispute or 'Diagnostic progress regressed'
-    if old and same:
+    if old and same and not dispute:
         for i,accepted in enumerate(old['accepted']):
             if not accepted:
                 break
@@ -135,13 +191,18 @@ def acknowledged(p, now, cache=None):
                 dispute=dispute or f'Changed report {i+1}'
                 break
             current[i]=accepted
+    if (old and not dispute and same and known and registration==known and all(current)
+            and not old.get('identity') and old.get('batches')==528
+            and current[-1]<=now and not old.get('scored_at')):
+        old['scored_at']=_legacy_score(history,handoff,current[-1],now)
     if dispute:
         p['diagnostic_dispute']=dispute
+        p.pop('diagnostic_scored_at',None)
     elif old and recent and at<old.get('at',0):
         p['diagnostic_issue']='Diagnostic heartbeat regressed'
     fresh=(not admission_hold(p,now) and normal_restore(p) and (not live or
            (recent and registration and ep.get('done') is not None and p.get('scope',True)
-            and reason in ('',ep.get('stage'),'All four groups verified')
+            and status=='success'
             and p['restore']<=at<scoring_stop(p) and not p.get('sample_issue'))))
     if fresh:
         for i in range(sum(bool(x) for x in current),prefix):
@@ -165,8 +226,9 @@ def acknowledged(p, now, cache=None):
         if same and ep.get('done') is None and old.get('batches') is not None:
             p['last_known_batches']=old['batches']
         if fresh and ep.get('done')==528:
-            old['scored_at']=old.get('scored_at') or p.get('diagnostic_scored_at') or at
-        if same and old.get('scored_at'):
+            observed=old.get('scored_at') or p.get('diagnostic_scored_at') or at
+            old['scored_at']=min(observed,current[-1] or at)
+        if same and not dispute and old.get('scored_at'):
             p['diagnostic_scored_at']=old['scored_at']
         p['diagnostic_history']=old
     return current

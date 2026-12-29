@@ -47,6 +47,33 @@ def allow(s, warnings):
     return slots if not warnings else 0
 
 
+def _occupancy(s, effects):
+    """Keep matched aggregate windows and just the optional scheduling inputs."""
+    if not effects:
+        return {}
+    load = dict(samples=[row for row in s['occupancy_samples'] if row[0] in effects])
+    p = s.get('after', {})
+    if p.get('concurrent') and not p['veto'] and not p['drain'] and not p.get('sample_issue'):
+        keys = ('count', 'estimated_count', 'observed_active', 'reserve', 'panel_unit', 'panel_fit')
+        load['panel'] = dict({k:p[k] for k in keys if k in p},
+                             panel=dict(residual=p.get('panel', {}).get('residual')),
+                             endpoint=dict(deadline=p.get('endpoint', {}).get('deadline')))
+    return load
+
+
+def _schedule(jobs, slots, now, load, *args, profile=False):
+    """Rebuild optional occupancy from this trial's own protected schedule."""
+    ends, cost = graph.run(jobs, slots, *args, profile=profile or bool(load))
+    if not load:
+        return ends, cost
+    background = []
+    if 'panel' in load:
+        plan = parallel.project(load['panel'], now, ends['profile'], slots)
+        background = plan.get('background', [])
+    return graph.run(jobs, slots, *args, profile=profile,
+                     occupancy=dict(samples=load['samples'], background=background))
+
+
 def estimate(s):
     """Resample contiguous throughput windows with a common machine-wide slowdown.
 
@@ -58,26 +85,17 @@ def estimate(s):
     baseline = None
     trials = []
     rng = random.Random(20261228)
-    samples=s.get('occupancy_samples',[])
-    effects=graph.load_effects(samples)
-    s['load_effects']=list(effects)
-    p=s['after']
+    effects = graph.load_effects(s.get('occupancy_samples', []))
+    s['load_effects'] = list(effects)
+    load = s['occupancy'] = _occupancy(s, effects)
 
     replay={}
     def simulate(jobs, *args):
-        if baseline is not None and not effects:
-            result,cost=graph.run(jobs,s['slots'],*args)
-            if p.get('concurrent'):
-                replay[id(result)]=(jobs,args)
-            return result,cost
-        ends,cost=graph.run(jobs,s['slots'],*args,profile=True)
-        if effects:
-            load=[]
-            if p.get('concurrent') and not p['veto'] and not p['drain'] and not p.get('sample_issue'):
-                load=parallel.project(p,s['now'],ends['profile'],s['slots']).get('background',[])
-            return graph.run(jobs,s['slots'],*args,profile=True,
-                             occupancy=dict(samples=samples,background=load))
-        return ends,cost
+        profile = baseline is None or bool(load)
+        ends, cost = _schedule(jobs, s['slots'], s['now'], load, *args, profile=profile)
+        if not profile and s['after'].get('concurrent'):
+            replay[id(ends)] = (jobs, args)
+        return ends, cost
 
     for route in routes:
         jobs = graph.build(s,route)
@@ -136,10 +154,20 @@ def attribute(s, previous, current):
     base['blocks']={k:min(n,s['blocks'].get(k,n)) for k,n in old['blocks'].items()}
     if base['route'] is not None:
         base['route']=tuple(base['route'])
-    def finish():
-        return s['now']+graph.run(graph.build(base,tuple(base['route'] or ())),base['slots'])[0]['review/package']
     if s.get('package_at'):
         return {'Observed closure':current-then}
+    # Hold the preceding issue's load model and scoring window fixed through
+    # each swap. Older reports retained only the names of matched workloads.
+    if 'occupancy' in old:
+        load = old['occupancy']
+    else:
+        effects = graph.load_effects(s.get('occupancy_samples', []))
+        load = _occupancy(s, effects.keys() & previous.get('load_effects', effects))
+
+    def finish():
+        jobs = graph.build(base, tuple(base['route'] or ()))
+        ends, _ = _schedule(jobs, base['slots'], previous['at'], load)
+        return s['now'] + ends['review/package']
     out = {}
     last = finish()
     elapsed=s['now']-previous['at']
@@ -392,6 +420,7 @@ def report(s, rows, history, scores):
     if s['slots'] and not (s['package_at'] or s.get('package_receipt')):
         bands,scenarios,budget,soon = estimate(s)
         controls = {k:s[k] for k in CONTROLS}
+        controls['occupancy'] = s['occupancy']
     else:
         bands,scenarios,soon,controls = {},{},None,None
     if s.get('unpriced') or s.get('disputed'):

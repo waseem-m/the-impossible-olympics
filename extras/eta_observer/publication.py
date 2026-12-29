@@ -12,6 +12,7 @@ import stat
 
 
 _FILES = ('STATUS.md', 'index.html', 'latest.json', 'accuracy.json', 'cache.json', 'health.json')
+VIEWS = _FILES[:-1]
 _CURRENT = '.eta-current'
 _SLOTS = ('.eta-a', '.eta-b')
 _PENDING = 'forecast.pending'
@@ -124,6 +125,43 @@ def resolve(path):
         raise ValueError('Missing active publication')
     _regular(current / path.name)
     return current / path.name
+
+
+def require_active(out):
+    """A real scheduled tick must find an already converted output tree."""
+    if _active(out) is None or not all((out / name).is_symlink() for name in _FILES):
+        raise ValueError('Use the approved observer handoff')
+    for name in _FILES:
+        resolve(out / name)
+
+
+def inspect_layout(out, source):
+    """Check sources without creating a lock, adopting files or replaying a log."""
+    if source not in ('legacy', 'current', 'repair', 'adopt'):
+        raise ValueError('Unexpected observer source')
+    current = _active(out)
+    if source == 'legacy' and current is not None:
+        raise ValueError('Already converted')
+    if source == 'current':
+        require_active(out)
+    if current is not None:
+        _verify(current)
+    for name in _FILES:
+        path = out / name
+        if path.is_symlink():
+            path = resolve(path)
+        data = _read(path)
+        if not data or (current and data != _read(current / name)):
+            raise ValueError('Missing or inconsistent observer file')
+    for name in ('forecast.jsonl', 'capacity-samples.jsonl'):
+        if not _regular(out / name):
+            raise ValueError('Missing observer history')
+    if source in ('legacy', 'adopt') and current is None:
+        for slot in _SLOTS:
+            path = out / slot
+            if path.exists() or path.is_symlink():
+                _directory(path)
+    return current
 
 
 def _link(path, target):

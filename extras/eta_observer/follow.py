@@ -199,13 +199,18 @@ def evidence(s, forecasts, warnings):
         if not demo_done and not ep_hold and not panel_hold and batches!=528 and now<stop:
             allocation+=f" · up to {min(8,available-8)} after ramp"
     score=p.get('diagnostic_scored_at') or (reports[-1] if demo_done else None)
-    if batches not in (None,528) or diagnostic.group(endpoint)<0:
+    diagnostic_note=f"{count_note} · {ep_stage} · {allocation}"
+    if dispute or batches not in (None,528) or diagnostic.group(endpoint)<0:
         score=None
     report_note=(f"{sum(bool(x) for x in reports)} / 4 cumulative reports acknowledged"
                  " · requires normal Arena restoration")
     if dispute:
         n=sum(bool(x) for x in history.get('accepted',()))
         report_note=f"{n} / 4 previously acknowledged · {dispute}"
+        # A failed plan can echo 'complete' and 528 from a previous heartbeat.
+        previous=history.get('batches')
+        diagnostic_note=(f"Previously observed {16*previous:,} / 8,448" if previous is not None
+                         else 'No verified prior count')+' · '+dispute
     details = [
         ('Panel scoring',done_at,panel_hold,score_note),
         (PANEL, checked, panel_hold,
@@ -214,7 +219,7 @@ def evidence(s, forecasts, warnings):
         ('Panel drainage',p['drain'],panel_hold,'Requires sealed package and zero physical occupancy'),
         ('Arena restoration',p['restore'] if diagnostic.normal_restore(p) else None,panel_hold,
          'Requires normal scoring drainage'),
-        ('Diagnostic scoring',score,ep_hold or panel_hold,f"{count_note} · {ep_stage} · {allocation}"),
+        ('Diagnostic scoring',score,ep_hold or panel_hold,diagnostic_note),
         (DIAG,reports[-1] if demo_done else None,ep_hold or panel_hold,report_note),
     ]
     for name,actual,held,note in details:
@@ -222,8 +227,6 @@ def evidence(s, forecasts, warnings):
         prior=None
         if dispute and name in (DIAG,diagnostic.SCORE):
             prior=(history.get('accepted',[0]*4)[-1] or None) if name==DIAG else history.get('scored_at')
-            if name==diagnostic.SCORE:
-                note+=' · '+dispute
             state,eta,lo,hi='disputed',None,None,None
         elif actual:
             eta = lo = hi = actual

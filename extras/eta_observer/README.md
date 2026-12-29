@@ -4,6 +4,18 @@ This companion estimates when the December 2026 replication and presentation evi
 
 Open `rl-eta-observer/index.html` in the workspace. Reload for the latest estimate. `STATUS.md` contains the same tables. Check the data timestamp and `health.json` if a report looks stale. The JSON outputs are private operational records and stay outside Git.
 
+## Revision 3.2.1
+
+The live version stays on 3.1.3 pending separate owner approval. Revision 3.2.1 reads both 3.1.3 and 3.2 histories and gives new forecasts their own version. Historical issues remain unchanged.
+
+| Correction | Acceptance check |
+|---|---|
+| A dispatcher error may reuse the last successful stage and count. A proof rejection disputes both diagnostic rows, including a later veto received after the heartbeat expires. Unknown failures after proof also withhold the result. Previously acknowledged timestamps remain in history. A matching 3.1.3 cache and issued record can date previously verified scoring. Without that match, the final report acknowledgment provides the upper bound. Known contention and scheduling waits can clear normally. | `test_integrity321` exercises all four reported errors, restarts, incomplete prefixes, transient holds and late reads. |
+| A read-only preflight checks the source layout, outputs, health, history and sandbox before stopping the incumbent timer. An unsuccessful conversion or start triggers bounded recovery under the transition lock. | `test_transition32` injects failed preflight, timer and manager races, partial conversion, start failure, retry and failed rollback. |
+| A live process must match the exact systemd unit, main PID and invocation ID. Conversion also requires the handoff operator's lock. A scheduled tick requires the sole active ETA timer and an existing converted generation. | `test_entry321` tries direct calls, forged environment values, missing migration, torn snapshots and pending appends in disposable directories. |
+| Each withdrawal sets a new observation-time boundary. A valid explicit counter observed strictly later establishes a baseline. Only subsequent increases earn service credit. This can undercount the first interval of a retry. | `test_withdraw321` covers all five counter kinds, delayed rows, overlapping withdrawals, corrupt baselines and legacy restart records. |
+| Attribution uses the same occupancy-adjusted scheduling passes as the forward forecast. Rebuild optional worker usage for each change to protected demand. Older forecasts lack fitted windows, so their replay uses current observations restricted to previously matched workload types. | `test_occupancy321` checks zero changes on identical inputs, real progress, load changes, missing evidence, cutoff changes and reconciliation of the total. |
+
 ## Revision 3.2
 
 The observer reads operational metadata. It cannot admit work, authorize a release, certify scientific results or reactivate generic HPO. A shadow run has its own output directory. It never contributes predictions to the production accuracy record.
@@ -28,7 +40,7 @@ Use a separate worktree directly below the research workspace. The local registr
 ```bash
 systemd-run --user --wait --pipe --collect --working-directory="$PWD" \
   -p CPUWeight=idle -p CPUQuota=10% -p Nice=19 -p IOWeight=1 \
-  -p MemoryMax=192M -p TasksMax=8 -p RuntimeMaxSec=125 -p UMask=0077 \
+  -p MemoryMax=192M -p TasksMax=8 -p RuntimeMaxSec=200 -p UMask=0077 \
   chrt --idle 0 ionice -c3 /usr/bin/python3 -B -m unittest discover -s eta_observer -t .
 ```
 
@@ -40,13 +52,15 @@ One transient user timer runs at second 20 each minute, Israel time. Every fifth
 
 One service and a nonblocking lock cover both activities. The combined limits are 10% of one CPU, idle CPU weight, nice 19, I/O weight 1, 192 MiB RAM, eight tasks and 45 seconds per invocation. Neither activity consumes a campaign worker slot. The timer expires in the December 31 presentation window. A reboot or user-manager restart requires checking the timer. An interrupted final history line is excluded and delimited on the next append. Existing history remains append-only.
 
-Use a mode-0700 sibling directory `rl-eta-observer-shadow-v32`. Seed it between issues with copies of the prior cache and both append-only histories. Record sizes and hashes before the first shadow tick. Run `timer.sh shadow-sample` or `timer.sh shadow` only after the legacy tick has finished at seconds 20–31. The shadow guard requires a fresh health write, the legacy timer and no active observer service. Verify several full issues with the intervening samples, the namespace restrictions, issuance consistency, resource use, observed completions and both history prefixes. Never import shadow issues into the live history.
+Use a mode-0700 sibling directory `rl-eta-observer-shadow-v321`. Seed it between issues with copies of the prior cache and both append-only histories. Record sizes and hashes before the first shadow tick. Run `timer.sh shadow-sample` or `timer.sh shadow` only after the legacy tick has finished at seconds 20–31. The shadow guard requires a fresh health write, the legacy timer and no active observer service. Verify several full issues with the intervening samples, the namespace restrictions, issuance consistency, resource use, observed completions and both history prefixes. Never import shadow issues into the live history.
 
 For historical replay, mount copies of `forecast.jsonl`, `capacity-samples.jsonl` and the legacy status history renamed `status-history.jsonl` read-only under `/archive` in an isolated namespace. Run `eta_observer.replay` with the same idle limits and a read-only source tree. It checks the exact source snapshots and available sample prefixes at issue time, then scores matured predictions at the replay cutoff. It cannot reconstruct unrecorded historical task graphs or create prospective forecasts for a new model.
 
 ### Approved observer-only handoff and rollback
 
-Keep 3.1.3 active during testing. Live deployment requires separate owner approval. Use the candidate's `handoff.sh activate --approved` only after validation and explicit approval. The rollback operation is `handoff.sh rollback --approved`. Never start either timer directly during transition. The operator script checks the pinned legacy tree, obtains an exclusive transition lock and checks manager state before stopping just the outgoing timer. Any tick racing that stop must finish on its own. Conversion requires the shared nonblocking invocation lock and idle units. Start only the destination timer, then verify the exclusive timer, next sample, next issue, health and untouched history prefixes. A manager lookup failure or failed conversion stops the handoff. Reconcile the observed timer state before retrying the same direction or rolling back. No campaign service participates.
+Keep 3.1.3 active during testing. Live deployment requires separate owner approval. Use the candidate's `handoff.sh activate --approved` only after validation and explicit approval. The rollback operation is `handoff.sh rollback --approved`. Never start either timer directly during transition. The operator script checks the pinned legacy tree, obtains an exclusive transition lock and checks manager state before stopping just the outgoing timer. Any tick racing that stop must finish on its own. Conversion requires the shared nonblocking invocation lock and idle units. Start only the destination timer, then verify the exclusive timer, next sample, next issue, health and untouched history prefixes. A failed preflight leaves the source running. Once the stop begins, failures including trapped termination signals trigger up to three attempts to reconcile timer ownership. If a single source or target is already active, leave it alone. Otherwise wait for running services, restore the source layout, restart only its timer and verify exclusivity. A failed command still reports failure even if service recovered.
+
+A persistent manager outage, invalid files or an uncatchable process death can require an operator. Never start a second timer or force a conversion during an outage. After recovery, verify manager state and the last issue. If neither timer exists, the approved handoff can resume in the chosen direction after a read-only repair preflight. The legacy reader must see ordinary files before it restarts. No campaign service participates.
 
 The ordinary dashboard names resolve through a single relative pointer to one of two bounded generation directories. A durable private pending row and manifest precede the pointer swap. Only the active generation can append to the public forecast history. A crash before the swap leaves the prior issue visible. A crash after it replays the active pending row exactly once, delimiting a torn tail. Rollback completes that recovery and materializes byte-identical ordinary files before starting the unmodified 3.1.3 reader. Readers spanning a swap should compare issue identifiers and reread on mismatch. Old issues and the separate sample history remain append-only.
 

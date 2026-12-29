@@ -124,7 +124,8 @@ class Costs(unittest.TestCase):
         self.assertEqual(self.closeout()[package]['elapsed'],0)
         self.s['receipt_breaks']=[]
         self.append(1400,**{'report-end':1240})
-        self.assertEqual(self.closeout()[package]['elapsed'],70)
+        # Both statuses predate the observed withdrawal at 1430.
+        self.assertEqual(self.closeout()[package]['elapsed'],0)
 
     def test_explicit_interruption_and_reset_remove_credit(self):
         for problem in ('blocked','health','reset'):

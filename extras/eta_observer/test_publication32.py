@@ -53,7 +53,8 @@ def old_reader(out, *, refresh=False):
     old = repo.parent / 'rl-eta-v313'
     with tempfile.TemporaryDirectory() as d:
         if old.is_dir():
-            subprocess.run(['git', '--no-optional-locks', 'diff', '--quiet', OLD, '--', 'extras/eta_observer'],
+            subprocess.run(['git', '--no-optional-locks', '-c', 'core.preloadIndex=false',
+                            '-c', 'index.threads=1', 'diff', '--quiet', OLD, '--', 'extras/eta_observer'],
                            check=True, cwd=old)
         else:
             # A regular git checkout may not have the research worktrees.
