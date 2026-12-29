@@ -227,8 +227,65 @@
         </div>
         <div class="row">
           <button id="stars" class="selected">Presentation roster</button
-          ><button id="all">All compatible</button><small id="number"></small>
+          ><button id="all">All compatible</button>
+          <button id="performance" aria-expanded="false" aria-controls="scores">Performance ▾</button>
+          <small id="number" role="status"></small>
         </div>
+        <section id="scores" aria-label="Performance filters" hidden>
+          <div class="rankControls">
+            <label>Evaluation<select id="panel"></select></label>
+            <label>Distance<select id="distance"></select></label>
+            <label>Conditions<select id="difficulty"></select></label>
+            <label
+              >Order by<select id="sort">
+                <option value="rate">Completion</option>
+                <option value="speed">Finisher speed</option>
+                <option value="progress">Mean progress</option>
+                <option value="budget">Decisions</option>
+                <option value="name">Name</option>
+              </select></label
+            >
+          </div>
+          <div class="presets">
+            <button data-preset="reliable">Most reliable</button>
+            <button data-preset="fast">Fastest</button>
+            <button data-preset="both">Fast and reliable</button>
+            <button data-preset="robust">Most robust</button>
+            <button id="frontier" aria-pressed="false">Pareto frontier</button>
+            <button id="resetScores">Reset</button>
+          </div>
+          <div class="rankControls thresholds">
+            <label
+              >Min completion %<input
+                id="minRate"
+                type="number"
+                min="0"
+                max="100"
+                step="any"
+                placeholder="Any"
+            /></label>
+            <label
+              >Min speed · m/s<input id="minSpeed" type="number" min="0" step="any" placeholder="Any"
+            /></label>
+            <label
+              >Min progress %<input
+                id="minProgress"
+                type="number"
+                min="0"
+                max="100"
+                step="any"
+                placeholder="Any"
+            /></label>
+            <label
+              >Min decisions · M<input id="minAge" type="number" min="0" step="0.000001" placeholder="Any"
+            /></label>
+            <label
+              >Max decisions · M<input id="maxAge" type="number" min="0" step="0.000001" placeholder="Any"
+            /></label>
+          </div>
+          <p id="rankNote"></p>
+        </section>
+        <p id="emptyScores" hidden></p>
         <div id="results"></div>
         <button id="more">Load more</button>
       </section>

@@ -16,4 +16,5 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_TH
 export PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 MPLCONFIGDIR="$STADIUM_HOME/mpl"
 unset PYTHONOPTIMIZE
 if [[ "${1:-}" == "--check" ]]; then shift; exec "$py" -m unittest stadium.tests "$@"; fi
+if [[ "${1:-}" == "--check-index" ]]; then shift; exec "$py" -m unittest stadium.test_performance "$@"; fi
 exec "$py" -m stadium.app "$@"

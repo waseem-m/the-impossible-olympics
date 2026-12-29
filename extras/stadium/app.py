@@ -11,6 +11,7 @@ import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
 
+from . import performance
 from .catalog import (
     ENGINE,
     HERE,
@@ -100,6 +101,8 @@ class Handler(BaseHTTPRequestHandler):
                     return self.send_error(404)
                 return self.send(dump(out))
 
+        if path == "/performance":
+            return self.send(s.performance)
         if path == "/library":
             return self.send(s.library)
         if path == "/api/catalog":
@@ -124,7 +127,15 @@ class Handler(BaseHTTPRequestHandler):
             )
         if path in ("/main.js", "/render.js", "/present.js", "/plot.js", "/look.css"):
             return self.asset(ENGINE / "population/web" / path[1:])
-        if path in ("/", "/style.css", "/ui.js", "/bridge.js", "/stadium.js"):
+        if path in (
+            "/",
+            "/style.css",
+            "/ui.js",
+            "/bridge.js",
+            "/stadium.js",
+            "/discovery.mjs",
+            "/scores.js",
+        ):
             return self.asset(HERE / "web" / (path[1:] or "index.html"))
         self.send_error(404)
 
@@ -165,12 +176,17 @@ def server(port, research=False):
     s.data, s.make, s.session = data, course, Session(data, research)
     s.library = dump(
         dict(
-            roster=[a for a in data["roster"].values() if research or not a["archive"]],
+            roster=[
+                performance.public_entry(a, data["records"][k])
+                for k, a in data["roster"].items()
+                if research or not a["archive"]
+            ],
             films=list(MOVIES),
             lists=data["lists"],
             research=research,
         )
     )
+    s.performance = dump(performance.load(data, research))
     s.metrics = dump(data["evidence"])
     return s
 
@@ -185,12 +201,19 @@ def main():
     )
     parser.add_argument("--serve", action="store_true", help="Only run the local web server")
     parser.add_argument("--port", type=int, default=0)
+    parser.add_argument(
+        "--index", action="store_true", help="Refresh score filters from existing verified evidence"
+    )
     args = parser.parse_args()
     if args.prepare:
-        return prepare()
+        prepare()
+        if not args.index:
+            return
     verify_sources()
     if not (HOME / "current").exists():
         prepare()
+    if args.index:
+        return performance.prepare()
     with (
         server(args.port, args.research) as s,
         tempfile.TemporaryDirectory(prefix="chrome-", dir=HOME) as profile,

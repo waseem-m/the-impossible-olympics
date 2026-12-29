@@ -712,3 +712,166 @@ dialog::backdrop {
 #inside select {
   max-width: 100%;
 }
+/* Evidence controls remain compact on the classroom projector. */
+#performance {
+  color: var(--sky);
+  margin-left: 0.3em;
+}
+#performance[aria-expanded="true"],
+#frontier[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--night);
+  border-color: var(--gold);
+}
+#scores {
+  --grid: 2fr 1.2fr 1.1fr 1fr;
+  border: 1px solid #35536f;
+  background: linear-gradient(120deg, #122841, #0d1b32);
+  border-radius: 14px;
+  padding: 0.9em 1.12em;
+}
+.rankControls {
+  display: grid;
+  grid-template-columns: var(--grid);
+  gap: 0.85em;
+}
+.rankControls label {
+  min-width: 0;
+  font-weight: 700;
+  color: #bfd4e6;
+}
+.rankControls label :is(input, select) {
+  margin-top: 0.24em;
+  background: #07172b;
+  min-width: 0;
+  min-height: 2.2em;
+  padding: 0.33em 0.55em;
+}
+.rankControls input::placeholder {
+  color: #879fb8;
+  font-weight: 400;
+}
+.rankControls input {
+  cursor: text;
+}
+.rankControls input:invalid {
+  border-color: #ff8b61;
+}
+.presets {
+  display: flex;
+  gap: 0.55em;
+  margin: 0.85em 0;
+  flex-wrap: wrap;
+}
+.presets button {
+  font-size: 0.86em;
+}
+#resetScores {
+  margin-left: auto;
+  background: transparent;
+}
+.thresholds {
+  --grid: repeat(5, minmax(0, 1fr));
+}
+#rankNote,
+#emptyScores {
+  font-size: 0.84em;
+  color: #c5daed;
+  margin: 0.85em 0 0;
+}
+#emptyScores {
+  border-left: 3px solid var(--gold);
+  padding: 0.25em 0.8em;
+}
+#number {
+  margin-left: auto;
+}
+.scoreCard {
+  border-top: 1px solid #345372;
+  padding-top: 0.75em;
+  margin: 0.7em 0 0.25em;
+}
+.scoreCard .stats {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.3em;
+  margin: 0.1em 0 0.6em;
+}
+.stats strong {
+  display: block;
+  font-size: 1.43em;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.stats div:first-child strong {
+  color: var(--sky);
+}
+.stats div:nth-child(2) strong {
+  color: var(--gold);
+}
+.stats small {
+  font-size: 0.73em;
+}
+.scoreRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.4em;
+  flex-wrap: wrap;
+  font-size: 0.82em;
+  color: #d4e2f2;
+  font-variant-numeric: tabular-nums;
+}
+.scoreRow span:first-child {
+  font-weight: 700;
+}
+.scoreCard .scoreRow + .scoreRow {
+  margin-top: 0.28em;
+}
+#inside .evidence {
+  border-top: 1px solid var(--edge);
+  padding: 0.55em 0;
+}
+#inside .evidence summary {
+  cursor: pointer;
+  color: var(--sky);
+  font-weight: bold;
+}
+#inside .evidence table {
+  width: 100%;
+  text-align: right;
+  font-size: 0.83em;
+  border-spacing: 0 0.45em;
+}
+#inside .evidence :is(th, td):first-child {
+  text-align: left;
+}
+#inside .evidence th {
+  color: var(--soft);
+}
+#inside .evidence td {
+  font-variant-numeric: tabular-nums;
+}
+#library:has(#scores:not([hidden])) {
+  padding-top: 1.75vh;
+}
+#library:has(#scores:not([hidden])) h2 {
+  font-size: 1.72em;
+  margin-bottom: 0;
+}
+@media (max-width: 1050px) {
+  .rankControls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #number {
+    margin-left: 0;
+  }
+}
+@media (max-width: 760px) {
+  .rankControls {
+    grid-template-columns: 1fr;
+  }
+  .filters > * {
+    flex-basis: 45%;
+  }
+}

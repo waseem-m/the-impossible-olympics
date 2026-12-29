@@ -1,3 +1,5 @@
+import { explorer } from "./scores.js";
+import { decisions } from "./discovery.mjs";
 import { colors, laws, draw, hero } from "./stadium.js";
 const $ = (id) => document.getElementById(id);
 function tag(t, text, cls) {
@@ -24,6 +26,7 @@ function notice(text) {
 function dialog(title, ...nodes) {
   $("inside").replaceChildren(tag("h3", title), ...nodes);
   $("dialog").showModal();
+  $("inside").scrollTop = 0;
 }
 async function api(url, p) {
   const r = await fetch(
@@ -33,7 +36,7 @@ async function api(url, p) {
   if (!r.ok) throw Error((await r.json()).error || "Unavailable");
   return r.json();
 }
-const app = await api("/library"),
+const [app, scoreData] = await Promise.all([api("/library"), api("/performance").catch(() => null)]),
   byId = new Map(app.roster.map((a) => [a.id, a]));
 const events = {
   "biped-running": ["Biped running", 50, 40],
@@ -74,8 +77,15 @@ const defaultIDs = (e) =>
     .slice(0, 3)
     .map((a) => a.id);
 function title(a) {
-  const n = a.name === "horizon/wide/1536" ? "Wide · Horizon" : a.name;
-  return n + (a.age && a.age > 1000 ? " · " + (a.age / 1e6).toFixed(2) + "M" : a.age ? " · #" + a.age : "");
+  const n = a.name === "horizon/wide/1536" ? "Wide · Horizon" : a.name.replace(/@\d+$/, "");
+  return (
+    n +
+    (a.age && decisions(a) !== null
+      ? " · " + (a.age / 1e6).toFixed(3).replace(/0$/, "") + "M"
+      : a.age
+        ? " · #" + a.age
+        : "")
+  );
 }
 let page = "",
   event = "biped-running",
@@ -352,6 +362,11 @@ function library(i = null) {
   $("filter").value = i === null ? "" : event;
   $("filter").disabled = i !== null;
   $("libraryTitle").textContent = i === null ? "Athlete library" : "Select lane " + (i + 1);
+  discovery.enter(
+    i === null
+      ? null
+      : { event, distance: $("length").value === "2" ? "extended" : "primary", tier: $("tier").value },
+  );
   open("library");
   search();
 }
@@ -378,13 +393,14 @@ function info(a) {
     tag("p", "Live exhibitions use corrected rules. Only prepared fields have interactive recordings."),
     play,
   ];
+  const additional = [];
   if (a.confirmed && Object.keys(a.confirmed).length) {
-    lines.push(tag("h3", "Critic III · Independent confirmation"));
+    additional.push(tag("h3", "Critic III · Independent confirmation"));
     for (const [line, table] of Object.entries(a.confirmed)) {
       for (const tier of ["ordinary", "hard"]) {
         const q = table[tier];
         if (!q) continue;
-        lines.push(
+        additional.push(
           tag(
             "p",
             line +
@@ -410,6 +426,11 @@ function info(a) {
       fields,
       a.shows.map((k) => [k, app.lists.find((f) => f.key === k).title]),
     );
+    if (discovery.shown()) {
+      const n = $("distance").value === "extended" ? 2 : 1;
+      const preferred = "width" + n + $("difficulty").value;
+      if (a.shows.includes(preferred)) fields.value = preferred;
+    }
     const group = tag("div", undefined, "row");
     group.append(
       fields,
@@ -417,12 +438,17 @@ function info(a) {
     );
     lines.push(group);
   }
-  dialog(title(a), ...lines);
+  dialog(title(a), ...lines, ...discovery.details(a), ...additional);
 }
 function use(a) {
   if (slot === null) {
     event = a.event;
     ids = [a.id];
+    if (discovery.shown()) {
+      // Carry over a single distance and tier, never a private scenario key.
+      $("length").value = $("distance").value === "extended" ? "2" : "1";
+      $("tier").value = $("difficulty").value === "all" ? "ordinary" : $("difficulty").value;
+    }
     choose(event, true);
   } else ids[slot] = a.id;
   slot = null;
@@ -435,7 +461,7 @@ function search() {
     v = $("version").value;
   $("stars").classList.toggle("selected", !all);
   $("all").classList.toggle("selected", all);
-  const rows = (all ? app.roster : stars).filter(
+  const matched = (all ? app.roster : stars).filter(
     (a) =>
       (!e || a.event === e) &&
       (!v || a.version === v) &&
@@ -446,9 +472,11 @@ function search() {
           .toLowerCase()
           .includes(text)),
   );
-  $("number").textContent = rows.length + " entries";
+  const rows = discovery.filter(matched);
+  if (!discovery.shown()) $("number").textContent = rows.length + " entries";
   $("results").replaceChildren(
-    ...rows.slice(0, limit).map((a) => {
+    ...rows.slice(0, limit).map((row) => {
+      const a = row.a;
       const el = tag("div"),
         controls = tag("div", undefined, "row");
       controls.append(
@@ -469,6 +497,7 @@ function search() {
             (a.nominee ? " · III nominee" : ""),
         ),
         tag("p", (a.width ? "Critic " + a.width + "  /  " : "") + a.method + (a.seed ? " · " + a.seed : "")),
+        ...(row.rows ? [discovery.card(row)] : []),
         controls,
       );
       return el;
@@ -476,6 +505,21 @@ function search() {
   );
   $("more").hidden = rows.length <= limit;
 }
+const discovery = explorer({
+  data: scoreData,
+  tag,
+  options,
+  events,
+  refresh: () => {
+    limit = 36;
+    search();
+  },
+  expand: () => {
+    all = true;
+    limit = 36;
+    search();
+  },
+});
 options($("filter"), [["", "All events"], ...Object.entries(events).map(([k, v]) => [k, v[0]])]);
 $("find").oninput = () => {
   if ($("find").value) all = true;
