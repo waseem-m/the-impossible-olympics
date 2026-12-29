@@ -1,4 +1,4 @@
-"""Installed only after protected closure. No generic startup path, even on rollback."""
+"""Installed under exclusive ownership. No generic startup path, even on rollback."""
 from pathlib import Path
 import sys
 

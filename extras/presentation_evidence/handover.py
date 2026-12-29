@@ -23,23 +23,35 @@ def checkpoint(root, phase, **payload):
     return record
 
 
-def release(workspace):
+def delivery(workspace):
     """Verify the independent publisher's authorization. Never issue one here."""
     local = workspace/LOCAL
     gates = local/"r41"
     status = data(gates/"status41.json")
     delivery = data(gates/"delivery.json")
     build = sha(gates/"active.json")
-    authority = data(local/"release-authority.json")
     require(0 <= time.time()-status["at"] < 600 and not status.get("failure")
             and not status.get("disarmed") and status["matrix"] and not status["pending"]
             and set(status["passed"]) == set(delivery["results"]) == {f"G{i}" for i in range(1,11)}
-            and build == delivery["build"] == authority["build"]
+            and build == delivery["build"]
             and digest([build,delivery["results"]]) == delivery["permit"] == status["delivery"]
             and status["science"], "Release gates unavailable")
     with closing(readonly(local/"work.sqlite")) as db:
         require(db.execute("SELECT science,matrix,delivery FROM r41_permit WHERE k=1").fetchone()
                 == (status["science"],status["matrix"],status["delivery"]), "Release revoked")
+    return dict(build=build, delivery=status["delivery"], matrix=status["matrix"], science=status["science"])
+
+
+def release(workspace):
+    """Only the verified official package unlocks publication or the endpoint study."""
+    local = workspace/LOCAL
+    verified = delivery(workspace)
+    build = verified["build"]
+    authority = data(local/"release-authority.json")
+    require(build == authority["build"],"Different release build")
+    with closing(readonly(local/"work.sqlite")) as db:
+        require(db.execute("SELECT science,matrix,delivery FROM r41_permit WHERE k=1").fetchone()
+                == tuple(verified[k] for k in ("science","matrix","delivery")), "Release revoked")
         token, expected = db.execute(
             "SELECT token,receipt FROM task WHERE id='review/package' AND status='done'").fetchone()
     path = local/"receipts"/(hashlib.sha256(b"review/package").hexdigest()+".json")
@@ -47,7 +59,7 @@ def release(workspace):
     require(sha(path) == expected and doc["task"]=="review/package" and doc["token"]==token
             and doc["result"]["verified"]==authority["proof"]==
             sha(local/VERSION/"reports/verification.json"),"Unverified package")
-    return dict(build=build, receipt=expected, delivery=status["delivery"], proof=authority["proof"])
+    return dict(build=build, receipt=expected, delivery=verified["delivery"], proof=authority["proof"])
 
 
 def decision(remaining, protected_alive, reservations, incoming, healthy, sealed,

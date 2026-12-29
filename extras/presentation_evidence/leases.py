@@ -86,7 +86,13 @@ def production_check(workspace, state, now):
             and list(_binding(local) or ()) == state["permission"]
             and permission["science"] == state["permission"][1], "Permission unavailable")
     control = directory(workspace)
-    require(not (control/"protected-only").exists() and
+    from . import residual
+    if residual.concurrent(control):
+        auth = residual.authority(workspace)
+        require([auth["build"],auth["science"]]==state["permission"]
+                and auth==data(control/"clearance.json")["release"]
+                and residual.room(grant)>0, "Residual authority revoked")
+    require(not (control/"protected-only").exists() and not (control/"terminal.json").exists() and
             sha(control/"approved.json")==state["approval"], "Lease revoked")
 
 

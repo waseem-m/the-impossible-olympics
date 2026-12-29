@@ -12,11 +12,15 @@ if __name__=="__main__" and not __package__:
     sys.path.append(str(Path(__file__).resolve().parents[1]))
     __package__="presentation_evidence"
 
-from . import arena, dispatch, handover, leases, recovery, scoring
+from . import arena, dispatch, handover, leases, recovery, scoring, residual
 from .freeze import scoring_stop
 from .safety import LOCAL, Hold, data, digest, require, sha
 
 REQUIRED = {
+    "test_live_permissions_before_package", "test_spare_slots_pre_yield_and_pressure",
+    "test_adoption_uses_actual_retirement_receipts",
+    "test_residual_trial_while_six_protected","test_unverified_generations_cannot_transfer",
+    "test_early_panel_only_counts_before_release", "test_early_panel_rechecks_before_freeze",
     "test_endpoint_panel_busy_repeated_then_recover",
     "test_endpoint_wrapped_lock_codes_and_resume","test_endpoint_noncontention_stays_hard",
     "test_endpoint_registration_survives_verified_rebind",
@@ -99,8 +103,9 @@ def permit(workspace, root, key):
     require(slot["token"]==key and slot["worker"]==leases.identity(os.getpid())
             and leases.live(slot["owner"]) and slot["owner"][0]==grant["pid"]
             and slot["epoch"]==grant["epoch"] and 0<=now-slot["at"]<leases.TTL
-            and grant["supplementary"]==1 and not any(grant[k] for k in
-            ("critic_requested","visual","corrected","target","count"))
+            and grant["supplementary"]==1 and residual.room(grant)>=1
+            and (not (grant["corrected"] or grant["target"]) or
+                 (residual.concurrent(root) and grant["target"]==grant["corrected"]))
             and not (workspace/LOCAL/"hold").exists() and arena.held(workspace)
             and not (root/"protected-only").exists() and not (root/"terminal.json").exists(),
             "Verification lease unavailable")
@@ -125,11 +130,11 @@ def perform(workspace, key):
                 return 75
             time.sleep(.1)
     tested=verified_tests(workspace,root)
-    authority=handover.release(workspace)
+    authority=residual.authority(workspace)
     retired=data(root/"retired.json")
 
     def archive_permit():
-        require(authority==handover.release(workspace) and dispatch.closed(workspace)==(0,True,True)
+        require(authority==residual.authority(workspace) and (residual.concurrent(root) or dispatch.closed(workspace)==(0,True,True))
                 and tested==verified_tests(workspace,root) and retired==data(root/"retired.json")
                 and (root/"transferred").is_file(), "Retirement authorization changed")
         return permit(workspace,root,key)
@@ -142,7 +147,7 @@ def perform(workspace, key):
                                     compatibility=binding)
     validate_pilot(result,binding)
     require(tested==verified_tests(workspace,root) and binding==dispatch.compatible(workspace)
-            and authority==handover.release(workspace) and permit(workspace,root,key),
+            and authority==residual.authority(workspace) and permit(workspace,root,key),
             "Verification changed during rehearsal")
     handover.durable(attempt(root,key)/"proposal.json",dict(binding=binding,tests=tested,release=authority,
         inventory=archive,retirement=digest(retired),pilot=result,at=time.time(),
@@ -204,7 +209,7 @@ def _verified_proposal(workspace,root):
     c=data(folder/"proposal.json")
     require(c["token"]==key and digest(c)==data(folder/"exit.json")["proposal"]
             and c["at"]<=time.time()<min(c["expires"],scoring_stop(root.parent))
-            and c["release"]==handover.release(workspace) and c["tests"]==verified_tests(workspace,root)
+            and c["release"]==residual.authority(workspace) and c["tests"]==verified_tests(workspace,root)
             and c["inventory"]==sha(root/"archive-verified.json") and c["retirement"]==sha(root/"retired.json")
             and c["binding"]["registration"]==scoring.REGISTRATION,"Stale qualification")
     validate_pilot(c["pilot"],c["binding"])
@@ -249,3 +254,8 @@ if __name__=="__main__":
     except Hold as exc:
         print("Verification held",exc,flush=True)
         sys.exit(75)
+    except Exception as exc:
+        from .endpoint_ledger import contention
+        if contention(exc):
+            sys.exit(75)
+        raise

@@ -13,7 +13,7 @@ import sys
 import time
 import uuid
 
-from . import arena, followups, leases, recovery, scoring, first_batch, handover
+from . import arena, followups, leases, recovery, scoring, first_batch, handover, residual
 from .freeze import scoring_stop
 from .safety import LOCAL, VERSION, Hold, atomic, data, digest, readonly, require, science, sha
 
@@ -89,7 +89,8 @@ def permitted(workspace, root, now):
             and not (root/"terminal.json").exists() and not (root/"protected-only").exists(),
             "Protected-only mode")
     require((workspace/"rl-distill-hpo-local/capacity/sd-finished").is_file()
-            and not visual_open(workspace,now) and closed(workspace)==(0,True,True)
+            and not visual_open(workspace,now)
+            and (residual.concurrent(root) or closed(workspace)==(0,True,True))
             and not (workspace/LOCAL/"hold").exists(), "Open protected work")
     require(now < scoring_stop(root.parent), "Scoring closed")
     approval = data(root/"approved.json")
@@ -123,10 +124,13 @@ def cohort_remaining(workspace):
     return work[min(work)] if work else 0
 
 
-def target(info, available, todo, now, status, stop):
+def target(info, available, todo, now, status, stop, *, reserve=None):
     # The allocator's residual includes the existing optional processes. Reserve
     # their physical slots until exit. Never queue behind a protected request.
     leases.bounds(info,status,now,stop,info["usage"]["shared"],info["usage"]["local"])
+    if reserve is not None:
+        require(type(reserve) is int and reserve>=0, "Invalid protected reserve")
+        return max(0,min(todo, min(available,residual.room(info))-reserve))
     if any(info[k] for k in ("critic_requested","count","visual","target","corrected")):
         return 0
     return max(0,min(available,leases.LIMIT,todo))
@@ -139,6 +143,9 @@ def launch(workspace, module, group, key, *, script="worker_v2.py"):
            key, "hpo.score"]
     env = dict(os.environ, OLYMPICS_PYTHON=str(workspace/".venv/bin/python"),
                OLYMPICS_STORAGE="local", PYTHONUNBUFFERED="1", PYTHONDONTWRITEBYTECODE="1")
+    if script in ("worker_v2.py","qualification.py") and residual.concurrent(root):
+        # Yield CPU and disk priority to the unchanged protected workers.
+        cmd=["/usr/bin/chrt","--idle","0","/usr/bin/ionice","-c3",*cmd]
     with (root/"worker.log").open("ab") as stream:
         proc = subprocess.Popen(cmd, stdout=stream, stderr=stream, env=env)
     for _ in range(20):
@@ -216,6 +223,9 @@ def dispatcher(workspace, module):
                 self.verifier=None
                 self.active=self.pool.children
                 if not q.record_exit(root,child,self.pool,rc):
+                    if rc == 75:
+                        self.pool.blocked_until=now+15
+                        return False
                     q.retry(root,f"Verification child exit {rc}",now)
             if (root/"approved.json").exists() or not (root/"transferred").exists():
                 return False
@@ -226,9 +236,10 @@ def dispatcher(workspace, module):
                 return False
             if (root/"retry.json").exists() and now<data(root/"retry.json")["after"]:
                 return False
-            if closed(workspace)!=(0,True,True) or (module.LOCAL/"hold").exists():
+            if ((not residual.concurrent(root) and closed(workspace)!=(0,True,True))
+                    or (module.LOCAL/"hold").exists() or now<self.pool.blocked_until):
                 return False
-            handover.release(workspace)
+            residual.authority(workspace)
             if q.successful(root):
                 q.authorize(workspace,root)
                 return False
@@ -327,10 +338,10 @@ def dispatcher(workspace, module):
                         from . import endpoint
                         reason="Panel complete"
                         if (root/endpoint.ENTRY).is_file():
-                            reason="Reconciling final panel exits"
+                            reason="Panel scored privately, awaiting verified package"
                             prior=data(module.LOCAL/"grant.json")
                             if (not self.active and not prior["supplementary"] and self.gate.workers()==0
-                                    and prior.get("epoch")==self.pool.epoch):
+                                    and prior.get("epoch")==self.pool.epoch and closed(workspace)==(0,True,True)):
                                 endpoint.drain(workspace,self.pool)
                                 reason="Panel complete"
                     elif self.pool.stage!="full":
@@ -345,7 +356,8 @@ def dispatcher(workspace, module):
                 self.holds=0
             except Exception as exc:
                 auth,reason=None,str(exc)
-                if now>=self.pool.blocked_until:
+                from .endpoint_ledger import contention
+                if not contention(exc) and now>=self.pool.blocked_until:
                     self.holds+=1
                     self.pool.blocked_until=now+min(300,15*2**min(self.holds,4))
                     if self.holds>=6:
@@ -359,14 +371,20 @@ def dispatcher(workspace, module):
                     try:
                         require(self.gate.workers()==len(self.active)+len(self.children)+len(self.visual),
                                 "Unreconciled worker count")
+                        reserve=None
+                        if residual.concurrent(root):
+                            reserve=residual.headroom(workspace,(v[2] for v in self.children.values()))
                         count=target(grant_view(base,self.pool.epoch,len(self.active)),
                                      available,1 if verify else next_cohort,time.time(),data(module.LOCAL/"status.json"),
-                                     scoring_stop(root.parent))
+                                     scoring_stop(root.parent),reserve=reserve)
                         if not verify and self.pool.stage!="full":
                             count=min(count,1 if self.pool.stage=="trial" else 0)
                     except Exception as exc:
                         reason=str(exc)
                 try:
+                    # A lack of surplus is neither a retry nor a stalled scorer.
+                    if not count or not auth:
+                        self.stall_since=now
                     if verify and count and not self.active and not self.verifier:
                         key=uuid.uuid4().hex
                         proc=launch(workspace,module,self.group,key,script="qualification.py")
@@ -401,7 +419,7 @@ def dispatcher(workspace, module):
 
 
 def serve(workspace):
-    # Installed only after mandatory closure. A crash before handover completion
+    # Installed only under exclusive ownership. A crash before handover completion
     # must still service protected work but cannot issue a scoring capability.
     controller=dispatcher(workspace,load(workspace))
     while time.time()<recovery.WINDOW_END:

@@ -7,7 +7,7 @@ from pathlib import Path
 from . import freeze
 from .freeze import CUTS, TZ
 
-from . import history, official, panel, summary
+from . import handover, history, official, panel, summary
 from .safety import Hold, VERSION, data, encode, readonly, require, science, sha
 
 ERRORS = official.ERRORS + (Hold, StopIteration, AttributeError)
@@ -133,7 +133,7 @@ def _activity(root, seal, now, counts):
         return "Scheduler status unavailable or stale. Allocation unknown."
 
 
-def supplementary(workspace, now):
+def supplementary(workspace, now, *, release_record=None):
     base=workspace/"rl-presentation-local/supplement"
     seal=(base/"registration.sha256").read_text().strip()
     require(sha(base/"registration.json")==seal,"Changed roster")
@@ -155,9 +155,17 @@ def supplementary(workspace, now):
     ready=[]
     if counts["done"]:
         try:
-            ready=summary.collect(workspace,seal)
+            # Early batches are private. Neither a live lease nor completed rows
+            # authorize even an incremental result before package verification.
+            binding=handover.release(workspace)
+            checked=summary.collect(workspace,seal)
+            require(handover.release(workspace)==binding,"Release changed during aggregation")
         except ERRORS:
-            activity+=" Outcome checks pending. Tables withheld."
+            activity+=" G1–G10, final package or outcome checks pending. Tables withheld."
+        else:
+            ready=checked
+            if ready and release_record is not None:
+                release_record.update(binding)
     suffix=f"{spec['protocol']} · {spec['revision']}"
     checked=len(ready)
     for b in ready:
@@ -190,8 +198,9 @@ def packet(workspace, now):
         cards=[dict(official.block("Historical tables",2,note="Historical checks failed."),version="Historical")]
     official_cards,status=corrected(workspace)
     cards.extend(official_cards)
+    release_record={}
     try:
-        extra,supplement=supplementary(workspace,now)
+        extra,supplement=supplementary(workspace,now,release_record=release_record)
         cards.extend(extra)
     except ERRORS:
         supplement=f"{panel.LABEL} · all cohorts · fixed-distance-v2 · {panel.REVISION}. Held for verification."
@@ -200,7 +209,7 @@ def packet(workspace, now):
     cards.sort(key=lambda b:(not b.get("highlight",False),b["priority"],b["title"]))
     return dict(time=now.astimezone(TZ).strftime("%d %b %Y %H:%M"), blocks=cards,
                 status=status+" Internal review only. Official release requires G1–G10 and final verification.",
-                supplement=supplement)
+                supplement=supplement,supplement_release=release_record or None)
 
 
 def html(doc):

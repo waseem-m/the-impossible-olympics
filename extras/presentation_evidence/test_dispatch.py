@@ -323,12 +323,16 @@ class LeaseTests(unittest.TestCase):
     def test_failed_pilot_cannot_authorize_after_cooldown(self):
         self._progression(fail_after_proposal=True)
 
-    def _progression(self,fail_after_proposal=False):
+    def _progression(self,fail_after_proposal=False,concurrent=False):
         """Real subprocess and SQLite boundaries, with a disposable deterministic physics fixture."""
         from . import qualification
         (self.root/"approved.json").unlink()
         (self.root/"first-trial.json").unlink()
-        atomic(self.root/"retired.json",dict(retired=True))
+        if concurrent:
+            self.enterContext(patch.object(dispatch.handover,"delivery",
+                return_value=dict(build="build",science="permit",matrix="m",delivery="d")))
+        busy=6 if concurrent else 0
+        atomic(self.root/"retired.json",dict(retired=True,mode=dispatch.residual.MODE if concurrent else None))
         atomic(self.root/"transferred",{"retired":sha(self.root/"retired.json")})
         atomic(self.local/dispatch.VERSION/"protocol.json",dict(semantics="synthetic",confirmation={"x":[[42]]}))
         fake=self.work/"group"
@@ -337,7 +341,7 @@ class LeaseTests(unittest.TestCase):
         (self.work/"rl-hpo-local").mkdir()
         children=[]
         gate=SimpleNamespace(generic_cgroup=self.work/"group-file",lock=nullcontext,demand=lambda:0,
-            workers=lambda:sum(p.is_alive() for p in children))
+            workers=lambda:busy*int(bool(children) or hasattr(mod, "started"))+sum(p.is_alive() for p in children))
         other=self.work/"population"
         mod=SimpleNamespace(Gate=lambda w:gate,Board=lambda:None,LOCAL=self.local,
                             pop=SimpleNamespace(LOCAL=other),atomic=atomic)
@@ -345,10 +349,12 @@ class LeaseTests(unittest.TestCase):
             def resources(self):
                 pass
             def allocate(self,upstream):
+                mod.started=True
+                self.children={str(i):(None,None,dict(kind="measure")) for i in range(busy)}
                 for folder in (mod.LOCAL,other):
                     mod.atomic(folder/"grant.json",dict(signal(time.time()),pid=os.getpid(),
-                               generic=len(self.active),generic_budget=21))
-                return 0
+                               generic=len(self.active),generic_budget=21-busy,corrected=busy,target=busy))
+                return busy
         mod.Campaign=Protected
         def launch(w,m,g,key,script="worker_v2.py"):
             handler=qualification.perform if script=="qualification.py" else worker_v2.run
@@ -373,7 +379,7 @@ class LeaseTests(unittest.TestCase):
         atomic(self.local/"r41/active.json",dict(path=str(revision)))
         binding=dict(registration=self.seal,permission=self.permit,drivers={},launcher=sha(revision/"run"))
         with patch.dict(os.environ,OLYMPICS_CAPACITY_DIR="fixture"), \
-                patch.object(dispatch,"closed",return_value=(0,True,True)), \
+                patch.object(dispatch,"closed",return_value=(10,False,False) if concurrent else (0,True,True)), \
                 patch.object(dispatch,"visual_open",return_value=False), \
                 patch.object(dispatch,"revisions",return_value={}), \
                 patch.object(dispatch,"compatible",return_value=binding), \
@@ -435,6 +441,7 @@ class LeaseTests(unittest.TestCase):
             ctl.tick()
             self.assertEqual(ctl.pool.stage,"full",data(self.root/"status.json"))
             self.assertEqual(len(ctl.active),2)
+            self.assertEqual(data(self.local/"grant.json")["corrected"],busy)
             self.assertEqual(data(self.local/"grant.json")["generic_budget"],0)
             for child in children:child.close()
 

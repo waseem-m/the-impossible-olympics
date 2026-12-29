@@ -42,7 +42,7 @@ The companion reads official results through read-only SQL. Optional jobs have n
 
 The supplementary registration freezes 81 deployment views of 77 weight files by digest, including the original exhibition, all 24 original Cat endpoints, later 20-second policies, Stride's two views, Tempo, Glide, historical specialists and matched cohorts. The roster includes per-deployment source evidence, aliases, seed roles, native clocks and omissions. Representative views are separate from paired method cohorts. A 256-command Cat stays at its trained clock floor after command 256. The same 224 fresh keys per distance cover 32 nominal, 128 ordinary and 64 hard scenarios. The extended draw uses an additional offset. Both sets are outside the legacy 32-bit domain, and registration also checks explicit confirmation keys. No protected data is needed for that check.
 
-The full supplementary design is 36,288 races in 2,268 batches of 16. The estimate of 4.02 worker-hours at historical mean rates and 6.57 at slow observed rates excludes scheduling waits. These are conditional costs, without an ETA guarantee. The original dispatcher cannot issue a verified revocable residual lease to this companion. The retirement timer observes mandatory closure. Only the replacement dispatcher can launch the isolated rehearsal and registered workers. Do not insert optional tasks in the official ledger. Absent, pending, running, interrupted, failed, deferred, completed and corrupt optional storage are tested independently of mandatory verification.
+The full supplementary design is 36,288 races in 2,268 batches of 16. The estimate of 4.02 worker-hours at historical mean rates and 6.57 at slow observed rates excludes scheduling waits. These are conditional costs, without an ETA guarantee. The original dispatcher cannot issue a verified revocable residual lease to this companion. The legacy retirement route waits for mandatory closure. The protected-only route below can verify an existing permanent retirement during training. Only the replacement dispatcher can launch the isolated rehearsal and registered workers. Do not insert optional tasks in the official ledger. Absent, pending, running, interrupted, failed, deferred, completed and corrupt optional storage are tested independently of mandatory verification.
 
 Any future scoring requires a dispatcher-owned lease within the combined 21 slots, intact permissions, pinned simulator, current registration and timely mandatory completion. The resource veto additionally protects more than 25 GiB shared and 21 GiB Linux plus bursts and concurrent use. Preserve original Critic III, visualization, mandatory corrected work and conditional branches ahead of optional scoring. Generic HPO retains its existing evidence but no future admissions. A stale lease, revoked permission, failed verification or projected delay must defer the optional work. Completion of a private batch cannot satisfy an official dependency.
 
@@ -63,7 +63,7 @@ The timer runs a private, standard-library-only copy of the restore helper. It c
 
 ## Permanent retirement and protected takeover
 
-Exploratory generic HPO is cancelled. Its scheduler remains the shared capacity owner until protected release. The original owner may still fill gaps before that point. Never restart it during mandatory work. HPO-derived corrections, the Final → I → II → III graph and the parked follow-up agenda remain independent of retirement.
+Exploratory generic HPO is cancelled. The protected-only entry owns shared capacity. Its historical service name includes HPO, but its generic count and admission budget must both remain zero. Never start the legacy runner again. HPO-derived corrections, the Final → I → II → III graph and the parked follow-up agenda remain independent of retirement.
 
 The following commands are for the designated Linux host, from the execution checkout's `extras` directory. They require the existing sealed roster, a verified Arena hold and the reviewed upstream checkouts. Run the preflight once per implementation revision. It runs the complete disposable suite, including a temporary directory on shared NTFS. Missing private fixtures prevent installation.
 
@@ -73,6 +73,16 @@ bash presentation_evidence/retire.sh
 systemctl --user status olympics-generic-retirement.timer
 /usr/bin/python3 -B -m presentation_evidence.activation probe
 ```
+
+### Private scoring during mandatory work
+
+The December 29 handover shut down the original exploratory scheduler and reconciled its queue and worker exits. The replacement retains the same capacity mutex, upstream allocator and 21-worker ceiling. Activation for an existing protected owner requires the exact tested executable, persisted no-generic override, verified prior drain, matching immutable queue and log, and a request bound to the tested revision, registered panel and live G1–G10 permissions. The request itself grants no authority. The monitor never stops a protected owner. The test binding preserves the original diagnostic enrollment and the registered scientific sources.
+
+Only the independent 36,288-race panel can compute early. Its verifier and workers run at idle CPU and disk priority. Under the shared admission lock, protected jobs claim first. The controller limits leases to the remaining physical capacity, reserves places for upcoming measurements and yields ahead of seals. A retiring process still counts until exit. A lost lease preserves the committed prefix. The archive audit, isolated simulator rehearsal and verified exit, first real receipt and cohort order all still apply.
+
+Before final package verification, the dashboard may show counts and scheduling state only for this panel. Every supplementary table, freeze and handoff to the separate 8,448-race diagnostic still requires the official release proof. Private scoring never changes selection, official task ownership or scientific release. Keep the gated dashboard in place on rollback. Use the protected-only rollback below to withdraw scoring and restore Arena access. Never restore the original generic service.
+
+### Legacy procedure for an installation without a protected owner
 
 The timer observes the official ledger every 30 seconds. Until the official package, G1–G10 authorization, parked agenda or actual closure and physical release are verified, it has no worker or allocation authority. A natural shutdown after the global window can retire without certifying completion. Only the monitor can install the permanent no-generic entry. It leaves the original queue, checkpoints, optimizer states, requests and receipts in place as historical evidence. No launch, generation, confirmation, retry or resume path remains in the replacement owner.
 
