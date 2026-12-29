@@ -178,7 +178,7 @@ def _prospective(rows, history):
     for row in history:
         origin = row["asof"]
         target = origin + 1800
-        if target > actuals[-1]["at"] or not 0 <= row["at"] - origin <= _TOLERANCE:
+        if target > actuals[-1]["at"] or not 0 <= row.get("issued_at", row["at"]) - origin <= _TOLERANCE:
             continue
         j = _nearest(actuals, target)
         if j is None:
@@ -258,3 +258,176 @@ def backtest(rows, history):
         "prospective_matched": matched, "prospective_by_revision": revisions,
         "milestones": _milestones(history),
     }
+
+
+# Additional scores for the concurrent observer. Forecasts are the only origins.
+# Measurements collected afterwards are used solely to evaluate those forecasts.
+_HORIZONS = (15, 30, 60)
+_TOTALS = {"panel": 36_288, "diagnostic": 8_448}
+
+
+def _windows(samples, key):
+    """One committed count per distinct source interval, in publication order."""
+    windows = []
+    for s in samples:
+        count = s.get(key)
+        start = s.get("start" if key == "panel" else "diagnostic_at")
+        end = s.get("verified_at") if key == "panel" else start
+        if (type(count) is not int or not 0 <= count <= _TOTALS[key] or count % 16
+                or start is None or end is None or not 0 <= start <= end <= s["at"]):
+            continue
+        if windows and (start <= windows[-1][0] or end < windows[-1][1]
+                        or count < windows[-1][2]):
+            continue
+        windows.append((start, end, count))
+    return windows
+
+
+def _counts(windows, target, key):
+    """Bound the cumulative count using observations on both sides of a target.
+
+    Use the midpoint of each source window to estimate the trajectory between
+    them. The two observed counts remain the error envelope. Do not extrapolate
+    across missed refreshes or treat a repeated publication as a new count.
+    """
+    i = bisect_right(windows, target, key=itemgetter(1)) - 1
+    j = bisect_left(windows, target, key=itemgetter(0))
+    if i < 0:
+        return
+    a, b, low = windows[i]
+    if low == _TOTALS[key] or a == b == target:
+        return low, low, low
+    if j >= len(windows):
+        return
+    c, d, high = windows[j]
+    if c - b > (1_200 if key == "panel" else 180) or high < low:
+        return
+    x, y = (a + b) / 2, (c + d) / 2
+    if x < y:
+        return low + (high - low) * (target - x) / (y - x), low, high
+
+
+def _workers(samples, start, end):
+    """Estimated average occupancy with sensitivity to between-sample changes.
+
+    Clip the trapezoids to the forecast period. Endpoint extrema describe
+    sensitivity, not guaranteed bounds on unknown changes between observations.
+    """
+    i = bisect_right(samples, start, key=_AT) - 1
+    j = bisect_left(samples, end, key=_AT)
+    if i < 0 or j >= len(samples):
+        return
+    total = low = high = 0.
+    for k in range(i, j):
+        a, b = samples[k], samples[k+1]
+        x, y = a.get("workers"), b.get("workers")
+        dt = b["at"] - a["at"]
+        if (type(x) is not int or type(y) is not int or not 0 <= min(x, y) <= max(x, y) <= 21
+                or not 0 < dt <= 100 or a.get("epoch") != b.get("epoch")):
+            return
+        left, right = max(start, a["at"]), min(end, b["at"])
+        weight = (right - left) / (end - start)
+        total += weight * (x + (y-x) * ((left + right)/2 - a["at"]) / dt)
+        low += weight * min(x, y)
+        high += weight * max(x, y)
+    return total, low, high
+
+
+def _interval_metrics(points):
+    """Each tuple contains forecast, centre estimate and observed interval."""
+    errors = [p-v for p, v, lo, hi in points]
+    return dict(n=len(points), n_interval=sum(lo != hi for _, _, lo, hi in points),
+                mae=fmean(map(abs, errors)) if points else None,
+                bias=fmean(errors) if points else None,
+                mae_low=fmean(max(0, lo-p, p-hi) for p, _, lo, hi in points) if points else None,
+                mae_high=fmean(max(abs(lo-p), abs(p-hi)) for p, _, lo, hi in points) if points else None)
+
+
+def _stage_scores(records, completed):
+    """First completion may be observed after an observer revision changed."""
+    result = {}
+    for row in records:
+        for stage in row.get("stages", ()):
+            if (stage.get("eta") is None or stage["state"] in ("complete", "hypothetical")
+                    or row["at"] >= completed.get(stage["name"], float("inf"))):
+                continue
+            result.setdefault(stage["name"], []).append(stage["eta"])
+    metrics = _milestones(records)
+    for name, m in metrics.items():
+        etas = result.get(name, [])
+        shifts = [abs(b-a)/60 for a, b in zip(etas, etas[1:])]
+        m["volatility_minutes"] = fmean(shifts) if shifts else None
+    return metrics
+
+
+def concurrent(history, samples, now, rows=()):
+    """Additive, revision-specific prospective metrics. Never refit old issues.
+
+    Training rates have the same origin as the legacy training comparisons.
+    Cumulative race and estimated worker forecasts start at the observer tick.
+    Use the first publication time to decide whether a prediction was timely.
+    """
+    samples = sorted((s for s in samples if s["at"] <= now), key=_AT)
+    windows = {key: _windows(samples, key) for key in _TOTALS}
+    totals = {r["at"]: r["decisions"] for r in rows if r["at"] <= now}
+    versions, completed, completion_rows = {}, {}, []
+    for row in history:
+        origin = row["at"]
+        issued = row.get("issued_at", origin)
+        if not origin <= issued <= now:
+            continue
+        version = row.get("model_version", row.get("decision_model", "eta-v1"))
+        asof = row.get("asof", origin)
+        if asof > issued:
+            continue
+        if "decisions" in row:
+            totals.setdefault(asof, row["decisions"])
+        stages = []
+        for stage in row.get("stages", ()):
+            if stage["state"] == "complete":
+                actual = stage.get("actual") or asof
+                if actual <= issued and stage["name"] not in completed:
+                    completed[stage["name"]] = actual
+                    completion_rows.append(dict(at=issued, asof=asof, stages=[stage]))
+            elif stage["state"] != "hypothetical":
+                stages.append(stage)
+        versions.setdefault(version, []).append((row, dict(at=issued, asof=asof,
+                                                          stages=stages, legacy=row.get("legacy"))))
+    actuals = [{"at": t, "decisions": totals[t]} for t in sorted(totals)]
+    scores = {}
+    for version, items in versions.items():
+        by_key = {k: {str(m): [] for m in _HORIZONS} for k in (*_TOTALS, "workers")}
+        training = []
+        for row, record in items:
+            origin, issued, asof = row["at"], record["at"], record["asof"]
+            pred = row.get("training_15m")
+            target = asof + 900
+            if (pred is not None and "decisions" in row and actuals and target <= actuals[-1]["at"]
+                    and row["decisions"] != row.get("total")
+                    and 0 <= issued-asof <= _TOLERANCE):
+                j = _nearest(actuals, target)
+                if j is not None:
+                    rate = _rate({"at": asof, "decisions": row["decisions"]}, actuals[j])
+                    if rate is not None:
+                        training.append((pred, rate, rate, rate))
+            for key, horizons in by_key.items():
+                # Do not reward repeatedly forecasting an already completed panel.
+                telem = row.get("telemetry", {})
+                if ((key == "panel" and telem.get("panel") == _TOTALS[key])
+                        or (key in ("diagnostic", "workers") and telem.get("diagnostic_batches") == 528)):
+                    continue
+                predictions = row.get("projected", {}).get(key, {})
+                for minutes, points in horizons.items():
+                    target = origin + int(minutes)*60
+                    p = predictions.get(minutes)
+                    if p is None or not issued < target <= now:
+                        continue
+                    obs = (_workers(samples, origin, target) if key == "workers"
+                           else _counts(windows[key], target, key))
+                    if obs is not None:
+                        points.append((p, *obs))
+        scores[version] = {k: {m: _interval_metrics(v) for m, v in horizons.items()}
+                           for k, horizons in by_key.items()}
+        scores[version]["training"] = {"15": _interval_metrics(training)}
+        scores[version]["milestones"] = _stage_scores([r for _, r in items] + completion_rows, completed)
+    return scores

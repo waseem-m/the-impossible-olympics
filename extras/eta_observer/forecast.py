@@ -1,7 +1,8 @@
 """Conditional milestones, counterfactual attribution, and sensitivity to workloads."""
 import random
 
-from . import accuracy, graph
+from . import accuracy, graph, parallel
+from .capacity import VERSION
 from .follow import CHECKS, FREEZE, TRAIN, CLOSE, TALK, PACKAGE, PANEL, DIAG, PUBLISH, evidence
 
 TRAINING = 'Remaining training'
@@ -30,6 +31,10 @@ def allow(s, warnings):
     for key in ('critic_requested','visual','corrected','generic','supplementary'):
         if not 0 <= g.get(key,0) <= 21:
             raise ValueError('Invalid grant')
+    if g.get('generic') or g.get('generic_budget') and s['after'].get('concurrent'):
+        warnings.append('Unexpected generic HPO activity. Capacity reconciliation required.')
+    if sum(g.get(k,0) for k in ('corrected','visual','generic','supplementary','count'))>21:
+        warnings.append('Occupancy exceeds 21. Waiting for a consistent grant.')
     slots = 21-g['critic_requested']-g['visual']
     use = g.get('usage',{})
     if use and (use.get('temperature',0)>=91 or (use.get('memory') or 0)<8*(1<<30)
@@ -51,9 +56,30 @@ def estimate(s):
     baseline = None
     trials = []
     rng = random.Random(20261228)
+    samples=s.get('occupancy_samples',[])
+    effects=graph.load_effects(samples)
+    s['load_effects']=list(effects)
+    p=s['after']
+
+    replay={}
+    def simulate(jobs, *args):
+        if baseline is not None and not effects:
+            result,cost=graph.run(jobs,s['slots'],*args)
+            if p.get('concurrent'):
+                replay[id(result)]=(jobs,args)
+            return result,cost
+        ends,cost=graph.run(jobs,s['slots'],*args,profile=True)
+        if effects:
+            load=[]
+            if p.get('concurrent') and not p['veto'] and not p['drain'] and not p.get('sample_issue'):
+                load=parallel.project(p,s['now'],ends['profile'],s['slots']).get('background',[])
+            return graph.run(jobs,s['slots'],*args,profile=True,
+                             occupancy=dict(samples=samples,background=load))
+        return ends,cost
+
     for route in routes:
         jobs = graph.build(s,route)
-        ends,cost = graph.run(jobs,s['slots'])
+        ends,cost = simulate(jobs)
         if baseline is None:
             baseline = ends,cost
         central[route_name(route)] = s['now']+ends['review/package']
@@ -69,9 +95,17 @@ def estimate(s):
                 service,roster = ((.92,.8),(1.12,1.18))[i]
             jobs = graph.build(s,route,roster) if roster!=1. else original
             penalties = {'Recent training':rate,'Historical training':rate*(1.06 if i==1 else 1.)}
-            times,_ = graph.run(jobs,s['slots'],penalties,service,1.2 if i==1 else .95 if i==0 else 1.)
+            times,_ = simulate(jobs,penalties,service,1.2 if i==1 else .95 if i==0 else 1.)
             trials.append(times)
     ends,cost = baseline
+    def trace(trial):
+        if id(trial) in replay:
+            tasks,args=replay[id(trial)]
+            return graph.run(tasks,s['slots'],*args,profile=True)[0]['profile']
+        return trial.get('profile',[])
+    s['profiles']=[ends['profile'],trace(min(trials,key=lambda x:x['review/package'])),
+                   trace(max(trials,key=lambda x:x['review/package']))]
+    s['train_15']=ends['train_15']
     bands = {k:[s['now']+e for e in (ends[k],min(r[k] for r in trials),max(r[k] for r in trials))]
              for k in (*LABELS, *('train/'+st for st in graph.STUDIES))}
     return bands,central,cost,ends['short_rate']
@@ -102,7 +136,7 @@ def attribute(s, previous, current):
             out[label] = t-last
             last = t
     if abs(last-current)>0.001:
-        out['Dependency reconciliation'] = current-last
+        out['Occupancy and dependency reconciliation'] = current-last
     return out
 
 
@@ -147,7 +181,7 @@ def post(s, result, warnings):
     return [max(t,s['now'],retry)+gap for t,gap in zip(result,(210,45,480))], 'conditional'
 
 
-def feasibility(stages, bands, now, stop):
+def feasibility(stages, bands, now, stop, concurrent=False):
     """Propagate binding windows, not preparation targets, through the two paths.
 
     Keep durations as unconstrained what-ifs. An acknowledged prerequisite
@@ -194,9 +228,15 @@ def feasibility(stages, bands, now, stop):
     # Publication and the supplementary path are siblings. A private scoring
     # miss never blocks publication or changes the campaign's actual cutoff.
     check(PUBLISH, TALK, [PACKAGE])
-    check('Panel scoring', stop, [PACKAGE])
-    check(PANEL, FREEZE, ['Panel scoring'])
-    check('Diagnostic scoring', stop, [PANEL])
+    check('Panel scoring', stop, [] if concurrent else [PACKAGE])
+    if 'Panel drainage' in by_name:
+        check('Panel drainage', stop, [PACKAGE,'Panel scoring'])
+        check(PANEL, FREEZE, ['Panel drainage'])
+        check('Arena restoration',stop,['Panel drainage'])
+        check('Diagnostic scoring',stop,[PANEL,'Arena restoration'])
+    else:
+        check(PANEL, FREEZE, ['Panel scoring'])
+        check('Diagnostic scoring', stop, [PANEL])
     check(DIAG, stop, ['Diagnostic scoring'])
 
 
@@ -249,7 +289,7 @@ def report(s, rows, history, scores):
                        note='Release authorization and remote acknowledgement'))
     after,stop = evidence(s,result if s['slots'] else [None]*3,warnings)
     stages.extend(after)
-    feasibility(stages, bands, now, stop)
+    feasibility(stages, bands, now, stop,s['after'].get('concurrent',False))
     for stage in stages:
         if stage["state"] == "complete":
             stage["actual"] = stage["eta"]
@@ -289,7 +329,9 @@ def report(s, rows, history, scores):
         pred = soon if pred is None or soon==0 or pred==0 else max(.8*soon,min(pred,1.2*soon))
     else:
         pred = 0 if s['package_at'] else None
-    return dict(at=now, asof=snap['at'],decision_model='eta-v2',warnings=warnings,
+    return dict(at=now, asof=snap['at'],decision_model=VERSION,model_version=VERSION,warnings=warnings,
+                capacity=s.get('capacity',{}),load_effects=s.get('load_effects',[]),
+                projected=s.get('projected',{}),training_15m=0 if s['package_at'] else s.get('train_15'),
                 throughput=s['throughput'],routing=s['route'],
                 provisional=[k for k in graph.STUDIES if k not in s['blocks']],
                 residual_slots=g.get('supplementary',0),

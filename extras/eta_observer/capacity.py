@@ -1,0 +1,203 @@
+"""Timestamped, passive allocation samples. No decision or receipt contents."""
+from collections import defaultdict
+import time
+
+from . import observe
+
+VERSION = 'eta-v3.1'
+PANEL = 36288
+DIAGNOSTIC = 8448
+PER_BATCH = 16
+GAP = 100.  # one missed minute leaves a gap, never interpolated through
+HORIZONS = (15,30,60)
+
+
+def sample(src, clock=time.time):
+    # Each process gets a fresh mount namespace. A read racing two atomic
+    # publications is unknown for this sample, not an idle machine.
+    g=observe.load(src/'rl-correction-local/grant.json',{})
+    p=observe.presentation(src/'rl-presentation-local', clock())
+    now=clock()
+    d=p['panel']
+    ep=p['endpoint']
+    phase='diagnostic' if p['drain'] else 'panel'
+    current=ep if p['drain'] else d
+    issue=None
+    owner=d.get('owner') or []
+    fields=['corrected','supplementary','visual','generic','critic_requested']
+    counts=[g.get(k,0) for k in fields]
+    if any(type(x)!=int or not 0<=x<=21 for x in counts) or sum(counts)>21:
+        issue='invalid grant'
+    elif g.get('generic') or g.get('generic_budget') or d.get('generic'):
+        issue='unexpected generic HPO'
+    elif d.get('mode','presentation')!='presentation' or current.get('active',0) is None:
+        issue='dispatcher hold'
+    elif not all(0<=now-x.get('at',0)<15 for x in (g,d,current)):
+        issue='dispatcher heartbeat stale or future'
+    elif (not g.get('epoch') or d.get('epoch')!=g['epoch'] or not owner
+          or owner[0]!=g.get('pid') or current.get('active')!=counts[1]):
+        issue='owner or allocation transition'
+    verified=p.get('verified_at',0)
+    published=p.get('status_mtime',0)
+    valid=0<p['refresh']<=verified<=now and published<=now
+    batches=ep.get('done')
+    return dict(at=now,version=VERSION,grant_at=g.get('at'),epoch=g.get('epoch'),
+                heartbeat=d.get('at'),issue=issue,phase=phase,
+                workers=None if issue else counts[1],total=None if issue else sum(counts),
+                protected=g.get('corrected'),residual=d.get('residual'),
+                panel=p['count'] if valid else None,start=p['refresh'],verified_at=verified,
+                status_mtime=published,cohorts=p['cohorts'],
+                diagnostic_at=ep.get('at'),diagnostic=(batches*16 if type(batches)==int
+                    and 0<ep.get('at',0)<=now and not p['invalid'] else None),
+                stage=current.get('stage'),drain=p['drain'],restore=p['restore'])
+
+
+def exposure(samples, start, end, column='workers', phase=None):
+    """Trapezoid over witnessed intervals plus within-interval sensitivity cases."""
+    mean=lo=hi=covered=0.
+    for a,b in zip(samples,samples[1:]):
+        if b['at']<=start or a['at']>=end:
+            continue
+        dt=b['at']-a['at']
+        x,y=a.get(column),b.get(column)
+        if (not 0<dt<=GAP or a.get('epoch')!=b.get('epoch') or x is None or y is None
+                or (phase and (a['phase']!=phase or b['phase']!=phase))):
+            continue
+        left=max(start,a['at'])
+        right=min(end,b['at'])
+        t=right-left
+        if t<=0:
+            continue
+        u=x+(y-x)*(left-a['at'])/dt
+        v=x+(y-x)*(right-a['at'])/dt
+        covered+=t
+        mean+=t*(u+v)/2
+        lo+=t*min(x,y)
+        hi+=t*max(x,y)
+    return dict(seconds=mean, low=lo, high=hi, coverage=covered/max(.001,end-start))
+
+
+def occupancy(samples, peers):
+    groups=defaultdict(list)
+    for record in peers.values():
+        for end,delta,seconds in record['samples']:
+            if seconds<60 or not samples or end>samples[-1]['at'] or end<samples[0]['at']:
+                continue
+            m=exposure(samples,end-seconds,end,'total')
+            if m['coverage']>=.99:
+                groups[record['kind'],int(end//300)].append(
+                    (m['seconds']/(m['coverage']*seconds),delta/seconds,seconds))
+    return [tuple([key[0]]+[sum(col)/len(col) for col in zip(*rows)])
+            for key,rows in sorted(groups.items())]
+
+
+def windows(samples, phase, now):
+    """Retain first sightings only. No fitting on a later generation of a page."""
+    out=[]
+    for r in samples:
+        if r['at']>now or r.get(phase) is None:
+            continue
+        if phase=='panel':
+            left,right=r['start'],r['verified_at']
+        else:
+            left=right=r.get('diagnostic_at')
+        if not left or not left<=right<=r['at']:
+            continue
+        if out and (left<=out[-1][0] or r[phase]<out[-1][2]):
+            continue
+        out.append((left,right,r[phase],r['at']))
+    return out
+
+
+def service(samples, seen, phase):
+    """Fit only aligned windows with adequate load coverage. Report sensitivity separately."""
+    usable=[]
+    prev=None
+    for left,right,count,_ in seen:
+        if prev:
+            a,b,old=prev
+            if left<=b:
+                continue
+            if count-old>=8*PER_BATCH and right-a<=2400:
+                mid=exposure(samples,(a+b)/2,(left+right)/2,phase=phase)
+                early=exposure(samples,b,left,phase=phase)
+                late=exposure(samples,a,right,phase=phase)
+                n=(count-old)/PER_BATCH
+                unit=mid['seconds']/n
+                if min(mid['coverage'],early['coverage'],late['coverage'])>.89 and 1<=unit<=60:
+                    usable.append((n,unit,early['low']/n,late['high']/n,mid['coverage'],count,old))
+        prev=left,right,count
+    if not usable:
+        return {}
+    def estimate(rows):
+        n=sum(x[0] for x in rows)
+        unit,low,high,cov=[sum(x[0]*x[j] for x in rows)/n for j in range(1,5)]
+        return dict(unit=unit,low=max(1,min(unit*.9,low)),high=max(unit*1.1,high),
+                    coverage=cov,batches=int(n),intervals=len(rows))
+    recent=usable[-6:]
+    fit=estimate(recent)
+    if phase=='panel':
+        from .follow import COHORTS
+        groups={}
+        lower=0
+        for index,actors in enumerate(COHORTS):
+            upper=lower+actors*28*PER_BATCH
+            rows=[r for r in usable if lower<=r[-1]<r[-2]<=upper]
+            if len(rows)>=2:
+                groups[str(index)]=estimate(rows[-4:])
+            lower=upper
+        fit['cohort_costs']=groups
+    return fit
+
+
+def prepare(s, samples, cache):
+    """Join only evidence already available as of this forecast origin."""
+    now,p=s['now'],s['after']
+    samples=[v for v in samples if v['at']<=now and v.get('version')==VERSION]
+    latest=samples[-1] if samples else {}
+    if p.get('concurrent') and (not latest or now-latest['at']>=15):
+        latest=dict(latest,issue='allocation sample missing or stale',workers=None)
+    s['occupancy_samples']=occupancy(samples[-90:],cache.get('career_rates',{}))
+    p['sample_issue']=latest.get('issue')
+    p['observed_active']=latest.get('workers')
+    info=dict(load_windows=len(s['occupancy_samples']),epoch=latest.get('epoch'),
+              current=latest.get('workers'),residual=latest.get('residual'),
+              sample_at=latest.get('at'),heartbeat=latest.get('heartbeat'),
+              issue=p['sample_issue'],start=p['refresh'],verified_at=p.get('verified_at'),
+              dashboard_file_at=p.get('status_mtime'),direct=p['count'])
+    for phase in ('panel','diagnostic'):
+        seen=windows(samples,phase,now)
+        fit=service(samples[-100:],seen[-72:],phase)
+        if fit:
+            p[phase+'_unit']=fit['unit']
+            p[phase+'_fit']=fit
+        info[phase+'_fit']=fit
+        if phase=='diagnostic':
+            if seen and seen[-1][2]==DIAGNOSTIC:
+                p['diagnostic_scored_at']=next(r[0] for r in seen if r[2]==DIAGNOSTIC)
+            continue
+        p['published_at']=None
+        if not seen or seen[-1][:3]!=(p['refresh'],p.get('verified_at'),p['count']):
+            if p['count'] is not None and ('verified_at' in p or p.get('concurrent')):
+                p['count']=None
+                info['direct']=None
+                info['publication_issue']='No contemporaneous verified count'
+            continue
+        start,verified,count,first=seen[-1]
+        p['published_at']=first
+        info['first_observed_at']=first
+        if count==PANEL:
+            p['scored_at']=next(r[3] for r in seen if r[2]==PANEL)
+        deadline=(start+verified)/2
+        work=exposure(samples,deadline,now,phase=phase)
+        info['since_count']=work
+        # Never advance the official counter. This estimate is a scheduling input only.
+        p['estimated_count']=count
+        if work['coverage']>.89 and now-start<1500 and not p['drain'] and count<PANEL:
+            unit=p.get('panel_unit',4.02*3600/2268+1.5)
+            p['estimated_count']=min(PANEL-PER_BATCH,count+int(work['seconds']/unit)*PER_BATCH)
+        info['estimated_count']=p['estimated_count']
+        info['exposure_ok']=work['coverage']>.89
+        if work['coverage']<=.89:
+            info['estimated_count']=None
+    s['capacity']=info

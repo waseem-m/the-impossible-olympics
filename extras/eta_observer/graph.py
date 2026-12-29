@@ -1,9 +1,9 @@
 """Offline model of the December replication. No queue or execution API."""
 from collections import defaultdict
 from dataclasses import dataclass
-from heapq import heappop, heappush
+from heapq import heapify, heappop, heappush
 from itertools import product
-from math import ceil
+from math import ceil, isfinite
 
 BASE = 1_572_864
 START = 8 * BASE
@@ -59,12 +59,69 @@ class Job:
     count: int
     source: str
     training: int = 0
+    rate_key: str = ''
 
 
-def run(jobs, slots, speeds=None, scale=1., assumed=1.):
+def load_effects(samples):
+    """Rate multipliers by workload and CPU occupancy, relative to its own mean.
+
+    Samples are contemporaneous (stage-width key, mean occupied slots, decisions
+    per training worker-second[, seconds]). A single busy snapshot or variation
+    across dissimilar workloads cannot identify a within-workload response.
+    """
+    groups = defaultdict(list)
+    for key, busy, speed, *weight in samples:
+        w = weight[0] if weight else 1.
+        if 0 < busy <= 21 and 100 < speed < 5000 and 0 < w <= 3600:
+            groups[key].append((busy, speed, w))
+    result = {}
+    for key, pairs in groups.items():
+        low, high = min(pairs)[0], max(pairs)[0]
+        if len(pairs) < 4 or high-low < 3:
+            continue
+        weight = sum(w for x,y,w in pairs)
+        mx = sum(x*w for x,y,w in pairs)/weight
+        my = sum(y*w for x,y,w in pairs)/weight
+        # Ridge equivalent to two slots of sampling noise. Bound the change
+        # to 20% and interpolate only on the observed occupancy support.
+        cov = sum(w*(x-mx)*(y-my) for x,y,w in pairs)
+        slope = cov / (sum(w*(x-mx)**2 for x,y,w in pairs) + 4*weight) / my
+        result[key] = tuple(max(.8,min(1.2,1+slope*(min(high,max(low,n))-mx)))
+                            for n in range(22))
+    return result
+
+
+def _interval(profile, start, end, free):
+    """Coalesce adjacent identical intervals to keep the trace small."""
+    if end <= start:
+        return
+    if profile and profile[-1][2] == free:
+        start = profile.pop()[0]
+    profile.append((start,end,free))
+
+
+def _projected(rows):
+    """Sparse optional worker intervals relative to forecast issue. Gaps are idle."""
+    until = 0
+    for start,stop,n in rows:
+        if not (until <= start < stop and isfinite(stop) and 0 <= n <= 21):
+            raise ValueError('Invalid projected occupancy')
+        if start > until:
+            yield start,0
+        yield stop,n
+        until = stop
+    yield float('inf'),0
+
+
+def run(jobs, slots, speeds=None, scale=1., assumed=1., *, profile=False, occupancy=None):
     """List scheduling with a worker heap, FIFO ties and no speculative prerelease."""
-    if not 1 <= slots <= 21:
+    if type(slots) is not int or not 1 <= slots <= 21:
         raise ValueError('No valid capacity')
+    occupancy = occupancy or {}
+    effects = load_effects(occupancy.get('samples',()))
+    background = _projected(occupancy.get('background',()))
+    until = workers = 0
+    trace = []
     waiting, duration, count = [], [], []
     children = defaultdict(list)
     ready, active, ends = [], [], {}
@@ -83,7 +140,7 @@ def run(jobs, slots, speeds=None, scale=1., assumed=1.):
         count.append(job.count)
         costs[job.source] += t * job.count
     # An empty barrier (e.g. a stage already completed) consumes no slot.
-    now = last_train = first_half_hour = 0.
+    now = last_train = first_quarter = first_half_hour = 0.
     def release(i):
         key = jobs[i].key
         ends[key] = now
@@ -100,13 +157,70 @@ def run(jobs, slots, speeds=None, scale=1., assumed=1.):
                 release(i)
                 continue
             heappush(active, (now + duration[i], i))
-            if jobs[i].training and now<1800:
+            if jobs[i].training and now<1800 and not (profile or effects):
                 first_half_hour += jobs[i].training * min(1,(1800-now)/duration[i])
             issued[i] -= 1
             if not issued[i]:
                 heappop(ready)
         if active:
-            now = active[0][0]
+            end = active[0][0]
+            if profile or effects:
+                # Only fits, measurements, curve reports and confirmation
+                # batches allow shared use under the deployed residual policy.
+                free = slots-len(active) if slots == 21 else 0
+                fits = []
+                for due, i in active:
+                    job = jobs[i]
+                    if job.training:
+                        fits.append((due,i))
+                    if not job.key.startswith(('fit/','measure/','curve/','panels/')):
+                        free = 0
+                if fits and effects:
+                    # Independent optional forecast from the first pass.
+                    # Never delay a protected start for an optional worker.
+                    while until <= now:
+                        until, workers = next(background)
+                    end = until
+                    load = round(len(active) + min(workers,free) + 21-slots)
+                    multipliers = {}
+                    for due,i in active:
+                        job = jobs[i]
+                        effect = effects.get(job.rate_key) if job.source=='Recent training' else None
+                        speed = effect[load] if effect else 1.
+                        multipliers[i] = speed
+                        end = min(end, now+(due-now)/speed if speed!=1 else due)
+                else:
+                    multipliers = {}
+                # The production dispatcher reserves one slot per fit near its
+                # next measurement. Split here even without a job completion.
+                transitions = []
+                for due,i in fits:
+                    rate = jobs[i].training/duration[i]
+                    speed = multipliers.get(i,1.)
+                    near = now+(due-now-327680/rate)/speed
+                    if near <= now:
+                        free = max(0,free-1)
+                    elif near < end:
+                        transitions.append(near)
+                    first_quarter += max(0,min(end,900)-now)*rate*speed
+                    first_half_hour += max(0,min(end,1800)-now)*rate*speed
+                    costs[jobs[i].source] += (end-now)*(1-speed)
+                if profile:
+                    left = now
+                    for near in sorted(transitions):
+                        _interval(trace,left,near,free)
+                        left,free = near,max(0,free-1)
+                    _interval(trace,left,end,free)
+                if multipliers:
+                    # Heap times represent remaining work at baseline speed.
+                    # Re-price only running jobs as occupancy changes.
+                    for n,(due,i) in enumerate(active):
+                        speed = multipliers[i]
+                        if speed != 1:
+                            delta = due-now-(end-now)*speed
+                            active[n] = (end if delta < 1e-8 else end+delta,i)
+                    heapify(active)
+            now = end
             while active and active[0][0] == now:
                 _, i = heappop(active)
                 count[i] -= 1
@@ -118,6 +232,9 @@ def run(jobs, slots, speeds=None, scale=1., assumed=1.):
         raise ValueError('Duplicate job, missing prerequisite or cycle')
     ends['training'] = last_train
     ends['short_rate'] = first_half_hour/1800
+    if profile:
+        ends['profile'] = trace
+        ends['train_15'] = first_quarter/900
     return ends, costs
 
 
@@ -137,7 +254,7 @@ def build(s, route, roster_factor=1.):
             src = 'Measured evaluation' if kind in s['times'] else 'Provisional'
         if duration <= 0:
             raise ValueError(key)
-        jobs.append(Job(key, rank, duration, tuple(deps), count, src, train))
+        jobs.append(Job(key, rank, duration, tuple(deps), count, src, train, rate or ''))
         return key
 
     upstream, main, parents = [], [], []

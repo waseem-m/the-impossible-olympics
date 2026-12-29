@@ -1,4 +1,4 @@
-"""Project the post-package pipeline without authorizing any action."""
+"""Project supplemental work alongside the protected schedule without authorizing any action."""
 from datetime import datetime
 from math import ceil
 from zoneinfo import ZoneInfo
@@ -40,51 +40,34 @@ def batch_time(count, seconds, slots):
     return ceil(count/slots)*seconds + 3*((min(count,slots)-1)//2)
 
 
-def timeline(p, now, origin, capacity, factor):
-    """Unconstrained times for risk reporting. Holds supersede these projections."""
-    cap = min(21,capacity)
-    panel, ep = p['panel'], p['endpoint']
-    clocks = {}
-    # Midpoints are provisional until transfer, verification and real batches arrive.
-    start = max(now,origin)
-    score = start
-    if not (p.get('retired') or panel.get('retired')):
-        score += 300*factor
-    if not p['qualified']:
-        score += 1200*factor
-    done = (p['count'] or 0)//16
-    if not p['trial'] and not done:
-        score += 45*factor
-        done = 1
-    unit = 4.02*3600/2268 + 1.5
-    if p.get('panel_unit'):
-        unit = p['panel_unit']
-    for arrivals in COHORTS:
-        total = arrivals*28
-        score += batch_time(max(0,total-done),unit*factor,cap)
-        done = max(0,done-total)
-    clocks['Panel scoring'] = p['drain'] or score
-    verified = p['drain'] and p['cohorts']==12 and p['refresh'] >= p['drain']
-    clocks[PANEL] = p['refresh'] if verified else max(now,clocks['Panel scoring'])+420*factor
-    t = max(now,clocks[PANEL],p['restore'] or (clocks['Panel scoring']+60))
-    start_done = ep.get('done')
-    if start_done is None:
-        start_done = p.get('last_known_batches') or 0
-    if not start_done and not ep.get('stage','').startswith(('score','report','complete')):
-        t = window(t,(45 if ep.get('stage')=='trial' else 480)*factor,p['reserve'])
-    dcap = min(8,max(1,cap-8))  # Reserve eight Arena slots as well as capping scorers.
-    unit = p.get('diagnostic_unit',1.338*3600/528 + 1.5)
-    for group, completed in enumerate(p['reports'],1):
-        if completed:
-            t = max(t, completed)
-            continue
-        left = max(0,min(132,132*group-max(start_done,1)))
-        t = window(t,batch_time(left,unit*factor,dcap),p['reserve'])
-        if group==4:
-            clocks['Diagnostic scoring'] = t
-        t = window(t,75*factor,p['reserve'])
-    clocks.setdefault('Diagnostic scoring',p['reports'][-1] or t)
-    clocks[DIAG] = (p['reports'][-1] or t) if ep.get('stage')=='complete' else t
+def timeline(p, now, origin, capacity, factor, profile=()):
+    """Compute on surplus. Only a verified package can release a drained panel."""
+    from . import diagnostic, parallel
+    clocks={}
+    if p.get('concurrent'):
+        path=parallel.project(p,now,profile,capacity,factor)
+        score=path.get('score')
+        clocks['panel']=path.get('panel',{})
+        clocks['workers']=path.get('workers',{})
+    else:
+        # Original sequential transfer route for pre-retirement observations.
+        score=max(now,origin)
+        if not (p.get('retired') or p['panel'].get('retired')):
+            score+=300*factor
+        if not p['qualified']:
+            score+=1200*factor
+        done=(p['count'] or 0)//16
+        if not p['trial'] and not done:
+            score+=45*factor
+            done=1
+        for i,arrivals in enumerate(COHORTS):
+            total=arrivals*28
+            score+=batch_time(max(0,total-done),parallel.service(p,i,factor),capacity)
+            done=max(0,done-total)
+    clocks['Panel scoring']=p.get('scored_at') or p['drain'] or score
+    drain=p['drain'] or (max(now,origin,score)+6 if score else None)
+    clocks['Panel drainage']=drain
+    clocks.update(diagnostic.project(p,now,drain,capacity,factor))
     return clocks
 
 
@@ -95,17 +78,27 @@ def evidence(s, forecasts, warnings):
     stage = p['panel'].get('stage','handover')
     endpoint = p['endpoint']
     ep_stage = endpoint.get('stage','waiting')
-    verified = p['drain'] and p['cohorts']==12 and p['refresh'] >= p['drain']
+    from . import diagnostic
+    verified=diagnostic.verified(p)
     demo_done = not p.get('invalid') and ep_stage == 'complete' and all(p['reports']) and endpoint.get('done')==528
-    # The dashboard refresh timestamp advances after success. Use the first observed one.
-    if verified:
-        p['refresh'] = p.get('checked_at',p['refresh'])
     has_panel = p['count'] is not None
     panel_hold = p['veto'] or available<=0 or p['count'] is None and not p['drain']
     ep_hold = p.get('invalid') or p['withdrawn'] or p['veto'] or bool(p['restore'] and
                 (p['reason']!='Scoring drained' or not p['drain'] or p['restore']<p['drain']))
-    if s.get('package_at') and not demo_done:
-        if any(g.get(k,0) for k in ('visual','critic_requested','target','count','corrected')):
+    if p.get('sample_issue'):
+        warnings.append('Allocation sample unavailable · '+p['sample_issue'])
+    if p.get('concurrent') and (g.get('generic') or g.get('generic_budget') or
+             p.get('sample_issue') or (not p['drain'] and
+             (g['visual'] or g['critic_requested'] or g.get('count') or not p['qualified']
+              or not p['trial']))):
+        panel_hold=True
+    if p.get('concurrent') and not s.get('package_at'):
+        latest=s.get('snap',{}).get('slower',{}).get('all',0)
+        if latest>cut(30,6):
+            panel_hold=True
+            warnings.append('Dispatcher reserve for mandatory work is binding.')
+    if (p.get('concurrent') or s.get('package_at')) and not demo_done:
+        if s.get('package_at') and any(g.get(k,0) for k in ('visual','critic_requested','target','count','corrected')):
             if p['drain']:
                 ep_hold = True
             else:
@@ -131,7 +124,7 @@ def evidence(s, forecasts, warnings):
     if p['panel'] and not p['drain'] and now-p['panel'].get('at',0)>180:
         panel_hold = True
         warnings.append('Stale supplementary dispatcher signal.')
-    if endpoint and now-endpoint.get('at',0) > 180 and not demo_done:
+    if endpoint and not 0<=now-endpoint.get('at',0)<=180 and not demo_done:
         ep_hold = True
         warnings.append('Stale diagnostic signal.')
     if s.get('package_at') and (g.get('generic') or g.get('generic_budget')) and p.get('retired'):
@@ -144,21 +137,42 @@ def evidence(s, forecasts, warnings):
     if p['drain'] and not demo_done and (g['visual'] or ('arena' in why and 'restoration' not in why)):
         ep_hold = True
         warnings.append('Arena has priority. Diagnostic resumption time unknown.')
+    if any(token in why for token in ('unresolved diagnostic failures','lost diagnostic trial',
+             'no enrolled diagnostic','changed report','missing panel review','missing normal arena',
+             'closed panel evidence','withdrawal','stale diagnostic','verification required')):
+        ep_hold=True
     if available<=8:
         ep_hold = True
-    outcomes = [timeline(p,now,t,available,f) if t and available>0 else {}
-                for t,f in zip(forecasts,(1.,.75,1.65))]
+    if p.get('concurrent') and not p['drain'] and p['panel'].get('reason')=='Panel scored privately, awaiting verified package':
+        # The dispatcher saw an empty queue. Keep the published race count
+        # distinct and wait for independent count verification before closure.
+        p['estimated_count']=36288
+    outcomes = [timeline(p,now,t,available,f,profile) if t and available>0 else {}
+                for t,f,profile in zip(forecasts,(1.,.75,1.65),s.get('profiles',[()]*3))]
+    central=outcomes[0]
+    if not panel_hold and central:
+        s['projected']={'panel':central.get('panel',{})}
+        if not ep_hold:
+            s['projected']['diagnostic']=central.get('projected',{})
+            a,b=central.get('workers',{}),central.get('diagnostic_workers',{})
+            if a or b:
+                s['projected']['workers']={m:a.get(m,0)+b.get(m,0) for m in set(a)|set(b)}
     rows = []
-    batches = endpoint.get('done',0)
+    batches = endpoint.get('done')
     count_note = 'Progress pending' if batches is None else f'{batches*16:,} / 8,448'
     if batches is None and p.get('last_known_batches') is not None:
         count_note += f" · last observed {16*p['last_known_batches']:,}"
+    done_at=p.get('scored_at') or p['drain']
+    checked=(p.get('checked_at') or p.get('published_at') or p.get('verified_at') or p['refresh']) if verified else None
     details = [
-        ('Panel scoring',p['drain'],panel_hold,
+        ('Panel scoring',done_at,panel_hold,
          f"{p['count']:,} / 36,288 committed · {stage}" if has_panel else 'Progress unavailable'),
-        (PANEL, p['refresh'] if verified else None, panel_hold,
+        (PANEL, checked, panel_hold,
          f"{p['cohorts']} / 12 cohorts verified · after drain and dashboard refresh"),
-        ('Diagnostic scoring',p['reports'][-1] if demo_done else None,ep_hold or panel_hold,
+        ('Panel drainage',p['drain'],panel_hold,'Requires sealed package and zero physical occupancy'),
+        ('Arena restoration',p['restore'] if diagnostic.normal_restore(p) else None,panel_hold,
+         'Requires normal scoring drainage'),
+        ('Diagnostic scoring',p.get('diagnostic_scored_at') or (p['reports'][-1] if demo_done else None),ep_hold or panel_hold,
          f"{count_note} · {ep_stage} · up to eight slots"),
         (DIAG,p['reports'][-1] if demo_done else None,ep_hold or panel_hold,
          f"{sum(bool(x) for x in p['reports'])} / 4 cumulative reports · requires normal Arena restoration"),
@@ -170,9 +184,10 @@ def evidence(s, forecasts, warnings):
             state = 'complete'
         elif held or not eta:
             state,eta,lo,hi = 'blocked',None,None,None
-        elif eta >= (FREEZE if name==PANEL else stop):
-            state='outside window'
         else:
-            state='conditional'
+            if not lo or not hi:
+                warnings.append('An unresolved wait prevents a complete sensitivity range for '+name)
+            lo,hi=min(eta,lo or eta,hi or eta),max(eta,lo or eta,hi or eta)
+            state='outside window' if eta >= (FREEZE if name==PANEL else stop) else 'conditional'
         rows.append(dict(name=name,state=state,eta=eta,low=lo,high=hi,note=note))
     return rows,stop

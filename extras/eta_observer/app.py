@@ -4,10 +4,12 @@ import json
 import os
 from pathlib import Path
 import sys
+import resource
 import time
 
-from . import accuracy, forecast, observe, view
+from . import accuracy, capacity, forecast, observe, view
 from .follow import TALK
+from .diagnostic import verified
 
 
 def payload(obj):
@@ -34,31 +36,13 @@ def append(path, row):
 
 def update_panel(s,cache,history):
     p = s['after']
-    if p['drain'] and p['cohorts']==12 and p['refresh']>=p['drain']:
-        p['checked_at'] = cache.setdefault('panel_checked',p['refresh'])
+    if verified(p):
+        p['checked_at'] = cache.setdefault('verified_panel_v31',p.get('published_at') or p['refresh'])
     if p['endpoint'] and p['endpoint'].get('done') is None:
         # Reuse a count solely to project remaining work. Never report it as live.
         p['last_known_batches'] = next((v for row in reversed(history)
                 if type(v := row.get('telemetry',{}).get('diagnostic_batches')) is int
                 and 0 <= v <= 528), None)
-    # Work seconds per batch from actual, steady progress. Count the first
-    # batch once and avoid extrapolating gaps caused by a veto or handover.
-    for dest, key, unit, slots, at in (
-            ('panel_unit','panel',16,21,p['refresh']),
-            ('diagnostic_unit','diagnostic_batches',1,8,p['endpoint'].get('at',0))):
-        current = p['count'] if key=='panel' else p['endpoint'].get('done')
-        if not current:
-            continue
-        for old in reversed(history[-12:]):
-            prev = old.get('telemetry',{})
-            before = prev.get(key)
-            elapsed = at-prev.get('dashboard' if key=='panel' else 'diagnostic_at',0)
-            if before and current-before>=unit*8 and 30<=elapsed<=1500:
-                # Includes observed scheduling overhead and previous pauses.
-                service = elapsed*slots*unit/(current-before)
-                if 1<=service<=60:
-                    p[dest] = service
-                break
 
 
 def refresh(src,out,now):
@@ -67,17 +51,23 @@ def refresh(src,out,now):
     if history and now-history[-1]['at']<60:
         return
     s,rows = observe.read_inputs(src,cache,now)
+    history=[r for r in history if r.get('issued_at',r['at'])<=now]
+    samples=observe.lines(out/'capacity-samples.jsonl',6*observe.MiB)
+    capacity.prepare(s,samples,cache)
     update_panel(s,cache,history)
     scores = accuracy.backtest(rows,history)
+    scores['concurrent']=accuracy.concurrent(history,samples,now,rows)
     row = forecast.report(s,rows,history,scores)
     row['telemetry']['diagnostic_at'] = s['after']['endpoint'].get('at',0)
     row['telemetry']['cpu_seconds'] = time.process_time()
+    row['issued_at']=time.time()
     md,html = view.markdown(row,scores),view.html_page(row,history,scores)
     for path,body in [('STATUS.md',md),('index.html',html),('latest.json',payload(row)),
                       ('accuracy.json',payload(scores)),('cache.json',payload(cache))]:
         replace(out/path,body)
     append(out/'forecast.jsonl',row)
-    replace(out/'health.json',payload(dict(at=now,state='ok',cpu_seconds=time.process_time())))
+    replace(out/'health.json',payload(dict(at=now,state='ok',cpu_seconds=time.process_time(),
+                                              max_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)))
 
 
 ACCESS_DIRECTORIES = {f'/input/rl-correction-local/{observe.VERSION}/ancestry/access/{rel}/recover'
@@ -99,7 +89,7 @@ def restricted(event,args):
                 raise PermissionError('Metadata only')
 
 
-def main(fixture=False):
+def main(fixture=False, sample_only=False):
     src,out = Path('/input'),Path('/output')
     now = time.time()
     if not fixture and now > TALK+600:
@@ -113,9 +103,15 @@ def main(fixture=False):
         except BlockingIOError:
             return
         try:
-            refresh(src,out,now)
+            reading=capacity.sample(src)
+            append(out/'capacity-samples.jsonl',reading)
+            if not sample_only:
+                refresh(src,out,time.time())
+            else:
+                replace(out/'sampler-health.json',payload(dict(at=reading['at'],state='ok',cpu_seconds=time.process_time(),
+                                              max_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)))
         except (OSError,ValueError,KeyError,TypeError,ArithmeticError,IndexError) as exc:
             # A missing or torn signal cannot erase a previously issued forecast.
-            replace(out/'health.json',payload(dict(at=now,state='stale',reason=type(exc).__name__)))
+            replace(out/('sampler-health.json' if sample_only else 'health.json'),payload(dict(at=now,state='stale',reason=type(exc).__name__)))
             print('Observation skipped. Prior output retained.', type(exc).__name__, file=sys.stderr)
             raise SystemExit(1)

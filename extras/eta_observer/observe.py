@@ -360,7 +360,17 @@ def presentation(base, now):
                 (not waiting and (type(batches) is not int or not 0 <= batches <= 528)))
     if invalid:
         endpoint = dict(endpoint, done=None, reason='Invalid diagnostic counter')
-    return dict(panel=panel, monitor=load(ex/'monitor.json',{}).get('result',''),
+    old=load(ex/'arena-hold.json',{})
+    inactive=load(ex/'retired.json',{})
+    last=load(base/'refresh-cost.json',{}).get('last_seconds',0)
+    return dict(concurrent=inactive.get('mode')=='retired-residual-v1' and bool(stamp(ex/'transferred')),
+                dashboard_seconds=last or 135, last_refresh_start=dashboard.get('at',0),
+                **({'verified_at':dashboard['verified_at']} if 'verified_at' in dashboard else {}),status_mtime=stamp(base/'status.json'),
+                restore_valid=not restored or bool(restored.get('stamp') and old.get('stamp')==restored['stamp']
+                                   and old.get('at',now)<=drain.get('at',0)<=restored.get('at',0)<=now),
+                review_verified=bool(stamp(diag/'authorization/review.json')),
+                trial_verified=bool(stamp(diag/'authorization/trial.json')),
+                panel=panel, monitor=load(ex/'monitor.json',{}).get('result',''),
                 deferred=load(ex/'final-followups/status.json',{}).get('state','pending'),
                 count=completed, cohorts=dashboard.get('blocks',{}).get('supplementary',0),
                 refresh=dashboard.get('at',0), drain=drain.get('at'), restore=restored.get('at'),

@@ -101,6 +101,39 @@ def _tables(row, accuracy):
         (source, _number(hours)) for source, hours in row["costs"].items()]
     yield "Observed throughput", ("Lookback", "Aggregate decisions/s"), [
         (f"{minutes} min",_number(value)) for minutes,value in row.get("throughput",{}).items()]
+    info=row.get('capacity',{})
+    if info:
+        yield "Independent scheduler reading", ("Signal","Observed"), [
+            ("Observer issue",_date(row.get('issued_at'))),
+            ("Lease heartbeat",_date(info.get('heartbeat'))),
+            ("Sample",_date(info.get('sample_at'))),
+            ("Allocation check",info.get('issue') or 'Matched grant and owner'),
+            ("Occupied supplementary slots", _number(info.get('current'))),
+            ("Residual limit at tick",_number(info.get('residual'))),
+            ("Dashboard progress window",f"{_date(info['start'])} – {_date(info.get('verified_at'))}"),
+            ("Status file modification",_date(info.get('dashboard_file_at'))),
+            ("Publication first observed",_date(info.get('first_observed_at'))),
+            ("Dashboard races committed",_number(info.get('direct'))),
+            ("Estimated races now · provisional",_number(info.get('estimated_count'))),
+            ("Worker seconds since count midpoint", _number(info.get('since_count',{}).get('seconds'))),
+            ("Sensitivity over sampled intervals", " – ".join(_number(info.get('since_count',{}).get(k))
+                                                            for k in ('low','high'))),
+            ("Time covered by worker samples", f"{info.get('since_count',{}).get('coverage',0):.0%}"),
+            ("Load adjustment",', '.join(row['load_effects']) or 'Insufficient matched variation'),
+            ("Next 15 min · training",_number(row.get('training_15m'),' decisions/s'))]
+        yield "Estimated worker cost per 16 races", ("Work","Worker seconds","Sensitivity","Sample coverage","Batches"), [
+            (phase.title(),_number(fit.get('unit')) if fit else 'Prior',
+             f"{fit['low']:.1f} – {fit['high']:.1f}" if fit else UNKNOWN,
+             f"{fit['coverage']:.0%}" if fit else UNKNOWN,str(fit.get('batches',0)))
+            for phase in ('panel','diagnostic') for fit in [info.get(phase+'_fit',{})]]
+        yield "Concurrent projections", ("Horizon","Panel races","Diagnostic races","Mean optional slots"), [
+            (m+' min',*[_number(row['projected'].get(k,{}).get(m)) for k in ('panel','diagnostic','workers')])
+            for m in ('15','30','60')]
+        model=accuracy.get('concurrent',{}).get(row['model_version'],{})
+        yield "Prospective errors by horizon", ("Measure","Horizon","Samples","MAE","Bias","MAE sensitivity"), [
+            (k,m+' min',str(v['n']),_number(v['mae']),_number(v['bias']),
+             f"{v['mae_low']:.2f} – {v['mae_high']:.2f}" if v['n'] else UNKNOWN)
+            for k in ('training','workers','panel','diagnostic') for m,v in model.get(k,{}).items()]
     trials = [("Holdout · " + name + (" (selected)" if name == accuracy.get("chosen") else ""), score)
               for name, score in accuracy.get("metrics", {}).items()]
     if "prospective" in accuracy:

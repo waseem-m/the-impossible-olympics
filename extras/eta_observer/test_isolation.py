@@ -90,9 +90,25 @@ class Isolation(unittest.TestCase):
         self.assertEqual(len(row['scenarios']),5)
         self.assertIn('Mandatory package',(self.out/'index.html').read_text())
         self.assertLess(observe.load(self.out/'health.json')['cpu_seconds'],1.)
+        self.assertLess(observe.load(self.out/'health.json')['max_rss_kib'],192*1024)
         self.assertEqual((self.c/'work.sqlite').read_text(),'sentinel')
         self.launch('fixture')
         self.assertEqual(len(observe.lines(self.out/'forecast.jsonl')),1)
+
+    def test_sampler_observes_atomic_replacements_and_never_issues(self):
+        def replace(path,data):
+            tmp=path.with_suffix('.new')
+            write(tmp,data)
+            tmp.replace(path)
+        status=self.a/'execution-v2/status.json'
+        for n in (15,6,0):
+            now=time.time()
+            replace(self.c/'grant.json',dict(at=now,pid=9,epoch='same',corrected=6,supplementary=n))
+            replace(status,dict(at=now,owner=[9],epoch='same',active=n,residual=15))
+            self.launch('fixture-sample')
+            self.assertFalse((self.out/'forecast.jsonl').exists())
+            self.assertFalse((self.out/'cache.json').exists())
+        self.assertEqual([r['workers'] for r in observe.lines(self.out/'capacity-samples.jsonl')],[15,6,0])
 
     def test_history_torn_append(self):
         f = self.out/'forecast.jsonl'
