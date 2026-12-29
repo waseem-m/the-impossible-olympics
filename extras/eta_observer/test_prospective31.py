@@ -6,7 +6,7 @@ from eta_observer.accuracy import concurrent
 
 
 def forecast(at=0, **fields):
-    row = dict(at=at, issued_at=at+1, asof=at, decisions=10*at, model_version="new",
+    row = dict(at=at, issued_at=at, asof=at, decisions=10*at, model_version="new",
                training_15m=11, projected={
                    "panel":{"15":64,"30":112,"60":256},
                    "diagnostic":{"15":16,"30":80,"60":144},
@@ -51,7 +51,9 @@ class Prospective31Tests(unittest.TestCase):
         self.assertEqual([r[k]["mae"] for k in ("15","30","60")],[0,16,32])
         late = concurrent([forecast(issued_at=905)],samples,3610)["new"]["diagnostic"]
         self.assertEqual(late["15"]["n"],0)
-        self.assertEqual(late["60"]["n"],1)
+        self.assertEqual(late["60"]["n"],0)
+        samples.append(dict(at=4515,diagnostic_at=4505,diagnostic=256))
+        self.assertEqual(concurrent([forecast(issued_at=905)],samples,4515)["new"]["diagnostic"]["60"]["n"],1)
         self.assertEqual(concurrent([],samples,3610),{})
 
     def test_worker_seconds_are_estimates_and_gaps_are_excluded(self):

@@ -10,6 +10,8 @@ from datetime import datetime
 from operator import itemgetter
 from statistics import fmean, median
 
+from .capacity import legacy_private
+
 
 _AT = itemgetter("at")
 _METHODS = ("previous", "legacy", "smoothed", "workload")
@@ -163,6 +165,43 @@ def _audit(rows):
     return audit
 
 
+def _issued_rate(actuals, row, horizon):
+    """Score the exact issued window only after both boundaries are observed.
+
+    Interpolate cumulative decisions for scoring only, within a normal status
+    interval. Older versions without an issue stamp retain their old scoring.
+    """
+    start=row.get("issued_at")
+    if start is None:
+        start=row["asof"]
+        if not 0<=row["at"]-start<=_TOLERANCE or start+horizon>actuals[-1]["at"]:
+            return None
+        j=_nearest(actuals,start+horizon)
+        if j is not None:
+            return _rate({"at":start,"decisions":row["decisions"]},actuals[j])
+        return None
+    if not row["at"]<=start or not 0<=start-row["asof"]<=_TOLERANCE:
+        return None
+
+    def cumulative(t):
+        i=bisect_left(actuals,t,key=_AT)
+        if i==len(actuals):
+            return None
+        b=actuals[i]
+        if b["at"]==t:
+            return b["decisions"]
+        if not i:
+            return None
+        a=actuals[i-1]
+        if b["at"]-a["at"]>2*_TOLERANCE or b["decisions"]<a["decisions"]:
+            return None
+        return a["decisions"]+(t-a["at"])*_rate(a,b)
+
+    lower,upper=cumulative(start),cumulative(start+horizon)
+    if lower is not None and upper is not None and upper>=lower:
+        return (upper-lower)/horizon
+
+
 def _prospective(rows, history):
     """Score only forecasts saved before the observation. Never rerun today's
     model on historical inputs or confuse a legacy finish date with a rate.
@@ -177,13 +216,9 @@ def _prospective(rows, history):
     baseline = {r["at"]: _legacy(r) for r in rows}
     for row in history:
         origin = row["asof"]
-        target = origin + 1800
-        if target > actuals[-1]["at"] or not 0 <= row.get("issued_at", row["at"]) - origin <= _TOLERANCE:
+        if row["decisions"]==row.get("total"):
             continue
-        j = _nearest(actuals, target)
-        if j is None:
-            continue
-        observed = _rate({"at": origin, "decisions": row["decisions"]}, actuals[j])
+        observed = _issued_rate(actuals,row,1800)
         if observed is None:
             continue
         # v1 retained graph and combined estimates. A legacy forecast is
@@ -208,18 +243,30 @@ def _prospective(rows, history):
     return scores(pairs), scores(matched), {v: scores(values) for v, values in revisions.items()}
 
 
+def _observed_stages(row):
+    # A historical issue may contain a positive dispatcher observation and
+    # a stale page. Keep the archived row intact. Score against the first
+    # positive signal, without rewarding a forecast made after completion.
+    signal=legacy_private(row)
+    for stage in row.get("stages",()):
+        if signal and stage["name"]=="Panel scoring":
+            yield dict(stage,state="complete",actual=signal)
+        else:
+            yield stage
+
+
 def _milestones(history):
     """Use first observed completion as the endpoint, with polling uncertainty."""
     stages = {}
     for row in history:
-        for stage in row.get("stages", ()):
+        for stage in _observed_stages(row):
             stages.setdefault(stage["name"], []).append((row, stage))
     result = {}
     for name, records in stages.items():
         actual = next((s.get("actual") or r["asof"] for r, s in records if s["state"] == "complete"), None)
         errors, legacy, covered = [], [], []
         for row, stage in records:
-            if actual is None or row["at"] >= actual or row["asof"] >= actual:
+            if actual is None or row.get("issued_at", row["at"]) >= actual or row["asof"] >= actual:
                 continue
             if stage.get("eta") is not None:
                 errors.append((stage["eta"] - actual) / 60)
@@ -347,7 +394,7 @@ def _stage_scores(records, completed):
     """First completion may be observed after an observer revision changed."""
     result = {}
     for row in records:
-        for stage in row.get("stages", ()):
+        for stage in _observed_stages(row):
             if (stage.get("eta") is None or stage["state"] in ("complete", "hypothetical")
                     or row["at"] >= completed.get(stage["name"], float("inf"))):
                 continue
@@ -363,9 +410,8 @@ def _stage_scores(records, completed):
 def concurrent(history, samples, now, rows=()):
     """Additive, revision-specific prospective metrics. Never refit old issues.
 
-    Training rates have the same origin as the legacy training comparisons.
-    Cumulative race and estimated worker forecasts start at the observer tick.
-    Use the first publication time to decide whether a prediction was timely.
+    Anchor all horizons at publication. Status timestamps locate source
+    observations and serve as a freshness check.
     """
     samples = sorted((s for s in samples if s["at"] <= now), key=_AT)
     windows = {key: _windows(samples, key) for key in _TOTALS}
@@ -383,7 +429,7 @@ def concurrent(history, samples, now, rows=()):
         if "decisions" in row:
             totals.setdefault(asof, row["decisions"])
         stages = []
-        for stage in row.get("stages", ()):
+        for stage in _observed_stages(row):
             if stage["state"] == "complete":
                 actual = stage.get("actual") or asof
                 if actual <= issued and stage["name"] not in completed:
@@ -401,28 +447,24 @@ def concurrent(history, samples, now, rows=()):
         for row, record in items:
             origin, issued, asof = row["at"], record["at"], record["asof"]
             pred = row.get("training_15m")
-            target = asof + 900
-            if (pred is not None and "decisions" in row and actuals and target <= actuals[-1]["at"]
-                    and row["decisions"] != row.get("total")
-                    and 0 <= issued-asof <= _TOLERANCE):
-                j = _nearest(actuals, target)
-                if j is not None:
-                    rate = _rate({"at": asof, "decisions": row["decisions"]}, actuals[j])
-                    if rate is not None:
-                        training.append((pred, rate, rate, rate))
+            if (pred is not None and "decisions" in row and actuals and issued+900<=now
+                    and row["decisions"] != row.get("total")):
+                rate=_issued_rate(actuals,row,900)
+                if rate is not None:
+                    training.append((pred,rate,rate,rate))
             for key, horizons in by_key.items():
                 # Do not reward repeatedly forecasting an already completed panel.
                 telem = row.get("telemetry", {})
-                if ((key == "panel" and telem.get("panel") == _TOTALS[key])
+                if ((key == "panel" and (telem.get("panel") == _TOTALS[key] or telem.get("private_scored_at") or legacy_private(row)))
                         or (key in ("diagnostic", "workers") and telem.get("diagnostic_batches") == 528)):
                     continue
                 predictions = row.get("projected", {}).get(key, {})
                 for minutes, points in horizons.items():
-                    target = origin + int(minutes)*60
+                    target = issued + int(minutes)*60
                     p = predictions.get(minutes)
                     if p is None or not issued < target <= now:
                         continue
-                    obs = (_workers(samples, origin, target) if key == "workers"
+                    obs = (_workers(samples, issued, target) if key == "workers"
                            else _counts(windows[key], target, key))
                     if obs is not None:
                         points.append((p, *obs))

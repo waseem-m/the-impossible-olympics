@@ -53,7 +53,7 @@ def _overview(row):
     done, total = row["decisions"], row["total"]
     progress = f"{done:,} / {total:,} mandatory motor decisions"
     if total:
-        progress += f" ({done / total:.1%})"
+        progress += " (over 99.9%, still training)" if .999<done/total<1 else f" ({done / total:.1%})"
     grant = row["grant"]
     slots = (f'Of 21 slots · {grant["corrected"]} corrected · {grant["visual"]} visual · '
              f'{grant["generic"]} generic · Critic III requested {grant["critic_requested"]}')
@@ -101,6 +101,14 @@ def _tables(row, accuracy):
         (source, _number(hours)) for source, hours in row["costs"].items()]
     yield "Observed throughput", ("Lookback", "Aggregate decisions/s"), [
         (f"{minutes} min",_number(value)) for minutes,value in row.get("throughput",{}).items()]
+    if row.get('barriers'):
+        def clock(v):
+            basis=', '.join(f"{x['stage']} {x['seconds']:.0f}s" for x in v['observations'])
+            return (str(v['actors'])+' estimated',_duration(v['seconds']),
+                    _duration(v['elapsed']),_duration(max(1,.1*v['seconds'],v['seconds']-v['elapsed'])),
+                    basis or 'Cold start')
+        yield "Serial checks", ("Task","Full roster","Total","Elapsed","Remaining","Observed predecessors"), [
+            (key,*clock(v)) for key,v in row['barriers'].items()]
     info=row.get('capacity',{})
     if info:
         yield "Independent scheduler reading", ("Signal","Observed"), [
@@ -108,8 +116,12 @@ def _tables(row, accuracy):
             ("Lease heartbeat",_date(info.get('heartbeat'))),
             ("Sample",_date(info.get('sample_at'))),
             ("Allocation check",info.get('issue') or 'Matched grant and owner'),
-            ("Occupied supplementary slots", _number(info.get('current'))),
-            ("Residual limit at tick",_number(info.get('residual'))),
+            ("Occupied diagnostic slots" if info.get('phase')=='diagnostic' else "Occupied supplementary slots",
+             _number(info.get('current'))),
+            ("Diagnostic slots granted" if info.get('phase')=='diagnostic' else "Residual limit at tick",
+             _number(info.get('residual'))),
+            ("Private queue empty by",_date(info.get('private_seen_at'))),
+            ("First full count seen on dashboard",_date(info.get('first_full_page_at'))),
             ("Dashboard progress window",f"{_date(info['start'])} – {_date(info.get('verified_at'))}"),
             ("Status file modification",_date(info.get('dashboard_file_at'))),
             ("Publication first observed",_date(info.get('first_observed_at'))),

@@ -9,7 +9,7 @@ import time
 
 from . import accuracy, capacity, forecast, observe, view
 from .follow import TALK
-from .diagnostic import verified
+from .diagnostic import reviewed, verified
 
 
 def payload(obj):
@@ -37,7 +37,12 @@ def append(path, row):
 def update_panel(s,cache,history):
     p = s['after']
     if verified(p):
-        p['checked_at'] = cache.setdefault('verified_panel_v31',p.get('published_at') or p['refresh'])
+        record=cache.get('panel_gate',{})
+        if record.get('drain')!=p['drain']:
+            record=cache['panel_gate']=dict(drain=p['drain'],at=p.get('published_at') or p['refresh'])
+        p['checked_at']=record['at']
+    elif reviewed(p) and cache.get('panel_gate',{}).get('drain')==p['drain']:
+        p['prior_page_at']=cache['panel_gate']['at']
     if p['endpoint'] and p['endpoint'].get('done') is None:
         # Reuse a count solely to project remaining work. Never report it as live.
         p['last_known_batches'] = next((v for row in reversed(history)
@@ -53,7 +58,7 @@ def refresh(src,out,now):
     s,rows = observe.read_inputs(src,cache,now)
     history=[r for r in history if r.get('issued_at',r['at'])<=now]
     samples=observe.lines(out/'capacity-samples.jsonl',6*observe.MiB)
-    capacity.prepare(s,samples,cache)
+    capacity.prepare(s,samples,cache,history)
     update_panel(s,cache,history)
     scores = accuracy.backtest(rows,history)
     scores['concurrent']=accuracy.concurrent(history,samples,now,rows)

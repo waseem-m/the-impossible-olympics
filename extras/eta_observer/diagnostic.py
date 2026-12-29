@@ -23,6 +23,12 @@ def verified(p):
                 and end <= (p.get('published_at') or end) and p['cohorts'] == 12 and p['count'] == 36288)
 
 
+def reviewed(p):
+    """Only a durable review after this drain can discharge the one-time page gate."""
+    return bool(p.get('review_verified') and p['drain'] and
+                p.get('review_at',p['drain'])>=p['drain'])
+
+
 def normal_restore(p):
     limit = min(cut(30,17,30), FREEZE-2*p['reserve'])
     return bool(p['drain'] and p['restore'] and p['reason']=='Scoring drained'
@@ -73,6 +79,8 @@ def project(p, now, drain, capacity, factor):
         return answer
     if verified(p):
         answer[PANEL] = p.get('checked_at') or p.get('published_at') or p.get('verified_at') or p['refresh']
+    elif reviewed(p) and p.get('prior_page_at'):
+        answer[PANEL]=p['prior_page_at']
     if normal_restore(p):
         answer[ARENA] = p['restore']
     if p['veto']:
@@ -81,7 +89,7 @@ def project(p, now, drain, capacity, factor):
     # when the last page started too soon or failed. Stress one missed cycle.
     limit = max(now,drain)+86400
     windows = list(_cycles(p,now,limit,factor))
-    if not answer[PANEL]:
+    if not answer[PANEL] and not reviewed(p):
         skip = p.get('missed_refreshes',0) + int(factor>1)
         good = [end for start,end in windows if start >= drain]
         if len(good) <= skip:
@@ -109,7 +117,7 @@ def project(p, now, drain, capacity, factor):
 
     cuts = [(c-p['reserve'],c+60) for c in (*CHECKS, FREEZE, CLOSE)]
     busy = sorted(windows+cuts)
-    t = max(now,answer[PANEL],answer[ARENA])
+    t = max(now,answer[PANEL] or now,answer[ARENA])
     if 'dashboard refreshing' in reason and not any(a<=now<b for a,b in windows):
         t = max(t,now+(p.get('dashboard_seconds') or 120)*factor)
     work = []
@@ -133,7 +141,7 @@ def project(p, now, drain, capacity, factor):
     stage = ep.get('stage','waiting')
     # Readback of the entire dashboard and three parity races. Use the actual
     # page duration as a proxy until a successful exit receipt is available.
-    if not (p.get('review_verified') or done or stage.startswith(('score-', 'report-', 'trial'))):
+    if not (reviewed(p) or done or stage.startswith(('score-', 'report-', 'trial'))):
         t = serve(t,((p.get('dashboard_seconds') or 120)+15)*factor,True)
         if t >= limit:  # no uninterrupted review interval
             return answer

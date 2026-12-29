@@ -8,6 +8,8 @@ def service(p, cohort, factor):
     fit=p.get('panel_fit',{})
     local=fit.get('cohort_costs',{}).get(str(cohort),fit)
     nominal=local.get('unit',p.get('panel_unit',4.02*3600/2268+1.5))
+    if factor==1:
+        return nominal
     if factor<1:
         return max(1,min(nominal*factor,local.get('low',nominal)))
     return max(nominal*factor,local.get('high',nominal))

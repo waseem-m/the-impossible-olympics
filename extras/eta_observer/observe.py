@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 import re
 
+from . import barriers
 from .graph import CORE, END, PARENTS, RATES, SEEDS, START, STUDIES, TIMES, grid
 
 MiB = 1 << 20
@@ -368,7 +369,8 @@ def presentation(base, now):
                 **({'verified_at':dashboard['verified_at']} if 'verified_at' in dashboard else {}),status_mtime=stamp(base/'status.json'),
                 restore_valid=not restored or bool(restored.get('stamp') and old.get('stamp')==restored['stamp']
                                    and old.get('at',now)<=drain.get('at',0)<=restored.get('at',0)<=now),
-                review_verified=bool(stamp(diag/'authorization/review.json')),
+                review_at=stamp(diag/'authorization/review.json'),
+                review_verified=0<stamp(diag/'authorization/review.json')<=now,
                 trial_verified=bool(stamp(diag/'authorization/trial.json')),
                 panel=panel, monitor=load(ex/'monitor.json',{}).get('result',''),
                 deferred=load(ex/'final-followups/status.json',{}).get('state','pending'),
@@ -403,5 +405,6 @@ def read_inputs(source, cache, now):
     read_training(s,root,cache,now)
     timings(s,rows)
     workload(s,local,root,cache)
+    s['barriers']=barriers.infer(s,rows)
     s['after'] = presentation(source/'rl-presentation-local',now)
     return s, rows

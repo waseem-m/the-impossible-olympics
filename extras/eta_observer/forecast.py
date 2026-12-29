@@ -329,17 +329,24 @@ def report(s, rows, history, scores):
         pred = soon if pred is None or soon==0 or pred==0 else max(.8*soon,min(pred,1.2*soon))
     else:
         pred = 0 if s['package_at'] else None
+    remaining=max(0,snap['total']-snap['decisions'])
+    def capped(speed,seconds=1800):
+        if not remaining:
+            return 0.
+        return None if speed is None else min(max(0.,speed),remaining/seconds)
     return dict(at=now, asof=snap['at'],decision_model=VERSION,model_version=VERSION,warnings=warnings,
                 capacity=s.get('capacity',{}),load_effects=s.get('load_effects',[]),
-                projected=s.get('projected',{}),training_15m=0 if s['package_at'] else s.get('train_15'),
+                projected=s.get('projected',{}),training_15m=capped(0 if s['package_at'] else s.get('train_15'),900),
+                barriers=s.get('barriers',{}),
                 throughput=s['throughput'],routing=s['route'],
                 provisional=[k for k in graph.STUDIES if k not in s['blocks']],
                 residual_slots=g.get('supplementary',0),
                 grant={k:g.get(k,0) for k in ('critic_requested','visual','generic','corrected','supplementary')},
-                decisions=snap['decisions'],total=snap['total'],legacy=base,rate=observed,prediction=pred,
-                short_30m=short,short_method=scores['chosen'],legacy_30m=accuracy.predict(rows,'legacy'),
-                rate_sources=s.get('rate_sources',{}),graph_30m=soon,controls=controls,stages=stages,scenarios=scenarios,attribution=delta,
+                decisions=snap['decisions'],total=snap['total'],legacy=base,rate=observed,prediction=capped(pred),
+                short_30m=capped(short),short_method=scores['chosen'],legacy_30m=accuracy.predict(rows,'legacy'),
+                rate_sources=s.get('rate_sources',{}),graph_30m=capped(soon),controls=controls,stages=stages,scenarios=scenarios,attribution=delta,
                 costs={k:v/3600 for k,v in budget.items() if v>0},
                 deadlines=[dict(label=l,at=t,stage=k) for l,t,k in targets],
-                telemetry=dict(panel=s['after']['count'],diagnostic_batches=s['after']['endpoint'].get('done',0),
+                telemetry=dict(panel=s['after']['count'],private_scored_at=s['after'].get('scored_at'),
+                               diagnostic_batches=s['after']['endpoint'].get('done',0),
                                grant_at=g['at'],dashboard=s['after']['refresh'],gates=s['gates']['at']))

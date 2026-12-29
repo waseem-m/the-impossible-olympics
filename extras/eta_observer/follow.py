@@ -44,7 +44,11 @@ def timeline(p, now, origin, capacity, factor, profile=()):
     """Compute on surplus. Only a verified package can release a drained panel."""
     from . import diagnostic, parallel
     clocks={}
-    if p.get('concurrent'):
+    if p.get('scored_at'):
+        score=p['scored_at']
+        clocks['panel']={m:36288 for m in ('15','30','60')}
+        clocks['workers']={m:0. for m in clocks['panel']}
+    elif p.get('concurrent'):
         path=parallel.project(p,now,profile,capacity,factor)
         score=path.get('score')
         clocks['panel']=path.get('panel',{})
@@ -130,7 +134,7 @@ def evidence(s, forecasts, warnings):
     if s.get('package_at') and (g.get('generic') or g.get('generic_budget')) and p.get('retired'):
         panel_hold = True
         warnings.append('Retirement or ownership reconciliation pending.')
-    if not verified and now-p['refresh']>1200:
+    if not verified and not diagnostic.reviewed(p) and now-p['refresh']>1200:
         panel_hold = True
         warnings.append('No fresh dashboard progress.')
     why = str(endpoint.get('reason','')).lower()
@@ -143,10 +147,6 @@ def evidence(s, forecasts, warnings):
         ep_hold=True
     if available<=8:
         ep_hold = True
-    if p.get('concurrent') and not p['drain'] and p['panel'].get('reason')=='Panel scored privately, awaiting verified package':
-        # The dispatcher saw an empty queue. Keep the published race count
-        # distinct and wait for independent count verification before closure.
-        p['estimated_count']=36288
     outcomes = [timeline(p,now,t,available,f,profile) if t and available>0 else {}
                 for t,f,profile in zip(forecasts,(1.,.75,1.65),s.get('profiles',[()]*3))]
     central=outcomes[0]
@@ -164,16 +164,21 @@ def evidence(s, forecasts, warnings):
         count_note += f" · last observed {16*p['last_known_batches']:,}"
     done_at=p.get('scored_at') or p['drain']
     checked=(p.get('checked_at') or p.get('published_at') or p.get('verified_at') or p['refresh']) if verified else None
+    score_note=(f"{p['count']:,} / 36,288 on dashboard · {stage}" if has_panel else 'Dashboard count unavailable')
+    if done_at:
+        score_note+=f" · private scoring finished by this time ({p.get('score_source','drain')})"
+    if diagnostic.reviewed(p) and p.get('prior_page_at'):
+        checked=p['prior_page_at']
     details = [
-        ('Panel scoring',done_at,panel_hold,
-         f"{p['count']:,} / 36,288 committed · {stage}" if has_panel else 'Progress unavailable'),
+        ('Panel scoring',done_at,panel_hold,score_note),
         (PANEL, checked, panel_hold,
+         '12 / 12 verified on the admitted page' if checked else
          f"{p['cohorts']} / 12 cohorts verified · after drain and dashboard refresh"),
         ('Panel drainage',p['drain'],panel_hold,'Requires sealed package and zero physical occupancy'),
         ('Arena restoration',p['restore'] if diagnostic.normal_restore(p) else None,panel_hold,
          'Requires normal scoring drainage'),
         ('Diagnostic scoring',p.get('diagnostic_scored_at') or (p['reports'][-1] if demo_done else None),ep_hold or panel_hold,
-         f"{count_note} · {ep_stage} · up to eight slots"),
+         f"{count_note} · {ep_stage} · "+(f"{endpoint['slots']} granted slots" if p['drain'] and 'slots' in endpoint else "up to eight slots")),
         (DIAG,p['reports'][-1] if demo_done else None,ep_hold or panel_hold,
          f"{sum(bool(x) for x in p['reports'])} / 4 cumulative reports · requires normal Arena restoration"),
     ]

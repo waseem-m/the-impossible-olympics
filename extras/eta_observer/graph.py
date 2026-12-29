@@ -366,13 +366,23 @@ def build(s, route, roster_factor=1.):
              'I':['decide/I', *first, *measurements['depth']],
              'II':['complete/I', *full], 'III':['complete/II', *full, *measurements['III']]}
     reports, all_curves, training = [], [], list(main)
+    def residual(kind,st,prior):
+        record=s.get('barriers',{}).get(kind+'/'+st)
+        if not record:
+            return prior
+        point='low' if roster_factor<1 else 'high' if roster_factor>1 else 'seconds'
+        total=record[point]*(1 if st in s['blocks'] else roster_factor)
+        # A task beyond its nominal cost still needs a positive tail until
+        # receipted. Cover an additional 10% of the estimated full cost.
+        return max(1.,.1*total,total-record['elapsed'])
+
     for st in STUDIES:
         training.extend(fits[st])
         add('train/'+st, 0, training)
-        seal = add('seal/'+st, 3, seals[st], sec=90)
+        seal = add('seal/'+st, 3, seals[st], sec=residual('seal',st,90))
         n = s['blocks'].get(st, round(ROSTERS[st] * roster_factor)*3)
         confirm = add('panels/'+st, 4, [seal], count=n, kind='confirm')
-        finish = add('complete/'+st, 2, [confirm], sec=240)
+        finish = add('complete/'+st, 2, [confirm], sec=residual('complete',st,240))
         pub = add('publication/'+st, 14, [finish], sec=180)
         all_curves.extend(curves[st])
         reports.append(add('catalogue/'+st, 24, [pub, *all_curves], kind='catalogue'))

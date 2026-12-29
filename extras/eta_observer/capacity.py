@@ -4,7 +4,9 @@ import time
 
 from . import observe
 
-VERSION = 'eta-v3.1'
+VERSION = 'eta-v3.1.1'
+SAMPLE_FORMATS = {'eta-v3.1',VERSION}
+PRIVATE_DONE = 'Panel scored privately, awaiting verified package'
 PANEL = 36288
 DIAGNOSTIC = 8448
 PER_BATCH = 16
@@ -37,6 +39,12 @@ def sample(src, clock=time.time):
     elif (not g.get('epoch') or d.get('epoch')!=g['epoch'] or not owner
           or owner[0]!=g.get('pid') or current.get('active')!=counts[1]):
         issue='owner or allocation transition'
+    private=(not issue and phase=='panel' and p.get('concurrent') and
+             d.get('reason')==PRIVATE_DONE and not d['active'] and not p['veto'])
+    limit=ep.get('slots') if p['drain'] else d.get('residual')
+    if limit is not None and (type(limit)!=int or not 0<=limit<=(8 if p['drain'] else 21)):
+        issue='invalid dispatcher limit'
+        limit=None
     verified=p.get('verified_at',0)
     published=p.get('status_mtime',0)
     valid=0<p['refresh']<=verified<=now and published<=now
@@ -44,7 +52,7 @@ def sample(src, clock=time.time):
     return dict(at=now,version=VERSION,grant_at=g.get('at'),epoch=g.get('epoch'),
                 heartbeat=d.get('at'),issue=issue,phase=phase,
                 workers=None if issue else counts[1],total=None if issue else sum(counts),
-                protected=g.get('corrected'),residual=d.get('residual'),
+                protected=g.get('corrected'),residual=limit,private_at=d['at'] if private else None,
                 panel=p['count'] if valid else None,start=p['refresh'],verified_at=verified,
                 status_mtime=published,cohorts=p['cohorts'],
                 diagnostic_at=ep.get('at'),diagnostic=(batches*16 if type(batches)==int
@@ -150,17 +158,48 @@ def service(samples, seen, phase):
     return fit
 
 
-def prepare(s, samples, cache):
+def legacy_private(old):
+    """Earliest evidence available in this v3.1 issue, never inferred from idleness."""
+    info=old.get('capacity',{})
+    beat=info.get('heartbeat')
+    if (old.get('model_version')=='eta-v3.1' and beat and not info.get('issue')
+            and info.get('current')==0 and info.get('epoch')
+            and beat<=old['at']<=old.get('issued_at',old['at'])
+            and 'Panel status · '+PRIVATE_DONE in old.get('warnings',())):
+        return beat
+
+
+def prepare(s, samples, cache, history=()):
     """Join only evidence already available as of this forecast origin."""
     now,p=s['now'],s['after']
-    samples=[v for v in samples if v['at']<=now and v.get('version')==VERSION]
+    samples=[v for v in samples if v['at']<=now and v.get('version') in SAMPLE_FORMATS]
     latest=samples[-1] if samples else {}
     if p.get('concurrent') and (not latest or now-latest['at']>=15):
         latest=dict(latest,issue='allocation sample missing or stale',workers=None)
     s['occupancy_samples']=occupancy(samples[-90:],cache.get('career_rates',{}))
     p['sample_issue']=latest.get('issue')
     p['observed_active']=latest.get('workers')
-    info=dict(load_windows=len(s['occupancy_samples']),epoch=latest.get('epoch'),
+    # An empty queue reported by the dispatcher can precede publication.
+    # A dashboard-only history establishes an upper bound, never an exact finish.
+    private=next((r['private_at'] for r in samples if r.get('private_at') and
+                  r['private_at']<=r['at'] and not r.get('issue')),None)
+    # v3.1 retained the literal dispatcher status with the matched heartbeat
+    # in issued forecasts, before private_at was added to sample records.
+    for old in history:
+        beat=legacy_private(old)
+        if beat and old.get('issued_at',old['at'])<=now:
+            private=min(private or beat,beat)
+            break
+    pages=windows(samples,'panel',now)
+    dashboard=next((r for r in pages if r[2]==PANEL),None)
+    upper=dashboard[1] if dashboard else None
+    bounds=[v for v in (private,upper,p.get('drain')) if v and v<=now]
+    if bounds:
+        p['scored_at']=min(bounds)
+        p['score_source']=('dispatcher' if p['scored_at']==private else
+                           'dashboard verification' if p['scored_at']==upper else 'drain')
+    info=dict(phase=latest.get('phase'),private_seen_at=private,
+              first_full_page_at=dashboard[3] if dashboard else None,load_windows=len(s['occupancy_samples']),epoch=latest.get('epoch'),
               current=latest.get('workers'),residual=latest.get('residual'),
               sample_at=latest.get('at'),heartbeat=latest.get('heartbeat'),
               issue=p['sample_issue'],start=p['refresh'],verified_at=p.get('verified_at'),
@@ -186,8 +225,6 @@ def prepare(s, samples, cache):
         start,verified,count,first=seen[-1]
         p['published_at']=first
         info['first_observed_at']=first
-        if count==PANEL:
-            p['scored_at']=next(r[3] for r in seen if r[2]==PANEL)
         deadline=(start+verified)/2
         work=exposure(samples,deadline,now,phase=phase)
         info['since_count']=work
