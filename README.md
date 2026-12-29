@@ -32,6 +32,8 @@ The athletes learn continuous motor control with **PPO**. The **Olympic Academy*
 
 ## Watch or run
 
+**Presentation laptop.** Run `./extras/stadium/play` for one fullscreen application with Live Arena, Population Arena replays and Beat the Rival. The [Stadium guide](extras/stadium/README.md) covers the guided tour and the local research archives it needs.
+
 **Watch offline.** Clone or download the repository, keep its folders together, and open [`docs/tier1/START_HERE.html`](docs/tier1/START_HERE.html) locally. It opens the ten-minute show, study exercises, and recorded examples. For a single clip, use the GitHub download button on either image’s film page. [Classroom guide](docs/tier1/README.md)
 
 **Play live.** On Linux, follow the [Python 3.12 and SDL2 setup](extras/tier1/COURSE.md#2-run-the-physical-simulation-and-checks). Run this command from the repository root.
