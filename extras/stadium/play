@@ -1,0 +1,19 @@
+#!/bin/bash
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+root=$(realpath "$here/../../..")
+export STADIUM_HOME="${STADIUM_HOME:-$root/rl-stadium-local}"
+export STADIUM_ENGINE="${STADIUM_ENGINE:-$root/rl-correction413/extras}"
+py="${OLYMPICS_PYTHON:-$root/.venv/bin/python}"
+if [[ ! -x "$py" || ! -d "$STADIUM_ENGINE" || ! -d "$root/rival-dev/extras" ]]; then
+  echo "Stadium needs the local research environment and both simulation checkouts." >&2
+  echo "See $here/README.md or open $here/../../docs/tier1/START_HERE.html for the offline show." >&2
+  exit 1
+fi
+cd "$STADIUM_ENGINE"
+export PYTHONPATH="$PWD:$PWD/core:$PWD/live:$PWD/vendor:$here/.."
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 MPLCONFIGDIR="$STADIUM_HOME/mpl"
+unset PYTHONOPTIMIZE
+if [[ "${1:-}" == "--check" ]]; then shift; exec "$py" -m unittest stadium.tests "$@"; fi
+exec "$py" -m stadium.app "$@"

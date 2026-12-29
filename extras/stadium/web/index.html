@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The Impossible Olympics · Stadium</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header id="mast">
+      <button id="home" title="Home (H)">
+        <span class="mark"><i></i><i></i><i></i></span> THE IMPOSSIBLE OLYMPICS</button
+      ><span id="crumb"></span>
+      <nav>
+        <button id="backHome">Home</button><button id="libraryNav">Athletes</button
+        ><button id="tourNav">Guided tour</button><button id="videoNav">Highlights</button
+        ><button id="help" title="Keyboard controls">?</button
+        ><button id="full" title="Fullscreen (F)">⛶</button>
+      </nav>
+    </header>
+    <main>
+      <section id="welcome">
+        <div class="hero">
+          <canvas id="cover"></canvas>
+          <div class="title">
+            <div class="eyebrow">ROBUST REINFORCEMENT LEARNING</div>
+            <h1>THE IMPOSSIBLE<br /><em>OLYMPICS</em></h1>
+            <p>Can a trained athlete keep its speed when the rules of physics change?</p>
+          </div>
+          <small id="teaser"></small>
+        </div>
+        <div id="modes">
+          <button data-route="setup">
+            <svg viewBox="0 0 100 72">
+              <path
+                d="M4 38h25M11 50h13M11 25h30M45 57l19-16-20-5 10-17 16 9 18-8M54 19l-17-4-10 4M44 36l-8 18-17 8"
+              />
+              <circle cx="64" cy="9" r="6" />
+            </svg>
+            <b>01 &nbsp; / &nbsp; LIVE</b>
+            <h2>Live Arena</h2>
+            <p>Race trained athletes. Change the track and physics as they compete.</p>
+            <span>Build a race &nbsp; ↗</span>
+          </button>
+          <button data-route="studio">
+            <svg viewBox="0 0 100 72">
+              <path d="M8 49l17-18 11 6 16-23m-31 43 18-17 12 6 14-23m-31 42 18-16 12 6 16-23" />
+              <circle cx="58" cy="9" r="4" />
+              <circle cx="71" cy="18" r="4" />
+              <circle cx="86" cy="27" r="4" />
+            </svg>
+            <b>02 &nbsp; / &nbsp; REPLAY</b>
+            <h2>Population Arena</h2>
+            <p>Watch populations learn and regress. Compare checkpoints on the same track.</p>
+            <span>Explore the field &nbsp; ↗</span>
+          </button>
+          <button data-route="duel">
+            <svg viewBox="0 0 100 72">
+              <circle cx="49" cy="40" r="25" />
+              <path d="M49 14V6M42 5h14M69 21l7-7M49 40l13-12M17 32H6m11 14h-7M49 59v-3" />
+            </svg>
+            <b>03 &nbsp; / &nbsp; LIVE</b>
+            <h2>Beat the Rival</h2>
+            <p>You get one chance to weaken the runner. Can you time it better than PPO?</p>
+            <span>Take the challenge &nbsp; ↗</span>
+          </button>
+        </div>
+        <footer>
+          LOCAL STADIUM <span id="cap"></span
+          ><span>1 – 3 &nbsp; Choose a mode &nbsp;&nbsp; / &nbsp;&nbsp; F &nbsp; Fullscreen</span>
+        </footer>
+      </section>
+
+      <section id="setup" class="page" hidden>
+        <div class="heading">
+          <div>
+            <b>LIVE ARENA &nbsp; / &nbsp; EXHIBITION</b>
+            <h2>Build your race</h2>
+          </div>
+          <button class="primary" id="go">Take your marks &nbsp; →</button>
+        </div>
+        <div class="columns">
+          <article>
+            <h3>01 &nbsp; Event</h3>
+            <div class="tabs" id="events"></div>
+            <div class="row">
+              <label>Distance<select id="length"></select></label
+              ><label
+                >Conditions<select id="tier">
+                  <option value="nominal">Nominal</option>
+                  <option value="ordinary" selected>Ordinary</option>
+                  <option value="hard">Hard</option>
+                </select></label
+              >
+            </div>
+            <h3>02 &nbsp; Starting lineup</h3>
+            <div id="lineup"></div>
+            <button id="addLane">＋ Add athlete</button>
+            <p>
+              Independent lanes share the same course and start. First legal finish wins. A fall or hurdle
+              contact ends that lane.
+            </p>
+          </article>
+          <article>
+            <div class="heading">
+              <h3>03 &nbsp; Course</h3>
+              <button id="random">↻ Randomize</button>
+            </div>
+            <div class="row">
+              <label
+                >Exhibition start<input id="key" type="number" step="1" min="0" max="9999" value="0"
+              /></label>
+              <div class="muted" id="conditions"></div>
+            </div>
+            <canvas id="preview" width="900" height="150"></canvas>
+            <div id="builder"></div>
+            <div class="row">
+              <button id="newZone">＋ Add zone</button><button id="reset">Reset course</button>
+            </div>
+            <p id="rule"></p>
+          </article>
+        </div>
+      </section>
+
+      <section id="duel" class="page" hidden>
+        <div class="heading">
+          <div>
+            <b>BEAT THE RIVAL &nbsp; / &nbsp; ORIGINAL TIMING GAME</b>
+            <h2>One call. Two identical runners.</h2>
+          </div>
+        </div>
+        <div class="columns">
+          <article>
+            <h3>Set up the challenge</h3>
+            <label
+              >Runner<select id="runner">
+                <option value="leg">Relay · specialist</option>
+                <option value="all">Switch · generalist</option>
+              </select></label
+            >
+            <div class="row">
+              <label>PPO rival seed<select id="seed"></select></label
+              ><label
+                >Classroom start<input id="rivalKey" type="number" min="374014" max="374999" value="374014"
+              /></label>
+            </div>
+            <div class="row">
+              <button id="shuffle">↻ New start</button
+              ><button class="primary" id="challenge">Take your marks &nbsp; →</button>
+            </div>
+          </article>
+          <article>
+            <b>YOUR OBJECTIVE</b>
+            <h2>Make your runner travel less.</h2>
+            <p>
+              Press <strong>Space</strong> during the first 9 seconds. Your call locks in at the next
+              available slot. The computer chooses independently on its hidden lane.
+            </p>
+            <p>
+              After a 2-second warning, left-leg drive drops to 35% for 7 seconds. The shorter distance at the
+              20-second bell wins. Falls freeze distance.
+            </p>
+            <p>21 call times from 1 to 9 seconds. Waiting commits the last slot automatically.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="studio" hidden><iframe id="population" title="Population Arena"></iframe></section>
+      <section id="trackView" hidden>
+        <div id="raceTop" class="heading">
+          <div>
+            <b id="badge"></b>
+            <h2 id="caption"></h2>
+          </div>
+          <div id="message"></div>
+          <strong id="clock">0.00</strong>
+        </div>
+        <div id="screen">
+          <canvas id="scene"></canvas>
+          <div id="board"></div>
+        </div>
+        <div id="tools">
+          <div id="mini"></div>
+          <div id="scrub" hidden><input type="range" id="seek" min="0" value="0" step="1" /></div>
+          <div class="row" id="transport">
+            <button id="play" class="primary">Start</button
+            ><select aria-label="Speed" id="speed">
+              <option value="1">1×</option>
+              <option value=".5">½×</option>
+              <option value=".25">¼×</option>
+            </select>
+            <select id="camera" aria-label="Camera"></select
+            ><button id="zoomOut" title="Zoom out">−</button><button id="zoomIn" title="Zoom in">＋</button>
+            <div class="spacer"></div>
+            <button id="replay" hidden>Replay</button><button id="clean" hidden>Without changes</button
+            ><button id="retry">Retry</button><button id="configure">Setup</button>
+          </div>
+          <div id="intervene" class="row"></div>
+        </div>
+      </section>
+      <section id="library" class="page" hidden>
+        <div class="heading">
+          <div>
+            <b>ATHLETE LIBRARY</b>
+            <h2 id="libraryTitle">Choose a checkpoint</h2>
+          </div>
+          <button id="leaveLibrary">Back</button>
+        </div>
+        <div class="row filters">
+          <input
+            id="find"
+            placeholder="Name, method, seed, hash or budget…"
+            type="search"
+            aria-label="Search athletes"
+          /><select id="filter" aria-label="Event"></select
+          ><select id="version" aria-label="Version">
+            <option value="">All histories</option>
+            <option>Corrected</option>
+            <option>Historical</option></select
+          ><select id="wide" aria-label="Critic">
+            <option value="">All critics</option>
+            <option>64</option>
+            <option>128</option>
+            <option>256</option>
+          </select>
+        </div>
+        <div class="row">
+          <button id="stars" class="selected">Presentation roster</button
+          ><button id="all">All compatible</button><small id="number"></small>
+        </div>
+        <div id="results"></div>
+        <button id="more">Load more</button>
+      </section>
+
+      <section id="tour" class="page" hidden>
+        <b>GUIDED TOUR</b>
+        <h2>Six questions for the stadium</h2>
+        <div id="stops"></div>
+      </section>
+      <section id="films" class="page" hidden>
+        <b>RECORDED HIGHLIGHTS &nbsp; / &nbsp; HISTORICAL STUDIES</b>
+        <h2>Film room</h2>
+        <div class="cinema">
+          <div id="movies"></div>
+          <video id="film" controls playsinline preload="metadata"></video>
+        </div>
+      </section>
+    </main>
+    <dialog id="dialog">
+      <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+      <div id="inside"></div>
+    </dialog>
+    <div id="notice" role="status" hidden></div>
+    <script src="/ui.js" type="module"></script>
+  </body>
+</html>
