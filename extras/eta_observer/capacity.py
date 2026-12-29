@@ -4,8 +4,8 @@ import time
 
 from . import observe
 
-VERSION = 'eta-v3.1.2'
-SAMPLE_FORMATS = {'eta-v3.1','eta-v3.1.1',VERSION}
+VERSION = 'eta-v3.1.3'
+SAMPLE_FORMATS = {'eta-v3.1','eta-v3.1.1','eta-v3.1.2',VERSION}
 PRIVATE_DONE = 'Panel scored privately, awaiting verified package'
 PANEL = 36288
 DIAGNOSTIC = 8448
@@ -179,7 +179,7 @@ def private_completion(samples,history,now):
         if not row['at']<=row.get('issued_at',row['at'])<=now:
             continue
         beat=legacy_private(row)
-        if row.get('model_version') in ('eta-v3.1.1',VERSION):
+        if row.get('model_version') in ('eta-v3.1.1','eta-v3.1.2',VERSION):
             # The retained private bound is distinct from a dashboard-only
             # scored_at. A sampling window may age out sooner than its issues.
             beat=row.get('capacity',{}).get('private_seen_at')

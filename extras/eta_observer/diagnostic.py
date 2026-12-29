@@ -35,6 +35,86 @@ def normal_restore(p):
                 and p['drain'] <= p['restore'] < limit and p.get('restore_valid',True))
 
 
+def group(ep):
+    """A dispatcher in report-3 has acknowledged only groups 0, 1 and 2."""
+    stage,done=ep.get('stage'),ep.get('done')
+    if stage=='complete' and done==528:
+        return 4
+    for i in range(4):
+        if stage==f'score-{i}' and type(done) is int and 132*i<=done<=132*(i+1):
+            return i
+        if stage==f'report-{i}' and done==132*(i+1):
+            return i
+    return 0 if stage in (None,'waiting','review','trial') else -1
+
+
+def admission_hold(p, now):
+    """Allow known waits. An arbitrary dispatcher error has no recovery ETA."""
+    ep=p['endpoint']
+    stage=ep.get('stage','waiting')
+    reason=ep.get('reason','')
+    if p.get('invalid') or p['withdrawn'] or p['veto'] or p.get('arena_busy'):
+        return True
+    if group(ep)<0:
+        return True
+    if any(type(ep.get(k,0)) is not int or not 0<=ep.get(k,0)<=8 for k in ('active','slots')):
+        return True
+    if reason=='Rollback, withdrawal, protected work or time reserve':
+        return not any(c-p['reserve']<=now<c+60 for c in (*CHECKS,FREEZE,CLOSE))
+    return reason not in ('',stage,'Draining '+stage,'Dashboard refreshing','Waiting for Arena restoration',
+                          'Waiting for post-panel checks','Waiting for verified full-panel dashboard',
+                          'All four groups verified','Unreconciled physical occupancy',
+                          'database is locked','database table is locked','database is busy')
+
+
+def acknowledged(p, now, cache=None):
+    """Count only a contiguous, dispatcher-accepted prefix. Never open reports.
+
+    Live observations bind the first acknowledgment to this registration and
+    handoff. A waiting heartbeat on restart may retain that proof, never create it.
+    """
+    ep=p['endpoint']
+    old=(cache or {}).get('diagnostic_ack',{})
+    scope=[p.get('drain'),p.get('restore')]
+    registration=ep.get('registration')
+    # On restart the dispatcher can immediately rediscover a completed ledger
+    # before it has a new lease or registration. Retain existing proof only.
+    if not registration and ep.get('stage') in ('waiting','complete'):
+        registration=old.get('registration')
+    if old.get('scope')!=scope:
+        old={}
+    elif old.get('registration')!=registration:
+        # A different registration cannot own this same immutable handoff.
+        return [0]*4
+    at=ep.get('at',now)
+    accepted=[0]*4
+    live=cache is not None
+    valid=not admission_hold(p,now) and normal_restore(p)
+    # Pure projections can also receive pre-validated markers without a live feed.
+    fresh=valid and (not live or (ep.get('registration') and ep.get('at')
+                                  and p['restore']<=at<=now and now-at<=180))
+    for i,mark in enumerate(p['reports']):
+        if not mark or mark>now or (live and (not p['restore'] or mark<p['restore'])):
+            break
+        if old and old['accepted'][i]:
+            if old['markers'][i]!=mark:
+                break
+            accepted[i]=old['accepted'][i]
+        elif fresh and i<group(ep) and mark<=at:
+            accepted[i]=at if live else mark
+        else:
+            break
+    if live and registration and normal_restore(p):
+        # Stage and count can temporarily be unavailable after a restart.
+        # Never extrapolate a zero prefix through already acknowledged work.
+        if ep.get('done') is None:
+            p['last_known_batches']=old.get('batches') or 132*sum(bool(x) for x in accepted)
+        batches=ep.get('done') if fresh and ep.get('done') is not None else old.get('batches')
+        cache['diagnostic_ack']=dict(scope=scope,registration=registration,
+                                     markers=list(p['reports']),accepted=accepted,batches=batches)
+    return accepted
+
+
 def _cycles(p, now, until, factor):
     """Project busy intervals, including unsuccessful/overlapping refresh cycles."""
     seconds = max(1, p.get('dashboard_seconds') or 120) * factor
@@ -73,7 +153,7 @@ def _remaining(done):
 def project(p, now, drain, capacity, factor):
     """Follow the dispatcher barriers. Times past cutoffs are hypothetical."""
     ep = p['endpoint']
-    reports = p['reports']
+    reports = p.get('acknowledged') or acknowledged(p,now)
     answer = {PANEL:None, ARENA:None, SCORE:None, DIAG:None}
     if not drain:
         return answer
@@ -97,22 +177,21 @@ def project(p, now, drain, capacity, factor):
         answer[PANEL] = good[skip]
     if not p['restore']:
         answer[ARENA] = (max(now,drain)//60+1)*60
-    if p.get('invalid') or p['withdrawn'] or not answer[ARENA]:
+    if admission_hold(p,now) or not answer[ARENA]:
         return answer
     done = ep.get('done')
     if done is None:
         done = p.get('last_known_batches') or 0
     if done == 528 and p.get('diagnostic_scored_at'):
         answer[SCORE] = p['diagnostic_scored_at']
-    if ep.get('stage')=='complete' and ep.get('done')==528 and all(reports):
+    if all(reports):
         answer[SCORE] = answer[SCORE] or reports[-1]
         answer[DIAG] = reports[-1]
         answer['projected'] = {str(m):8448 for m in (15,30,60)}
         return answer
     reason = str(ep.get('reason','')).lower()
     slots = min(8,capacity-8)
-    if (slots <= 0 or p.get('arena_busy') or 'arena requests have priority' in reason
-            or 'no enrolled diagnostic' in reason):
+    if slots <= 0 or group(ep)>sum(bool(v) for v in reports):
         return answer
 
     cuts = [(c-p['reserve'],c+60) for c in (*CHECKS, FREEZE, CLOSE)]
@@ -120,6 +199,8 @@ def project(p, now, drain, capacity, factor):
     t = max(now,answer[PANEL] or now,answer[ARENA])
     if 'dashboard refreshing' in reason and not any(a<=now<b for a,b in windows):
         t = max(t,now+(p.get('dashboard_seconds') or 120)*factor)
+    if ep.get('slots')==0:
+        t=max(t,now+3)  # Reconsider temporary zero grants on the next dispatcher tick.
     work = []
     def serve(start, seconds, restart=False):
         end = _advance(start, seconds, busy, restart=restart)
@@ -159,14 +240,20 @@ def project(p, now, drain, capacity, factor):
     if not (p.get('trial_verified') or done>1 or stage.startswith(('score-', 'report-'))):
         t = serve(t,35*factor,True)
     for index,(n,report) in enumerate(zip(groups,reports)):
-        if report:
+        if report or (ep.get('done') is None and done>132*(index+1) and p['reports'][index]):
+            # A previous count can price remaining work, never certify a report.
             t = max(t,report)
             continue
         if n:
             # Two new leases per three-second tick. Only active score workers
             # in the current group can carry their grants into this projection.
-            active = (ep.get('active') or 0) if stage==f'score-{index}' else 0
-            free = [t+3*(max(0,i-active)//2) for i in range(min(slots,n))]
+            current=stage==f'score-{index}' and t==now
+            granted=min(slots,ep.get('slots',slots)) if current else slots
+            active=min(granted,ep.get('active',0)) if current else 0
+            # Keep existing leases, then add at most two per three-second tick.
+            # A small grant limits the present tick only, not all future work.
+            initial=min(granted,active+2)
+            free = [t if i<initial else t+3*(1+(i-initial)//2) for i in range(min(slots,n))]
             heapify(free)
             for _ in range(n):
                 end = serve(free[0],unit)

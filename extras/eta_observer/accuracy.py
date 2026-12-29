@@ -94,10 +94,31 @@ def _metrics(pairs):
     }
 
 
-def _replay(rows, split):
+def _training_end(rows, history, now=float("inf")):
+    """First observed completion of the registered budget, never an idle plateau.
+
+    Some older snapshots lack a total. Only fill that gap when the observed
+    registration is unambiguous. An issued forecast carries its source time.
+    """
+    points = [(r["at"], r) for r in rows if r["at"] <= now]
+    for r in history:
+        issued = r.get("issued_at", r["at"])
+        at = r.get("asof", r["at"])
+        if at <= issued <= now and "decisions" in r:
+            points.append((at, r))
+    budgets = {r["total"] for _, r in points if r.get("total") is not None}
+    budget = next(iter(budgets)) if len(budgets) == 1 else None
+    return min((at for at, r in points if r["decisions"] == r.get("total", budget)),
+               default=float("inf"))
+
+
+def _replay(rows, split, training_end):
     samples = {m: {"train": [], "holdout": []} for m in (30, 60, 120)}
     train_end = bisect_right(rows, split, key=_AT) if rows else 0
     for i, row in enumerate(rows):
+        # Later observations can close an earlier horizon, never originate one.
+        if row["at"] >= training_end:
+            break
         estimates = _estimates(rows, i)
         train = row["at"] < split
         cutoff = split if train else rows[-1]["at"]
@@ -111,6 +132,11 @@ def _replay(rows, split):
             actual = _rate(row, rows[j])
             if actual is None:
                 continue
+            if training_end <= target:
+                # The terminal count is constant after completion. Include the
+                # idle suffix of the full horizon even with irregular polling.
+                terminal = rows[bisect_left(rows, training_end, key=_AT)]
+                actual = (terminal["decisions"] - row["decisions"]) / (minutes * 60)
             parts["train" if train else "holdout"].append((estimates, actual))
 
     # Compare methods on identical origins, even when worker counters are
@@ -214,9 +240,10 @@ def _prospective(rows, history):
     totals.update((r["at"], r["decisions"]) for r in rows)
     actuals = [{"at": t, "decisions": totals[t]} for t in sorted(totals)]
     baseline = {r["at"]: _legacy(r) for r in rows}
+    training_end = _training_end(rows, history)
     for row in history:
         origin = row["asof"]
-        if row["decisions"]==row.get("total"):
+        if row.get("issued_at", row["at"]) >= training_end or row["decisions"] == row.get("total"):
             continue
         observed = _issued_rate(actuals,row,1800)
         if observed is None:
@@ -292,14 +319,20 @@ def backtest(rows, history):
     split to enter that comparison. Rank on shared origins with at least three
     nonzero outcomes, breaking ties by MAE. Default to the trailing 30 minutes.
     """
-    split = rows[0]["at"] + (rows[-1]["at"] - rows[0]["at"]) * 2 / 3 if rows else None
-    horizons = _replay(rows, split)
+    training_end = _training_end(rows, history)
+    if rows:
+        start = rows[0]["at"]
+        split = start + max(0, min(training_end, rows[-1]["at"]) - start) * 2 / 3
+    else:
+        split = None
+    horizons = _replay(rows, split, training_end)
     train = horizons["30"]["train"]
     valid = [k for k in _METHODS if train[k]["n_pct"] >= 3]
     chosen = min(valid, key=lambda k: (train[k]["median_ape"], train[k]["mae"])) if valid else "previous"
     by_model, matched, revisions = _prospective(rows, history)
     return {
         "chosen": chosen, "split": split, "metrics": horizons["30"]["holdout"],
+        "training_complete_at": None if training_end == float("inf") else training_end,
         "horizons": horizons, "audit": _audit(rows),
         "prospective": by_model["issued"], "prospective_by_model": by_model,
         "prospective_matched": matched, "prospective_by_revision": revisions,
@@ -420,6 +453,7 @@ def concurrent(history, samples, now, rows=()):
     samples = sorted((s for s in samples if s["at"] <= now), key=_AT)
     windows = {key: _windows(samples, key) for key in _TOTALS}
     private_by=private_completion(samples,history,now)
+    training_end = _training_end(rows, history, now)
     totals = {r["at"]: r["decisions"] for r in rows if r["at"] <= now}
     versions, completed, completion_rows = {}, {}, []
     for row in history:
@@ -453,7 +487,7 @@ def concurrent(history, samples, now, rows=()):
             origin, issued, asof = row["at"], record["at"], record["asof"]
             pred = row.get("training_15m")
             if (pred is not None and "decisions" in row and actuals and issued+900<=now
-                    and row["decisions"] != row.get("total")):
+                    and issued < training_end and row["decisions"] != row.get("total")):
                 rate=_issued_rate(actuals,row,900)
                 if rate is not None:
                     training.append((pred,rate,rate,rate))

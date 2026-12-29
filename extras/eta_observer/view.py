@@ -91,6 +91,11 @@ def _tables(row, accuracy):
          f'{_date(s["low"])} – {_date(s["high"])}' if None not in (s["low"], s["high"]) else UNKNOWN,
          s["note"]) for s in stages]
     yield "Deadline margins", ("Deadline", "Stage", "Target", "At estimate", "At late bound", "Risk"), list(_deadlines(row))
+    if row.get("release"):
+        gate=row["release"]
+        yield "Local release authorization", ("State","Projected check","Normal cycle","Evidence"), [
+            (gate["state"],_date(gate["eta"]) if gate["state"] in ("conditional","pending") else "—",
+             _duration(gate["cycle"]),gate["note"])]
     current = stages[0]["eta"]
     yield "Mandatory finish by route", ("Route", "Finish", "Vs current"), [
         (route, _date(eta), UNKNOWN if None in (current, eta) else _change(eta - current))
@@ -110,10 +115,13 @@ def _tables(row, accuracy):
     if row.get('barriers'):
         def clock(v):
             basis=', '.join(f"{x['stage']} {x['seconds']:.0f}s" for x in v['observations'])
+            if v.get('basis')=='workload proxy':
+                basis=(f"Proxy · four summaries {_duration(v['summaries'])} + "
+                       f"170 curve checks {_duration(v['curves'])} · no prior package")
             return (str(v['actors'])+' estimated',_duration(v['seconds']),
                     _duration(v['elapsed']),_duration(max(1,.1*v['seconds'],v['seconds']-v['elapsed'])),
                     basis or 'Cold start')
-        yield "Serial checks", ("Task","Full roster","Total","Elapsed","Remaining","Observed predecessors"), [
+        yield "Serial checks", ("Task","Roster entries","Total","Elapsed","Remaining","Timing basis"), [
             (key,*clock(v)) for key,v in row['barriers'].items()]
     info=row.get('capacity',{})
     if info:
@@ -153,6 +161,10 @@ def _tables(row, accuracy):
             (k,m+' min',str(v['n']),_number(v['mae']),_number(v['bias']),
              f"{v['mae_low']:.2f} – {v['mae_high']:.2f}" if v['n'] else UNKNOWN)
             for k in ('training','workers','panel','diagnostic') for m,v in model.get(k,{}).items()]
+    if accuracy.get('training_complete_at') and accuracy.get('split'):
+        yield "Training accuracy window", ("Split frozen at","Training ended","Scoring policy"), [
+             (_date(accuracy['split']),_date(accuracy['training_complete_at']),
+              "Earlier forecasts mature over their full horizons")]
     trials = [("Holdout · " + name + (" (selected)" if name == accuracy.get("chosen") else ""), score)
               for name, score in accuracy.get("metrics", {}).items()]
     if "prospective" in accuracy:

@@ -333,6 +333,7 @@ def workload(s, local, root, cache):
                 not seen(f'{key}/{g}/{race}/{i}') for race,groups in plan['choices'].items()
                 for g,ids in groups.items() for i in ids)
             phases[split] = (n*(.62 if v=='v2' else .46),count)
+    s['package_receipt']=done.get('review/package')
     if 'review/package' in done and not (s['snap']['phase']=='mandatory studies verified' or s['authority'] or s['posted']):
         del done['review/package']
     s['done'] = done
@@ -397,14 +398,22 @@ def read_inputs(source, cache, now):
         raise ValueError('Legacy timeline order')
     if not rows or rows[-1]['at'] > now+5:
         raise ValueError('Invalid clock')
+    # Only compare local release metadata. Scientific proof validation and
+    # granting permission remain exclusively with the campaign guard.
+    intent=load(local/'r41/publication-intent.json')
+    auth=load(local/'release-authority.json')
+    matching=bool(isinstance(auth,dict) and isinstance(intent,dict) and
+                  all(intent.get(k) and auth.get(k)==intent[k] for k in ('build','branch','head'))
+                  and re.fullmatch('[a-f0-9]{64}',str(auth.get('proof',''))))
     s = dict(now=now,snap=snap,grant=grant,gates=gates,
              offline=bool(stamp(local/'hold')),posted=load(local/'posted.json',{}).get('time'),
-             authority=bool(stamp(local/'release-authority.json')),
-             intent=bool(stamp(local/'r41/publication-intent.json')),
+             authority=matching, authority_mismatch=auth is not None and not matching,
+             intent=intent is not None,
              failure=load(local/'post-failure.json',{}))
     read_training(s,root,cache,now)
     timings(s,rows)
     workload(s,local,root,cache)
     s['barriers']=barriers.infer(s,rows)
+    s['barriers'].update(barriers.closeout(s,rows))
     s['after'] = presentation(source/'rl-presentation-local',now)
     return s, rows

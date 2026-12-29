@@ -1,6 +1,7 @@
 """Conditional milestones, counterfactual attribution, and sensitivity to workloads."""
 import random
 from math import ceil
+from statistics import median
 
 from . import accuracy, graph, parallel
 from .capacity import VERSION
@@ -41,7 +42,7 @@ def allow(s, warnings):
     if use and (use.get('temperature',0)>=91 or (use.get('memory') or 0)<8*(1<<30)
                 or use.get('shared',0)<25*(1<<30) or use.get('local',0)<21*(1<<30)):
         warnings.append('Resource pressure indicated in the grant. Forecast paused.')
-    if slots <= 0 or (g['corrected']==0 and not s.get('package_at')):
+    if slots <= 0 or (g['corrected']==0 and not (s.get('package_at') or s.get('package_receipt'))):
         warnings.append('No observed mandatory capacity. Waiting for a fresh grant.')
     return slots if not warnings else 0
 
@@ -223,6 +224,43 @@ def observed_milestones(s, history, warnings):
     return actual
 
 
+def release(s, rows, result, warnings):
+    """Project a local status tick shared by publication and panel drainage.
+
+    The timer runs three minutes after service exit, with 20s accuracy.
+    Use recent observed start spacings to include normal execution time.
+    A receipt alone never acknowledges the package or grants permission.
+    """
+    now=s['now']
+    recent=rows[-12:]
+    gaps=[b['at']-a['at'] for a,b in zip(recent,recent[1:]) if 180<=b['at']-a['at']<=300]
+    cycle=median(gaps) if gaps else 180.
+    grace=cycle+20
+    receipt=s.get('package_at') or s.get('package_receipt')
+    gate=s['gates']
+    def status(state, note, times):
+        if state in ('delayed','blocked'):
+            warnings.append('Local release authorization · '+note)
+        return dict(state=state,note=note,cycle=cycle,grace=grace,eta=times[0],
+                    low=times[1],high=times[2])
+    if (s.get('authority_mismatch') or not s['intent'] or gate.get('failure')
+            or not gate.get('delivery') or set(gate.get('passed',()))!=GATES
+            or s['offline'] or s['snap']['blocked'] or not -5<=now-gate['at']<=600):
+        return status('blocked','Missing or mismatched intent, hold or unavailable verification',[None]*3)
+    if s['authority'] and s.get('package_at'):
+        return status('observed','Local authorization present · remote posting tracked separately',result)
+    if receipt:
+        if now-receipt>grace:
+            return status('delayed','No local clearance after a normal status cycle',[None]*3)
+        # A status read that races the receipt may miss it until the next tick.
+        due=max(now,min(receipt+grace,rows[-1]['at']+cycle))
+        return status('pending','Awaiting the normal status cycle',[due,now,receipt+grace])
+    if not result[0]:
+        return status('waiting','Awaiting verified package',[None]*3)
+    return status('conditional','Next status cycle after package verification',
+                  [result[0]+cycle/2,result[1],result[2]+grace])
+
+
 def post(s, result, warnings):
     failed = s['failure']
     if s['posted']:
@@ -308,7 +346,7 @@ def report(s, rows, history, scores):
         if n>=12:
             dt = y['worker_seconds'].get('measure',0)-x['worker_seconds'].get('measure',0)
             s['service_samples'].append(max(.75,min(1.35,dt/n/s['times']['measure'])))
-    if s['slots'] and not s['package_at']:
+    if s['slots'] and not (s['package_at'] or s.get('package_receipt')):
         bands,scenarios,budget,soon = estimate(s)
         controls = {k:s[k] for k in CONTROLS}
     else:
@@ -337,12 +375,17 @@ def report(s, rows, history, scores):
                 note += f" · {s['screen']} screens left"
         else:
             note = notes[key]
+        if key=='review/package' and s.get('package_receipt') and key not in actual:
+            state='pending'
+            note+=' · receipt seen, awaiting status acknowledgment'
         stages.append(dict(name=name,eta=eta,low=lo,high=hi,state=state,note=note))
     result = [stages[0][k] for k in ('eta','low','high')]
-    pub,state = post(s,result,warnings)
+    permission=release(s,rows,result,warnings)
+    cleared=[permission[k] for k in ('eta','low','high')]
+    pub,state = post(s,cleared,warnings)
     stages.append(dict(name=PUBLISH,eta=pub[0],low=pub[1],high=pub[2],state=state,
                        note='Release authorization and remote acknowledgement'))
-    after,stop = evidence(s,result if s['slots'] else [None]*3,warnings)
+    after,stop = evidence(s,cleared if s['slots'] else [None]*3,warnings)
     stages.extend(after)
     feasibility(stages, bands, now, stop,s['after'].get('concurrent',False))
     for stage in stages:
@@ -393,6 +436,7 @@ def report(s, rows, history, scores):
                 capacity=s.get('capacity',{}),load_effects=s.get('load_effects',[]),
                 projected=s.get('projected',{}),training_15m=capped(0 if s['package_at'] else s.get('train_15'),900),
                 barriers=s.get('barriers',{}),timing_revision=timing_revision(history),
+                release=permission,
                 throughput=s['throughput'],routing=s['route'],
                 provisional=[k for k in graph.STUDIES if k not in s['blocks']],
                 residual_slots=g.get('supplementary',0),

@@ -3,11 +3,11 @@
 set -euo pipefail
 export PATH=/usr/bin:/bin
 dir=$(cd -- "$(dirname -- "$0")" && pwd -P)
-unit=olympics-eta-observer-v312
+unit=olympics-eta-observer-v313
 # No sidecar timer. Live samples and five-minute reports use the same unit.
 # Refuse an overlapping legacy installation or an unscheduled second run.
 if [[ ${1:-} == start || ${1:-} == once ]]; then
-  for existing in olympics-eta-observer olympics-eta-observer-v31 olympics-eta-observer-v311 "$unit"; do
+  for existing in olympics-eta-observer olympics-eta-observer-v31 olympics-eta-observer-v311 olympics-eta-observer-v312 "$unit"; do
     active=$(systemctl --user list-units --plain --no-legend "$existing.timer" "$existing.service")
     [[ -z $active ]] || { echo "ETA observer already active" >&2; exit 75; }
   done

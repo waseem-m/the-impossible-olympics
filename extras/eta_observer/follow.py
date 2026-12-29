@@ -84,11 +84,11 @@ def evidence(s, forecasts, warnings):
     ep_stage = endpoint.get('stage','waiting')
     from . import diagnostic
     verified=diagnostic.verified(p)
-    demo_done = not p.get('invalid') and ep_stage == 'complete' and all(p['reports']) and endpoint.get('done')==528
+    reports=p.get('acknowledged') or diagnostic.acknowledged(p,now)
+    demo_done=all(reports)
     has_panel = p['count'] is not None
     panel_hold = p['veto'] or available<=0 or p['count'] is None and not p['drain']
-    ep_hold = p.get('invalid') or p['withdrawn'] or p['veto'] or bool(p['restore'] and
-                (p['reason']!='Scoring drained' or not p['drain'] or p['restore']<p['drain']))
+    ep_hold = diagnostic.admission_hold(p,now) or bool(p['restore'] and not diagnostic.normal_restore(p))
     if p.get('sample_issue'):
         warnings.append('Allocation sample unavailable · '+p['sample_issue'])
     if p.get('concurrent') and (g.get('generic') or g.get('generic_budget') or
@@ -141,10 +141,9 @@ def evidence(s, forecasts, warnings):
     if p['drain'] and not demo_done and (g['visual'] or ('arena' in why and 'restoration' not in why)):
         ep_hold = True
         warnings.append('Arena has priority. Diagnostic resumption time unknown.')
-    if any(token in why for token in ('unresolved diagnostic failures','lost diagnostic trial',
-             'no enrolled diagnostic','changed report','missing panel review','missing normal arena',
-             'closed panel evidence','withdrawal','stale diagnostic','verification required')):
+    if diagnostic.group(endpoint)>sum(bool(x) for x in reports):
         ep_hold=True
+        warnings.append('Awaiting matching dispatcher and cumulative report evidence.')
     if available<=8:
         ep_hold = True
     outcomes = [timeline(p,now,t,available,f,profile) if t and available>0 else {}
@@ -169,6 +168,11 @@ def evidence(s, forecasts, warnings):
         score_note+=f" · private scoring finished by this time ({p.get('score_source','drain')})"
     if diagnostic.reviewed(p) and p.get('prior_page_at'):
         checked=p['prior_page_at']
+    allocation='up to eight slots'
+    if p['drain'] and 'slots' in endpoint:
+        allocation=f"{endpoint.get('active',0)} active · {endpoint['slots']} granted now"
+        if not demo_done and not ep_hold and not panel_hold and batches!=528:
+            allocation+=f" · up to {min(8,available-8)} after ramp"
     details = [
         ('Panel scoring',done_at,panel_hold,score_note),
         (PANEL, checked, panel_hold,
@@ -177,10 +181,10 @@ def evidence(s, forecasts, warnings):
         ('Panel drainage',p['drain'],panel_hold,'Requires sealed package and zero physical occupancy'),
         ('Arena restoration',p['restore'] if diagnostic.normal_restore(p) else None,panel_hold,
          'Requires normal scoring drainage'),
-        ('Diagnostic scoring',p.get('diagnostic_scored_at') or (p['reports'][-1] if demo_done else None),ep_hold or panel_hold,
-         f"{count_note} · {ep_stage} · "+(f"{endpoint['slots']} granted slots" if p['drain'] and 'slots' in endpoint else "up to eight slots")),
-        (DIAG,p['reports'][-1] if demo_done else None,ep_hold or panel_hold,
-         f"{sum(bool(x) for x in p['reports'])} / 4 cumulative reports · requires normal Arena restoration"),
+        ('Diagnostic scoring',p.get('diagnostic_scored_at') or (reports[-1] if demo_done else None),ep_hold or panel_hold,
+         f"{count_note} · {ep_stage} · {allocation}"),
+        (DIAG,reports[-1] if demo_done else None,ep_hold or panel_hold,
+         f"{sum(bool(x) for x in reports)} / 4 cumulative reports acknowledged · requires normal Arena restoration"),
     ]
     for name,actual,held,note in details:
         eta,lo,hi = (m.get(name) for m in outcomes)

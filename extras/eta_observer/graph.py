@@ -371,7 +371,7 @@ def build(s, route, roster_factor=1.):
         if not record:
             return prior
         point='low' if roster_factor<1 else 'high' if roster_factor>1 else 'seconds'
-        total=record[point]*(1 if st in s['blocks'] else roster_factor)
+        total=record[point]*(1 if st in s['blocks'] or kind=='review' else roster_factor)
         # A task beyond its nominal cost still needs a positive tail until
         # receipted. Cover an additional 10% of the estimated full cost.
         return max(1.,.1*total,total-record['elapsed'])
@@ -383,8 +383,10 @@ def build(s, route, roster_factor=1.):
         n = s['blocks'].get(st, round(ROSTERS[st] * roster_factor)*3)
         confirm = add('panels/'+st, 4, [seal], count=n, kind='confirm')
         finish = add('complete/'+st, 2, [confirm], sec=residual('complete',st,240))
-        pub = add('publication/'+st, 14, [finish], sec=180)
+        pub = add('publication/'+st, 14, [finish], sec=residual('publication',st,180))
         all_curves.extend(curves[st])
-        reports.append(add('catalogue/'+st, 24, [pub, *all_curves], kind='catalogue'))
-    add('review/package', 28, [*aux, 'audit/historical', 'view/spacing', *reports, *all_curves], sec=420)
+        reports.append(add('catalogue/'+st, 24, [pub, *all_curves],
+                           sec=residual('catalogue',st,TIMES['catalogue'])))
+    add('review/package', 28, [*aux, 'audit/historical', 'view/spacing', *reports, *all_curves],
+        sec=residual('review','package',420))
     return jobs

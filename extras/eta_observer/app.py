@@ -35,7 +35,9 @@ def append(path, row):
 
 
 def update_panel(s,cache,history):
+    from .diagnostic import acknowledged
     p = s['after']
+    p['acknowledged']=acknowledged(p,s['now'],cache)
     if verified(p):
         record=cache.get('panel_gate',{})
         if record.get('drain')!=p['drain']:
@@ -43,7 +45,7 @@ def update_panel(s,cache,history):
         p['checked_at']=record['at']
     elif reviewed(p) and cache.get('panel_gate',{}).get('drain')==p['drain']:
         p['prior_page_at']=cache['panel_gate']['at']
-    if p['endpoint'] and p['endpoint'].get('done') is None:
+    if not p['drain'] and p['endpoint'] and p['endpoint'].get('done') is None:
         # Reuse a count solely to project remaining work. Never report it as live.
         p['last_known_batches'] = next((v for row in reversed(history)
                 if type(v := row.get('telemetry',{}).get('diagnostic_batches')) is int
