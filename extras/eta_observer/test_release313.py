@@ -79,11 +79,14 @@ class Closeout(unittest.TestCase):
         s['done']['review/package']=1500
         self.assertFalse(barriers.closeout(s,rows))
 
-    def test_counter_resets_and_missing_anchors_do_not_manufacture_history(self):
+    def test_counter_reset_and_missing_anchors_isolate_bad_intervals(self):
         rows=self.history()
         del self.s['done']['anchor/Living']
         rows[-1]['worker_seconds']['publish']=50
-        self.assertEqual(barriers.closeout(self.s,rows),{})
+        costs=barriers.closeout(self.s,rows)
+        self.assertEqual(costs['publication/III']['elapsed'],0)
+        self.assertTrue(costs['review/package']['retained'])
+        self.assertEqual([v['seconds'] for v in costs['catalogue/III']['observations']],[5,8])
 
     def test_new_package_price_is_not_elapsed_or_progress(self):
         s=self.s
@@ -102,6 +105,8 @@ class Closeout(unittest.TestCase):
     def acknowledged(self,age):
         self.s['done']['review/package']=self.now-age
         self.s['snap']['phase']='mandatory studies verified'
+        self.s['snap']['expected']['all']=self.s['snap']['slower']['all']=self.now-age+1
+        self.s['accepted']={}
         self.s['grant']['corrected']=0
         self.s['after'].update(count=36288,scored_at=self.now-900)
 
@@ -147,21 +152,25 @@ class Closeout(unittest.TestCase):
 
     def test_pending_receipt_and_release_identity(self):
         now=self.now
-        intent=dict(build='v',head='h',branch='b')
+        intent=dict(build='a'*64,head='b'*40,branch='b')
         write(self.c/'r41/publication-intent.json',intent)
         from hashlib import sha256
         marker=self.c/'receipts'/(sha256(b'review/package').hexdigest()+'.json')
         write(marker,{})
         import os
         os.utime(marker,(now-60,now-60))
-        for build,state in [(None,'pending'),('wrong','blocked'),('v','observed')]:
+        for build,state in [(None,'pending'),('wrong','blocked'),('a'*64,'observed')]:
             if build:
                 write(self.c/'release-authority.json',dict(intent,build=build,proof='d'*64))
+            if build=='a'*64:
+                snap=observe.load(self.c/'status.json')
+                snap['expected']['all']=snap['slower']['all']=now-58
+                write(self.c/'status.json',snap)
             self.s,self.rows=observe.read_inputs(self.root,{},now)
             self.s['grant']['corrected']=0
             row,stages=self.report()
             self.assertEqual(row['release']['state'],state)
-            self.assertEqual(stages[follow.PACKAGE]['state']=='complete',build=='v')
+            self.assertEqual(stages[follow.PACKAGE]['state']=='complete',build=='a'*64)
             if not build:
                 self.assertNotIn('actual',stages[follow.PACKAGE])
             self.assertIn('Local release authorization',view.markdown(row,{}))

@@ -50,6 +50,8 @@ def _overview(row):
     if eta is not None and eta > row["at"]:
         status += " · " + _duration(eta - row["at"]) + " remaining"
     saved = f'Snapshot {_date(row["at"], True)} · Data through {_date(row["asof"], True)} · Israel time'
+    if row.get('issue_id'):
+        saved+=f" · Issue {row['issue_id']} · Last success {_date(row.get('issued_at'))}"
     done, total = row["decisions"], row["total"]
     progress = f"{done:,} / {total:,} mandatory motor decisions"
     if total:
@@ -74,7 +76,7 @@ def _deadlines(row):
             continue
         elif eta > at:
             risk = "Miss"
-        elif high is None:
+        elif high is None or stage.get('feasibility')=='unknown':
             risk = "No range"
         elif high > at or stage.get("feasibility") == "at risk":
             risk = "At risk"
@@ -88,8 +90,8 @@ def _tables(row, accuracy):
     stages = row["stages"]
     yield "Stage timeline", ("Stage", "State", "Finish", "Empirical range", "Notes"), [
         (s["name"], s["state"], _date(s["eta"]),
-         f'{_date(s["low"])} – {_date(s["high"])}' if None not in (s["low"], s["high"]) else UNKNOWN,
-         s["note"]) for s in stages]
+         f'{_date(s["low"])} – {_date(s["high"])}' if s["low"] or s["high"] else UNKNOWN,
+         s["note"]+(' · Previously accepted '+_date(s['historical_at']) if s.get('historical_at') else '')) for s in stages]
     yield "Deadline margins", ("Deadline", "Stage", "Target", "At estimate", "At late bound", "Risk"), list(_deadlines(row))
     if row.get("release"):
         gate=row["release"]
@@ -112,14 +114,30 @@ def _tables(row, accuracy):
         (source, _number(hours)) for source, hours in row["costs"].items()]
     yield "Observed throughput", ("Lookback", "Aggregate decisions/s"), [
         (f"{minutes} min",_number(value)) for minutes,value in row.get("throughput",{}).items()]
+    if row.get('input_times'):
+        issued=row.get('issued_at',row['at'])
+        yield 'Observation freshness', ('Signal','Source time','Age at issue'), [
+            (key,_date(t),_duration(issued-t) if t and t<=issued else UNKNOWN)
+            for key,t in row['input_times'].items()]
+    if row.get('package_cost'):
+        pc=row['package_cost']
+        yield 'Package verification', ('Before receipt','All attempts','Interpretation'), [
+            (_number(pc['projected'],' s'),_number(pc['attempts'],' s'),'Includes interruptions and retries')]
     if row.get('barriers'):
+        from .graph import residual
         def clock(v):
             basis=', '.join(f"{x['stage']} {x['seconds']:.0f}s" for x in v['observations'])
             if v.get('basis')=='workload proxy':
                 basis=(f"Proxy · four summaries {_duration(v['summaries'])} + "
                        f"170 curve checks {_duration(v['curves'])} · no prior package")
+            if v.get('retained'):
+                basis+=' · retained observation'
+            if v.get('age') is not None:
+                basis+=' · '+_duration(v['age'])+' old'
+            if v.get('fresh_attempt'):
+                basis+=' · late case allows a restart'
             return (str(v['actors'])+' estimated',_duration(v['seconds']),
-                    _duration(v['elapsed']),_duration(max(1,.1*v['seconds'],v['seconds']-v['elapsed'])),
+                    _duration(v['elapsed']),_duration(residual(v)),
                     basis or 'Cold start')
         yield "Serial checks", ("Task","Roster entries","Total","Elapsed","Remaining","Timing basis"), [
             (key,*clock(v)) for key,v in row['barriers'].items()]
@@ -132,7 +150,7 @@ def _tables(row, accuracy):
             ("Allocation check",info.get('issue') or 'Matched grant and owner'),
             ("Occupied diagnostic slots" if info.get('phase')=='diagnostic' else "Occupied supplementary slots",
              _number(info.get('current'))),
-            ("Diagnostic slots granted" if info.get('phase')=='diagnostic' else "Residual limit at tick",
+            ("Diagnostic target at tick" if info.get('phase')=='diagnostic' else "Residual limit at tick",
              _number(info.get('residual'))),
             ("Private queue empty by",_date(info.get('private_seen_at'))),
             ("First full count seen on dashboard",_date(info.get('first_full_page_at'))),
@@ -180,7 +198,13 @@ def _tables(row, accuracy):
     yield "30 min throughput errors", ("Method", "Samples", "MAE (decisions/s)", "MAPE"), [
         (name, str(score["n"]), _number(score["mae"]), _number(score["mape"], "%"))
         for name, score in trials]
-    yield "Completed stages", ("Stage", "Samples", "MAE (min)", "Legacy MAE (min)", "In range"), [
+    if accuracy.get('scoring_policy'):
+        yield "Milestones by observer version", ("Version","Stage","Eligible","MAE (min)","Reference","Missing ranges"), [
+            (version,name,str(m['n']),_number(m['mae_minutes']),m.get('basis',UNKNOWN),
+             str(m['n']-m['range_n']))
+            for version,values in accuracy.get('concurrent',{}).items()
+            for name,m in values.get('milestones',{}).items() if m.get('first_complete') or m.get('disputed')]
+    yield "Completed stages · pooled history", ("Stage", "Samples", "MAE (min)", "Same origins · legacy MAE (min)", "In range"), [
         (name, str(m["n"]), _number(m["mae_minutes"]), _number(m["legacy_mae_minutes"]),
          f'{m["covered"]} / {m["range_n"]}' if m["range_n"] else UNKNOWN)
         for name, m in accuracy.get("milestones", {}).items() if m["first_complete"] is not None]
@@ -222,8 +246,11 @@ def _tracks(row):
         if point is None:
             yield ""
             continue
-        low = point if stage["low"] is None else stage["low"]
-        high = point if stage["high"] is None else stage["high"]
+        if stage['low'] is None or stage['high'] is None:
+            yield f'<span aria-hidden="true" class="track"><b style="left:{position(point)}"></b></span>'
+            continue
+        low = stage["low"]
+        high = stage["high"]
         yield (f'<span aria-hidden="true" class="track"><i style="left:{position(low)};'
                f'width:{100 * (high - low) / span:.2f}%"></i><b style="left:{position(point)}"></b></span>')
 
@@ -236,7 +263,7 @@ def _table(title, headers, rows, tracks=None):
         mark = next(tracks) if tracks else ""
         parts.append(f'<tr><th scope="row">{escape(cells[0])}{mark}</th>')
         for cell in cells[1:]:
-            flag = ' class="risk"' if cell.lower() in {"miss", "at risk", "blocked", "stale", "infeasible", "hypothetical"} else ""
+            flag = ' class="risk"' if cell.lower() in {"miss", "at risk", "blocked", "stale", "infeasible", "hypothetical", "unknown", "disputed", "no range"} else ""
             parts.append(f"<td{flag}>{escape(cell)}</td>")
         parts.append("</tr>")
     return "".join(parts) + "</tbody></table></div>"

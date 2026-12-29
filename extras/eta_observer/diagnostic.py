@@ -1,11 +1,23 @@
 """Read-only post-drain projection. Predicted handoffs never satisfy a live gate."""
 from bisect import bisect_right
-from heapq import heapify, heapreplace
+from heapq import heapreplace
 
-from .follow import CHECKS, CLOSE, FREEZE, PANEL, DIAG, cut
+from .follow import CHECKS, CLOSE, FREEZE, PANEL, DIAG, cut, scoring_stop
 
 SCORE = 'Diagnostic scoring'
 ARENA = 'Arena restoration'
+# Explicit dispatcher failures of immutable proofs. Scheduling holds retain
+# history without certifying any new reports.
+INTEGRITY_FAILURES = (
+    'Changed ', 'Lost ', 'Conflicting ', 'Broken ', 'Damaged or foreign diagnostic prefix',
+    'Diagnostic progress lost', 'Diagnostic registration changed', 'Diagnostic owner or prefix changed',
+    'Invalid report', 'Incomplete diagnostic inventory', 'Missing normal Arena restoration',
+    'Missing panel review', 'Missing batch receipt', 'Missing diagnostic ledger',
+    'Unverified diagnostic', 'Work before first batch verification', 'Trial readback failed',
+    'Closed panel evidence or authority changed', 'First diagnostic receipt changed',
+    'Panel inventory changed', 'Panel registration changed', 'Withdrawal or changed delivery',
+)
+
 # OnCalendar in addition to OnUnitActiveSec=10min. A calendar activation
 # starts the next ten-minute cycle. The timer cannot overlap its own service.
 EXTRA = tuple(cut(d, h, m) for d, h, minutes in (
@@ -19,7 +31,7 @@ def verified(p):
     """Use the refresh start for admission, never the newer publication time."""
     start = p['refresh']
     end = p.get('verified_at', start)  # Legacy fixtures carry only one timestamp.
-    return bool(p['drain'] and p['drain'] <= start and end and start <= end
+    return bool(not p.get('panel_gate_issue') and p['drain'] and p['drain'] <= start and end and start <= end
                 and end <= (p.get('published_at') or end) and p['cohorts'] == 12 and p['count'] == 36288)
 
 
@@ -30,7 +42,7 @@ def reviewed(p):
 
 
 def normal_restore(p):
-    limit = min(cut(30,17,30), FREEZE-2*p['reserve'])
+    limit = scoring_stop(p)
     return bool(p['drain'] and p['restore'] and p['reason']=='Scoring drained'
                 and p['drain'] <= p['restore'] < limit and p.get('restore_valid',True))
 
@@ -38,14 +50,24 @@ def normal_restore(p):
 def group(ep):
     """A dispatcher in report-3 has acknowledged only groups 0, 1 and 2."""
     stage,done=ep.get('stage'),ep.get('done')
+    if ep.get('total',528)!=528:
+        return -1
+    if stage is None:
+        return 0 if not ep else -1
+    if stage=='waiting':
+        return 0 if done is None else -1
+    if type(done) is not int:
+        return -1
+    if (stage=='review' and done==0) or (stage=='trial' and done in (0,1)):
+        return 0
     if stage=='complete' and done==528:
         return 4
     for i in range(4):
-        if stage==f'score-{i}' and type(done) is int and 132*i<=done<=132*(i+1):
+        if stage==f'score-{i}' and max(1,132*i)<=done<=132*(i+1):
             return i
         if stage==f'report-{i}' and done==132*(i+1):
             return i
-    return 0 if stage in (None,'waiting','review','trial') else -1
+    return -1
 
 
 def admission_hold(p, now):
@@ -53,14 +75,17 @@ def admission_hold(p, now):
     ep=p['endpoint']
     stage=ep.get('stage','waiting')
     reason=ep.get('reason','')
-    if p.get('invalid') or p['withdrawn'] or p['veto'] or p.get('arena_busy'):
+    if reason=='All four groups verified' and stage!='complete':
         return True
-    if group(ep)<0:
+    if p.get('invalid') or p.get('panel_gate_issue') or p['withdrawn'] or p['veto'] or p.get('arena_busy'):
+        return True
+    if (group(ep)<0 or p.get('diagnostic_dispute') or p.get('diagnostic_issue')
+            or ('at' in ep and not 0<=now-ep['at']<=180)):
         return True
     if any(type(ep.get(k,0)) is not int or not 0<=ep.get(k,0)<=8 for k in ('active','slots')):
         return True
     if reason=='Rollback, withdrawal, protected work or time reserve':
-        return not any(c-p['reserve']<=now<c+60 for c in (*CHECKS,FREEZE,CLOSE))
+        return now<scoring_stop(p) and not any(c-p['reserve']<=now<c+60 for c in CHECKS)
     return reason not in ('',stage,'Draining '+stage,'Dashboard refreshing','Waiting for Arena restoration',
                           'Waiting for post-panel checks','Waiting for verified full-panel dashboard',
                           'All four groups verified','Unreconciled physical occupancy',
@@ -68,51 +93,83 @@ def admission_hold(p, now):
 
 
 def acknowledged(p, now, cache=None):
-    """Count only a contiguous, dispatcher-accepted prefix. Never open reports.
+    """Keep the original proof separate from the currently matching prefix.
 
-    Live observations bind the first acknowledgment to this registration and
-    handoff. A waiting heartbeat on restart may retain that proof, never create it.
+    An ordinary heartbeat rechecks only the final report. No permitted metadata
+    can reconcile a disputed prefix. Keep it until authoritative reconciliation.
     """
     ep=p['endpoint']
-    old=(cache or {}).get('diagnostic_ack',{})
-    scope=[p.get('drain'),p.get('restore')]
-    registration=ep.get('registration')
-    # On restart the dispatcher can immediately rediscover a completed ledger
-    # before it has a new lease or registration. Retain existing proof only.
-    if not registration and ep.get('stage') in ('waiting','complete'):
-        registration=old.get('registration')
-    if old.get('scope')!=scope:
-        old={}
-    elif old.get('registration')!=registration:
-        # A different registration cannot own this same immutable handoff.
-        return [0]*4
     at=ep.get('at',now)
-    accepted=[0]*4
+    reports=p['reports']
+    identities=p.get('report_ids',reports) if cache is not None else reports
+    prefix=group(ep)
     live=cache is not None
-    valid=not admission_hold(p,now) and normal_restore(p)
-    # Pure projections can also receive pre-validated markers without a live feed.
-    fresh=valid and (not live or (ep.get('registration') and ep.get('at')
-                                  and p['restore']<=at<=now and now-at<=180))
-    for i,mark in enumerate(p['reports']):
-        if not mark or mark>now or (live and (not p['restore'] or mark<p['restore'])):
-            break
-        if old and old['accepted'][i]:
-            if old['markers'][i]!=mark:
+    old=(cache or {}).get('diagnostic_ack',{})
+    current=[0]*4
+    handoff=[p.get('drain'),p.get('restore')]
+    registration=ep.get('registration')
+    known=old.get('registration')
+    reason=str(ep.get('reason',''))
+    dispute=old.get('dispute')
+    # In-memory projections can use already validated markers. Live readings
+    # also require a known scope, explicit registration and current heartbeat.
+    recent=bool(ep.get('at') and 0<=now-at<=180)
+    same=not old or (old['scope']==handoff and old.get('identity',p.get('scope'))==p.get('scope')
+                     and (not registration or registration==known))
+    if not same:
+        dispute=dispute or ('Diagnostic registration changed' if registration and registration!=known
+                            else 'Diagnostic handoff or Arena restoration changed')
+    elif old and not normal_restore(p):
+        dispute=dispute or 'Missing normal Arena restoration'
+    elif recent and reason.startswith(INTEGRITY_FAILURES):
+        dispute=dispute or reason
+    elif old and recent and at>=old.get('at',0) and ep.get('done') is not None and prefix>=0:
+        if ep['done']<(old.get('batches') or 0) or prefix<sum(bool(x) for x in old['accepted']):
+            dispute=dispute or 'Diagnostic progress regressed'
+    if old and same:
+        for i,accepted in enumerate(old['accepted']):
+            if not accepted:
                 break
-            accepted[i]=old['accepted'][i]
-        elif fresh and i<group(ep) and mark<=at:
-            accepted[i]=at if live else mark
-        else:
-            break
-    if live and registration and normal_restore(p):
-        # Stage and count can temporarily be unavailable after a restart.
-        # Never extrapolate a zero prefix through already acknowledged work.
-        if ep.get('done') is None:
-            p['last_known_batches']=old.get('batches') or 132*sum(bool(x) for x in accepted)
-        batches=ep.get('done') if fresh and ep.get('done') is not None else old.get('batches')
-        cache['diagnostic_ack']=dict(scope=scope,registration=registration,
-                                     markers=list(p['reports']),accepted=accepted,batches=batches)
-    return accepted
+            if (reports[i]!=old['markers'][i] or not reports[i]
+                    or old.get('ids',identities)[i]!=identities[i]):
+                dispute=dispute or f'Changed report {i+1}'
+                break
+            current[i]=accepted
+    if dispute:
+        p['diagnostic_dispute']=dispute
+    elif old and recent and at<old.get('at',0):
+        p['diagnostic_issue']='Diagnostic heartbeat regressed'
+    fresh=(not admission_hold(p,now) and normal_restore(p) and (not live or
+           (recent and registration and ep.get('done') is not None and p.get('scope',True)
+            and reason in ('',ep.get('stage'),'All four groups verified')
+            and p['restore']<=at<scoring_stop(p) and not p.get('sample_issue'))))
+    if fresh:
+        for i in range(sum(bool(x) for x in current),prefix):
+            mark=reports[i]
+            if (not mark or not identities[i] or mark>at or (i and mark<reports[i-1])
+                    or (live and mark<p['restore'])):
+                break
+            current[i]=at if live else mark
+    if not live:
+        return current
+    # Retain all identities and timestamps on a disagreement. A null counter
+    # during restart has no authority to change a prior count or acknowledgment.
+    if fresh or (dispute and not old):
+        old=cache['diagnostic_ack']=dict(scope=handoff,identity=p.get('scope'),
+                registration=registration,markers=list(reports),ids=list(identities),
+                accepted=list(current),at=at,batches=ep.get('done') if fresh else None,
+                scored_at=old.get('scored_at'))
+    if old:
+        if dispute:
+            old['dispute']=dispute
+        if same and ep.get('done') is None and old.get('batches') is not None:
+            p['last_known_batches']=old['batches']
+        if fresh and ep.get('done')==528:
+            old['scored_at']=old.get('scored_at') or p.get('diagnostic_scored_at') or at
+        if same and old.get('scored_at'):
+            p['diagnostic_scored_at']=old['scored_at']
+        p['diagnostic_history']=old
+    return current
 
 
 def _cycles(p, now, until, factor):
@@ -131,17 +188,27 @@ def _cycles(p, now, until, factor):
             yield t,t+seconds
 
 
-def _advance(t, seconds, busy, *, restart=False):
-    """Review and report verification need a clean run. Race prefixes survive a hold."""
-    left = seconds
+def _advance(t, seconds, busy, *, restart=False, lane=0, work=None):
+    """Review and report verification restart. Race prefixes survive holds.
+
+    After each interruption, the first pair can resume at the next opening.
+    Each subsequent pair needs another tick, even with a partial batch.
+    """
+    delay=3*(lane//2)
+    left=seconds
     for begin,end in busy:
-        if end <= t:
+        if end+delay<=t:
             continue
-        if t+left <= begin:
+        if t+left<=begin:
             break
-        if not restart:
-            left -= max(0,begin-t)
-        t = end
+        if t<begin:
+            if work is not None:
+                work.append((t,begin))
+            if not restart:
+                left-=begin-t
+        t=end+delay
+    if work is not None:
+        work.append((t,t+left))
     return t+left
 
 
@@ -155,6 +222,7 @@ def project(p, now, drain, capacity, factor):
     ep = p['endpoint']
     reports = p.get('acknowledged') or acknowledged(p,now)
     answer = {PANEL:None, ARENA:None, SCORE:None, DIAG:None}
+    stop=scoring_stop(p)
     if not drain:
         return answer
     if verified(p):
@@ -163,7 +231,7 @@ def project(p, now, drain, capacity, factor):
         answer[PANEL]=p['prior_page_at']
     if normal_restore(p):
         answer[ARENA] = p['restore']
-    if p['veto']:
+    if p['veto'] or p.get('panel_gate_issue'):
         return answer
     # Both prerequisites can complete in parallel. Require the *next* success
     # when the last page started too soon or failed. Stress one missed cycle.
@@ -195,31 +263,16 @@ def project(p, now, drain, capacity, factor):
         return answer
 
     cuts = [(c-p['reserve'],c+60) for c in (*CHECKS, FREEZE, CLOSE)]
-    busy = sorted(windows+cuts)
     t = max(now,answer[PANEL] or now,answer[ARENA])
     if 'dashboard refreshing' in reason and not any(a<=now<b for a,b in windows):
-        t = max(t,now+(p.get('dashboard_seconds') or 120)*factor)
-    if ep.get('slots')==0:
-        t=max(t,now+3)  # Reconsider temporary zero grants on the next dispatcher tick.
+        windows.append((now,now+(p.get('dashboard_seconds') or 120)*factor))
+    busy = sorted(windows+cuts)
     work = []
-    def serve(start, seconds, restart=False):
-        end = _advance(start, seconds, busy, restart=restart)
-        # Estimate actual occupied seconds, excluding overlapping holds.
-        if restart:
-            work.append((end-seconds,end))
-        else:
-            left=start
-            for a,b in busy:
-                if a>=end:
-                    break
-                if b>left:
-                    if a>left:
-                        work.append((left,a))
-                    left=b
-            if left<end:
-                work.append((left,end))
-        return end
+    def serve(start, seconds, restart=False, lane=0):
+        return _advance(start,seconds,busy,restart=restart,lane=lane,work=work)
     stage = ep.get('stage','waiting')
+    if not stage.startswith('score-') and (ep.get('slots')==0 or ep.get('active')==0):
+        t=max(t,now+3)
     # Readback of the entire dashboard and three parity races. Use the actual
     # page duration as a proxy until a successful exit receipt is available.
     if not (reviewed(p) or done or stage.startswith(('score-', 'report-', 'trial'))):
@@ -248,27 +301,29 @@ def project(p, now, drain, capacity, factor):
             # Two new leases per three-second tick. Only active score workers
             # in the current group can carry their grants into this projection.
             current=stage==f'score-{index}' and t==now
-            granted=min(slots,ep.get('slots',slots)) if current else slots
-            active=min(granted,ep.get('active',0)) if current else 0
-            # Keep existing leases, then add at most two per three-second tick.
-            # A small grant limits the present tick only, not all future work.
-            initial=min(granted,active+2)
-            free = [t if i<initial else t+3*(1+(i-initial)//2) for i in range(min(slots,n))]
-            heapify(free)
+            # Status is written *after* the current tick. Count revoking
+            # children as physical occupancy only. No new pair until t+3.
+            initial=min(slots,2)
+            if current:
+                initial=min(slots,ep.get('slots',slots),ep.get('active',initial))
+            free=[(t if i<initial else t+3*(1+(i-initial)//2),i)
+                  for i in range(min(slots,n))]
             for _ in range(n):
-                end = serve(free[0],unit)
-                heapreplace(free,end)
+                begin,lane=free[0]
+                end = serve(begin,unit,lane=lane)
+                heapreplace(free,(end,lane))
                 arrivals.append(end)
-            t = max(free)
+            t = max(free)[0]
         if index==3 and not answer[SCORE]:
             answer[SCORE] = t
         t = serve(t,75*factor,True)
+    # Keep hypothetical timestamps for deadline diagnosis. Only executable
+    # service can contribute occupancy or committed counts to a horizon.
+    answer['diagnostic_workers'] = {
+        str(m):sum(max(0,min(stop,now+60*m,b)-a) for a,b in work)/(60*m)
+        for m in (15,30,60)}
+    answer['projected'] = {str(m):16*(done+sum(a<stop and a<=now+60*m for a in arrivals))
+                           for m in (15,30,60)}
     if t < limit:
-        answer['diagnostic_workers'] = {
-            str(m):sum(max(0,min(now+60*m,b)-a) for a,b in work)/(60*m)
-            for m in (15,30,60)}
         answer[DIAG] = t
-        answer[SCORE] = answer[SCORE] or reports[-1]
-        answer['projected'] = {str(m):16*(done+sum(t<=now+60*m for t in arrivals))
-                               for m in (15,30,60)}
     return answer

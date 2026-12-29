@@ -7,7 +7,8 @@ import sys
 import resource
 import time
 
-from . import accuracy, capacity, forecast, observe, view
+from . import accuracy, capacity, forecast, observe, publication, signals, view
+from .publication import append, replace
 from .follow import TALK
 from .diagnostic import reviewed, verified
 
@@ -16,65 +17,53 @@ def payload(obj):
     return json.dumps(obj,ensure_ascii=False,separators=(',',':'),allow_nan=False)
 
 
-def replace(path, text):
-    tmp = path.with_suffix(path.suffix+'.tmp')
-    with tmp.open('w',encoding='utf-8') as f:
-        f.write(text)
-    tmp.replace(path)
-
-
-def append(path, row):
-    # A killed write may leave a partial final record. Quarantine that fragment
-    # with a delimiter and leave every previous byte intact.
-    with path.open('a+b') as f:
-        if f.tell():
-            f.seek(-1,2)
-            if f.read(1)!=b'\n':
-                f.write(b'\t#interrupted\n')
-        f.write((payload(row)+'\n').encode())
-
-
 def update_panel(s,cache,history):
     from .diagnostic import acknowledged
     p = s['after']
     p['acknowledged']=acknowledged(p,s['now'],cache)
-    if verified(p):
+    if verified(p) and not p.get('panel_gate_issue'):
         record=cache.get('panel_gate',{})
         if record.get('drain')!=p['drain']:
             record=cache['panel_gate']=dict(drain=p['drain'],at=p.get('published_at') or p['refresh'])
         p['checked_at']=record['at']
     elif reviewed(p) and cache.get('panel_gate',{}).get('drain')==p['drain']:
         p['prior_page_at']=cache['panel_gate']['at']
-    if not p['drain'] and p['endpoint'] and p['endpoint'].get('done') is None:
-        # Reuse a count solely to project remaining work. Never report it as live.
-        p['last_known_batches'] = next((v for row in reversed(history)
-                if type(v := row.get('telemetry',{}).get('diagnostic_batches')) is int
-                and 0 <= v <= 528), None)
-
 
 def refresh(src,out,now):
+    # Reconcile even when the previous invocation finished the pointer swap
+    # but died before the corresponding public history append.
+    publication.recover(out)
     cache = observe.load(out/'cache.json',{})
     history = observe.lines(out/'forecast.jsonl',16*observe.MiB)
-    if history and now-history[-1]['at']<60:
+    issue=f'eta-v3.2-{int(now//300)}'
+    if history and (now-history[-1]['at']<60 or history[-1].get('issue_id')==issue):
         return
     s,rows = observe.read_inputs(src,cache,now)
     history=[r for r in history if r.get('issued_at',r['at'])<=now]
     samples=observe.lines(out/'capacity-samples.jsonl',6*observe.MiB)
     capacity.prepare(s,samples,cache,history)
+    # Reject a conflicting guard before admitting new report evidence.
+    s['after']['panel_gate_issue']=signals.delivery(s,panel=True) or s['after'].get('panel_gate_issue')
     update_panel(s,cache,history)
     scores = accuracy.backtest(rows,history)
-    scores['concurrent']=accuracy.concurrent(history,samples,now,rows)
     row = forecast.report(s,rows,history,scores)
     row['telemetry']['diagnostic_at'] = s['after']['endpoint'].get('at',0)
+    row['issue_id']=issue
+    # Current evidence can disqualify a prior observation immediately. It
+    # cannot create a retrospective prediction at the present tick.
+    evidence=dict(row,at=now,issued_at=now,projected={},stages=[
+        r for r in row['stages'] if r['state'] in ('disputed','complete')])
+    if evidence['stages']:
+        history_for_scores=history+[evidence]
+        scores['milestones']=accuracy._milestones(history_for_scores)
+    else:
+        history_for_scores=history
+    scores['concurrent']=accuracy.concurrent(history_for_scores,samples,now,rows)
     row['telemetry']['cpu_seconds'] = time.process_time()
     row['issued_at']=time.time()
     md,html = view.markdown(row,scores),view.html_page(row,history,scores)
-    for path,body in [('STATUS.md',md),('index.html',html),('latest.json',payload(row)),
-                      ('accuracy.json',payload(scores)),('cache.json',payload(cache))]:
-        replace(out/path,body)
-    append(out/'forecast.jsonl',row)
-    replace(out/'health.json',payload(dict(at=now,state='ok',cpu_seconds=time.process_time(),
-                                              max_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)))
+    publication.publish(out,row,md,html,scores,cache,dict(at=now,state='ok',
+        cpu_seconds=time.process_time(),max_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss))
 
 
 ACCESS_DIRECTORIES = {f'/input/rl-correction-local/{observe.VERSION}/ancestry/access/{rel}/recover'
@@ -96,6 +85,10 @@ def restricted(event,args):
                 raise PermissionError('Metadata only')
 
 
+def lockfile(out):
+    return os.fdopen(os.open(out/'.observer.lock',os.O_NOFOLLOW|os.O_WRONLY|os.O_CREAT,0o600),'a')
+
+
 def main(fixture=False, sample_only=False):
     src,out = Path('/input'),Path('/output')
     now = time.time()
@@ -104,12 +97,13 @@ def main(fixture=False, sample_only=False):
     if not all(os.statvfs(p).f_flag & os.ST_RDONLY for p in (Path('/'),src,Path('/tool'))):
         raise RuntimeError('Read-only sandbox required')
     sys.addaudithook(restricted)
-    with (out/'.observer.lock').open('a') as lock:
+    with lockfile(out) as lock:
         try:
             fcntl.flock(lock,fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             return
         try:
+            publication.recover(out)
             reading=capacity.sample(src)
             append(out/'capacity-samples.jsonl',reading)
             if not sample_only:
@@ -119,6 +113,44 @@ def main(fixture=False, sample_only=False):
                                               max_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)))
         except (OSError,ValueError,KeyError,TypeError,ArithmeticError,IndexError) as exc:
             # A missing or torn signal cannot erase a previously issued forecast.
-            replace(out/('sampler-health.json' if sample_only else 'health.json'),payload(dict(at=now,state='stale',reason=type(exc).__name__)))
+            if sample_only:
+                replace(out/'sampler-health.json',payload(dict(at=now,state='stale',reason=type(exc).__name__)))
+            else:
+                publication.stale(out,now,type(exc).__name__)
             print('Observation skipped. Prior output retained.', type(exc).__name__, file=sys.stderr)
             raise SystemExit(1)
+
+
+def convert(action):
+    """Offline observer-only handoff. Both timers must already be inactive."""
+    out=Path('/output')
+    if not os.statvfs('/').f_flag & os.ST_RDONLY:
+        raise RuntimeError('Read-only sandbox required')
+    sys.addaudithook(restricted)
+    with lockfile(out) as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX | fcntl.LOCK_NB)
+        publication.recover(out)
+        # Migrate only an intact baseline, even if a 3.1.3 write fault left
+        # the old views ahead of its issued history.
+        history=observe.lines(out/'forecast.jsonl')
+        latest=observe.load(out/'latest.json')
+        if not history or latest!=history[-1]:
+            raise ValueError('Cannot transfer a torn observer snapshot')
+        if action=='migrate':
+            scores=observe.load(out/'accuracy.json')
+            cache=observe.load(out/'cache.json')
+            health=observe.load(out/'health.json')
+            if not scores or not cache or health.get('state')!='ok' or health['at']!=latest['at']:
+                raise ValueError('Inconsistent health, cache or scores')
+            if not (out/'latest.json').is_symlink():
+                # Legacy health is written last. A newer view is a partial
+                # legacy tick even if latest.json still matches the log.
+                health_ns=(out/'health.json').stat().st_mtime_ns
+                if any((out/name).stat().st_mtime_ns>health_ns
+                       for name in ('index.html','STATUS.md','cache.json','latest.json','accuracy.json')):
+                    raise ValueError('Partial legacy dashboard')
+            publication.migrate(out)
+        elif action=='rollback':
+            publication.rollback(out)
+        else:
+            raise ValueError('Unknown conversion')

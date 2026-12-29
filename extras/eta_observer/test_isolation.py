@@ -52,9 +52,9 @@ def fixture(w,now):
     write(v/'lineage.json',dict(summary=dict(decisions=graph.CORE),runs=runs))
     (c/'work.sqlite').write_text('sentinel')
     write(c/'grant.json',dict(at=now,critic_requested=0,corrected=21,visual=0,generic=0,healthy=True))
-    gates = dict(at=now,passed=[f'G{i}' for i in range(1,11)],delivery='ok')
+    gates = dict(at=now,passed=[f'G{i}' for i in range(1,11)],delivery='ok',matrix='m',science='s',pending=[])
     write(c/'r41/status41.json',gates)
-    write(c/'r41/publication-intent.json',{})
+    write(c/'r41/publication-intent.json',dict(build='a'*64,branch='study',head='b'*40))
     total = graph.CORE
     expected = dict.fromkeys([*graph.STUDIES,'all'],now+24*3600)
     snap = dict(at=now,version=observe.VERSION,expected=expected,slower=expected,

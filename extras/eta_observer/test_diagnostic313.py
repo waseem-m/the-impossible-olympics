@@ -53,7 +53,9 @@ class Diagnostic313(unittest.TestCase):
         after=self.issue('complete',528,at=t,registration=None)
         self.assertEqual((after['state'],after['eta']),('complete',t-2))
         self.p['reports'][3]+=1
-        self.assertEqual(self.issue('complete',528,registration=None)['state'],'blocked')
+        row=self.issue('complete',528,registration=None)
+        self.assertEqual((row['state'],row['historical_at']),('disputed',t-2))
+        self.assertIn('Changed report 4',row['note'])
 
     def test_restart_retains_matching_proofs_only(self):
         t=self.now
@@ -88,8 +90,10 @@ class Diagnostic313(unittest.TestCase):
         for reason in ('Unverified diagnostic exit','Changed admission evidence',
                        'Lost panel review or simulator parity','Lost restricted authorization',
                        'Unknown error','Arena requests have priority'):
+            self.setUp()  # Each independent failure starts from a clean registration.
             row=self.issue('score-0',5,slots=0,active=0,reason=reason)
-            self.assertEqual((row['state'],row['eta']),('blocked',None))
+            state='blocked' if reason in ('Unknown error','Arena requests have priority') else 'disputed'
+            self.assertEqual((row['state'],row['eta']),(state,None))
             self.assertNotIn('diagnostic',self.projected)
         row=self.issue('score-0',5,slots=0,active=0,reason='database is locked')
         self.assertEqual(row['state'],'conditional')

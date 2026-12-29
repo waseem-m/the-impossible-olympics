@@ -3,7 +3,7 @@ import random
 from math import ceil
 from statistics import median
 
-from . import accuracy, graph, parallel
+from . import accuracy, graph, parallel, signals
 from .capacity import VERSION
 from .follow import CHECKS, FREEZE, TRAIN, CLOSE, TALK, PACKAGE, PANEL, DIAG, PUBLISH, evidence
 
@@ -22,13 +22,13 @@ def route_name(r):
 def allow(s, warnings):
     g, snap, gate, now = s['grant'], s['snap'], s['gates'], s['now']
     stale = [name for name,sensor,ttl in [('grant',g,120),('status',snap,600),('gate',gate,600)]
-             if not -5 <= now-sensor['at'] <= ttl]
+             if not 0 <= now-sensor['at'] < ttl]
     if stale:
         warnings.append('Stale input · '+', '.join(stale))
     blocked = snap['blocked']
     if blocked or s['offline'] or not g['healthy'] or not snap['health']:
         warnings.append('Hold, unavailable capacity or blocked work · '+', '.join(blocked[:3]))
-    if set(gate.get('passed',()))!=GATES or gate.get('failure') or not gate.get('delivery'):
+    if signals.delivery(s):
         warnings.append('Verification permission unavailable. Completion cannot be projected safely.')
     for key in ('critic_requested','visual','corrected','generic','supplementary'):
         if not 0 <= g.get(key,0) <= 21:
@@ -126,8 +126,11 @@ def attribute(s, previous, current):
     # Reusing the previous elapsed time would treat service as repricing.
     current_checks=s.get('barriers',{})
     prior_checks=previous.get('barriers',{})
-    base['barriers']={k:dict(prior_checks[k],elapsed=v['elapsed'])
-                      for k,v in current_checks.items() if k in prior_checks}
+    # A restart or an evidence correction can increase remaining service.
+    # Isolate that from the progress of jobs that genuinely advanced.
+    initial={k:dict(prior_checks[k],elapsed=max(v['elapsed'],prior_checks[k]['elapsed']))
+             for k,v in current_checks.items() if k in prior_checks}
+    base['barriers']=initial
     # Already sealed blocks that disappeared are actual work completed.
     # A newly sealed roster remains a change in the estimated workload.
     base['blocks']={k:min(n,s['blocks'].get(k,n)) for k,n in old['blocks'].items()}
@@ -141,11 +144,18 @@ def attribute(s, previous, current):
     last = finish()
     elapsed=s['now']-previous['at']
     out['Elapsed time']=elapsed
-    out['Workload progress']=last-then-elapsed
+    out['Workload progress' if not s.get('receipt_breaks') else 'Progress and changed receipt evidence']=last-then-elapsed
+    fixed={k:dict(v,elapsed=current_checks[k]['elapsed']) for k,v in initial.items()}
+    if fixed!=initial:
+        base['barriers']=fixed
+        t=finish()
+        out['Attempt continuity correction']=t-last
+        last=t
     if base['barriers']!=current_checks:
         base['barriers']=current_checks
         t=finish()
-        out['Revised sealing and verification durations']=t-last
+        if abs(t-last)>.001:
+            out['Revised sealing and verification durations']=t-last
         last=t
     for label,keys in [('Routing',('route',)),('Screening and rosters',('blocks','screen','validation','gap')),
                        ('Training rates',('rates',)),('Evaluation timings',('times',)),('Worker availability',('slots',))]:
@@ -199,16 +209,7 @@ def timing_revision(history):
 def observed_milestones(s, history, warnings):
     done = s['done']
     snap = s['snap']
-    actual = {}
-    # A receipt can precede the scheduler's acceptance. Require the existing
-    # completion acknowledgement too. A future legacy estimate is never an actual.
-    for stage in graph.STUDIES:
-        key = 'complete/'+stage
-        t = snap['expected'][stage]
-        if key in done and done[key] <= t+1 and t<=snap['at'] and t==snap['slower'][stage]:
-            actual[key] = t
-    if 'review/package' in done and (snap['phase']=='mandatory studies verified' or s['authority'] or s['posted']):
-        actual['review/package'] = done['review/package']
+    actual=signals.accepted(s,history,warnings,LABELS)
     s['package_at'] = actual.get('review/package')
     for key in ('upstream','reset','training','native'):
         if key=='native':
@@ -235,19 +236,21 @@ def release(s, rows, result, warnings):
     recent=rows[-12:]
     gaps=[b['at']-a['at'] for a,b in zip(recent,recent[1:]) if 180<=b['at']-a['at']<=300]
     cycle=median(gaps) if gaps else 180.
+    s['poll_interval']=cycle
     grace=cycle+20
     receipt=s.get('package_at') or s.get('package_receipt')
-    gate=s['gates']
     def status(state, note, times):
         if state in ('delayed','blocked'):
             warnings.append('Local release authorization · '+note)
         return dict(state=state,note=note,cycle=cycle,grace=grace,eta=times[0],
                     low=times[1],high=times[2])
-    if (s.get('authority_mismatch') or not s['intent'] or gate.get('failure')
-            or not gate.get('delivery') or set(gate.get('passed',()))!=GATES
-            or s['offline'] or s['snap']['blocked'] or not -5<=now-gate['at']<=600):
-        return status('blocked','Missing or mismatched intent, hold or unavailable verification',[None]*3)
-    if s['authority'] and s.get('package_at'):
+    problem=signals.delivery(s)
+    if (s.get('disputed') or s.get('local_mismatch') or
+            not s['intent'] or problem or s.get('posted_issue')):
+        return status('blocked',problem or 'Missing or conflicting package, intent or proof',[None]*3)
+    if s.get('authority_mismatch') and not s.get('local_authority'):
+        return status('blocked','Mismatched release identity',[None]*3)
+    if (s['authority'] or s.get('local_authority')) and s.get('package_at'):
         return status('observed','Local authorization present · remote posting tracked separately',result)
     if receipt:
         if now-receipt>grace:
@@ -258,20 +261,39 @@ def release(s, rows, result, warnings):
     if not result[0]:
         return status('waiting','Awaiting verified package',[None]*3)
     return status('conditional','Next status cycle after package verification',
-                  [result[0]+cycle/2,result[1],result[2]+grace])
+                  [result[0]+cycle/2,result[1],result[2]+grace if result[2] is not None else None])
 
 
 def post(s, result, warnings):
     failed = s['failure']
     if s['posted']:
         return [s['posted']]*3, 'complete'
-    if not s['intent'] or failed.get('attempts',0)>=3 or not result[0]:
+    attempts=failed.get('attempts',0)
+    if (s.get('authority_mismatch') or not s['intent'] or type(attempts)!=int or
+            not 0<=attempts<3 or not result[0] or (failed and not 0<failed.get('at',0)<=s['now'])):
         warnings.append('Publication pending authority, verification or manual recovery.')
         return [None]*3, 'blocked'
-    retry = failed.get('at',0)+1800
+    # Status polls run three minutes after the previous invocation exits.
+    # CLOSE+600 is inclusive for *starts*, not a deadline on in-flight work.
+    cycle=s.get('poll_interval',180.)
+    origin=s.get('snap',{}).get('at',s['now'])
+    retry=failed.get('at',0)+1800
     if failed:
         warnings.append('Publication retry pending. Existing attempt limit still applies.')
-    return [max(t,s['now'],retry)+gap for t,gap in zip(result,(210,45,480))], 'conditional'
+    def start(t):
+        if t is None:
+            return None
+        if failed:
+            target=max(t,s['now'],retry)
+            return origin+max(1,ceil((target-origin)/cycle))*cycle
+        return max(t,s['now'])
+    starts=[start(t) for t in result]
+    s['post_starts']=starts
+    dates=[a+gap if a is not None else None for a,gap in zip(starts,(210,45,480))]
+    if starts[0]>CLOSE+600:
+        warnings.append('No normal automatic posting start remains. An earlier in-flight attempt may still finish.')
+        return dates,'hypothetical'
+    return dates, 'conditional'
 
 
 def feasibility(stages, bands, now, stop, concurrent=False):
@@ -287,19 +309,23 @@ def feasibility(stages, bands, now, stop, concurrent=False):
         row = by_name[name]
         if row['state']=='complete' or row['eta'] is None:
             row['feasibility'] = row['state']
-            constraints[name] = []
+            constraints[name] = [] if row['state']=='complete' else [(name,limit,None,None)]
             return
         rules = [rule for parent in depends for rule in constraints[parent]]
         if train in bands:
             eta, _, high = bands[train]
             # An empty training barrier releases at t=0.
-            if high > now:
-                rules.append((name+' training', TRAIN, eta if eta>now else None, high))
+            if high is None or high > now:
+                rules.append((name+' training', TRAIN, eta if eta and eta>now else None, high))
+        if 'post_starts' in row:
+            central,_,late=row['post_starts']
+            # Normal starts are allowed exactly on the boundary.
+            rules.append(('Last automatic status start', CLOSE+600, central, late))
         rules.append((name, limit, row['eta'], row['high']))
         constraints[name] = rules
         row['feasibility'] = 'feasible'
         for index, status in ((2, 'infeasible'), (3, 'at risk')):
-            hit = next((r for r in rules if r[index] is not None and r[index] >= r[1]), None)
+            hit = next((r for r in rules if r[index] is not None and (r[index]>r[1] if r[0]=='Last automatic status start' else r[index]>=r[1])), None)
             if hit:
                 row['feasibility'] = status
                 row['constraint'] = dict(stage=hit[0], cutoff=hit[1])
@@ -309,6 +335,14 @@ def feasibility(stages, bands, now, stop, concurrent=False):
                 else:
                     row['note'] += ' · Late bound misses window for ' + hit[0]
                 break
+        if any(rule[3] is None for rule in rules):
+            row['high']=None
+            if row['feasibility']=='feasible':
+                row['feasibility']='unknown'
+                row['note']+=' · Unresolved late scenario'
+        if any(by_name[parent].get('low') is None and by_name[parent]['state']!='complete'
+               for parent in depends):
+            row['low']=None
 
     for k in ('training','upstream','reset'):
         check(LABELS[k], TRAIN)
@@ -338,6 +372,15 @@ def report(s, rows, history, scores):
     actual = observed_milestones(s,history,warnings)
     snap,g,now = s['snap'],s['grant'],s['now']
     s['slots'] = allow(s,warnings)
+    warnings.extend(s.get('timing_warnings',[]))
+    if s.get('package_cost') is not None and not s['package_cost'].get('projected'):
+        # An upgrade after verification can still report the archived estimate.
+        proxy=next((r['barriers']['review/package']['seconds'] for r in reversed(history)
+                    if r.get('barriers',{}).get('review/package') and
+                    r.get('issued_at',r['at'])<s.get('package_receipt',0)),None)
+        s['package_cost']['projected']=proxy
+    if s.get('unpriced'):
+        warnings.append('Timing evidence insufficient · '+', '.join(s['unpriced']))
     base = snap['expected']['all']
     budget = {}
     s['service_samples'] = []
@@ -351,6 +394,8 @@ def report(s, rows, history, scores):
         controls = {k:s[k] for k in CONTROLS}
     else:
         bands,scenarios,soon,controls = {},{},None,None
+    if s.get('unpriced') or s.get('disputed'):
+        scenarios,budget={},{}
     if s['route'] is None:
         warnings.append('Critic I routing pending. Central times assume no extension. Ranges include all four depth choices.')
     if s.get('package_at') and not s['after']['retired'] and not s['after']['drain']:
@@ -375,20 +420,47 @@ def report(s, rows, history, scores):
                 note += f" · {s['screen']} screens left"
         else:
             note = notes[key]
-        if key=='review/package' and s.get('package_receipt') and key not in actual:
-            state='pending'
+        if key in s['disputed']:
+            state,eta,lo,hi='disputed',None,None,None
+            note+=' · Receipt or status conflicts with prior acceptance'
+        elif key in s['pending']:
+            state,eta,lo,hi='pending',None,None,None
             note+=' · receipt seen, awaiting status acknowledgment'
-        stages.append(dict(name=name,eta=eta,low=lo,high=hi,state=state,note=note))
+        elif key not in actual and (key=='review/package' or key.startswith('complete/')):
+            chain=tuple(graph.STUDIES)
+            deps=([key,'seal/'+key.split('/')[1]] if key!='review/package' else s.get('unpriced',[]))
+            if (any(k in deps for k in s.get('unpriced',[])) or
+                any(k.startswith(('complete/','seal/')) and (key=='review/package' or
+                    chain.index(k.split('/')[1])<=chain.index(key.split('/')[1]))
+                    for k in (*s['disputed'],*s.get('unpriced',[])))):
+                state,eta,lo,hi='blocked',None,None,None
+                note+=' · Dependency evidence unresolved'
+        stages.append(dict(name=name,eta=eta,low=lo,high=hi,state=state,note=note,
+                           historical_at=s['disputed'].get(key)))
     result = [stages[0][k] for k in ('eta','low','high')]
     permission=release(s,rows,result,warnings)
     cleared=[permission[k] for k in ('eta','low','high')]
     pub,state = post(s,cleared,warnings)
     stages.append(dict(name=PUBLISH,eta=pub[0],low=pub[1],high=pub[2],state=state,
-                       note='Release authorization and remote acknowledgement'))
+                       note='Release authorization and remote acknowledgement',
+                       **({'post_starts':s['post_starts']} if state in ('conditional','hypothetical') else {})))
+    p=s['after']
+    issue=signals.delivery(s,panel=True) or p.get('panel_gate_issue')
+    if issue:
+        p['panel_gate_issue']=issue
+        warnings.append('Supplementary evidence · '+issue)
+    if p.get('concurrent') and s.get('package_at') and not s.get('authority') and not s.get('local_authority') and p.get('drain'):
+        p['panel_gate_issue']='Missing release after handoff'
+    p['authorization_wait']=signals.allow_wait(s,permission)
+    if p['authorization_wait']:
+        warnings.append('Panel drainage awaits the normal local release check.')
     after,stop = evidence(s,cleared if s['slots'] else [None]*3,warnings)
     stages.extend(after)
     feasibility(stages, bands, now, stop,s['after'].get('concurrent',False))
     for stage in stages:
+        stage['time_basis']=('observed by' if stage['name'] in
+            ('Panel scoring','Diagnostic scoring',PANEL,DIAG,TRAINING,'Earlier comparisons',
+             'Training prerequisites','Access training') else 'recorded')
         if stage["state"] == "complete":
             stage["actual"] = stage["eta"]
     targets = [('Preparation',CHECKS[0],PACKAGE),('Contingency',CHECKS[1],PACKAGE),
@@ -435,6 +507,10 @@ def report(s, rows, history, scores):
     return dict(at=now, asof=snap['at'],decision_model=VERSION,model_version=VERSION,warnings=warnings,
                 capacity=s.get('capacity',{}),load_effects=s.get('load_effects',[]),
                 projected=s.get('projected',{}),training_15m=capped(0 if s['package_at'] else s.get('train_15'),900),
+                active_wave=s.get('active_wave'),package_cost=s.get('package_cost'),
+                input_times=dict(status=snap['at'],guard=s['gates']['at'],grant=g['at'],
+                    panel=p['panel'].get('at'),endpoint=p['endpoint'].get('at'),dashboard=p.get('refresh'),
+                    verified=p.get('verified_at'),published=p.get('status_mtime')),
                 barriers=s.get('barriers',{}),timing_revision=timing_revision(history),
                 release=permission,
                 throughput=s['throughput'],routing=s['route'],
@@ -447,5 +523,7 @@ def report(s, rows, history, scores):
                 costs={k:v/3600 for k,v in budget.items() if v>0},
                 deadlines=[dict(label=l,at=t,stage=k) for l,t,k in targets],
                 telemetry=dict(panel=s['after']['count'],private_scored_at=s['after'].get('scored_at'),
-                               diagnostic_batches=s['after']['endpoint'].get('done',0),
+                               diagnostic_batches=p['endpoint'].get('done'),
+                               scope=p.get('scope'), registration=p['endpoint'].get('registration'),
+                               dashboard_scope=p.get('dashboard_scope'),frozen=p.get('frozen_page'),
                                grant_at=g['at'],dashboard=s['after']['refresh'],gates=s['gates']['at']))

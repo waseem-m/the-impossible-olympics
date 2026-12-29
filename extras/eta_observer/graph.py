@@ -238,11 +238,18 @@ def run(jobs, slots, speeds=None, scale=1., assumed=1., *, profile=False, occupa
     return ends, costs
 
 
+def residual(record, point='seconds', factor=1.):
+    """Remaining service, including the unreceipted tail and a possible retry."""
+    total = record[point] * factor
+    elapsed = 0 if point == 'high' and record.get('fresh_attempt') else record['elapsed']
+    return max(1., .1*total, total-elapsed)
+
+
 def build(s, route, roster_factor=1.):
     """Construct only remaining work. Measured completion always wins over priors."""
     jobs = []
     done = s['done']
-    def add(key, rank, deps=(), sec=0, count=1, kind=None, train=0, rate=None):
+    def add(key, rank, deps=(), sec=0, count=1, kind=None, train=0, rate=None, credit=0):
         if key in done or not count or (not sec and not train and not kind):
             jobs.append(Job(key, 0, 0, () if key in done else tuple(deps), 0, 'Complete'))
             return key
@@ -251,6 +258,8 @@ def build(s, route, roster_factor=1.):
             src = 'Recent training' if rate in s['rates'] else 'Historical training'
         else:
             duration = s['times'].get(kind, TIMES.get(kind, sec))
+            if credit:
+                duration = max(1.,duration-credit)
             src = 'Measured evaluation' if kind in s['times'] else 'Provisional'
         if duration <= 0:
             raise ValueError(key)
@@ -366,27 +375,34 @@ def build(s, route, roster_factor=1.):
              'I':['decide/I', *first, *measurements['depth']],
              'II':['complete/I', *full], 'III':['complete/II', *full, *measurements['III']]}
     reports, all_curves, training = [], [], list(main)
-    def residual(kind,st,prior):
+    def remaining(kind,st,prior):
         record=s.get('barriers',{}).get(kind+'/'+st)
         if not record:
             return prior
         point='low' if roster_factor<1 else 'high' if roster_factor>1 else 'seconds'
-        total=record[point]*(1 if st in s['blocks'] or kind=='review' else roster_factor)
-        # A task beyond its nominal cost still needs a positive tail until
-        # receipted. Cover an additional 10% of the estimated full cost.
-        return max(1.,.1*total,total-record['elapsed'])
+        factor=1 if st in s['blocks'] or kind in ('catalogue','review') else roster_factor
+        return residual(record,point,factor)
 
+    wave = s.get('active_wave') if roster_factor < 1 else None
     for st in STUDIES:
         training.extend(fits[st])
         add('train/'+st, 0, training)
-        seal = add('seal/'+st, 3, seals[st], sec=residual('seal',st,90))
+        seal = add('seal/'+st, 3, seals[st], sec=remaining('seal',st,90))
         n = s['blocks'].get(st, round(ROSTERS[st] * roster_factor)*3)
-        confirm = add('panels/'+st, 4, [seal], count=n, kind='confirm')
-        finish = add('complete/'+st, 2, [confirm], sec=residual('complete',st,240))
-        pub = add('publication/'+st, 14, [finish], sec=residual('publication',st,180))
+        confirms = []
+        if wave and wave['stage']==st and n:
+            # The early scenario alone allows service already in flight.
+            # Keep every block and wait for both groups to finish.
+            active = min(n,wave['count'])
+            confirms.append(add('panels/'+st+'/active',4,[seal],
+                                count=active,kind='confirm',credit=wave['seconds']))
+            n -= active
+        confirms.append(add('panels/'+st, 4, [seal], count=n, kind='confirm'))
+        finish = add('complete/'+st, 2, confirms, sec=remaining('complete',st,240))
+        pub = add('publication/'+st, 14, [finish], sec=remaining('publication',st,180))
         all_curves.extend(curves[st])
         reports.append(add('catalogue/'+st, 24, [pub, *all_curves],
-                           sec=residual('catalogue',st,TIMES['catalogue'])))
+                           sec=remaining('catalogue',st,TIMES['catalogue'])))
     add('review/package', 28, [*aux, 'audit/historical', 'view/spacing', *reports, *all_curves],
-        sec=residual('review','package',420))
+        sec=remaining('review','package',420))
     return jobs

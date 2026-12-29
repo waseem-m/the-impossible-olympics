@@ -106,6 +106,7 @@ class Schedule(unittest.TestCase):
     def test_separate_closure_and_publication(self):
         self.s['done']['review/package'] = self.now-100
         self.s['snap']['phase'] = 'mandatory studies verified'
+        self.s['snap']['expected']['all']=self.s['snap']['slower']['all']=self.now-99
         self.s['grant']['corrected'] = 0
         self.s['failure'] = {'attempts':3}
         row = self.report()

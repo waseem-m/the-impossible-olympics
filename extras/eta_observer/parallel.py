@@ -1,7 +1,6 @@
 """Project private scoring in residual slots. Never project a scientific release here."""
-from math import ceil
 from .capacity import HORIZONS, PANEL
-from .follow import COHORTS
+from .follow import COHORTS, scoring_stop
 
 
 def service(p, cohort, factor):
@@ -25,7 +24,8 @@ def project(p, now, profile, capacity, factor=1., allow_tail=True):
     if p.get('count') is None or not 0<capacity<=21:
         return {}
     count=p['count']
-    seed=count if factor>1 else p.get('estimated_count',count)
+    cutoff=max(0.,scoring_stop(p)-now)
+    seed=count if factor>1 or cutoff==0 else p.get('estimated_count',count)
     if not count<=seed<=PANEL or seed%16:
         raise ValueError('Panel prefix')
     projected={}
@@ -34,23 +34,28 @@ def project(p, now, profile, capacity, factor=1., allow_tail=True):
     elapsed=0.
     done=seed//16
     workers=p.get('observed_active') or 0
-    tick=0.
+    # The current observation follows a dispatcher tick. The target can
+    # include yet-to-launch workers, active children can include revocations.
+    tick=3.
     horizons=[60*h for h in HORIZONS]
-    def advance(stop,n,credit=0.,unit=1.):
+    def advance(stop,n,arrivals=0):
         nonlocal used,elapsed
         if stop<=elapsed:
             return
-        while horizons and horizons[0]<=stop:
+        # Price the unconstrained finish separately. At the hard stop, seal
+        # every later horizon and exclude arrivals exactly at the deadline.
+        while horizons and min(horizons[0],cutoff)<=stop:
             when=horizons.pop(0)
-            t=when-elapsed
-            arrivals=int((credit+n*t)/unit+1e-8)
-            projected[str(when//60)]=(min(PANEL,16*(done+arrivals)),(used+n*t)/when)
-        if n:
+            t=min(when,cutoff)-elapsed
+            finished=done+(arrivals if stop<=when and stop<cutoff else 0)
+            projected[str(when//60)]=(16*finished,(used+n*t)/when)
+        end=min(stop,cutoff)
+        if n and end>elapsed:
             start=elapsed
             if load and load[-1][1:]==(start,n):
                 start=load.pop()[0]
-            load.append((start,stop,n))
-        used+=n*(stop-elapsed)
+            load.append((start,end,n))
+            used+=n*(end-elapsed)
         elapsed=stop
 
     intervals=list(profile)
@@ -63,7 +68,8 @@ def project(p, now, profile, capacity, factor=1., allow_tail=True):
         if done>=target:
             continue
         unit=service(p,cohort,factor)
-        credit=0.
+        active=[]
+        paused=[]
         while target>done:
             while offset<len(intervals) and intervals[offset][1]<=elapsed:
                 offset+=1
@@ -78,6 +84,8 @@ def project(p, now, profile, capacity, factor=1., allow_tail=True):
                 end=min(end,3.)
             if not room:
                 workers=0
+                paused.extend(active)
+                active.clear()
                 advance(end,0)
                 continue
             limit=min(room,target-done)
@@ -90,17 +98,18 @@ def project(p, now, profile, capacity, factor=1., allow_tail=True):
             if not workers:
                 advance(end,0)
                 continue
-            # Last wave uses only the remaining leases. Include the cost of
-            # at least one full batch per worker in a fresh cohort.
-            waves=ceil((target-done)/workers)
-            tail=target-done-(waves-1)*workers
-            to_process=target-done if waves==1 or tail==workers else (waves-1)*workers
-            stop=min(end,elapsed+(to_process*unit-credit)/workers)
-            work=credit+(stop-elapsed)*workers
-            advance(stop,workers,credit,unit)
-            k=min(target-done,int(work/unit+1e-8))
-            credit=max(0.,work-k*unit)
-            done+=k
+            # Keep each started batch separate. Partial work on several
+            # lanes cannot be combined into an arrival before a cutoff.
+            while len(active)>workers:
+                paused.append(active.pop())
+            while len(active)<workers:
+                active.append(paused.pop() if paused else unit)
+            stop=min(end,elapsed+min(active))
+            dt=stop-elapsed
+            active=[r-dt for r in active if r-dt>1e-8]
+            arrived=workers-len(active)
+            advance(stop,workers,arrived)
+            done+=arrived
         workers=0
         tick=elapsed+3
     score=now+elapsed

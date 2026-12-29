@@ -7,14 +7,14 @@ code=$(cd -- "$(dirname -- "$0")" && pwd -P)
 root=$(cd -- "$code/../../.." && pwd -P)
 mode=${1:-observe}
 case "$mode" in
-  observe|cycle|shadow|shadow-sample) ;;
-  fixture|fixture-sample|probe) root=$(realpath -e -- "$2")
+  observe|cycle|shadow|shadow-sample|migrate|rollback) ;;
+  fixture|fixture-sample|probe|fixture-migrate|fixture-rollback) root=$(realpath -e -- "$2")
     [[ "$root" == /tmp/eta-fixture.* && -f "$root/.fixture" ]] || exit 66 ;;
   *) exit 64 ;;
 esac
 out="$root/rl-eta-observer"
 case "$mode" in
-  shadow|shadow-sample) out="$root/rl-eta-observer-shadow-v313" ;;
+  shadow|shadow-sample) out="$root/rl-eta-observer-shadow-v32" ;;
 esac
 [[ -d $out && ! -L $out && -O $out ]] || exit 66
 [[ $(stat -c %a "$out") == 700 ]] || exit 66
@@ -47,6 +47,9 @@ for item in status.json refresh-cost.json execution-v2/{arena-hold.json,transfer
 done
 entry="from eta_observer.app import main; main(sample_only=$sample)"
 if [[ "$mode" == fixture* ]]; then entry="from eta_observer.app import main; main(fixture=True,sample_only=$sample)"; fi
+if [[ "$mode" == *migrate || "$mode" == *rollback ]]; then
+  entry="from eta_observer.app import convert; convert('${mode#fixture-}')"
+fi
 if [[ "$mode" == probe ]]; then
   entry='from eta_observer.test_isolation import probe; probe()'
 fi

@@ -10,7 +10,7 @@ from datetime import datetime
 from operator import itemgetter
 from statistics import fmean, median
 
-from .capacity import legacy_private, private_completion
+from .capacity import legacy_private, private_completion, windows, comparable
 
 
 _AT = itemgetter("at")
@@ -282,33 +282,86 @@ def _observed_stages(row):
             yield stage
 
 
-def _milestones(history):
-    """Use first observed completion as the endpoint, with polling uncertainty."""
-    stages = {}
+def _model(row):
+    return row.get("model_version",row.get("decision_model","eta-v1"))
+
+
+def eligible(row, stage, actual):
+    """One rule for pooled, per-version, matched legacy and range scores."""
+    issued=row.get("issued_at",row["at"])
+    return (stage["state"] in ("projected","conditional","running")
+            and stage.get("feasibility") not in ("infeasible","blocked","disputed")
+            and stage.get("eta") is not None and row["at"]<=issued
+            and row.get("asof",row["at"])<=issued
+            and (actual is None or issued<actual))
+
+
+def _milestones(history, version=None):
+    """Score only published, operationally possible predictions with a common truth."""
+    stages={}
+    result={}
     for row in history:
         for stage in _observed_stages(row):
-            stages.setdefault(stage["name"], []).append((row, stage))
-    result = {}
-    for name, records in stages.items():
-        actual = next((s.get("actual") or r["asof"] for r, s in records if s["state"] == "complete"), None)
-        errors, legacy, covered = [], [], []
-        for row, stage in records:
-            if actual is None or row.get("issued_at", row["at"]) >= actual or row["asof"] >= actual:
+            stages.setdefault(stage["name"],[]).append((row,stage))
+    for name,records in stages.items():
+        actual=None
+        basis="observed by"
+        disputed=False
+        scopes=set()
+        for row,stage in records:
+            issued=row.get("issued_at",row["at"])
+            if not row["at"]<=issued or row.get("asof",row["at"])>issued:
                 continue
-            if stage.get("eta") is not None:
-                errors.append((stage["eta"] - actual) / 60)
+            if name in ("Diagnostic scoring","Endpoint diagnostic"):
+                scope=row.get("telemetry",{}).get("scope")
+                if scope:
+                    scopes.add(scope)
+            if stage["state"]=="disputed":
+                disputed=True
+            if stage["state"]!="complete":
+                continue
+            t=stage.get("actual") or row.get("asof")
+            if t is None or t>issued:
+                continue
+            # Prefer a corroborated ledger finish to a legacy file timestamp.
+            explicit=stage.get("time_basis")=="recorded"
+            if actual is None or (basis!="recorded" and explicit):
+                actual=t
+                basis=stage.get("time_basis","observed by")
+            elif explicit and t!=actual:
+                disputed=True
+        if disputed or len(scopes)>1:
+            disputed=True
+            basis="disputed"
+            actual=None
+        errors,legacy,covered,central,matched=[],[],[],[],[]
+        excluded=0
+        for row,stage in records:
+            if version is not None and _model(row)!=version:
+                continue
+            if not eligible(row,stage,actual) or disputed:
+                if stage["state"]!="complete":
+                    excluded+=1
+                continue
+            central.append(stage["eta"])
+            if actual is None:
+                continue
+            errors.append((stage["eta"]-actual)/60)
             if stage.get("low") is not None and stage.get("high") is not None:
-                covered.append(stage["low"] <= actual <= stage["high"])
-            if name == "Mandatory package" and row.get("legacy") is not None:
-                legacy.append(abs(row["legacy"] - actual) / 60)
-        result[name] = {
-            "first_complete": actual, "n": len(errors),
-            "mae_minutes": fmean(map(abs, errors)) if errors else None,
-            "bias_minutes": fmean(errors) if errors else None,
-            "range_n": len(covered), "covered": sum(covered),
-            "coverage_pct": 100 * fmean(covered) if covered else None,
-            "legacy_n": len(legacy), "legacy_mae_minutes": fmean(legacy) if legacy else None,
-        }
+                covered.append(stage["low"]<=actual<=stage["high"])
+            if name=="Mandatory package" and row.get("legacy") is not None:
+                legacy.append(abs(row["legacy"]-actual)/60)
+                matched.append(abs(errors[-1]))
+        shifts=[abs(b-a)/60 for a,b in zip(central,central[1:])]
+        result[name]=dict(first_complete=actual,basis=basis,disputed=disputed,
+            n=len(errors),excluded=excluded,
+            mae_minutes=fmean(map(abs,errors)) if errors else None,
+            bias_minutes=fmean(errors) if errors else None,
+            volatility_minutes=fmean(shifts) if shifts else None,
+            range_n=len(covered),covered=sum(covered),
+            coverage_pct=100*fmean(covered) if covered else None,
+            legacy_n=len(legacy),legacy_mae_minutes=fmean(legacy) if legacy else None,
+            matched_mae_minutes=fmean(matched) if matched else None)
     return result
 
 
@@ -331,7 +384,7 @@ def backtest(rows, history):
     chosen = min(valid, key=lambda k: (train[k]["median_ape"], train[k]["mae"])) if valid else "previous"
     by_model, matched, revisions = _prospective(rows, history)
     return {
-        "chosen": chosen, "split": split, "metrics": horizons["30"]["holdout"],
+        "scoring_policy":"issued-v3.2", "chosen": chosen, "split": split, "metrics": horizons["30"]["holdout"],
         "training_complete_at": None if training_end == float("inf") else training_end,
         "horizons": horizons, "audit": _audit(rows),
         "prospective": by_model["issued"], "prospective_by_model": by_model,
@@ -346,21 +399,8 @@ _HORIZONS = (15, 30, 60)
 _TOTALS = {"panel": 36_288, "diagnostic": 8_448}
 
 
-def _windows(samples, key):
-    """One committed count per distinct source interval, in publication order."""
-    windows = []
-    for s in samples:
-        count = s.get(key)
-        start = s.get("start" if key == "panel" else "diagnostic_at")
-        end = s.get("verified_at") if key == "panel" else start
-        if (type(count) is not int or not 0 <= count <= _TOTALS[key] or count % 16
-                or start is None or end is None or not 0 <= start <= end <= s["at"]):
-            continue
-        if windows and (start <= windows[-1][0] or end < windows[-1][1]
-                        or count < windows[-1][2]):
-            continue
-        windows.append((start, end, count))
-    return windows
+def _windows(samples,key):
+    return [(a,b,n) for a,b,n,_ in windows(samples,key,float("inf"))]
 
 
 def _counts(windows, target, key, private_by=None):
@@ -407,7 +447,8 @@ def _workers(samples, start, end):
         x, y = a.get("workers"), b.get("workers")
         dt = b["at"] - a["at"]
         if (type(x) is not int or type(y) is not int or not 0 <= min(x, y) <= max(x, y) <= 21
-                or not 0 < dt <= 100 or a.get("epoch") != b.get("epoch")):
+                or not 0 < dt <= 100 or a.get("epoch") != b.get("epoch")
+                or a.get("scope")!=b.get("scope") or a.get("issue") or b.get("issue")):
             return
         left, right = max(start, a["at"]), min(end, b["at"])
         weight = (right - left) / (end - start)
@@ -427,23 +468,6 @@ def _interval_metrics(points):
                 mae_high=fmean(max(abs(lo-p), abs(p-hi)) for p, _, lo, hi in points) if points else None)
 
 
-def _stage_scores(records, completed):
-    """First completion may be observed after an observer revision changed."""
-    result = {}
-    for row in records:
-        for stage in _observed_stages(row):
-            if (stage.get("eta") is None or stage["state"] in ("complete", "hypothetical")
-                    or row["at"] >= completed.get(stage["name"], float("inf"))):
-                continue
-            result.setdefault(stage["name"], []).append(stage["eta"])
-    metrics = _milestones(records)
-    for name, m in metrics.items():
-        etas = result.get(name, [])
-        shifts = [abs(b-a)/60 for a, b in zip(etas, etas[1:])]
-        m["volatility_minutes"] = fmean(shifts) if shifts else None
-    return metrics
-
-
 def concurrent(history, samples, now, rows=()):
     """Additive, revision-specific prospective metrics. Never refit old issues.
 
@@ -451,11 +475,17 @@ def concurrent(history, samples, now, rows=()):
     observations and serve as a freshness check.
     """
     samples = sorted((s for s in samples if s["at"] <= now), key=_AT)
-    windows = {key: _windows(samples, key) for key in _TOTALS}
+    panel_windows=_windows(samples,"panel")
+    identities={(s.get("scope"),s.get("registration")) for s in samples
+                if s.get("scope") and s.get("registration") and not s.get("issue")}
+    diag_windows={}
+    available=[r for r in history if r["at"]<=r.get('issued_at',r["at"])<=now]
+    disputed=any(st['state']=='disputed' and st['name'] in ('Endpoint diagnostic','Diagnostic scoring')
+                 for r in available for st in r.get('stages',[]))
     private_by=private_completion(samples,history,now)
     training_end = _training_end(rows, history, now)
     totals = {r["at"]: r["decisions"] for r in rows if r["at"] <= now}
-    versions, completed, completion_rows = {}, {}, []
+    versions = {}
     for row in history:
         origin = row["at"]
         issued = row.get("issued_at", origin)
@@ -467,17 +497,7 @@ def concurrent(history, samples, now, rows=()):
             continue
         if "decisions" in row:
             totals.setdefault(asof, row["decisions"])
-        stages = []
-        for stage in _observed_stages(row):
-            if stage["state"] == "complete":
-                actual = stage.get("actual") or asof
-                if actual <= issued and stage["name"] not in completed:
-                    completed[stage["name"]] = actual
-                    completion_rows.append(dict(at=issued, asof=asof, stages=[stage]))
-            elif stage["state"] != "hypothetical":
-                stages.append(stage)
-        versions.setdefault(version, []).append((row, dict(at=issued, asof=asof,
-                                                          stages=stages, legacy=row.get("legacy"))))
+        versions.setdefault(version, []).append((row, dict(at=issued, asof=asof)))
     actuals = [{"at": t, "decisions": totals[t]} for t in sorted(totals)]
     scores = {}
     for version, items in versions.items():
@@ -497,6 +517,22 @@ def concurrent(history, samples, now, rows=()):
                 if ((key == "panel" and (telem.get("panel") == _TOTALS[key] or telem.get("private_scored_at") or legacy_private(row)))
                         or (key in ("diagnostic", "workers") and telem.get("diagnostic_batches") == 528)):
                     continue
+                if key=="diagnostic" and disputed:
+                    continue
+                observed=panel_windows
+                if key=="diagnostic":
+                    identity=(telem.get('scope'),telem.get('registration'))
+                    # A forecast before drainage can only be evaluated when the
+                    # subsequent handoff is unique, never against an arbitrary run.
+                    if None in identity and identities:
+                        matches=[pair for pair in identities if all(x is None or x==y
+                                 for x,y in zip(identity,pair))]
+                        if len(matches)!=1:
+                            continue
+                        identity=matches[0]
+                    if identity not in diag_windows:
+                        diag_windows[identity]=_windows(comparable(samples,key,*identity),key)
+                    observed=diag_windows[identity]
                 predictions = row.get("projected", {}).get(key, {})
                 for minutes, points in horizons.items():
                     target = issued + int(minutes)*60
@@ -504,11 +540,11 @@ def concurrent(history, samples, now, rows=()):
                     if p is None or not issued < target <= now:
                         continue
                     obs = (_workers(samples, issued, target) if key == "workers"
-                           else _counts(windows[key], target, key, private_by))
+                           else _counts(observed, target, key, private_by))
                     if obs is not None:
                         points.append((p, *obs))
         scores[version] = {k: {m: _interval_metrics(v) for m, v in horizons.items()}
                            for k, horizons in by_key.items()}
         scores[version]["training"] = {"15": _interval_metrics(training)}
-        scores[version]["milestones"] = _stage_scores([r for _, r in items] + completion_rows, completed)
+        scores[version]["milestones"] = _milestones(available,version)
     return scores

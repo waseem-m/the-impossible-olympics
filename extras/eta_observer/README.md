@@ -4,34 +4,55 @@ This companion estimates when the December 2026 replication and presentation evi
 
 Open `rl-eta-observer/index.html` in the workspace. Reload for the latest estimate. `STATUS.md` contains the same tables. Check the data timestamp and `health.json` if a report looks stale. The JSON outputs are private operational records and stay outside Git.
 
-## Deployment and rollback
+## Revision 3.2
 
-Use the dedicated feature worktree directly below the research workspace. The local registrations and status sensors must already exist. The observer expects Linux, user systemd, Python 3.12 with timezone data, util-linux and working unprivileged Bubblewrap namespaces.
+The observer reads operational metadata. It cannot admit work, authorize a release, certify scientific results or reactivate generic HPO. A shadow run has its own output directory. It never contributes predictions to the production accuracy record.
 
-Run from the worktree's `extras` directory.
+| What can go wrong | Behavior in 3.2 | Regression coverage |
+|---|---|---|
+| A sensitivity path cannot finish | Keep each missing bound unknown, including in dependent margins, bars and coverage denominators. A supported central estimate can still miss a deadline. | `test_diag32`, `test_evidence32` |
+| Receipts, counters and attempts advance separately | Track retained costs independently of remaining work. Segment resets, sparse observations and ambiguous intervals. Flag provisional prices, gaps and unpriced work. | `test_cost32` |
+| A marker precedes the accepted finish | Require matching official finish timestamps and consistent receipt metadata. Keep observed attempts separate from accepted work. An unexplained replacement raises a dispute. | `test_evidence32`, `test_cost32` |
+| Clearance changes between publishers | Model the normal status cycle, freshness, registration identity, withdrawal and the specific missing-authority wait. Local clearance, remote posting and panel eligibility have distinct evidence. | `test_evidence32`, `test_release313` |
+| A report, restart or conflicting handoff changes apparent completion | Bind observations to the registration, drain, restoration and marker identities. Require a contiguous dispatcher-acknowledged prefix. Retain prior observations on a dispute and withhold current proof. | `test_diag32`, `test_lifecycle32` |
+| Requested workers or hypothetical schedules overstate usable service | Distinguish physical occupancy, targets and future launches. Apply the two-child ramp after holds, dynamic scoring reserve, retry budget, backoff, poll phase and last eligible start. | `test_diag32`, `test_evidence32` |
+| Pooled errors are mistaken for current accuracy | Use `issued-v3.2` eligibility for comparable origins across versions. Separate recorded finishes from first sightings, deadline misses from infeasible routes, and central errors from range coverage. | `test_evidence32`, `test_lifecycle32` |
+| A crash presents inconsistent files or duplicates a forecast | Publish one verified generation. Recover only its issued history. Exercise the original 3.1.3 reader after interrupted publication and rollback. | `test_publication32`, `test_transition32` |
+
+Costs inferred from cumulative worker seconds cannot identify every restart. Uncertainty ranges are sensitivity calculations. Overlapping forecasts and one run of the final package cannot establish calibration. A disputed report requires authoritative reconciliation outside the observer. File identities and matching acknowledgments are operational signals, not a re-verification of scientific receipts.
+
+## Validation before any live change
+
+Use a separate worktree directly below the research workspace. The local registrations and status sensors must already exist. The observer expects Linux, user systemd, Python 3.12 with timezone data, util-linux and working unprivileged Bubblewrap namespaces. Run from the candidate's `extras` directory.
 
 ```bash
-chrt --idle 0 ionice -c3 /usr/bin/python3 -B -m unittest discover -s eta_observer -t .
-mkdir -m 700 -p ../../rl-eta-observer
-./eta_observer/timer.sh once
-cat ../../rl-eta-observer/health.json
-./eta_observer/timer.sh start
-systemctl --user list-timers olympics-eta-observer-v313.timer
+systemd-run --user --wait --pipe --collect --working-directory="$PWD" \
+  -p CPUWeight=idle -p CPUQuota=10% -p Nice=19 -p IOWeight=1 \
+  -p MemoryMax=192M -p TasksMax=8 -p RuntimeMaxSec=125 -p UMask=0077 \
+  chrt --idle 0 ionice -c3 /usr/bin/python3 -B -m unittest discover -s eta_observer -t .
 ```
 
 Run the isolated tests before using live metadata. The probe uses a disposable fixture and attempts forbidden writes inside its own namespace. An unavailable sandbox must stop installation. Never run the reader directly against the host. The wrapper mounts selected inputs and the source read-only, hides the production database directories, isolates networking and processes, and permits output only under the private observer directory. A Python audit hook also denies database connections, process launches, network sockets and reading checkpoints. The only directory enumeration is a bounded check of numeric marker names for 14 registered Access histories.
 
-### Revision 3.1.3 deployment
+### Cadence and isolation
 
 One transient user timer runs at second 20 each minute, Israel time. Every fifth minute it collects a sample and issues the forecast in the same invocation. Other ticks collect just the allocation and dashboard metadata. Each tick gets fresh read-only mounts, including for files replaced by an atomic rename. Samples append to `capacity-samples.jsonl`. They do not enter `forecast.jsonl` or create additional forecast origins. Invocations within 60 seconds of an earlier issue skip the duplicate forecast. Inspect `health.json` and `sampler-health.json` separately.
 
 One service and a nonblocking lock cover both activities. The combined limits are 10% of one CPU, idle CPU weight, nice 19, I/O weight 1, 192 MiB RAM, eight tasks and 45 seconds per invocation. Neither activity consumes a campaign worker slot. The timer expires in the December 31 presentation window. A reboot or user-manager restart requires checking the timer. An interrupted final history line is excluded and delimited on the next append. Existing history remains append-only.
 
-For a live upgrade, leave the previous observer active during testing. In a separate mode-0700 sibling directory `rl-eta-observer-shadow-v313`, seed only a copy of the observer cache, sample history and forecast history between issues. Use `timer.sh shadow-sample` and `timer.sh shadow` between old ticks. These modes reject an active observer invocation. They can start only within the first 12 seconds of the minute timer’s scheduled tick, leaving at least 48 seconds before the next tick for a service capped at 45 seconds. Verify changing allocations, independent publication windows, protected progress, no generic admissions, bounded memory, and CPU consumption for one full issue plus four samples. Retain the existing observer if any check fails.
+Use a mode-0700 sibling directory `rl-eta-observer-shadow-v32`. Seed it between issues with copies of the prior cache and both append-only histories. Record sizes and hashes before the first shadow tick. Run `timer.sh shadow-sample` or `timer.sh shadow` only after the legacy tick has finished at seconds 20–31. The shadow guard requires a fresh health write, the legacy timer and no active observer service. Verify several full issues with the intervening samples, the namespace restrictions, issuance consistency, resource use, observed completions and both history prefixes. Never import shadow issues into the live history.
 
-Switch only the observer timer when both services are idle, using the old checkout's `timer.sh stop` followed by this checkout's `timer.sh start`. The new timer refuses an active legacy installation. Optionally seed the new sample history once with verified read-only samples. Keep shadow forecasts outside the live history. Verify the previous history prefix, next automatic issue and next sample. For rollback, stop the new timer, allow any invocation to exit and restart the prior observer timer from the original worktree. Keep both histories. No dispatcher, evaluation, training, verification or presentation service needs to be restarted.
+For historical replay, mount copies of `forecast.jsonl`, `capacity-samples.jsonl` and the legacy status history renamed `status-history.jsonl` read-only under `/archive` in an isolated namespace. Run `eta_observer.replay` with the same idle limits and a read-only source tree. It checks the exact source snapshots and available sample prefixes at issue time, then scores matured predictions at the replay cutoff. It cannot reconstruct unrecorded historical task graphs or create prospective forecasts for a new model.
 
-## Release and scoring in Revision 3.1.3
+### Approved observer-only handoff and rollback
+
+Keep 3.1.3 active during testing. Live deployment requires separate owner approval. Use the candidate's `handoff.sh activate --approved` only after validation and explicit approval. The rollback operation is `handoff.sh rollback --approved`. Never start either timer directly during transition. The operator script checks the pinned legacy tree, obtains an exclusive transition lock and checks manager state before stopping just the outgoing timer. Any tick racing that stop must finish on its own. Conversion requires the shared nonblocking invocation lock and idle units. Start only the destination timer, then verify the exclusive timer, next sample, next issue, health and untouched history prefixes. A manager lookup failure or failed conversion stops the handoff. Reconcile the observed timer state before retrying the same direction or rolling back. No campaign service participates.
+
+The ordinary dashboard names resolve through a single relative pointer to one of two bounded generation directories. A durable private pending row and manifest precede the pointer swap. Only the active generation can append to the public forecast history. A crash before the swap leaves the prior issue visible. A crash after it replays the active pending row exactly once, delimiting a torn tail. Rollback completes that recovery and materializes byte-identical ordinary files before starting the unmodified 3.1.3 reader. Readers spanning a swap should compare issue identifiers and reread on mismatch. Old issues and the separate sample history remain append-only.
+
+## Earlier behavior retained where compatible
+
+### Release and scoring in Revision 3.1.3
 
 The serial checks table separates local study summaries, viewer catalogues and final package verification. Publication time per roster entry and catalogue time per study use the predecessor median and most recent observation equally. Catalogue timing excludes the initial anchor simulations. Active counters reduce remaining time, with a positive tail until a receipt arrives. With no usable timing history, the original provisional durations still apply.
 
@@ -39,7 +60,7 @@ The serial checks table separates local study summaries, viewer catalogues and f
 
 Local clearance follows the status cycle. The forecast allows half a typical cycle after a future package, then uses the observed polling phase once the receipt exists. A normal cycle plus the timer's 20-second tolerance is allowed before reporting a delay. Explicit holds or inconsistent release metadata take precedence. GitHub publication and supplementary drainage share local clearance and have separate outcomes. A remote publication failure alone cannot block the panel.
 
-A diagnostic grant controls the current tick. Known transient holds allow recovery and a ramp of two leases per three seconds, up to the available ceiling of eight. Unknown or integrity holds suppress projections. A report file alone cannot establish completion. The dispatcher must advance with a matching batch count. The private observer cache remembers acknowledged, contiguous reports only for the same registration, drainage, Arena restoration and unchanged marker timestamps.
+A diagnostic grant controls the current tick. Known transient holds allow recovery and a ramp of two leases per three seconds, up to the available ceiling of eight. Unknown or integrity holds suppress projections. A report file alone cannot establish completion. The dispatcher must advance with a matching batch count. The private observer cache remembers acknowledged, contiguous reports only for the same registration, drainage, Arena restoration and matching marker identities.
 
 The training replay fixes the chronological split at two thirds of the interval ending at the first observed completion of the registered decisions. Later statuses can mature earlier forecasts over their full horizons, including time after the last training decision. They cannot start additional training predictions. No issued forecast is rewritten.
 

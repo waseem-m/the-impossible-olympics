@@ -106,8 +106,10 @@ class Corrections(unittest.TestCase):
             self.assertIn('Waiting for Arena restoration',printer(row,{}))
         history = [dict(row,telemetry=dict(row['telemetry'],diagnostic_batches=132)),row]
         app.update_panel(s,{},history)
-        self.assertEqual(s['after']['last_known_batches'],132)
-        write(p,dict(at=self.now+300,stage='score-2',done=140,total=528))
+        # An unscoped old count cannot describe a future handoff. The
+        # positively bound restart case is exercised in test_diagnostic313.
+        self.assertNotIn('last_known_batches',s['after'])
+        write(p,dict(at=self.now+300,stage='score-1',done=140,total=528))
         state = observe.presentation(self.a,self.now+300)
         self.assertEqual(state['endpoint']['done'],140)
 

@@ -11,7 +11,7 @@ import os
 from pathlib import Path
 import re
 
-from . import barriers
+from . import barriers, signals
 from .graph import CORE, END, PARENTS, RATES, SEEDS, START, STUDIES, TIMES, grid
 
 MiB = 1 << 20
@@ -19,7 +19,10 @@ VERSION = 'scientific-correction-v2'
 
 
 def load(path, default=None, limit=2*MiB):
-    if path.suffix != '.json' or path.is_symlink():
+    if path.is_symlink():
+        from .publication import resolve
+        path=resolve(path)
+    if path.suffix != '.json':
         raise ValueError('Unexpected input type')
     try:
         if path.stat().st_size > limit:
@@ -266,11 +269,25 @@ def workload(s, local, root, cache):
     common = root/'common'
     done = {}
     accepted = cache.setdefault('receipt_times',{})
+    previous = cache.setdefault('terminal_ids',{})
+    bindings=s['receipt_ids']={}
+    breaks=s['receipt_breaks']=[]
     def seen(task):
         # Bound probes by registered identities. No receipt bodies, DBs or recursive scans.
         h = sha256(task.encode()).hexdigest()
+        path=local/'receipts'/(h+'.json')
+        if task=='review/package' or task.startswith(('seal/','complete/','publication/','catalogue/','anchor/')):
+            ident,at=signals.identity(path)
+            bindings[task]=ident
+            if previous.get(task) and previous[task]!=ident:
+                breaks.append(task)
+            previous[task]=ident
+            accepted.pop(h,None)
+            if not ident or at>s['now']:
+                return False
+            accepted[h]=at
         if h not in accepted:
-            at = stamp(local/'receipts'/(h+'.json'))
+            at = stamp(path)
             if not at:
                 return False
             accepted[h] = at
@@ -346,7 +363,8 @@ def presentation(base, now):
     m = re.search(r'([0-9,]+) of 36,288 races committed',dashboard.get('supplement',''))
     drain = load(ex/'panel-drained.json',{})
     restored = load(ex/'arena-restored.json',{})
-    peak = load(base/'refresh-cost.json',{}).get('peak_seconds',0)
+    costs=load(base/'refresh-cost.json',{})
+    peak = costs.get('peak_seconds',0)
     if not 0 <= peak < 86400:
         raise ValueError('Refresh cost')
     panel = load(ex/'status.json',{})
@@ -364,7 +382,18 @@ def presentation(base, now):
         endpoint = dict(endpoint, done=None, reason='Invalid diagnostic counter')
     old=load(ex/'arena-hold.json',{})
     inactive=load(ex/'retired.json',{})
-    last=load(base/'refresh-cost.json',{}).get('last_seconds',0)
+    last=costs.get('last_seconds',0)
+    if not 0<=last<86400:
+        raise ValueError('Invalid dashboard duration')
+    reports=[signals.identity(diag/'reports'/str(k)/'verified.json') for k in range(1,5)]
+    scope=signals.fingerprint(drain,restored) if drain and restored else None
+    issue=None
+    if drain and (not 0<drain.get('at',0)<=now or
+                  (drain.get('registration') and drain['registration']!=panel.get('registration'))):
+        issue='Invalid or inconsistent drainage'
+    if drain and dashboard.get('blocks',{}).get('supplementary')==12 and (
+            dashboard.get('supplement_release')!=drain.get('release')):
+        issue='Dashboard and drainage release disagree'
     return dict(concurrent=inactive.get('mode')=='retired-residual-v1' and bool(stamp(ex/'transferred')),
                 dashboard_seconds=last or 135, last_refresh_start=dashboard.get('at',0),
                 **({'verified_at':dashboard['verified_at']} if 'verified_at' in dashboard else {}),status_mtime=stamp(base/'status.json'),
@@ -378,10 +407,13 @@ def presentation(base, now):
                 count=completed, cohorts=dashboard.get('blocks',{}).get('supplementary',0),
                 refresh=dashboard.get('at',0), drain=drain.get('at'), restore=restored.get('at'),
                 reason=restored.get('reason'), reserve=max(900,3*(math.ceil(peak)+30)),
-                endpoint=endpoint, invalid=invalid, veto=any(stamp(p) for p in [ex/'terminal.json',ex/'protected-only']),
+                endpoint=endpoint, invalid=invalid, scope=scope, panel_gate_issue=issue,
+                dashboard_scope=dashboard.get('scope'), frozen_page=dashboard.get('frozen'),
+                drain_release=drain.get('release'), panel_registration=panel.get('registration'),
+                veto=any(stamp(p) for p in [ex/'terminal.json',ex/'protected-only']),
                 withdrawn=any(stamp(diag/p) for p in ('withdrawn','protected-only')),
                 retired=bool(stamp(ex/'retired.json')), qualified=bool(stamp(ex/'approved.json')), trial=bool(stamp(ex/'first-verified.json')),
-                reports=[stamp(diag/'reports'/str(k)/'verified.json') for k in range(1,5)])
+                report_ids=[v[0] for v in reports], reports=[v[1] for v in reports])
 
 
 def read_inputs(source, cache, now):
@@ -408,12 +440,28 @@ def read_inputs(source, cache, now):
     s = dict(now=now,snap=snap,grant=grant,gates=gates,
              offline=bool(stamp(local/'hold')),posted=load(local/'posted.json',{}).get('time'),
              authority=matching, authority_mismatch=auth is not None and not matching,
-             intent=intent is not None,
+             intent=signals.registration(intent),
+             local_mismatch=auth is not None and not (isinstance(auth,dict) and
+                 signals.registration(intent) and auth.get('build')==intent['build'] and
+                 re.fullmatch('[a-f0-9]{64}',str(auth.get('proof','')))),
+             accepted=cache.setdefault('accepted',{}),timing_cache=cache.setdefault('timing',{}),
              failure=load(local/'post-failure.json',{}))
+    s['local_authority']=auth is not None and not s['local_mismatch']
     read_training(s,root,cache,now)
     timings(s,rows)
     workload(s,local,root,cache)
     s['barriers']=barriers.infer(s,rows)
     s['barriers'].update(barriers.closeout(s,rows))
-    s['after'] = presentation(source/'rl-presentation-local',now)
+    if 'review/package' in s['barriers']:
+        cache['package_proxy']=s['barriers']['review/package']['seconds']
+    elif s.get('package_receipt'):
+        s['package_cost']=dict(projected=cache.get('package_proxy'),
+                               attempts=snap['worker_seconds'].get('report-end'))
+    p=s['after'] = presentation(source/'rl-presentation-local',now)
+    release=p.get('drain_release')
+    if release and (not isinstance(auth,dict) or any(auth.get(k)!=release.get(k) for k in ('proof','build'))
+                    or release.get('delivery')!=gates.get('delivery')):
+        p['panel_gate_issue']='Drainage identity conflicts with release or delivery'
+    if s['posted'] and not (0<s['posted']<=now):
+        s.update(posted=None,posted_issue='Invalid publication timestamp')
     return s, rows
