@@ -45,6 +45,15 @@ class DiscountTests(unittest.TestCase):
         with self.assertRaises(AssertionError):
             comparison.aligned([dict(races[0], start="other")] + races[1:], races)
 
+    def test_configuration_table_opens_progress_and_final_reports(self):
+        for complete in (False, True):
+            first = comparison.render({}, complete).split("\n\n", 1)[0]
+            self.assertTrue(first.startswith("| Setting | A · Historical T1 | B ·"))
+            self.assertIn("| C · Discounted displacement |", first)
+            self.assertIn("| Discount γ | 0.99 | 1.0 | 0.99 |", first)
+            self.assertIn("| Seeds shared by A, B and C | 3 | 3 | 3 |", first)
+            self.assertIn("| Additional seeds shared by B and C | — | 2 | 2 |", first)
+
     def test_contrasts_use_their_own_complete_cohorts(self):
         def runs(x, up):
             return [dict(metres=x, survive=int(i < up)) for i in range(24)]

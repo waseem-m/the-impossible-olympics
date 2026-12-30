@@ -79,9 +79,14 @@ def contrast(groups, left, right):
 
 
 def render(rows, complete):
-    out = ["# Earth Biped · matched comparisons", "",
-           "A uses historical T1 shaping and γ = 0.99. B and C use signed displacement "
-           "with γ = 1 and 0.99 respectively. All start from scratch.",
+    out = ["| Setting | A · Historical T1 | B · Undiscounted displacement | C · Discounted displacement |",
+           "|---|---|---|---|",
+           "| Reward | Speed + healthy bonus − effort | Displacement only | Displacement only |",
+           "| Discount γ | 0.99 | 1.0 | 0.99 |",
+           "| Training budget per seed | 9M decisions | 9M decisions | 9M decisions |",
+           "| Seeds shared by A, B and C | 3 | 3 | 3 |",
+           "| Additional seeds shared by B and C | — | 2 | 2 |",
+           "", "## Earth Biped · matched results", "", "All three groups train from scratch.",
            "", "The primary endpoint is 9M decisions. Each cell shows mean metres across all "
            "attempts and upright finishes over 20 seconds. Each seed uses 24 common starts. "
            "Pace is withheld unless every pair has at least 20 joint finishes.", "",
