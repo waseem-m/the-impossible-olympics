@@ -1,0 +1,12 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+here="$PWD"
+root=$(realpath ../../..)
+cd "${POP_ENGINE:-$root/rl-matrix/extras}"
+export PYTHONPATH="$PWD:$PWD/core:$PWD/live:$PWD/vendor:$here/.."
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+export MPLCONFIGDIR="$root/rl-population-local/mpl"
+unset PYTHONOPTIMIZE
+exec "${OLYMPICS_PYTHON:-$root/.venv/bin/python}" "$@"

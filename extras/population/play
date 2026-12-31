@@ -1,0 +1,26 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+localdir=$(realpath ../../../rl-population-local)
+url=http://127.0.0.1:8729/
+profile=classroom
+renderer=(--disable-gpu --disable-webgl)
+for flag in "$@"; do
+  case "$flag" in
+    --webgl) profile=webgl; renderer=() ;;
+    --offline)
+      test -s "$localdir/Population Arena.html" || { echo "Offline edition pending" >&2; exit 1; }
+      url="file://$localdir/Population%20Arena.html" ;;
+    *) echo "Usage: play [--webgl] [--offline]" >&2; exit 2 ;;
+  esac
+done
+if [[ $url == http:* ]] && ! curl -fsS --max-time 3 "${url}api/catalog" >/dev/null; then
+  systemctl --user start olympic-arena-player.service
+  curl -fsS --retry 5 --retry-connrefused --retry-delay 1 "${url}api/catalog" >/dev/null
+fi
+if command -v google-chrome >/dev/null; then
+  # Isolate the renderer choice from the user's normal browser.
+  exec google-chrome --user-data-dir="$localdir/profile-$profile" --no-first-run \
+    --no-default-browser-check --disable-background-networking "${renderer[@]}" --app="$url"
+fi
+exec xdg-open "$url"
