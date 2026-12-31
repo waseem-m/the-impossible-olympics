@@ -29,7 +29,10 @@ def safe(out,n):
 
 
 class Dispatch:
-    def __init__(self,out):
+    limit=LIMIT
+
+    def __init__(self,out,local=LOCAL):
+        self.local=local
         self.out=out
         self.gate=Lease()
         self.count=0
@@ -60,7 +63,7 @@ class Dispatch:
             tick()
             if time.time()>=deadline:
                 todo.clear()
-            allowed=min(LIMIT,len(todo)+len(active))
+            allowed=min(self.limit,len(todo)+len(active))
             if not safe(self.out,allowed):
                 allowed=len(active)
             self.reserve(allowed)
@@ -76,7 +79,7 @@ class Dispatch:
                 current=dict(at=stamp(),stage=group,completed=completed,remaining=len(todo)+len(active),
                              quarantined=failures,workers=len(active),generic=self.gate.workers(),
                              elapsed_s=now-start,storage_ok=safe(self.out,allowed))
-                save(LOCAL/'active.json',current,replace=True)
+                save(self.local/'active.json',current,replace=True)
                 print(current,flush=True)
                 last=time.monotonic()
             if active:
