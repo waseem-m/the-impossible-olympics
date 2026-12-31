@@ -27,6 +27,19 @@ from tier1.lane import Lane
 ACTOR_PREFIXES = ("mlp_extractor.policy_net.", "action_net.", "log_std")
 
 
+def checkpoint_actor_source(record):
+    """Read a flat policy or an unnormalized inference snapshot."""
+    path=Path(record["weights"]) if record.get("weights") else ROOT/record["path"]
+    if sha(path)!=record["checksum"]:
+        raise ValueError(f"Policy checksum mismatch: {path}")
+    checkpoint=torch.load(path,weights_only=True,map_location="cpu")
+    if "policy" in checkpoint:
+        if checkpoint.get("moments") is not None:
+            raise ValueError(f"Native training requires an unnormalized policy: {path}")
+        return checkpoint["policy"]
+    return checkpoint
+
+
 class WholeHurdle(Hurdle):
     def __getstate__(self):
         # Track contains a hashlib instance. Reconstruct it from the unfinished episode.
@@ -223,10 +236,7 @@ def create(job):
             for net_ in (p.mlp_extractor.policy_net,p.mlp_extractor.value_net):
                 net_[0].weight[:,18:21].zero_()
         if f=="wide":
-            parent=job["parent"]
-            path=ROOT/parent["path"]
-            assert sha(path)==parent["checksum"]
-            tensors=torch.load(path,weights_only=True)
+            tensors=checkpoint_actor_source(job["parent"])
             tensors={k:v for k,v in tensors.items() if k.startswith(ACTOR_PREFIXES)}
             result=p.load_state_dict(tensors,strict=False)
             assert not result.unexpected_keys and all(not x.startswith(ACTOR_PREFIXES) for x in result.missing_keys)

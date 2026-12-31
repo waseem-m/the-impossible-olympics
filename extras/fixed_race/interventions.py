@@ -111,7 +111,10 @@ class RandomPhysics(Strength,TimingLane):
 
 
 def environment(job,lane):
-    if job["family"]=="switch":
+    if job.get("native_running") or job.get("native_cat_hurdles"):
+        from .distill_transfer import CatHurdles, Runner
+        env=Runner(job,lane) if job.get("native_running") else CatHurdles(job,lane)
+    elif job["family"]=="switch":
         env=RandomPhysics(job,lane) if "random-physics" in job["options"] else TimingLane(
             job["parent"],"Switch",job["seed"],lane,arm="uniform")
     elif job.get("rival"):
@@ -129,27 +132,44 @@ def fit(path,end,cutoff,pause):
     physics=fitting.physics_state
 
     def unwrap(env):
+        if job.get("native_cat_hurdles"):
+            return state(env.env.track.e)
         return state(env.env.space.e) if isinstance(env.env,RivalPractice) else physics(env)
 
     def build(spec):
         model=create(spec)
+        if job.get("initial"):
+            initial=job["initial"]
+            assert sha(initial["path"])==initial["checksum"]
+            start=torch.load(initial["path"],weights_only=False,map_location="cpu")
+            model.policy.load_state_dict(start.get("policy",start),strict=True)
         if job.get("teacher"):
             # Reuse the earlier-policy KL in the exact stock PPO loss. In both
             # arms the entropy slot carries -coefficient*KL, with no entropy bonus.
             from teacher.proximal import forward_kl
             from athlete_audit.benchmark import ROOT
             teacher=job["teacher"]
-            source=ROOT/teacher["path"]
-            assert sha(source)==teacher["checksum"]
-            guide=torch.load(source,weights_only=True)
+            if teacher.get("packet"):
+                source=ROOT/teacher["path"]
+                assert sha(source)==teacher["checksum"]
+                packet=torch.load(source,weights_only=False,map_location="cpu")
+                guide=packet.get("policy",packet)
+            else:
+                guide=fitting.checkpoint_actor_source(teacher)
             evaluate=model.policy.evaluate_actions
-            scale=.5 if "self-distill" in job["options"] else 0.
+            scale=job.get("kl",.5 if "self-distill" in job["options"] else 0.)
+            schedule=job.get("kl_decay")
             model.ent_coef=1.
             def scored(obs,actions):
                 value,log_prob,_=evaluate(obs,actions)
                 policy=model.policy
                 kl=forward_kl(guide,policy.action_dist.distribution.loc,obs,policy.log_std)
-                return value,log_prob,-scale*kl
+                weight=scale
+                if schedule:
+                    start,end,floor=schedule
+                    fraction=min(1.,max(0.,(model.num_timesteps-start)/(end-start)))
+                    weight*=1-fraction*(1-floor)
+                return value,log_prob,-weight*kl
             model.policy.evaluate_actions=scored
         return model
 

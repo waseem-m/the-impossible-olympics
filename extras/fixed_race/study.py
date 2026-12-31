@@ -1,7 +1,7 @@
 """Resumable, registered evaluation of frozen policies. No fitting or legacy bank access."""
 import argparse
 import csv
-from collections import defaultdict
+from collections import defaultdict, deque
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from datetime import datetime
 import hashlib
@@ -176,19 +176,21 @@ def batch(root, pool, jobs, workers, stop=CLOSE):
             if not old.is_file() and "mat1 and mat2 shapes" in read(error)["error"]:
                 error.rename(old)
         return not error.exists()
-    pending=iter(j for j in jobs if eligible(j))
+    pending=deque(j for j in jobs if eligible(j))
     active=set()
+    plan=getattr(pool,"plan",lambda _:None)
     while time.time()<stop:
         limit=workers
         control=os.environ.get("OLYMPICS_EVAL_LIMIT_FILE")
         if control and Path(control).is_file():
             limit=min(workers,max(1,int(Path(control).read_text())))
-        if safe_resources(root):
+        ready=safe_resources(root)
+        plan(min(limit,len(pending)+len(active)) if ready else len(active))
+        if ready:
             while len(active)<limit:
-                job=next(pending,None)
-                if job is None:
+                if not pending:
                     break
-                active.add(pool.submit(execute,job))
+                active.add(pool.submit(execute,pending.popleft()))
         if not active:
             if safe_resources(root):
                 return True
@@ -199,6 +201,7 @@ def batch(root, pool, jobs, workers, stop=CLOSE):
         active.remove(done)
     for task in as_completed(active):
         task.result()
+    plan(0)
     return False
 
 
