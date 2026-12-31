@@ -1,5 +1,7 @@
 # Project roadmap
 
+> Historical planning record. The dates, planned work and evidence cutoffs below refer to their respective studies. For the final submission see the [course report](docs/reports/Impossible_Olympics_Report_20p.pdf), [corrected race results](docs/rl-study/corrected-replication/README.md) and [reproduction guide](submission/README.md).
+
 **Tier 1 is complete.** Running under changing physics and hurdles of varying height and spacing are the project’s two main research directions. The evidence cutoff was 23 December 2026 at 03:04 UTC. [Project overview](README.md) · [Research report](docs/rl-study/README.md)
 
 ## Completed
