@@ -1,8 +1,8 @@
 # Earlier editions and studies
 
-[Back to the project overview](../README.md) · [Current Tier 1 roadmap](../ROADMAP.md)
+[Back to the project overview](../README.md) · [Historical roadmap](../ROADMAP.md)
 
-The current [classroom guide](tier1/README.md) covers the two Tier 1 studies. Use this index to find earlier demonstrations, rules, and research records in their original locations.
+For the authoritative submission see the [V4.1 report](reports/Impossible_Olympics_Report_20p.pdf) and [evidence map](../submission/EVIDENCE.md). The historical [classroom guide](tier1/README.md) covers the two Tier 1 studies. Use this index to find earlier demonstrations, rules, and research records in their original locations.
 
 | Looking for | Where to go |
 | --- | --- |

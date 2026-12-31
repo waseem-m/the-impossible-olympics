@@ -1,8 +1,12 @@
 # The Impossible Olympics
 
-**Can an AI athlete still compete when the rules of the race change?**
+**How can a robot learn to run fast and keep its footing when the world changes mid-stride?**
 
-Robotic cats and bipeds learn to run and jump in MuJoCo. Then the track loses grip, gravity drops, a leg weakens, or the next hurdle comes sooner than expected. This University of Haifa reinforcement learning project tests what the athletes can handle after training.
+Waseem Mousa and Doaa Kaadan · University of Haifa · Introduction to Reinforcement Learning
+
+[**Course submission · V4.1 · 20 pages**](docs/reports/Impossible_Olympics_Report_20p.pdf) · [Run the code](submission/README.md) · [Check every table and figure](submission/EVIDENCE.md) · [Supplementary report · 32 pages](docs/reports/Impossible_Olympics_Report_32p.pdf)
+
+A robotic Cat and a Biped each control six motors in MuJoCo. We study learning, generalization and robustness through two sports. Running changes gravity, grip or motor strength. Hurdles changes obstacle heights and spacing. Open either image for a recorded exhibition.
 
 <table>
 <tr>
@@ -11,45 +15,40 @@ Robotic cats and bipeds learn to run and jump in MuJoCo. Then the track loses gr
 </tr>
 </table>
 
-[Watch the classroom show](#watch-or-run) · [Course paper](docs/tier1/Report.pdf) · [Research report](docs/rl-study/README.md) · [Roadmap](ROADMAP.md) · [Archive](docs/ARCHIVE.md)
+## Five acts, one question
 
-## Athletes and events
-
-**Blitz**, **Atlas**, and **Jolt** are the original Cat sprinters. Blitz practised on Earth, Atlas faced a different law between races, and Jolt faced switches during races. **Vault** is a Cat hurdler. **Spring** is a two-legged hurdler. Tier 1 uses separate matched Cat and Biped cohorts for the running comparison. [Roster and checkpoint lineage](docs/rl-study/athletes.md)
-
-The five classic running events are **Earth Dash**, **Moon Bounce**, **Butter Track**, **Sleepy Leg**, and **the Medley**. Tier 1 expands these ideas into nine 20-second tests, including both sustained disturbances and mid-race switches. Hurdle races vary bar height and spacing on Earth. The fastest legal finish wins. The earlier [swimming exhibition](demo/films/race-pool.mp4) explores how the reward determines what an athlete learns to do.
-
-## What we tested and found
-
-The athletes learn continuous motor control with **PPO**. The **Olympic Academy** tests **curriculum learning** by comparing staged skill practice with direct hurdle practice. We also train rivals to choose interventions and test **self-distillation**, where a policy learns from an earlier version of itself. [Olympic Academy](extras/academy/README.md) · [Methods and controls](docs/rl-study/methods.md)
-
-| Experiment | Tier 1 result |
+| Study | What changed? |
 | --- | --- |
-| **Running under changing laws** | The Earth-only Cats led the five changing events at **103.76 m** on average. With a weak motor for the full race they averaged **0.47 m**, versus **60.00 m** after varied practice with one law per race. The Bipeds fell too early to qualify for the timing-rival comparison. [Running results](docs/rl-study/running-test.md) |
-| **Hurdle height and spacing** | Moving the middle bar by 50 cm cut Spring’s legal finishes from **92/96 to 69/96**. Vault finished **62/96** before and after the height change, but **46 individual verdicts flipped**. [Hurdle results](docs/rl-study/hurdle-test.md) |
-| **Cat self-distillation** | In one selected Cat career on familiar courses, continued PPO finished **61/384**, PPO with earlier-policy advice **273/384**, and copying **291/384**. Rolling back to the frozen earlier policy gave **75/96** with no further training. Neither learned method established an advantage over rollback. [Cat recovery results and controls](docs/rl-study/hurdle-test.md#can-the-cat-learn-from-its-previous-self) |
-| **Practising against learned rivals** | The matched comparisons were inconclusive about whether rival practice improves ordinary race performance. [Timing rivals](docs/rl-study/running-test.md#can-a-rival-teach-better-timing) · [Living Hurdles](docs/rl-study/hurdle-test.md#living-hurdles) |
+| **I · Learning a skill** | At equal simulator exposure, PPO averaged **40.68 m** across five seeds. One pass over the same amount of experience gave **24.00 m**. Replacing the intermediate advantage horizon with one step gave **6.35 m**. Optimizer work differed. [Controls](submission/EVIDENCE.md#act-i) |
+| **II · Changing physics** | Earth specialists won **1,004 of 1,440** timed contests. On a separate hard 220 m panel they finished **40/192**, against **110** with static randomization and **117** with switches. Exposure to varied physics may account for much of the benefit. Both the scoring and disturbance schedules changed. [Matched races](submission/EVIDENCE.md#act-ii) |
+| **III · Finding weaknesses** | A learned rival cut Spring’s finishes from **123 to 63 of 288** compared with a fixed order. As a teacher it proved less convincing. On shifted layouts, students practising against the rival finished **171/288**, versus **189/288** with uniform practice. [Challenge and transfer](submission/EVIDENCE.md#act-iii) |
+| **IV · Learning without forgetting** | On difficult 48 m courses, **PPO with self-distillation finished 192/288 against 101/288 for continued PPO**. Of the 91 extra finishes, **77 came from retaining previous successes**. [Six paired continuations](submission/EVIDENCE.md#act-iv) |
+| **V · Combining skills** | Mix2-C beat its starting policy in completion in all four tested conditions. Against incumbent Living, it gained **22.6 percentage points** on ordinary 48 m courses. The hard-course comparison remained inconclusive. No overall champion was established. [Selection and confirmation](submission/EVIDENCE.md#act-v) |
 
-## Watch or run
+**What counts as improvement?** [Watch Atlas run upside down on ice](finals/stadium/video/loophole.mp4). Rescoring that motion under an upright rule reduced credit from 62.37 m to 0.38 m. Training for upright credit improved the eight-seed mean by just 1.27 m. The same distinction matters in Act IV. With longer training on the ordinary 48 m test, guidance preserved 26 more successes but yielded 25 fewer new ones, a net gain of **one**.
 
-**Presentation laptop.** Run `./extras/stadium/play` for one fullscreen application with Live Arena, Population Arena replays and Beat the Rival. The [Stadium guide](extras/stadium/README.md) covers the guided tour and the local research archives it needs.
+## Reproduce the results
 
-**Watch offline.** Clone or download the repository, keep its folders together, and open [`docs/tier1/START_HERE.html`](docs/tier1/START_HERE.html) locally. It opens the ten-minute show, study exercises, and recorded examples. For a single clip, use the GitHub download button on either image’s film page. [Classroom guide](docs/tier1/README.md)
-
-**Play live.** On Linux, follow the [Python 3.12 and SDL2 setup](extras/tier1/COURSE.md#2-run-the-physical-simulation-and-checks). Run this command from the repository root.
-
-```sh
-./extras/tier1/play
+```bash
+git clone https://github.com/waseem-m/the-impossible-olympics.git
+cd the-impossible-olympics
+python3 submission/check_results.py
 ```
 
-Use **B** to switch body, the **arrow keys** to choose a race, and **Space** to start. The live Arena computes fresh trajectories with frozen policies.
+This offline check uses only the Python standard library. It verifies checksums, reconstructs point estimates from committed records and checks the published values. It runs no training. For the full checks and simulation, use Linux x86-64 with Python 3.12, the SDL2 runtime and a CPU.
 
-**Watch a population learn.** The [Population Arena](extras/population/README.md) replays training histories, audience-designed courses and critic-width comparisons on the research laptop.
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -c submission/constraints-cpu.txt torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
+.venv/bin/python -m pip install -c submission/constraints-cpu.txt -r extras/requirements.txt
+./submission/run verify      # Tests, original bootstrap intervals, policy interfaces and four events
+./submission/run train       # Two rounds from scratch, checkpoint reload and ten races
+```
 
-## Find the evidence
+Use `./submission/run train --full` for the original five-seed PPO comparison and `./submission/run race` for matched exhibitions. [Setup, commands and limitations](submission/README.md) · [Agent implementation](finals/learning.py) · [Living self-distillation](submission/README.md#how-living-learns-from-its-frozen-parent)
 
-- [Frozen-athlete performance audit](docs/athlete-audit/README.md) is a later development benchmark of existing checkpoints. Its common leaderboard and Cat fall-aware pilot are separate from the locked Tier 1 studies.
+## Navigate the repository
 
-- [Results and protocols](docs/rl-study/index.md) · [Tier 1 per-seed scores](extras/tier1/evidence/tables/scores.csv) · [Reproduction and checks](extras/tier1/COURSE.md)
-- [Earlier championships, specialist films, and Olympic Academy](docs/ARCHIVE.md) · [Course methodology](METHODOLOGY.md)
-- [Contributing](AGENTS.md) · [Simulation and artwork credits](finals/CREDITS.md) · [Extension credits](extras/CREDITS.md)
+- **Current evidence.** [V4.1 data and reproduction map](submission/EVIDENCE.md) · [Corrected race results](docs/rl-study/corrected-replication/README.md) · [Correction protocol](extras/correction/README.md)
+- **Historical editions.** [Tier 1 classroom show](docs/tier1/START_HERE.html) · [Earlier research index](docs/rl-study/index.md) · [Olympic Academy curriculum](extras/academy/README.md) · [Frozen-athlete audit](docs/athlete-audit/README.md) · [Archive](docs/ARCHIVE.md) · [Roadmap](ROADMAP.md). These retain earlier scores and rules. **V4.1 is authoritative for this submission.**
+- **Project history and attribution.** [Contributing](AGENTS.md) · [Original credits](finals/CREDITS.md) · [Extension credits](extras/CREDITS.md) · [Local PPO modification](extras/vendor/README.md)

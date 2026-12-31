@@ -1,5 +1,7 @@
 # Overnight evidence
 
+> **Historical provenance.** Paths in `checkpoints.csv`, `workers.csv`, `provenance.json` and `verification.json` describe the original lab workspace at `73c7bd1`. Some older loaders resolve these paths literally. For a portable reference use study, job, age and SHA-256. Do not create the archived paths or edit the receipts. [Current reproduction commands](../../../submission/README.md) use the clone alone.
+
 - [Independent confirmation](confirm-independent.csv) and [alternate speed reference](confirm-alternate-speed-reference.csv) cover 192 new starts per event for the fixed nominees. [Finalists](finalists-v2-independent.csv) cover the earlier 96-start panel. These are athlete-level comparisons.
 - [Paired distance audit](confirm-paired-distance.csv) reports all-start distance, distance when both athletes finish, and each finish category's contribution to the all-start gain. Subgroup contributions divide by all 192 starts so they sum to the all-start difference. [Promotion audit](confirm-promotion-audit.json) checks the registered thresholds against the archived pairs.
 - [Landing phase audit](hurdle-landing-phases.csv) verifies the bank hashes and saved handoff states using only archived actions. It reports snapshot timing relative to first touchdown under the same geometric judging rule as the hurdle check. The [report](../overnight-athlete-improvement.md#hurdles-and-curriculum) explains how inherited prefixes affect reward credit.

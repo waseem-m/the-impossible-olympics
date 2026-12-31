@@ -1,5 +1,7 @@
 [Report home](README.md) · [Methods](methods.md) · [Athletes](athletes.md) · [Study index](index.md) · [Roadmap](roadmap.md)
 
+> **Historical Tier 1 record.** These original studies keep their own test panels and scoring rules. Use the [V4.1 course report](../reports/Impossible_Olympics_Report_20p.pdf) and [current evidence](../../submission/EVIDENCE.md) for the submission.
+
 # C1 · Experimental index
 
 Use this page to locate the question, design and numerical record. [C2](catalog.md) lists the underlying plans and result folders by source branch. [B2](ledger.md) holds the 342 named specialist fits. [Study revisions](versions.md) identify exact versions, including work outside the main branch. The short codes at left are report navigation keys. File stems and arm labels are the project's identifiers.

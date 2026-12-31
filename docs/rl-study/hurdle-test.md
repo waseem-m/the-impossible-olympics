@@ -1,5 +1,7 @@
 [Report home](README.md) · [Running](running-test.md) · [Study guide](../../docs/tier1/STUDY.html)
 
+> **Historical Tier 1 record.** The original rival result here is 25.0%, with 187 uniform and 180 adversarial shifted finishes. The corrected study reports 21.9%, 189 and 171 on its own panels. See the [V4.1 challenge and transfer checks](../../submission/EVIDENCE.md#act-iii) before citing them. Use the [V4.1 course report](../reports/Impossible_Olympics_Report_20p.pdf) and [current evidence](../../submission/EVIDENCE.md) for the submission.
+
 # 6.4 · Would you rather face a taller bar or a shorter run-up?
 
 Suppose the first jump goes perfectly. You land with one foot forward, the knee flexed and the body already moving into the next stride. Now put the next bar half a metre closer. You may have enough power to go over it but too little room to set up the takeoff. A new height and a new distance challenge different parts of the same skill.

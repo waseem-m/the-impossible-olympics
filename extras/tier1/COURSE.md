@@ -1,5 +1,7 @@
 # The Impossible Olympics · Robust Reinforcement Learning
 
+> **Historical Tier 1 instructions.** This guide describes an earlier standalone release. In the GitHub checkout see `submission/README.md` for V4.1. The historical `tier1.replicate` source checks below require commit `32df914a4895d6956b8d3333db94634c96ed110e`. Use the pinned archive instructions there before running them.
+
 A policy drives six motors. In running, can it still move effectively when gravity, friction or one leg's drive changes mid-stride? In hurdles, can it clear a new course when heights and gaps vary? We test ordinary PPO, the value of practising against a trained rival, and the value of learning from an earlier self.
 
 The course package contains the paper, runnable code, frozen policies, compact per-start outcomes, scoring checks and the earlier tables needed for the main comparisons. The complete project, film masters and raw working archives are larger. SOURCE.txt identifies the exact repository revision. The instructions below start at the extracted RobustRL directory or the corresponding repository root on Linux.

@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# Each study ships its own simulator imports. Use its original wrapper so
+# "arena", "train" and the vendored libraries resolve to the correct edition.
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+export OLYMPICS_PYTHON="${OLYMPICS_PYTHON:-$root/.venv/bin/python}"
+export PYTHONDONTWRITEBYTECODE=1
+unset PYTHONOPTIMIZE
+case "${1:-}" in
+    check)
+        shift
+        if [[ $# -gt 0 ]]; then echo "Usage: submission/run check" >&2; exit 2; fi
+        if [[ ! -x "$OLYMPICS_PYTHON" ]]; then OLYMPICS_PYTHON=python3; fi
+        exec "$OLYMPICS_PYTHON" "$root/submission/check_results.py" ;;
+    race|train|verify)
+        if [[ ! -x "$OLYMPICS_PYTHON" ]]; then
+            echo "Create .venv at the repository root or set OLYMPICS_PYTHON to an absolute interpreter path." >&2
+            exit 2
+        fi
+        mode="$1"
+        shift
+        case "$mode" in
+            race) exec "$root/extras/run" "$root/submission/race.py" "$@" ;;
+            train) exec "$root/finals/run" "$root/submission/train_agent.py" "$@" ;;
+            verify)
+                if [[ $# -gt 0 ]]; then echo "Usage: submission/run verify" >&2; exit 2; fi
+                "$root/submission/run" check
+                "$OLYMPICS_PYTHON" -m unittest discover -s "$root/submission"
+                "$OLYMPICS_PYTHON" "$root/docs/rl-study/check_standard.py"
+                "$root/extras/run" -m tier1.tables --check
+                "$root/extras/run" -m tier1.segments --check
+                "$root/extras/run" "$root/submission/interfaces.py"
+                "$root/extras/run" "$root/submission/final_evidence.py"
+                "$root/finals/run" -m unittest discover -s tests -p test_learning.py
+                SDL_VIDEODRIVER=dummy SDL_RENDER_DRIVER=software "$root/extras/live/run" -m unittest \
+                    tier1.test_motion tier1.test_design tier1.test_uncertainty tier1.test_readout tier1.test_studio
+                "$root/submission/run" race
+                ;;
+        esac ;;
+    *)
+        echo 'Usage: ./submission/run {check|race|train|verify}'
+        echo 'See submission/README.md for setup. Use race --help or train --help for options.'
+        [[ "${1:-}" == "--help" ]] || exit 2 ;;
+esac
