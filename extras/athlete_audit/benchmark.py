@@ -11,6 +11,7 @@ import time
 
 import mujoco as mj
 import numpy as np
+from athlete_audit.handoff import handoff
 import torch
 
 from academy.environment import Lesson
@@ -291,7 +292,7 @@ def run_heat(e, act, r, key, event, clock=20, warning=False, ghost=False):
     return {**score,"physics":setup["fingerprint"]}
 
 
-def hurdle_heat(act, r, key, panel, check=False):
+def hurdle_heat(act, r, key, panel, check=False, *, native=False):
     body=r["body"]
     cfg=card("vault")["cfg"] if body=="cat" else card("spring")["cfg"]
     t=Track(body,cfg)
@@ -307,6 +308,8 @@ def hurdle_heat(act, r, key, panel, check=False):
             visitors.move(e,s,u)
         else:
             e.advance(u)
+        if native and body=="biped":
+            handoff(e, r["view"])
     return {**t.verdict(check),"physics":stamp,"key":key,"event":panel}
 
 def contestant(record):

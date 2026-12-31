@@ -1,0 +1,630 @@
+{
+  "screen": "aa2e2fa557befc3beaab9292fb836797b0a2ded1",
+  "protocol": "2c8b135fe7b6e4a5f6e7c557c1e480b63e7d5499",
+  "versions": {
+    "gymnasium": "1.3.0",
+    "mujoco": "3.12.0",
+    "numpy": "2.3.1",
+    "python": "3.12.15",
+    "sb3": "2.9.2",
+    "torch": "2.11.0+cu130"
+  },
+  "checksums": {
+    "protocol.json": "00cac9c5351cad05214ba8d0acdb52a26bfbbf1476cc3ac83b0fed5bc6fc0037",
+    "screen.json": "d1970b96c65f0be650ef1428d0cd2e906da3025b7dd7b530cfc2043616951328",
+    "observation-check.json": "35cd0b832368bd12b1e9445a008e300f6ecee5b4b9dadec86cf7ae59e2633efb",
+    "practice-check.json": "8f1dd551658dfacf7105a3f5768ddbb7aee636aabda44db08d930a7aa2faf0af",
+    "examples.json": "97023218a518cee0ce7f340c4c5128123652dfaf7d172cdd852b5f68c85fcc05",
+    "route.json": "46417a7822f6f2c6cbf0cdd7e8c0f047b53d2f4d99cf3a5686561176b99ce302"
+  },
+  "spacing": {
+    "arms": [
+      "B",
+      "C"
+    ],
+    "blocks": 1,
+    "effects": {
+      "Fast": {
+        "delta": [
+          0.875,
+          0.4166666666666667,
+          -0.125
+        ],
+        "interval": [
+          [
+            0.75,
+            0.20833333333333334,
+            -0.2916666666666667
+          ],
+          [
+            1.0,
+            0.625,
+            0.0
+          ]
+        ]
+      },
+      "Geometry": {
+        "delta": [
+          -0.041666666666666664,
+          -0.125,
+          0.0
+        ],
+        "interval": [
+          [
+            -0.16666666666666666,
+            -0.2916666666666667,
+            -0.20833333333333334
+          ],
+          [
+            0.08333333333333333,
+            0.0,
+            0.20833333333333334
+          ]
+        ]
+      },
+      "Grad": {
+        "delta": [
+          0.0,
+          0.16666666666666666,
+          0.041666666666666664
+        ],
+        "interval": [
+          [
+            -0.125,
+            -0.041666666666666664,
+            -0.16666666666666666
+          ],
+          [
+            0.125,
+            0.375,
+            0.25
+          ]
+        ]
+      },
+      "Living": {
+        "delta": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "interval": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "Living2": {
+        "delta": [
+          0.9166666666666666,
+          0.9583333333333334,
+          -0.125
+        ],
+        "interval": [
+          [
+            0.7916666666666666,
+            0.875,
+            -0.2916666666666667
+          ],
+          [
+            1.0,
+            1.0,
+            0.0
+          ]
+        ]
+      }
+    },
+    "fallback": false,
+    "length": false,
+    "spacing": true
+  },
+  "diagnostic_digest": "15891b83a9cd38afc47cde4ce5c21e373ab268172ec70d0a6237aa4ed5bdc239",
+  "athletes": {
+    "Living": {
+      "name": "biped-living 74112-randomized",
+      "seed": null,
+      "view": "",
+      "age": null,
+      "checksum": "f994b79c8f4be19669694d3aecb84263b11cb52d4de6f17288e285fddc7956d2",
+      "activation": null,
+      "kl": null,
+      "24": {
+        "sha": "c7d1433baf313498a27a5ec803c5a7ceabd082401a968b2e18bf1783addc44f7",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 31,
+        "ordinary": 87,
+        "hard": 42
+      },
+      "48": {
+        "sha": "f5172512363fdf18c182e5694bfba64e0a91d4b0322e4013776763d761fdc988",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 25,
+        "ordinary": 59,
+        "hard": 33
+      }
+    },
+    "Fast": {
+      "name": "living-randomized/k0.000000-lr0.50/208041@12582912",
+      "seed": 208041,
+      "view": "",
+      "age": 12582912,
+      "checksum": "ffbca9f3546bbfd7406e8b7468bfd1e81f4890486a12fe60a72ee4d0ff3baaea",
+      "activation": "tanh",
+      "kl": 0.0,
+      "24": {
+        "sha": "2a67d015df20586131fd3f117e455865ebea1c98b5fddc66aa632fb8c4fbe29b",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 31,
+        "ordinary": 93,
+        "hard": 33
+      },
+      "48": {
+        "sha": "f3e2a8f3bc1af6f7577d20ef03c56e2798524a087e626d5d6cfc4f5ff159c632",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 27,
+        "ordinary": 77,
+        "hard": 16
+      }
+    },
+    "Living2": {
+      "name": "living-randomized/k0.000000-lr1.00/208042@6291456",
+      "seed": 208042,
+      "view": "",
+      "age": 6291456,
+      "checksum": "798f6dba4939acbdbeb470e7a79d24e5a07a9614b8a66ec90860d0d465149ead",
+      "activation": "tanh",
+      "kl": 0.0,
+      "24": {
+        "sha": "a55ca84dde7fae7ee4b52118628c18cfa811f02dd5f4963ce5054a19b2c759f2",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 32,
+        "ordinary": 93,
+        "hard": 28
+      },
+      "48": {
+        "sha": "9ce0a4d118f53ba07ecd54048810b33ce69d926bfe7f0aff183a0c79918f3dca",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 32,
+        "ordinary": 87,
+        "hard": 16
+      }
+    },
+    "Grad": {
+      "name": "wide-whole-206204-ad09fa90c990a8@3145728",
+      "seed": 206204,
+      "view": "",
+      "age": 3145728,
+      "checksum": "7773c416062e318ef6e666b04d7073fa50cbd7adb8ba7fd8be8ff203f5f00db9",
+      "activation": "tanh",
+      "kl": null,
+      "24": {
+        "sha": "8268c251aebe08b4c590fcbc2bf0ed14f28305583d4798fabbb6bf175818fdea",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 31,
+        "ordinary": 93,
+        "hard": 41
+      },
+      "48": {
+        "sha": "e21ab9194d786858cfb86d7f0f317f143d80515cc1c58922ceb69c10b0df9efa",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 28,
+        "ordinary": 73,
+        "hard": 24
+      }
+    },
+    "Noise": {
+      "name": "wide-whole-206101-1594a2e458d4c0@3145728",
+      "seed": 206101,
+      "view": "",
+      "age": 3145728,
+      "checksum": "e0e7f93470a5aa6dcc1322480b55f5f5413927ee1f6e4b75058dadd4c55914b9",
+      "activation": "tanh",
+      "kl": null,
+      "24": {
+        "sha": "c7b54d61968f6139eefe0fd713ca7afa8651348a8fc165a8b346647e6cca8562",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 32,
+        "ordinary": 91,
+        "hard": 42
+      },
+      "48": {
+        "sha": "ff3a131c1b3b018874cfcf990d54710979c1f6f6f36807204e58eb472e01500d",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 31,
+        "ordinary": 71,
+        "hard": 25
+      }
+    },
+    "Geometry": {
+      "name": "geometry-pilot-207733-randomized-1572864",
+      "seed": 207733,
+      "view": "",
+      "age": 1572864,
+      "checksum": "6a2748f1888cf774870aead39eb7458124362e42844aaaa11e2f4bcb26a1b3b2",
+      "activation": "tanh",
+      "kl": null,
+      "24": {
+        "sha": "de685c1fca6c1b1d4cd1a82884afc9a4b56250880f9861f13d729dbe15c5d3ee",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 32,
+        "ordinary": 95,
+        "hard": 46
+      },
+      "48": {
+        "sha": "2ce54cfc43aed8500e59aa0ce6cacf03fa30600f1554bcf1b3af3c1ddcfb6e02",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 26,
+        "ordinary": 59,
+        "hard": 27
+      }
+    },
+    "Spring": {
+      "name": "Spring",
+      "seed": null,
+      "view": "",
+      "age": null,
+      "checksum": "259953799288d071003443c492b8a3e014895904f965f0588273a4073c047d97",
+      "activation": null,
+      "kl": null,
+      "24": {
+        "sha": "9566320eb0e9f843a10a12625c21af59b7129170433a5b997d307fb27b59ffe4",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 30,
+        "ordinary": 73,
+        "hard": 41
+      },
+      "48": {
+        "sha": "93f6ddf88ab72477bf6f8c5ab61b4120156fdf2fa14d8147f31f851140473efc",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 24,
+        "ordinary": 52,
+        "hard": 34
+      }
+    },
+    "Wide": {
+      "name": "horizon/wide/1536",
+      "seed": null,
+      "view": "",
+      "age": null,
+      "checksum": "09bce3b20d9d29b6df093b84613cc3349016c71ec783ec030ecf7b613738851f",
+      "activation": null,
+      "kl": null,
+      "24": {
+        "sha": "da0faefe0521159b537947fe4cd4243cb8537ae6f9f72c43097b51e70f267033",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 32,
+        "ordinary": 96,
+        "hard": 40
+      },
+      "48": {
+        "sha": "325772216c9f9059de9c17375efed0dd9fd3c5392c7a71ed3a960af8f4b817f9",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 20,
+        "ordinary": 46,
+        "hard": 25
+      }
+    },
+    "Ramp": {
+      "name": "hurdle-ramp-206101-f5d811e922f83f@6291456",
+      "seed": 206101,
+      "view": "academy",
+      "age": 6291456,
+      "checksum": "d79c7cefe9ba60f9e92b4bc0d103f038a955ae69ecaddeed9e5a4c273499e15c",
+      "activation": "tanh",
+      "kl": null,
+      "24": {
+        "sha": "7c5e34e196aac7bdb10322c7aaf1a58f4d30c086379eb45e5ad766351d775e12",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 22,
+        "ordinary": 79,
+        "hard": 22
+      },
+      "48": {
+        "sha": "bafbfadf370995cec1b61af9f6ee302b2ae9234fae863e3a2e790a7109986ce4",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 0,
+        "ordinary": 1,
+        "hard": 0
+      }
+    },
+    "Original": {
+      "name": "adviser.academy-query-original.3301@32",
+      "seed": null,
+      "view": "clinic:original",
+      "age": null,
+      "checksum": "69a0d208211897cba87594780ea1c6432b562d9b9f5928df1629bce679fc517e",
+      "activation": null,
+      "kl": null,
+      "24": {
+        "sha": "1a128a7ae8fc8f5b368cd396fda9c5b0af7e6385fcdf5a4c8fb9ae6fe4d00681",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 26,
+        "ordinary": 74,
+        "hard": 23
+      },
+      "48": {
+        "sha": "b601a2f2fc1566709f7a1b340016b76c6d904c0a7ea173bd9d846f2b32ac4251",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 0,
+        "ordinary": 5,
+        "hard": 0
+      }
+    },
+    "Preview": {
+      "name": "adviser.academy-query-preview.3301@32",
+      "seed": null,
+      "view": "clinic:preview",
+      "age": null,
+      "checksum": "c8811ad0b769aadb2f17bf1e81973f670deb8937cd9c70b3aaa4fc03c00631ef",
+      "activation": null,
+      "kl": null,
+      "24": {
+        "sha": "69c7b8df2d7472b3c76a3788759488dc52a65fb4e26935c513d22fa34773e652",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 28,
+        "ordinary": 62,
+        "hard": 34
+      },
+      "48": {
+        "sha": "8081f2df974b74611998ae4d90f1b176bcac90a49161e2a7706e45d6e5da2221",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 9,
+        "ordinary": 10,
+        "hard": 15
+      }
+    },
+    "Full": {
+      "name": "adviser.academy-query-full.3301@32",
+      "seed": null,
+      "view": "clinic:full",
+      "age": null,
+      "checksum": "2a8d66da51f3c345a174fda34eac335f108cd8934c3684dba5d430eb58308aa4",
+      "activation": null,
+      "kl": null,
+      "24": {
+        "sha": "305300090f4ac8b513232f983c735e2a9e0e6a30e38777d20a843b8c659842df",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 29,
+        "ordinary": 55,
+        "hard": 26
+      },
+      "48": {
+        "sha": "a77a83edfecd53afa2f4b3532ec24715f83a8d9f5000787015644d1a9b1dd251",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 17,
+        "ordinary": 15,
+        "hard": 9
+      }
+    },
+    "KL41": {
+      "name": "living-randomized/k0.500000-lr1.00/208041@6291456",
+      "seed": 208041,
+      "view": "",
+      "age": 6291456,
+      "checksum": "327d186a7d8c79ea97d0cf50df5b5e40f8b07f05108db34a06291511af369709",
+      "activation": "tanh",
+      "kl": 0.5,
+      "24": {
+        "sha": "720fc1ea660bc067187e21e577918d46227c52e29fcaf36857f4be7de4aaa0f7",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 32,
+        "ordinary": 84,
+        "hard": 43
+      },
+      "48": {
+        "sha": "b129d3fd6f4a905107c7eb1df4b6d297eb4c194d60a71341ff2807a5b53e73b3",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 29,
+        "ordinary": 66,
+        "hard": 33
+      }
+    },
+    "KL42": {
+      "name": "living-randomized/k0.500000-lr1.00/208042@6291456",
+      "seed": 208042,
+      "view": "",
+      "age": 6291456,
+      "checksum": "7d9d0a7ab7eb8aef98037afefe9cc6732e578d44d5d525bba9b9943152503b40",
+      "activation": "tanh",
+      "kl": 0.5,
+      "24": {
+        "sha": "2eb3a24256f06ae4d7d88f2c2daab934afc51a33d919a1baa0c740d22e8137df",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 32,
+        "ordinary": 87,
+        "hard": 41
+      },
+      "48": {
+        "sha": "2a0365825849dbc37eba00ec5ff249ae9fdc8373dac95f2f91eb636e575213f0",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 26,
+        "ordinary": 67,
+        "hard": 29
+      }
+    },
+    "KL43": {
+      "name": "living-randomized/k0.500000-lr1.00/208043@6291456",
+      "seed": 208043,
+      "view": "",
+      "age": 6291456,
+      "checksum": "5dfffa9346123017550d71277d621fae1c7ed57aaf9ddfed4ac92b74d1a576ca",
+      "activation": "tanh",
+      "kl": 0.5,
+      "24": {
+        "sha": "5423fbe8aa47daeb1379996695f7cfc1e8e10975f64d809fee62e060c73a42cb",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 32,
+        "ordinary": 87,
+        "hard": 41
+      },
+      "48": {
+        "sha": "3117096f0bacdeff697ff4afbc09aab10b5f5fd312d46c671ff348c29644676a",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 27,
+        "ordinary": 64,
+        "hard": 30
+      }
+    },
+    "Control41": {
+      "name": "living-randomized/k0.000000-lr1.00/208041@6291456",
+      "seed": 208041,
+      "view": "",
+      "age": 6291456,
+      "checksum": "e135ff72fc54d154658685cf3ed913014b785ecd41e7f95485d72638a4245570",
+      "activation": "tanh",
+      "kl": 0.0,
+      "24": {
+        "sha": "5d5b6fcc5114b9fc6dea5eb83f6474565f01b3827ad0753b044818c2ee8aa419",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 30,
+        "ordinary": 91,
+        "hard": 41
+      },
+      "48": {
+        "sha": "8af2e10196b10575c3ecd332d821926b093c3af2c1aa4ce2f719b03bca0adc76",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 19,
+        "ordinary": 67,
+        "hard": 16
+      }
+    },
+    "Control43": {
+      "name": "living-randomized/k0.000000-lr1.00/208043@6291456",
+      "seed": 208043,
+      "view": "",
+      "age": 6291456,
+      "checksum": "8f3767f3187ecb5ea629034719c629c256ef475c6e7c93e5214f721152c72ecf",
+      "activation": "tanh",
+      "kl": 0.0,
+      "24": {
+        "sha": "0d1e00591a1c667d671c0ce3c9ab72c6eb7fb550514bec13b497c608a5d2ef98",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 32,
+        "ordinary": 95,
+        "hard": 36
+      },
+      "48": {
+        "sha": "d1510911e8dbde0f53e0ae27b1258abf42c51e4f8f53da73d691ea048e393be3",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 26,
+        "ordinary": 74,
+        "hard": 12
+      }
+    },
+    "Mix1": {
+      "name": "Living interpolation 1/4",
+      "seed": 208041,
+      "view": "",
+      "age": 1,
+      "checksum": "ee799c2e111439ca8608deffc084bf2eb594068c16b796748a53435ffb5b6d6a",
+      "activation": "tanh",
+      "kl": 0.0,
+      "24": {
+        "sha": "a3cee7b2aebe02d7c1273227fd91901ac48b24362a5da3d12e013877a9cfce0e",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 32,
+        "ordinary": 91,
+        "hard": 41
+      },
+      "48": {
+        "sha": "0f52c00767eb612e3785e96fc0d02079b9206ff18547b14349797abd28663b86",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 27,
+        "ordinary": 75,
+        "hard": 33
+      }
+    },
+    "Mix2": {
+      "name": "Living interpolation 2/4",
+      "seed": 208041,
+      "view": "",
+      "age": 2,
+      "checksum": "afbd8455a3985bcd3047c0d9262c753cf91a34100a1f8f64929e5228d1cc95c3",
+      "activation": "tanh",
+      "kl": 0.0,
+      "24": {
+        "sha": "f247e2da330dad8f7016caf794e258d0dfd5c246571299068de4271813c47656",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 32,
+        "ordinary": 96,
+        "hard": 43
+      },
+      "48": {
+        "sha": "eb264d8ce4fe2a34042b598fa58de350b2aeaefa06ea8b53aa27311ebac00c47",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 26,
+        "ordinary": 84,
+        "hard": 35
+      }
+    },
+    "Mix3": {
+      "name": "Living interpolation 3/4",
+      "seed": 208041,
+      "view": "",
+      "age": 3,
+      "checksum": "8e6e436b5d5c42eaf311ffce0f47e7cd79f1a054cc183fbdb34594ac44787466",
+      "activation": "tanh",
+      "kl": 0.0,
+      "24": {
+        "sha": "733f10114d7df5b2f2f4a9b0a319d9189eccbe57129f59cb6e0379847772c247",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 32,
+        "ordinary": 95,
+        "hard": 39
+      },
+      "48": {
+        "sha": "165465130219900d8c3c7ff5ed36bf031354edc73fd08890e31985b3f2e3ef7e",
+        "first": 1744101000,
+        "last": 1744101175,
+        "nominal": 28,
+        "ordinary": 82,
+        "hard": 25
+      }
+    }
+  }
+}
