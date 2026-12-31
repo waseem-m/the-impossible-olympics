@@ -3,17 +3,13 @@ import base64
 from collections import Counter
 from contextlib import closing
 from datetime import datetime
-import json
 from pathlib import Path
-from zoneinfo import ZoneInfo
+from . import freeze
+from .freeze import CUTS, TZ
 
 from . import history, official, panel, summary
-from .safety import (Hold, VERSION, atomic, data, digest, encode, local_output, readonly,
-                     require, science, sha)
+from .safety import Hold, VERSION, data, encode, readonly, require, science, sha
 
-TZ = ZoneInfo("Asia/Jerusalem")
-CUTS = [datetime(2026,12,d,h,m,tzinfo=TZ) for d,h,m in
-        [(29,18,0),(30,6,0),(30,18,0),(31,8,30)]]
 ERRORS = official.ERRORS + (Hold, StopIteration, AttributeError)
 SCHEDULE = (
     (2, "Running and hurdle transfer"),
@@ -93,7 +89,51 @@ def archive():
     return records
 
 
-def supplementary(workspace):
+def _activity(root, seal, now, counts):
+    """The scheduler's heartbeat describes operations. It can never authorize a result."""
+    path=root/"execution-v2/status.json"
+    if not path.exists():
+        monitor=path.with_name("monitor.json")
+        if monitor.exists():
+            record=data(monitor)
+            if 0<=now.timestamp()-record["at"]<=120:
+                return ("Waiting for verified mandatory completion. Retirement monitor active."
+                        if record["result"]=="mandatory work pending" else
+                        "Handover checks pending. Supplementary scoring withheld.")
+        return "Deferred. No verified scheduler lease."
+    try:
+        record=data(path)
+        require(record["registration"]==seal, "Wrong registration")
+        require(0<=now.timestamp()-record["at"]<=120,"Stale heartbeat")
+        require(record["mode"] in {"presentation","protected-only","fencing","draining","recovering"},
+                "Unknown operation")
+        active,residual,generic=(record[k] for k in ("active","residual","generic"))
+        require(all(type(n) is int and 0<=n<=21 for n in (active,residual,generic)) and
+                generic+active<=21, "Invalid worker counts")
+        if record["mode"]=="presentation":
+            require(not generic,"Generic jobs still active")
+        state=record["mode"].replace("-"," ").capitalize()
+        if now.timestamp()>=freeze.scoring_stop(root):
+            state="Deadline reached"
+        elif record["mode"]=="presentation":
+            state="Scoring" if active else "Waiting"
+        if counts.get("failed"):
+            state="Verification required"
+        reason=" ".join(str(record["reason"]).split())[:180]
+        if "academy" in reason.lower():
+            reason="Protected workloads take priority."
+        eta=record.get("eta")
+        estimate=(" · ETA "+datetime.fromtimestamp(eta,TZ).strftime("%d %b %H:%M Israel")
+                  if eta and now.timestamp()<=eta<=freeze.scoring_stop(root) else "")
+        if record.get("retired"):
+            state+=" · generic HPO retired"
+        return (f"{state} · {active} active · {residual} residual slots · {generic} generic"
+                f"{estimate}. {reason}")
+    except ERRORS:
+        return "Scheduler status unavailable or stale. Allocation unknown."
+
+
+def supplementary(workspace, now):
     base=workspace/"rl-presentation-local/supplement"
     seal=(base/"registration.sha256").read_text().strip()
     require(sha(base/"registration.json")==seal,"Changed roster")
@@ -101,23 +141,44 @@ def supplementary(workspace):
     panel.validate_registration(workspace,spec)
     budget=spec["budget"]
     with closing(readonly(base/"work.sqlite")) as db:
-        counts=dict(db.execute("SELECT status, count(*) FROM batches WHERE seal=? GROUP BY status", (seal,)))
-    require(sum(counts.values())==budget["batches"],"Missing batch records")
-    ready=summary.collect(workspace,seal) if counts.get("done") else []
+        counts=Counter()
+        finished=Counter()
+        for athlete,status,count in db.execute(
+                "SELECT athlete,status,count(*) FROM batches WHERE seal=? GROUP BY athlete,status",(seal,)):
+            counts[status]+=count
+            if status=="done":
+                finished[athlete]+=count
+    total=budget["batches"]
+    require(sum(counts.values())==total and all(n<=28 for n in finished.values()),"Invalid batch counts")
+    prefix=f"{panel.LABEL} · all registered cohorts · {spec['protocol']} · {spec['revision']}"
+    activity=_activity(base.parent,seal,now,counts)
+    ready=[]
+    if counts["done"]:
+        try:
+            ready=summary.collect(workspace,seal)
+        except ERRORS:
+            activity+=" Outcome checks pending. Tables withheld."
     suffix=f"{spec['protocol']} · {spec['revision']}"
+    checked=len(ready)
     for b in ready:
         b.update(supplement=True,version=suffix)
+    if checked==len(spec["comparisons"]):
+        activity="All cohorts verified. "+activity
     for g in spec["comparisons"]:
         title=f"{panel.LABEL} · {g['name']} · {suffix}"
         if any(c["title"]==title for c in ready):
             continue
-        ready.append(dict(official.block(title,3,note=f"{g['role']}. {len(g['pairs'])} deployments. "
-                "Scoring deferred. No partial result or scientific conclusion.",sources=[seal]),
-                supplement=True,version=suffix))
-    state=(f"{panel.LABEL} · all registered cohorts · {suffix}. "
-           f"{budget['deployments']} deployments, {budget['races']:,} races planned. "
-           f"{counts.get('done',0):,} of {budget['batches']:,} batches complete. "
-           "No approved residual slot from the active dispatcher. Excluded from official selection and release.")
+        ids={i for i,j in g["pairs"]}
+        n=sum(finished[i] for i in ids)
+        total_group=len(ids)*28
+        waiting="Awaiting verification." if n==total_group else "Incomplete."
+        ready.append(dict(official.block(title,3,note=f"{g['role']} · {len(ids)} deployments. "
+                    f"{n} of {total_group} batches committed. {waiting} No scientific conclusion.",
+                    sources=[seal]),supplement=True,version=suffix))
+    races=counts["done"]*panel.BATCH
+    state=(f"{prefix}. {activity} {budget['deployments']} deployments. "
+           f"{races:,} of {budget['races']:,} races committed. {total-counts['done']:,} batches remaining. "
+           f"{checked} of {len(spec['comparisons'])} cohorts verified. Excluded from official selection and release.")
     return ready,state
 
 
@@ -130,12 +191,12 @@ def packet(workspace, now):
     official_cards,status=corrected(workspace)
     cards.extend(official_cards)
     try:
-        extra,supplement=supplementary(workspace)
+        extra,supplement=supplementary(workspace,now)
         cards.extend(extra)
     except ERRORS:
         supplement=f"{panel.LABEL} · all cohorts · fixed-distance-v2 · {panel.REVISION}. Held for verification."
     # Keep the provenance visible and never substitute a development result for confirmation.
-    require(b"academy" not in encode(cards).lower(),"Excluded material")
+    require(b"academy" not in encode([cards,supplement]).lower(),"Excluded material")
     cards.sort(key=lambda b:(not b.get("highlight",False),b["priority"],b["title"]))
     return dict(time=now.astimezone(TZ).strftime("%d %b %Y %H:%M"), blocks=cards,
                 status=status+" Internal review only. Official release requires G1–G10 and final verification.",
@@ -154,27 +215,4 @@ def html(doc):
 
 
 def refresh(workspace, now=None):
-    root=local_output(workspace)
-    now=now or datetime.now(TZ)
-    if (root/"sealed").exists():
-        return data(root/"status.json")
-    # Preserve the last *available before* each milestone. Never backdate late evidence.
-    for cut in CUTS:
-        frozen=root/"snapshots"/cut.strftime("%Y%m%d-%H%M.html")
-        if now>=cut and not frozen.exists() and (root/"index.html").exists():
-            last=data(root/"status.json")
-            if last["at"]<=cut.timestamp() and last["html"]==sha(root/"index.html"):
-                atomic(frozen,(root/"index.html").read_bytes())
-    if now>=CUTS[-1] and (root/"status.json").exists():
-        last=data(root/"status.json")
-        atomic(root/"sealed",last)
-        return last
-    doc=packet(workspace,now)
-    page=html(doc)
-    report=dict(at=now.timestamp(),time=doc["time"],html=official.sha(page),
-                blocks=dict(Counter(b["status"] for b in doc["blocks"])),content=digest(doc["blocks"]),
-                status=doc["status"],supplement=doc["supplement"])
-    atomic(root/"summary.json",doc)
-    atomic(root/"index.html",page)
-    atomic(root/"status.json",report)
-    return report
+    return freeze.refresh(workspace, packet, html, now=now)
