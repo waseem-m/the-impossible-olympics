@@ -29,6 +29,11 @@ case "${1:-}" in
                 "$OLYMPICS_PYTHON" "$root/docs/rl-study/check_standard.py"
                 "$root/extras/run" -m tier1.tables --check
                 "$root/extras/run" -m tier1.segments --check
+                "$root/extras/run" "$root/submission/interfaces.py"
+                "$root/extras/run" "$root/submission/final_evidence.py"
+                "$root/finals/run" -m unittest discover -s tests -p test_learning.py
+                SDL_VIDEODRIVER=dummy SDL_RENDER_DRIVER=software "$root/extras/live/run" -m unittest \
+                    tier1.test_motion tier1.test_design tier1.test_uncertainty tier1.test_readout tier1.test_studio
                 "$root/submission/run" race
                 ;;
         esac ;;
