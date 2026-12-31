@@ -21,9 +21,25 @@ def ticket(body, sport, length, tier, index, edit=None):
         raise ValueError("Invalid exhibition index or length")
     if edit is not None and not all(np.isfinite(v) for row in edit for v in row):
         raise ValueError("Use finite course parameters")
-    if sport == "running" and edit and any(type(row[2]) is not int for row in edit):
-        raise ValueError("Unknown law")
-    return course(body, sport, length, tier, index, edit)
+    if sport != "running" or edit is None:
+        return course(body, sport, length, tier, index, edit)
+
+    # Only live exhibitions allow a zone to touch the start or finish. Keep
+    # event, start, distance and deadline selection in the registered generator.
+    c = course(body, sport, length, tier, index)
+    if not isinstance(edit, list) or len(edit) > 8:
+        raise ValueError("Use up to eight zones")
+    line, previous = c["line"], 0
+    for start, end, law, factor in edit:
+        if not previous <= start < end <= line or end - start < 0.05 * line:
+            raise ValueError(f"Keep zones in order within 0–{line} m, each at least {line * 0.05:g} m long")
+        if type(law) is not int or law not in (1, 2, 3):
+            raise ValueError("Unknown law")
+        minimum = courses.EXTREME[law - 1]
+        if not minimum <= factor <= 1:
+            raise ValueError(f"Use a factor between {minimum:g} and 1 for this effect")
+        previous = end
+    return dict(c, tier="custom", zones=edit)
 
 
 def zones(c):
@@ -127,13 +143,21 @@ class Runner(Lane):
         self.e = lane
         lane.reset(options={"key": c["key"], "tape": np.zeros(lane.n, dtype=np.int8)})
         self.sense = lane.obs if self.residual else sim.reader(r, lane, 20, running=True)[0]
-        self.sections = courses.sections(zones(c), c["line"])
+        # Custom zones are already validated in metres. The research scaler
+        # requires Earth margins and is only for generated courses.
+        self.sections = (
+            tuple(courses.Section(*row) for row in c["zones"])
+            if c["tier"] == "custom"
+            else courses.sections(zones(c), c["line"])
+        )
         self.distances = [0.0]
         self.previous = None
+        self.world()
 
     def world(self):
         e = self.e
-        i = courses.current(self.sections, e.x)
+        # A backwards step behind a start-line zone still uses that surface.
+        i = courses.current(self.sections, max(0.0, e.x))
         pair = self.override or (
             (self.sections[i].law, self.sections[i].strength) if i >= 0 else (0, 1.0)
         )

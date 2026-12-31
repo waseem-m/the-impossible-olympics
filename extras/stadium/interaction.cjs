@@ -136,6 +136,20 @@ assert(/^http:\/\/127\.0\.0\.1:\d+\/$/.test(base));
     console.log("Live three-lane pace", simulated, "s in", elapsed.toFixed(3), "s");
     assert(Math.abs(elapsed - simulated) < 0.25);
     await click("home");
+    await p.locator("[data-route=setup]").click();
+    await p.selectOption("#length", "1");
+    await p.selectOption("#tier", "ordinary");
+    await p.fill("#key", "969");
+    await p.locator("#key").blur();
+    await waitFor(() => !document.querySelector("#go").disabled);
+    await click("iceOnly");
+    const startedIce = p.waitForResponse(base + "race/start");
+    await click("go");
+    const ice = await (await startedIce).json();
+    assert.deepEqual(ice.course.zones, [[0, 50, 2, 0.18]]);
+    assert.deepEqual(ice.frame.lanes.map((lane) => lane.law), [2, 2, 2]);
+    await p.waitForSelector("#trackView:visible");
+    await click("home");
     await click("libraryNav");
     await p.fill("#find", "Fast Living");
     await p.selectOption("#wide", "256");
@@ -187,6 +201,10 @@ assert(/^http:\/\/127\.0\.0\.1:\d+\/$/.test(base));
     );
     await click("home");
     await click("videoNav");
+    assert.deepEqual((await p.locator("#movies button").allTextContents()).slice(-2), [
+      "Reward hacking on ice",
+      "Atlas races three rewards",
+    ]);
     for (const b of await p.locator("#movies button").all()) {
       await b.click();
       await p.locator("#film").evaluate(async (v) => {

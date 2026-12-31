@@ -308,9 +308,17 @@ function builder() {
   const rows = edit || structuredClone(course.bars || course.zones);
   lawsEditor($("builder"), rows, bar);
   $("newZone").hidden = bar || rows.length >= 8;
+  $("iceOnly").hidden = bar;
+  $("iceOnly").onclick = () => {
+    if (!course || course.bars) return;
+    edit = [[0, course.line, 2, 0.18]];
+    builder();
+    preview();
+  };
   $("newZone").onclick = () => {
     const a = rows.length ? rows.at(-1)[1] + 0.5 : course.line * 0.15;
-    rows.push([a, Math.min(course.line - 0.5, a + course.line * 0.1), 2, 0.18]);
+    if (a + course.line * 0.05 > course.line) return notice("Shorten the last zone to make room.");
+    rows.push([a, Math.min(course.line, a + course.line * 0.1), 2, 0.18]);
     edit = rows;
     builder();
     preview();
@@ -319,7 +327,7 @@ function builder() {
     ? "Keep at least 3 m between hurdles and 2 m before the finish. Height range 10–" +
       (course.body === "cat" ? 46 : 38) +
       " cm."
-    : "Each section must cover at least 5% of the course. A factor of 1 means normal Earth conditions. Zones may not overlap.";
+    : "Zones can cover the whole track. Each must cover at least 5% without overlapping. A factor of 1 means normal Earth conditions.";
 }
 function preview() {
   if (!course) return;

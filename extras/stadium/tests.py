@@ -1,5 +1,6 @@
 """Local integration tests on disposable exhibition starts and verified recordings."""
 
+import json
 import tempfile
 import threading
 import unittest
@@ -171,6 +172,24 @@ class Parity(unittest.TestCase):
                 lane.advance(40000)
                 self.assertTrue(lane.result)
 
+    def test_ice_only_matches_constant_override(self):
+        for body, athlete, line in (("biped", "Leap", 50), ("cat", "Blitz", 110)):
+            r = record(policy(athlete, body + "-running"))
+            for n in (1, 2):
+                with self.subTest(body=body, length=n):
+                    args = (body, "running", n, "ordinary", 969)
+                    c = e.ticket(*args, [[0, n * line, 2, 0.18]])
+                    self.assertEqual(c["tier"], "custom")
+                    with closing(e.Runner(r, c)) as lane, closing(e.Runner(r, e.ticket(*args))) as ref:
+                        self.assertEqual(lane.frame()["law"], 2)
+                        np.testing.assert_allclose(lane.e.model.geom_friction[:, 0], lane.e.friction * 0.18)
+                        ref.override = (2, 0.18)
+                        lane.advance(80000)
+                        ref.advance(80000)
+                        self.assertIsNotNone(lane.result)
+                        self.assertEqual(lane.result, ref.result)
+                        np.testing.assert_array_equal(lane.trace, ref.trace)
+
     def test_intervention(self):
         c = e.ticket("biped", "running", 1, "nominal", 4)
         r = record(policy("Switch", "biped-running"))
@@ -191,6 +210,19 @@ class Parity(unittest.TestCase):
 
 
 class Contracts(unittest.TestCase):
+    def test_custom_zone_limits(self):
+        args = ("biped", "running", 1, "ordinary", 969)
+        zones = [[0, 2.5, 2, 0.03], [2.5, 47.5, 1, 0.25], [47.5, 50, 3, 0.35]]
+        self.assertEqual(e.ticket(*args, zones)["zones"], zones)
+        for bad in (
+            [[-1, 50, 2, 0.18]], [[0, 51, 2, 0.18]], [[0, 2.49, 2, 0.18]],
+            [[0, 30, 2, 0.18], [29, 50, 2, 0.18]], [[0, 50, 2, 0.02]],
+            [[0, 50, 2, 1.1]], [[0, 50, 0, 1]], [[0, 50, 2, float("nan")]],
+            [[i * 5, i * 5 + 5, 2, 0.18] for i in range(9)],
+        ):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                e.ticket(*args, bad)
+
     def test_compatible(self):
         for k, a in data["roster"].items():
             if a["archive"]:
@@ -265,6 +297,23 @@ class Contracts(unittest.TestCase):
                         r = conn.getresponse()
                         r.read()
                         self.assertEqual(r.status, expected)
+                films = json.loads(http.library)["films"]
+                for title, filename in [
+                    ("Reward hacking on ice", "loophole.mp4"),
+                    ("Atlas races three rewards", "rewards.mp4"),
+                ]:
+                    self.assertEqual(db.MOVIES[title].name, filename)
+                with closing(HTTPConnection(http.authority, timeout=5)) as conn:
+                    for index, title in enumerate(films):
+                        conn.request("GET", f"/video/{index}", headers={"Range": "bytes=64-127"})
+                        response = conn.getresponse()
+                        self.assertEqual(response.status, 206)
+                        self.assertEqual(response.getheader("Content-Type"), "video/mp4")
+                        with db.MOVIES[title].open("rb") as source:
+                            source.seek(64)
+                            self.assertEqual(response.read(), source.read(64))
+                    conn.request("GET", f"/video/{len(films)}")
+                    self.assertEqual(conn.getresponse().status, 404)
                 self.assertIsNone(http.session.token)
             finally:
                 http.shutdown()

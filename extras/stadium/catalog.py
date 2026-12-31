@@ -19,12 +19,14 @@ ARCHIVE = ROOT / "rl-population-local"
 SHARED = Path("/mnt/shared")
 BULK = SHARED / "Project_in_RL/rl-stadium/exhibitions-v1"
 MOVIES = {
-    "Crowd experiment": "arena_runtime/films/The_Crowd_Experiment.mp4",
-    "The comeback": "teacher/films/The_Comeback.mp4",
-    "Biped medley": "tier1/films/biped-medley.mp4",
-    "Cat medley": "tier1/films/cat-medley.mp4",
-    "The timing trap": "rival/films/The_Timing_Trap.mp4",
-    "Cat hurdles": "tier1/films/cat-field.mp4",
+    "Crowd experiment": HERE.parent / "arena_runtime/films/The_Crowd_Experiment.mp4",
+    "The comeback": HERE.parent / "teacher/films/The_Comeback.mp4",
+    "Biped medley": HERE.parent / "tier1/films/biped-medley.mp4",
+    "Cat medley": HERE.parent / "tier1/films/cat-medley.mp4",
+    "The timing trap": HERE.parent / "rival/films/The_Timing_Trap.mp4",
+    "Cat hurdles": HERE.parent / "tier1/films/cat-field.mp4",
+    "Reward hacking on ice": HERE.parents[1] / "finals/stadium/video/loophole.mp4",
+    "Atlas races three rewards": HERE.parents[1] / "finals/stadium/video/rewards.mp4",
 }
 
 

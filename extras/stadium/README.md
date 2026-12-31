@@ -1,6 +1,8 @@
 # Stadium · The Impossible Olympics
 
-Run **`./extras/stadium/play`** from this checkout on the research laptop. One fullscreen Chrome window opens with three events, a searchable athlete library and six local films. Press **H** or click the project name for Home. Press **F** for fullscreen. The **?** button lists controls.
+Run **`./extras/stadium/play`** from this checkout on the research laptop. One fullscreen Chrome window opens with three events, a searchable athlete library and eight local films. Press **H** or click the project name for Home. Press **F** for fullscreen. The **?** button lists controls.
+
+In **Highlights → Reward hacking on ice**, watch Atlas in the middle lane earn distance upside down. Then play **Atlas races three rewards** to compare training rewards on the same ice start. These historical recordings preserve the original scoring rules. Live Arena uses the corrected fall rules.
 
 ![Home screen with a replay of Fast Living and the three modes](preview.jpg)
 
@@ -27,6 +29,8 @@ Choose **Guided tour** for six direct links. Start with a prediction, show the r
 | Cat running | 110 m in up to 40 s | 220 m in up to 80 s |
 | Biped hurdles | 24 m, 3 bars, 12 s | 48 m, 6 bars, 24 s |
 | Cat hurdles | 80 m, 7 bars, 30 s | 160 m, 14 bars, 60 s |
+
+For an all-ice race, select **Biped running** or **Cat running**, then **Ice only** in the course editor. It sets friction to 18% of Earth from the start through the finish. Edit the factor before racing, or use **Reset course** to restore the generated track. Custom running zones can touch either end of the track.
 
 Use **R** to restart. Live races use corrected rules and exhibition starts 0–9,999. The simulator preserves native policy clocks and uses the corrected elapsed time for recovery. It steps at the native cadence even in slow motion. Replays of your own races show the sampled screen poses. Leaving a race releases it. A long client stall pauses progression.
 

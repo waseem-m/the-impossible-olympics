@@ -25,6 +25,8 @@ from .catalog import (
     verify_sources,
 )
 
+VIDEO_PATHS = {f"/video/{i}": path for i, path in enumerate(MOVIES.values())}
+
 
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
@@ -59,8 +61,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_error(404)
         return self.send(p.read_bytes(), mimetypes.guess_type(p.name)[0] or "application/octet-stream")
 
-    def video(self, i):
-        path = HERE.parent / list(MOVIES.values())[i]
+    def video(self, path):
         size = path.stat().st_size
         m = re.fullmatch(r"bytes=(\d+)-(\d*)", self.headers.get("Range", ""))
         a, b = (int(m[1]), min(size - 1, int(m[2] or size - 1))) if m else (0, size - 1)
@@ -115,8 +116,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.asset(HOME / path[1:])
         if re.fullmatch(r"/Lato-(BlackItalic|Black|Regular|Bold)\.ttf", path):
             return self.asset(HERE / "fonts" / path[1:])
-        if re.fullmatch("/video/[0-5]", path):
-            return self.video(int(path[-1]))
+        if path in VIDEO_PATHS:
+            return self.video(VIDEO_PATHS[path])
         if path == "/studio":
             html = (ENGINE / "population/web/index.html").read_text()
             return self.send(
