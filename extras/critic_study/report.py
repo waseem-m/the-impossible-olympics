@@ -49,9 +49,9 @@ def gradients(path, age):
                    for k in ('kl','value','action_clip','raw_sigma','clipped_ratio')})
 
 
-def curves(out):
+def curves(out, *, grid=(*AGES,2*END), locate=folder, imported=None):
     course, probes, cost = [], [], []
-    ages = [a for a in (*AGES,2*END) if (out/'rungs'/f'{a}.json').exists()]
+    ages = [a for a in grid if (out/'rungs'/f'{a}.json').exists()]
     for p in BLOCKS:
         for _,w,s in jobs_for(p):
             for age in ages:
@@ -59,7 +59,7 @@ def curves(out):
                 target = out/'diagnostics'/f'{i}.json'
                 if not target.exists():
                     continue
-                path = folder(out,p,w,s,age)
+                path = locate(out,p,w,s,age)
                 rec = read(target)
                 base = dict(id=i,parent=p,width=w,seed=s,age=age)
                 probes.append(dict(base,**gradients(path,age),
@@ -67,8 +67,8 @@ def curves(out):
                     **{phase:rec['phases'].get(phase,{}).get('rmse')
                        for phase in ('approach','crossing','landing','other')}))
                 job = read(path/f'cost-{age}.json')
-                cost.append(dict(base,reused=w==64 and age<=END,decisions=age-max(
-                    [a for a in AGES if a<age],default=0),worker_s=job['seconds'],
+                cost.append(dict(base,reused=(w==64 and age<=END) if imported is None else age<=imported,decisions=age-max(
+                    [a for a in grid if a<age],default=0),worker_s=job['seconds'],
                     calibration_s=rec['seconds'],policy=job['policy_sha'],state=rec['state']))
                 for n in (1,2):
                     xs = rows(out,'dev',n,i)
@@ -196,14 +196,14 @@ def render(out):
         figures(course,probes,v)
 
 
-def figures(course,probes,v):
+def figures(course,probes,v, *, local=LOCAL, boundary=None):
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
     plt.rcParams.update({'axes.spines.top':False,'axes.spines.right':False,'font.size':10})
     colors = {64:'#53637b',128:'#006b94',256:'#ae4772'}
     def finish(fig,name):
-        safe_write(LOCAL/(name+'.png'),lambda f:fig.savefig(f,format='png',dpi=175),replace=True)
+        safe_write(local/(name+'.png'),lambda f:fig.savefig(f,format='png',dpi=175),replace=True)
         plt.close(fig)
     def lines(ax, records, key, title):
         groups = defaultdict(list)
@@ -218,6 +218,8 @@ def figures(course,probes,v):
             x = np.array(xs)/1e6
             ax.plot(x,list(map(mean,ys)),marker='o',ms=4,c=colors[w],label=f'{w} × {w}')
             ax.fill_between(x,list(map(min,ys)),list(map(max,ys)),color=colors[w],alpha=.11)
+        if boundary is not None:
+            ax.axvline(boundary/1e6,ls='--',color='0.6',lw=1)
         ax.set_title(title)
         ax.grid(axis='y',alpha=.2)
         ax.set_xlabel('Million decisions')
@@ -249,7 +251,8 @@ def figures(course,probes,v):
                     x = data[n][t]
                     if x['pace'] is None:
                         continue
-                    c = colors[256] if i in v['claims'] else colors[64]
+                    new = i not in v.get('references',[]) if boundary else i in v['claims']
+                    c = colors[256] if new else colors[64]
                     ax.scatter(x['pace'],x['rate'],color=c,s=24)
                     ax.plot(x['speed_ci'],[x['rate']]*2,c=c,alpha=.22)
                     ax.plot([x['pace']]*2,x['completion_ci'],c=c,alpha=.22)
@@ -261,7 +264,8 @@ def figures(course,probes,v):
                             ax.plot(*zip(*pts),style,lw=1.4,label=group)
                     ax.legend()
                 ax.set(title=f'{int(n)*24} m · {t}',xlabel='Finishing speed (m/s)',ylabel='Completion fraction')
-        fig.suptitle('Fresh matched races  /  Pink wider critics · grey controls and references · 95% scenario intervals')
+        legend = 'Pink depth candidates · grey prior roster' if boundary else 'Pink wider critics · grey controls and references'
+        fig.suptitle(f'Fresh matched races  /  {legend} · 95% scenario intervals')
         finish(fig,'frontier')
 
 

@@ -133,7 +133,7 @@ def source_for(i, rec, stage, n):
     return src
 
 
-def evaluate(out, stage, n, i, record, src=None):
+def evaluate(out, stage, n, i, record, src=None, *, panel=cases):
     if stage in ('dev', 'validation'):
         return data.evaluate(out, stage, n, i, record, src)
     # Never use the active campaign's confirmation keys, outcomes or selection code.
@@ -143,7 +143,7 @@ def evaluate(out, stage, n, i, record, src=None):
     start = time.monotonic()
     act = data.sim.load(record)
     results = []
-    for q in cases(stage, n):
+    for q in panel(stage, n):
         z = data.sim.jump(record, act, q['key'], data.layout(q), 12*n,
                           line=24*n, native_sensors=True)
         results.append({**z, **q})
@@ -152,14 +152,14 @@ def evaluate(out, stage, n, i, record, src=None):
          lock=sha(out/'confirmation-lock.json'), rows=results))
 
 
-def verify_rows(out, stage, n, i, record):
+def verify_rows(out, stage, n, i, record, *, panel=cases):
     path = data.receipt(out, stage, n, i)
     packet = read(path)
     assert packet['adapter'] == data.VERSION and packet['identity'] == data.identity(record)
     assert packet['checkpoint'] == record['checksum'] and packet['id'] == i
     if stage in STAGES:
         assert packet['lock'] == sha(out/'confirmation-lock.json')
-    for r, q in zip(packet['rows'], cases(stage, n), strict=True):
+    for r, q in zip(packet['rows'], panel(stage, n), strict=True):
         assert all(r[k] == v for k, v in q.items())
         assert r['distance'] == 24*n and r['layout'] == [list(b) for b in data.layout(q)]
     return packet['rows']

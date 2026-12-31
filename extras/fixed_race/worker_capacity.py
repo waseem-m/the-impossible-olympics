@@ -6,7 +6,10 @@ import os
 from pathlib import Path
 import time
 
-LIMIT = 20
+# Both coordinators read the same deployment setting before creating their pools.
+LIMIT = int(os.environ.get("OLYMPICS_WORKER_LIMIT", "20"))
+if LIMIT not in (20, 21):
+    raise ValueError("Unsupported combined Olympics worker limit")
 LEGACY_SD = 16
 
 

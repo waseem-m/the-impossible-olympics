@@ -53,7 +53,7 @@ def summary(cmp):
                 practical=cmp['practical'], strict=cmp['strict'], retained=cmp['retained'])
 
 
-def assess(out, seal):
+def assess(out, seal, *, verify=verify_rows):
     if (out/'verdict.json').exists():
         return
     records = seal['records']
@@ -64,7 +64,7 @@ def assess(out, seal):
         for n in (1,2):
             xs = []
             for stage in STAGES:
-                xs.extend(verify_rows(out,stage,n,i,r))
+                xs.extend(verify(out,stage,n,i,r))
                 path = data.receipt(out,stage,n,i)
                 manifest[str(path.relative_to(out))] = sha(path)
             assert len(xs) == len({q['key'] for q in xs}) == 528
@@ -112,6 +112,13 @@ def assess(out, seal):
         j = seal['nominees'][family+'-64']
         deployments[key] = dict(candidate=i, best64=j,
                                 contrast={n:summary(q) for n,q in compare(i,j).items()})
+    # Follow-ups can include new control athletes and paired start/end contrasts.
+    for i,j in seal.get('endpoints', {}).items():
+        targets.setdefault(i,set())
+        compare(i,j)
+    if seal.get('endpoints'):
+        for i in records.keys() - refs.keys():
+            targets.setdefault(i,set())
     # Predefined family of direct comparisons. No post-test choice of historical references.
     for i in targets:
         tick()
@@ -147,7 +154,7 @@ def assess(out, seal):
                             strict_supported=sorted(j for j in displaced if pairs[i][j][n]['strict']
                                 and supported(pairs[i][j][n],pairs[i][j][n]['holm'])))
         # A winner must withstand every competitor and distance, including other new candidates.
-        overall = all(i in new[n] for n in (1,2)) and set(refs).issubset(wins)
+        overall = all(i in new[n] for n in (1,2)) and (set(refs)-{i}).issubset(wins)
         if overall:
             for j in records:
                 if j == i:
@@ -159,6 +166,6 @@ def assess(out, seal):
                     overall &= supported(q,adj)
         claims[i] = dict(parent=parent, parent_gain=parent in wins, beats_control=sorted(controls & set(wins)),
                          supported_wins=wins, frontier=front, champion=overall)
-    save(out/'verdict.json',dict(at=stamp(),primary='Mix2-128-fixed',groups=groups,
+    save(out/'verdict.json',dict(at=stamp(),primary=seal.get('primary','Mix2-128-fixed'),groups=groups,
          deployments=deployments,metrics=table,claims=claims,pairs=pairs,previous={n:sorted(v) for n,v in old.items()},
          frontier={n:sorted(v) for n,v in new.items()},manifest=sha(out/'confirmed-receipts.json')))
