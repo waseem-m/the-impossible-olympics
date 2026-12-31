@@ -125,10 +125,10 @@ class Tests(unittest.TestCase):
         self.assertIsNone(service.blocked(self.out,gate))
         gate.finished.exists.return_value=False
         self.assertTrue(service.blocked(self.out,gate))
-        main=MagicMock(limit=14)
+        main=MagicMock(limit=service.LIMIT-6)
         with patch.object(service.spring,'secondary',side_effect=RuntimeError('optional')):
             service.optional(self.out,MagicMock(),main)
-        self.assertEqual(main.limit,20)
+        self.assertEqual(main.limit,service.LIMIT)
         self.assertEqual(read(self.out/'spring/recovery-status.json')['status'],'unresolved')
 
     def test_combined_budget(self):
@@ -136,14 +136,14 @@ class Tests(unittest.TestCase):
         gate=Mock()
         share=service.Share(gate)
         share.reserve('spring',6)
-        share.reserve('critic',14)
-        gate.claim.assert_called_with(20)
+        share.reserve('critic',service.LIMIT-6)
+        gate.claim.assert_called_with(service.LIMIT)
         with self.assertRaises(AssertionError):
-            share.reserve('critic',15)
+            share.reserve('critic',service.LIMIT-5)
         share.reserve('spring',0)
-        gate.claim.assert_called_with(14)
-        share.reserve('critic',20)
-        gate.claim.assert_called_with(20)
+        gate.claim.assert_called_with(service.LIMIT-6)
+        share.reserve('critic',service.LIMIT)
+        gate.claim.assert_called_with(service.LIMIT)
 
     def test_release_and_spring(self):
         with patch.object(campaign,'OLD',self.out),patch.dict('os.environ',OLYMPICS_CAPACITY_DIR=str(self.out)):
