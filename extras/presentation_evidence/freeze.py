@@ -5,6 +5,7 @@ import json
 import math
 from zoneinfo import ZoneInfo
 
+from . import handover
 from .safety import Hold, atomic, data, digest, local_output, require, science, sha
 
 TZ = ZoneInfo("Asia/Jerusalem")
@@ -151,12 +152,19 @@ def refresh(workspace, packet, render, now=None):
     doc["expires"]=PRESENTATION.timestamp() if report_path==root and cut!=PRESENTATION else None
     content=render(doc)
     checked_page(doc,content)
+    has_panel=any(c["status"]=="supplementary" for c in doc["blocks"])
+    def check_panel():
+        if has_panel:
+            require(handover.release(workspace)==doc["supplement_release"],
+                    "Supplementary publication revoked")
+    check_panel()
     slot=root/"review/refresh.html"
     atomic(slot,content)
     require(slot.read_bytes()==content,"Browser payload readback")
     verified=sha(slot)
     if independent:
         require(science(workspace,full=False)==before,"Authorization revoked during refresh")
+    check_panel()
     done=current().timestamp()
     require(done>=at,"Clock moved backwards")
     prior=root/"refresh-cost.json"
@@ -165,6 +173,7 @@ def refresh(workspace, packet, render, now=None):
     report=dict(at=at,time=doc["time"],verified_at=done,html=verified,
                 blocks=dict(Counter(b["status"] for b in doc["blocks"])),content=digest(doc["blocks"]),
                 status=doc["status"],supplement=doc["supplement"],warning=warning,
+                supplement_release=doc.get("supplement_release"),
                 scoring_stop=scoring_stop(root),scope=purpose)
     if cut is not None:
         page,proof,journal=_paths(root,cut)
@@ -173,6 +182,7 @@ def refresh(workspace, packet, render, now=None):
         # A partial prior write has no commit marker and is not a released snapshot.
         atomic(page,content)
         require(sha(page)==verified,"Snapshot differs from verified page")
+        check_panel()
         finished=current().timestamp()
         require(done<=finished<cut.timestamp(),"Snapshot exceeded cutoff")
         commit=dict(report,cut=cut.timestamp(),reserve_seconds=seconds,verified_at=finished,

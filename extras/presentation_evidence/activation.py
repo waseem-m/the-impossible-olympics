@@ -404,6 +404,37 @@ class Service:
         return True
 
 
+def adopt_protected(service):
+    from . import qualification, residual
+    w,root = service.workspace, service.root
+    req = data(root/"residual-request.json")
+    require(req == dict(mode=residual.MODE, tests=qualification.verified_tests(w,root),
+                        registration=scoring.REGISTRATION, delivery=handover.delivery(w)),
+            "Unverified residual request")
+    require((service.cap/"sd-finished").is_file() and not (root/"drain.json").exists()
+            and not (service.local/"hold").exists() and not (root/"terminal.json").exists()
+            and not (root/"protected-only").exists() and not dispatch.visual_open(w,time.time()),
+            "Residual admission withheld")
+    log = root.parent/"stop-generic-20261229"
+    initial,prior = data(log/"initial.json"),data(log/"queue-proof.json")
+    proof=queue_proof.stable_queue(service.queue)
+    service.verify_log(initial)
+    require(not leases.live(initial["parent"]) and prior["log_sha"]==sha(w/recovery.LOG)
+            and prior["proof"]["proof"]=="live" and prior["proof"]["directory_synced"]
+            and all(prior["proof"][k]==proof[k] for k in ("queue_sha","registration_sha")),
+            "Retirement proof changed")
+    grant=data(service.local/"grant.json")
+    require(service.parent==service_owner() and BOOT.as_posix() in arguments(service.parent[0])
+            and str(BOOT) in ctl("show",UNIT,"-p","ExecStart","--value")
+            and grant["pid"]==service.parent[0] and grant.get("epoch")
+            and grant["generic"]==grant["generic_budget"]==grant["supplementary"]==0
+            and 0<=time.time()-grant["at"]<leases.TTL, "Waiting for exclusive protected owner")
+    handover.durable(root/"retired.json",dict(mode=residual.MODE,at=time.time(),
+        legacy=initial["parent"],inventory=digest(initial),persistence=proof,
+        log_sha=prior["log_sha"],registration=scoring.REGISTRATION))
+    return service.finish_retired()
+
+
 def monitor(service):
     root=service.root
     if (root/"transferred").exists():
@@ -418,6 +449,11 @@ def monitor(service):
         verified_tests(service.workspace,root)
         handover.terminal(root,"Legacy execution window closed")
         return service.inactive()
+    # An already protected dispatcher cannot generate generic work. Check its
+    # actual identity and the previous retirement receipts before adopting it.
+    if (service.parent and (root/"residual-request.json").is_file()
+            and BOOT.as_posix() in arguments(service.parent[0])):
+        return adopt_protected(service)
     if dispatch.closed(service.workspace)!=(0,True,True):
         return "mandatory work pending"
     verified_tests(service.workspace,root)

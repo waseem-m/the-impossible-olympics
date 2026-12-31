@@ -54,3 +54,8 @@ if __name__ == "__main__":
     except Hold as exc:
         print("Scoring held", exc, flush=True)
         sys.exit(75)
+    except Exception as exc:
+        from .endpoint_ledger import contention
+        if contention(exc):
+            sys.exit(75)
+        raise

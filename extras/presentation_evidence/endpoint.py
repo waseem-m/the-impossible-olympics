@@ -24,6 +24,8 @@ SMOKE = [[24, 1744101000], [48, 1744101000], [24, 1744101128]]
 # Only these operational/verification sources may change across this update.
 # The registered clocks, scenario builder, judges and prior panel stay pinned.
 REVIEW_FILES = {
+    "activation.py", "boot_v2.py", "worker_v2.py", "dispatch.py", "display.py", "freeze.py", "handover.py", "leases.py",
+    "residual.py", "test_dispatch.py", "test_residual.py", "test_early_display.py",
     "endpoint.py", "endpoint_control.py", "endpoint_ledger.py", "endpoint_report.py",
     "endpoint_stats.py", "endpoint_worker.py", "qualification.py",
     "test_endpoint_handoff.py", "test_endpoint_intervals.py", "test_endpoint_ledger.py",
