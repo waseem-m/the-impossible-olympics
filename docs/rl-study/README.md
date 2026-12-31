@@ -1,6 +1,8 @@
 # The Impossible Olympics
 ## Robust reinforcement learning in running and hurdles
 
+> **Historical Tier 1 record.** These original studies keep their own test panels and scoring rules. Use the [V4.1 course report](../reports/Impossible_Olympics_Report_20p.pdf) and [current evidence](../../submission/EVIDENCE.md) for the submission.
+
 **The Olympians · University of Haifa · Reinforcement Learning**
 
 **Version 1.2 · evidence through 23 December 2026, 05:04:20 Jerusalem (03:04:20 UTC)**

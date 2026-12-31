@@ -1,5 +1,7 @@
 # Robust reinforcement learning in two sports
 
+> **Historical classroom edition.** The presentation and its paper preserve the original Tier 1 results. For submission use the [V4.1 course report](../reports/Impossible_Olympics_Report_20p.pdf) and [current evidence](../../submission/EVIDENCE.md). The packaging steps below belong to the earlier release.
+
 **The Impossible Olympics** · University of Haifa · 31 December 2026 · 09:45–09:55 Israel time
 
 Open the [classroom home page](START_HERE.html) from the local checkout in a browser with H.264 support. Internet access is unnecessary. The two research questions carry equal weight. In running, change gravity, traction or power during a race. In hurdles, change obstacle heights and gaps on otherwise ordinary Earth. The same PPO ideas can produce very different kinds of failure.
@@ -10,8 +12,8 @@ Open the [classroom home page](START_HERE.html) from the local checkout in a bro
 | [Presenter copy](REHEARSE.html) | Print it or keep it on a separate device. Waseem opens, Doaa takes over at 4:35. Allow 30 seconds before the end of the slot. |
 | [Offline theatre](OPEN.html) | Use F for full screen and Space for the next cue. Collect three votes, then show the examples and matched results. Right arrow skips a film. Notes are visible to everyone on that display. |
 | [Live Arena](../../extras/tier1/COURSE.md) | Run `./extras/tier1/play` from the repository root. This separate application computes actions and physics live. Use it for a new race or questions after the timed talk. |
-| [Course report](Report.pdf) | A short, independently readable report and references. |
-| [Full research report](../rl-study/The_Impossible_Olympics_v1.2.pdf) | Teaching text, lineage, results, changed conclusions, evidence ledger and earlier snapshots. |
+| [Historical Tier 1 paper](Report.pdf) | A short, independently readable report and references. |
+| [Historical research report](../rl-study/The_Impossible_Olympics_v1.2.pdf) | Teaching text, lineage, results, changed conclusions, evidence ledger and earlier snapshots. |
 
 ## What changed
 

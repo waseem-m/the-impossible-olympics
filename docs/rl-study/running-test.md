@@ -1,5 +1,7 @@
 [Report home](README.md) · [Earlier recovery](recovery.md) · [Variable hurdles](hurdle-test.md)
 
+> **Historical Tier 1 record.** These original studies keep their own test panels and scoring rules. Use the [V4.1 course report](../reports/Impossible_Olympics_Report_20p.pdf) and [current evidence](../../submission/EVIDENCE.md) for the submission.
+
 # 6.3 · Running under changing physical laws
 
 What counts as robust running? If a motor delivers 35% of its drive, a good score after seven seconds of trouble might reflect the remaining thirteen seconds of normal running. We need both the changing race and the full-length fault.
