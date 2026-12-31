@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 import mujoco as mj
 import numpy as np
+from academy import exam
 from fixed_race import courses, lengths, sim
 from population.scoring import course
 from running import compile_track
@@ -86,12 +87,13 @@ class Lane:
         self.record, self.course = record, c
         self.act = controller(record)
         self.cat = record["body"] == "cat"
+        self.fall_detection = c.get("fall_detection", True)
         self.line = c["line"]
         self.tick = 0
         self.setup(c)
         self.dt = self.e.model.opt.timestep
         self.limit = round(c["cap"] / self.dt)
-        if self.cat:
+        if self.cat and self.fall_detection:
             self.detector = sim.FloorReader(self.e.model)
         self.q0 = self.e.data.qpos[0]
         self.skeleton = Skeleton(self.e.model, record["body"], self.q0)
@@ -195,11 +197,12 @@ class Runner(Lane):
             mj.mj_step(e.model, d)
             self.tick += 1
             self.distances.append(e.x)
-            if self.cat:
+            fallen = False
+            if self.fall_detection and self.cat:
                 contact = sim.cat_contact(self.detector, d, before, pitch)
                 self.streak = self.streak + 1 if contact else 0
                 fallen = self.streak >= round(0.1 / self.dt)
-            else:
+            elif self.fall_detection:
                 fallen = not (0.8 < d.qpos[1] < 2.0 and abs(d.qpos[2]) < 1.0)
             if fallen or e.x >= self.line or self.tick == self.limit:
                 win = not fallen and e.x >= self.line
@@ -215,6 +218,38 @@ class Runner(Lane):
                     else sim.timeout_reason(self.distances, round(2 / self.dt)),
                 )
                 break
+
+
+def practice_biped_verdict(e, extended):
+    """Judge the entire exhibition. Academy's normal exam truncates at the first fall."""
+    q = e.trace[: e.stop + 1]
+    axes, gap, feet, edge = exam.geometry(q)
+    e.passages = []
+    contacts = []
+    for j, (x, height) in enumerate(e.bars):
+        crossing = exam.first(edge > x + 0.055)
+        if crossing >= 0:
+            e.passages.append((j, crossing))
+        near = np.flatnonzero(abs(q[:, 0] - x) < 1.6)
+        if len(near):
+            distances = exam.distance(axes[near], exam.RADII, x, height)
+            hit = exam.first(distances.min(axis=1) < -1e-9)
+            if hit >= 0:
+                contacts.append((j, int(near[hit])))
+    # Keep physical contacts, clean flight and stable landing requirements.
+    bars = exam.judge(e, q, gap, q[:, 1], feet.any(axis=1), contacts)
+    prefix = next((i for i, bar in enumerate(bars) if not bar["jump"]), len(bars))
+    finish = e.x >= e.line and prefix == len(bars)
+    return dict(
+        legal=finish,
+        prefix=prefix,
+        stop=e.stop,
+        metres=round(e.x, 5) if extended else e.x,
+        time=e.stop * e.model.opt.timestep if finish else None,
+        hit=any(bar["hit"] >= 0 for bar in bars),
+        fall=False,
+        timeout=e.x < e.line,
+    )
 
 
 class Jumper(Lane):
@@ -240,6 +275,7 @@ class Jumper(Lane):
         e = self.e = self.track.e
         if not self.cat:
             e.line = self.line
+            e.substep_termination = self.fall_detection
         self.skip = 5 if self.cat else 4
         period = e.model.opt.timestep * self.skip
         self.physical = round(c["cap"] / period)
@@ -257,10 +293,11 @@ class Jumper(Lane):
             return
         q = e.data.qpos
         e.trace[tick] = q
-        prev = e.trace[tick - 1]
-        self.streak = self.streak + 1 if sim.cat_contact(self.detector, e.data, prev[0], prev[2]) else 0
-        if abs(q[2]) >= 1.35 or self.streak >= round(0.1 / self.dt):
-            e.fall = tick
+        if self.fall_detection:
+            prev = e.trace[tick - 1]
+            self.streak = self.streak + 1 if sim.cat_contact(self.detector, e.data, prev[0], prev[2]) else 0
+            if abs(q[2]) >= 1.35 or self.streak >= round(0.1 / self.dt):
+                e.fall = tick
         if e.x >= self.line:
             e.line = tick
         if e.fall or e.line or e.hits or tick == self.physical * self.skip:
@@ -282,7 +319,7 @@ class Jumper(Lane):
         def commit():
             e.model, e.data, e.view, e.bars = m, d, mj.MjData(m), plan
             self.layout = self.track.plan = tuple(map(tuple, bars))
-            if self.cat:
+            if self.cat and self.fall_detection:
                 self.detector = sim.FloorReader(m)
             old = self.sensor
             self.sense, self.sensor = sim.reader(self.record, e, self.native, running=False)
@@ -306,15 +343,20 @@ class Jumper(Lane):
         else:
             e.advance(u)
         if not self.cat:
+            # With substep falls off, Lesson still stops on a command-end fall.
+            # All four samples were recorded. Keep finish and timeout stops.
+            if not self.fall_detection and e.fallen and e.x < self.line and e.t < self.physical:
+                e.stop = 0
             sim.handoff(e, self.record["view"])
         self.tick = e.stop or e.t * self.skip
         self.progress = sum(e.x > x + 0.055 for x, h in self.layout)
         if e.stop:
-            v = (
-                sim.long_verdict(self.track, self.physical, self.skip)
-                if self.extended
-                else self.track.verdict()
-            )
+            if not self.fall_detection and not self.cat:
+                v = practice_biped_verdict(e, self.extended)
+            elif self.extended:
+                v = sim.long_verdict(self.track, self.physical, self.skip)
+            else:
+                v = self.track.verdict()
             xs = e.trace[: v["stop"] + 1, 0] - e.trace[0, 0]
             win = bool(v["legal"])
             why = (

@@ -66,6 +66,56 @@ def assert_parity(test, lane, ref):
 
 
 class Parity(unittest.TestCase):
+    def test_atlas_fall_switch(self):
+        # Live exhibition start, separate from the historical recording.
+        k = next(k for k, a in data["roster"].items() if a["sha"].startswith("6a20156b99"))
+        spec = dict(
+            mode="live", body="cat", sport="running", length=1, tier="ordinary",
+            index=9, ids=[k], edit=[[0, 110, 2, 0.18]],
+        )
+        s = sessions.Session(data)
+        self.addCleanup(s.stop)
+        self.assertTrue(s.start(spec)["course"]["fall_detection"])
+        normal = s.lanes[0]
+        normal.advance(40000)
+        self.assertEqual(normal.result["failure"], "fall")
+        self.assertFalse(s.start(dict(spec, fall_detection=False))["course"]["fall_detection"])
+        practice = s.lanes[0]
+        practice.advance(40000)
+        self.assertTrue(practice.result["finish"])
+        self.assertGreater(practice.ms, normal.ms)
+        self.assertGreater(np.count_nonzero(np.cos(np.asarray(practice.trace)[:, 2]) < 0), 200)
+        np.testing.assert_array_equal(normal.trace[:-1], practice.trace[: len(normal.trace) - 1])
+        self.assertTrue(s.start(spec)["course"]["fall_detection"])
+
+    def test_no_falls_keeps_limits_and_hurdle_rules(self):
+        c = e.ticket("biped", "running", 1, "hard", 0, [[0, 50, 3, 0.2]])
+        r = record(policy("Leap", "biped-running"))
+        with closing(e.Runner(r, dict(c, fall_detection=False))) as lane:
+            lane.advance(80000)
+            self.assertEqual(lane.ms, 40000)
+            self.assertIn("timeout", lane.result["failure"])
+        for name, body in [("Vault", "cat"), ("Fast Living", "biped")]:
+            k = policy(name, body + "-hurdles")
+            c = e.ticket(body, "hurdles", 1, "hard", 0)
+            with closing(e.Jumper(record(k), dict(c, fall_detection=False))) as lane:
+                lane.advance(60000)
+                if body == "biped":
+                    self.assertEqual(lane.result["failure"], "contact")
+                    self.assertFalse(lane.result["finish"])
+                    self.assertEqual(lane.ms, 12000)
+                else:
+                    assert_parity(self, lane, run_ref(record(k), c))
+            for flag in (True, False):
+                with closing(e.Jumper(record(k), dict(c, fall_detection=flag))) as lane:
+                    lane.e.data.qpos[2] = 1.6
+                    lane.advance(200)
+                    if flag:
+                        self.assertEqual(lane.result["failure"], "fall")
+                    else:
+                        self.assertIsNone(lane.result)
+                        self.assertEqual(lane.ms, 200)
+
     def compare(self, k, c):
         r = record(k)
         ref = run_ref(r, c)
@@ -99,6 +149,9 @@ class Parity(unittest.TestCase):
             ref = self.compare(row["live"], row["course"])
             self.assertGreater(ref["commands"], 1500)
             self.assertEqual(row["time"], ref["time"])
+            with closing(e.Jumper(record(row["live"]), dict(row["course"], fall_detection=False))) as lane:
+                lane.advance(24000)
+                assert_parity(self, lane, ref)
             q = np.array(ref["qpos"])
             from geometry import axes
 
@@ -220,6 +273,31 @@ class Parity(unittest.TestCase):
 
 
 class Contracts(unittest.TestCase):
+    def test_local_favourites(self):
+        a, b = "a" * 64, "b" * 64
+        with tempfile.TemporaryDirectory() as folder:
+            home = Path(folder)
+            app.Favourites(home, [a, b]).update(b, True)
+            personal = app.Favourites(home, [a])
+            self.assertEqual(personal.listed(), [])
+            self.assertEqual(personal.update(a, True), [a])
+            self.assertEqual(personal.update(a, True), [a])
+            self.assertEqual(app.Favourites(home, [a, b]).listed(), [a, b])
+            with self.assertRaises(ValueError):
+                personal.update(b, False)
+            with self.assertRaises(ValueError):
+                personal.update(a, "false")
+            with patch("stadium.favourites.os.replace", side_effect=OSError("disk full")):
+                with self.assertRaises(OSError):
+                    personal.update(a, False)
+            self.assertEqual(personal.listed(), [a])
+            self.assertEqual(personal.update(a, False), [])
+            self.assertEqual(app.Favourites(home, [a, b]).listed(), [b])
+            personal.path.write_text("invalid")
+            with self.assertRaises(ValueError):
+                personal.update(a, True)
+            self.assertEqual(personal.path.read_text(), "invalid")
+
     def test_custom_zone_limits(self):
         args = ("biped", "running", 1, "ordinary", 969)
         zones = [[0, 2.5, 2, 0.03], [2.5, 47.5, 1, 0.25], [47.5, 50, 3, 0.35]]
@@ -248,6 +326,11 @@ class Contracts(unittest.TestCase):
         spec = dict(mode="live", body="biped", sport="running", length=1, tier="hard", index=33)
         s = sessions.Session(data)
         k = policy("Leap", "biped-running")
+        for value in (0, None, "false"):
+            with self.assertRaises(ValueError):
+                s.start(dict(spec, ids=[k], fall_detection=value))
+        with self.assertRaises(ValueError):
+            s.start(dict(mode="rival", fall_detection=False))
         for ids in [[], [k] * 4, [policy("Vault", "cat-hurdles")], ["../../"]]:
             with self.assertRaises((ValueError, KeyError)):
                 s.start(dict(spec, ids=ids))
@@ -287,7 +370,12 @@ class Contracts(unittest.TestCase):
             self.assertEqual(paused["frame"]["ms"], 496)
 
     def test_isolated_server(self):
-        with patch.object(app, "snapshot", return_value=data), app.server(0) as http:
+        with (
+            tempfile.TemporaryDirectory() as folder,
+            patch.object(app, "HOME", Path(folder)),
+            patch.object(app, "snapshot", return_value=data),
+            app.server(0) as http,
+        ):
             t = threading.Thread(target=http.serve_forever, kwargs={"poll_interval": 0.01})
             t.start()
             try:
@@ -295,6 +383,7 @@ class Contracts(unittest.TestCase):
                 for path, headers, expected in [
                     ("/api/submit", {}, 404),
                     ("/race/start", {"Origin": "http://another-host"}, 400),
+                    ("/favourites", {"Origin": "http://another-host"}, 400),
                     ("/api/pack", {"Host": "another-host"}, 400),
                 ]:
                     with closing(HTTPConnection(http.authority, timeout=5)) as conn:
@@ -314,6 +403,16 @@ class Contracts(unittest.TestCase):
                 ]:
                     self.assertEqual(db.MOVIES[title].name, filename)
                 with closing(HTTPConnection(http.authority, timeout=5)) as conn:
+                    key = policy("Leap", "biped-running")
+                    for flag in (True, False):
+                        conn.request(
+                            "POST", "/favourites", db.dump(dict(id=key, starred=flag)),
+                            {"Content-Type": "application/json", "Origin": origin},
+                        )
+                        expected = [key] if flag else []
+                        self.assertEqual(json.loads(conn.getresponse().read()), expected)
+                        conn.request("GET", "/favourites")
+                        self.assertEqual(json.loads(conn.getresponse().read()), expected)
                     for index, title in enumerate(films):
                         conn.request("GET", f"/video/{index}", headers={"Range": "bytes=64-127"})
                         response = conn.getresponse()

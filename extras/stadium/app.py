@@ -12,6 +12,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
 
 from . import performance
+from .favourites import Favourites
 from .catalog import (
     ENGINE,
     HERE,
@@ -91,6 +92,8 @@ class Handler(BaseHTTPRequestHandler):
             p = json.loads(self.rfile.read(n))
             if path == "/api/pack":
                 return self.send(bundle(s.data, p))
+            if path == "/favourites":
+                return self.send(dump(s.favourites.update(p["id"], p["starred"])))
             with s.gate:
                 if path == "/race/course":
                     out = s.make(p)
@@ -104,6 +107,8 @@ class Handler(BaseHTTPRequestHandler):
 
         if path == "/performance":
             return self.send(s.performance)
+        if path == "/favourites":
+            return self.send(dump(s.favourites.listed()))
         if path == "/library":
             return self.send(s.library)
         if path == "/api/catalog":
@@ -175,13 +180,15 @@ def server(port, research=False):
     s.authority = "127.0.0.1:" + str(s.server_port)
     s.gate = threading.Lock()
     s.data, s.make, s.session = data, course, Session(data, research)
+    roster = [
+        performance.public_entry(a, data["records"][k])
+        for k, a in data["roster"].items()
+        if research or not a["archive"]
+    ]
+    s.favourites = Favourites(HOME, (a["id"] for a in roster))
     s.library = dump(
         dict(
-            roster=[
-                performance.public_entry(a, data["records"][k])
-                for k, a in data["roster"].items()
-                if research or not a["archive"]
-            ],
+            roster=roster,
             films=list(MOVIES),
             lists=data["lists"],
             research=research,

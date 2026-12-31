@@ -382,6 +382,43 @@ label input {
 .tabs button {
   text-align: left;
 }
+#falls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65em;
+  font-size: 0.9em;
+}
+#fallState {
+  color: var(--sky);
+}
+#falls::after {
+  content: "";
+  width: 2.1em;
+  height: 1.15em;
+  border-radius: 1em;
+  background: radial-gradient(circle at 73% 50%, var(--night) 0.39em, transparent 0.42em), var(--sky);
+}
+#falls[aria-checked="false"]::after {
+  background: radial-gradient(circle at 27% 50%, var(--night) 0.39em, transparent 0.42em), var(--gold);
+}
+#falls[aria-checked="false"] #fallState,
+#badge.practice,
+.favourite[aria-pressed="true"],
+#favourites.selected {
+  color: var(--gold);
+}
+.favourite {
+  width: 2.5em;
+  padding-inline: 0;
+  flex: none;
+  color: var(--soft);
+}
+#results .favourite {
+  margin-left: auto;
+}
+#inside .favourite {
+  margin-left: 0.5em;
+}
 .lane {
   width: 100%;
   margin: 0.55em 0;

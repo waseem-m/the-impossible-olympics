@@ -36,8 +36,14 @@ async function api(url, p) {
   if (!r.ok) throw Error((await r.json()).error || "Unavailable");
   return r.json();
 }
-const [app, scoreData] = await Promise.all([api("/library"), api("/performance").catch(() => null)]),
+const [app, scoreData, saved] = await Promise.all([
+    api("/library"),
+    api("/performance").catch(() => null),
+    api("/favourites").catch(() => null),
+  ]),
   byId = new Map(app.roster.map((a) => [a.id, a]));
+let favourites = new Set(saved);
+if (!saved) notice("Favourites could not be loaded. Reopen Stadium to try again.");
 // Feature the original bonus heat without changing video IDs or the guided tour.
 const iceRace = app.films.indexOf("Reward hacking on ice");
 const events = {
@@ -96,7 +102,7 @@ let page = "",
   edit = null,
   sequence = 0,
   slot = null,
-  all = false,
+  rosterView = "stars",
   limit = 36;
 let live = null,
   loading = false;
@@ -168,7 +174,11 @@ $("help").onclick = () => {
     tag("p", "H   Home      •      F   Fullscreen      •      1 / 2 / 3   Choose mode from Home"),
     tag(
       "p",
-      "Live Arena — Space starts or pauses. R retries. Pause to edit distant hurdles. During a run, choose a physics override and restore the schedule at any time.",
+      "Live Arena — Set fall detection before racing. Space starts or pauses. R retries. Pause to edit distant hurdles. During a run, choose a physics override and restore the schedule at any time.",
+    ),
+    tag(
+      "p",
+      "Athletes — Star a checkpoint to save it on this laptop. Choose Favourites in the library or when changing a lane.",
     ),
     tag(
       "p",
@@ -186,6 +196,34 @@ hero($("cover")).catch(() => {
   $("teaser").hidden = true;
 });
 
+function showStar(btn) {
+  const on = favourites.has(btn.dataset.id);
+  btn.textContent = on ? "★" : "☆";
+  btn.setAttribute("aria-pressed", String(on));
+  btn.title = on ? "Remove from favourites" : "Add to favourites";
+}
+function favouriteButton(a) {
+  const btn = button(
+    "",
+    async () => {
+      btn.disabled = true;
+      try {
+        favourites = new Set(await api("/favourites", { id: a.id, starred: !favourites.has(a.id) }));
+        document.querySelectorAll(".favourite").forEach(showStar);
+        if (page === "library" && rosterView === "favourites") search();
+      } catch {
+        notice("Could not save favourites. Check Stadium’s local storage.");
+      } finally {
+        btn.disabled = false;
+      }
+    },
+    "favourite",
+  );
+  btn.dataset.id = a.id;
+  btn.setAttribute("aria-label", "Favourite " + title(a) + " · " + a.sha.slice(0, 10));
+  showStar(btn);
+  return btn;
+}
 function lineup() {
   $("lineup").replaceChildren(
     ...ids.map((id, i) => {
@@ -194,7 +232,7 @@ function lineup() {
       const btn = button(i + 1 + "   " + title(a), () => library(i));
       btn.style.setProperty("--accent", colors[i]);
       btn.append(tag("small", a.version + " · " + a.sha.slice(0, 9) + "   /   change athlete"));
-      el.append(btn);
+      el.append(btn, favouriteButton(a));
       if (ids.length > 1)
         el.append(
           button("×", () => {
@@ -208,6 +246,15 @@ function lineup() {
   $("addLane").hidden = ids.length >= 3;
 }
 $("addLane").onclick = () => library(ids.length);
+function setFalls(on) {
+  $("falls").setAttribute("aria-checked", String(on));
+  $("fallState").textContent = on ? "On" : "Off";
+  $("raceRules").textContent = on
+    ? "First legal finish wins. A fall or hurdle contact disqualifies that lane."
+    : "Falls and inverted running are allowed in every lane. Finish lines, time limits and hurdle clearance rules still apply.";
+}
+setFalls(true);
+$("falls").onclick = () => setFalls($("falls").getAttribute("aria-checked") !== "true");
 function choose(e, keep = false) {
   event = e;
   if (!keep) ids = defaultIDs(e);
@@ -381,7 +428,7 @@ $("random").onclick = () => {
 };
 function library(i = null) {
   slot = i;
-  all = false;
+  rosterView = "stars";
   limit = 36;
   $("find").value = "";
   $("version").value = "";
@@ -417,8 +464,9 @@ function info(a) {
     ),
     tag("p", "Parent  /  " + (a.parent || "No parent listed")),
     tag("small", "SHA-256  " + a.sha),
-    tag("p", "Live exhibitions use corrected rules. Only prepared fields have interactive recordings."),
+    tag("p", "Live exhibitions use the fall setting in Setup. Recorded fields keep their original rules."),
     play,
+    favouriteButton(a),
   ];
   const additional = [];
   if (a.confirmed && Object.keys(a.confirmed).length) {
@@ -486,10 +534,13 @@ function search() {
     e = $("filter").value,
     w = $("wide").value,
     v = $("version").value;
-  $("stars").classList.toggle("selected", !all);
-  $("all").classList.toggle("selected", all);
-  const matched = (all ? app.roster : stars).filter(
+  for (const id of ["stars", "all", "favourites"]) {
+    $(id).classList.toggle("selected", rosterView === id);
+    $(id).setAttribute("aria-pressed", String(rosterView === id));
+  }
+  const matched = (rosterView === "stars" ? stars : app.roster).filter(
     (a) =>
+      (rosterView !== "favourites" || favourites.has(a.id)) &&
       (!e || a.event === e) &&
       (!v || a.version === v) &&
       (!w || a.width == w) &&
@@ -500,7 +551,11 @@ function search() {
           .includes(text)),
   );
   const rows = discovery.filter(matched);
-  if (!discovery.shown()) $("number").textContent = rows.length + " entries";
+  $("emptyFavourites").hidden = rosterView !== "favourites" || discovery.shown() || rows.length > 0;
+  $("emptyFavourites").textContent = favourites.size
+    ? "No favourites match this event and these filters."
+    : "Star an athlete in All compatible or the starting lineup to see it here.";
+  if (!discovery.shown()) $("number").textContent = rows.length === 1 ? "1 entry" : rows.length + " entries";
   $("results").replaceChildren(
     ...rows.slice(0, limit).map((row) => {
       const a = row.a;
@@ -509,6 +564,7 @@ function search() {
       controls.append(
         button("Details", () => info(a)),
         button(slot === null ? "Race ↗" : "Choose", () => use(a), "primary"),
+        favouriteButton(a),
       );
       el.append(
         tag("b", events[a.event][0].toUpperCase()),
@@ -542,33 +598,34 @@ const discovery = explorer({
     search();
   },
   expand: () => {
-    all = true;
+    if (rosterView === "stars") rosterView = "all";
     limit = 36;
     search();
   },
 });
 options($("filter"), [["", "All events"], ...Object.entries(events).map(([k, v]) => [k, v[0]])]);
 $("find").oninput = () => {
-  if ($("find").value) all = true;
+  if ($("find").value && rosterView === "stars") rosterView = "all";
   limit = 36;
   search();
 };
 for (const sel of ["filter", "version", "wide"])
   $(sel).onchange = () => {
-    if ($("wide").value) all = true;
+    if ($("wide").value && rosterView === "stars") rosterView = "all";
     limit = 36;
     search();
   };
-$("stars").onclick = () => {
-  all = false;
-  $("find").value = "";
-  $("wide").value = "";
-  search();
-};
-$("all").onclick = () => {
-  all = true;
-  search();
-};
+for (const id of ["stars", "all", "favourites"]) {
+  $(id).onclick = () => {
+    rosterView = id;
+    if (id === "stars") {
+      $("find").value = "";
+      $("wide").value = "";
+    }
+    limit = 36;
+    search();
+  };
+}
 $("more").onclick = () => {
   limit += 36;
   search();
@@ -594,7 +651,7 @@ window.addEventListener("message", async (e) => {
     builder();
     preview();
   }
-  notice("Checkpoint selected. Live races use corrected rules and exhibition starts.");
+  notice("Checkpoint selected. Check fall detection and the exhibition start before racing.");
 });
 options(
   $("seed"),
@@ -694,7 +751,7 @@ async function start(spec) {
     $("caption").textContent = rival
       ? (spec.runner === "all" ? "Switch" : "Relay") + "   /   Timing challenge"
       : out.course.line + " m · " + events[event][0];
-    $("badge").textContent = rival ? "LIVE   /   ORIGINAL 20 S GAME" : "LIVE   /   CORRECTED EXHIBITION";
+    raceBadge(live);
     $("speed").value = 1;
     $("speed").disabled = rival;
     options($("camera"), [["-1", "Follow field"], ...live.names.map((v, i) => [i, v])]);
@@ -716,7 +773,13 @@ async function start(spec) {
   }
 }
 $("go").onclick = () => {
-  if (course) start({ ...settings(), ids: [...ids], mode: "live" });
+  if (course)
+    start({
+      ...settings(),
+      ids: [...ids],
+      mode: "live",
+      fall_detection: $("falls").getAttribute("aria-checked") === "true",
+    });
   else notice("Check the start and course first.");
 };
 $("challenge").onclick = () =>
@@ -726,6 +789,14 @@ $("challenge").onclick = () =>
     seed: +$("seed").value,
     key: $("rivalKey").valueAsNumber,
   });
+function raceBadge(l) {
+  const off = !l.rival && l.c.fall_detection === false;
+  $("badge").classList.toggle("practice", off);
+  $("badge").textContent =
+    (l.replaying ? "REPLAY" : "LIVE") +
+    "   /   " +
+    (l.rival ? "ORIGINAL 20 S GAME" : off ? "FALL DETECTION OFF" : "CORRECTED EXHIBITION");
+}
 function interventions() {
   const div = $("intervene");
   div.replaceChildren();
@@ -860,7 +931,7 @@ async function replay() {
   $("seek").max = l.frames.length - 1;
   $("scrub").hidden = false;
   $("speed").disabled = false;
-  $("badge").textContent = "REPLAY   /   EXHIBITION";
+  raceBadge(l);
   $("replay").hidden = true;
   interventions();
   toggle();

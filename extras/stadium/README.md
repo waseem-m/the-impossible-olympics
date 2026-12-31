@@ -2,7 +2,9 @@
 
 Run **`./extras/stadium/play`** from this checkout on the research laptop. One fullscreen Chrome window opens with three events, a searchable athlete library and eight local films. Press **H** or click the project name for Home. Press **F** for fullscreen. The **?** button lists controls.
 
-**Highlights** opens **Atlas wins upside down**. In this [historical bonus heat](../../finals/stadium/video/loophole.mp4), Atlas covers 62.37 m in 12.8 seconds on ice with 25% grip, beating Blitz and Jolt. Watch the middle lane. Atlas travels 61.95 m upside down. Then play **Atlas races three rewards** to compare training rewards on the same start. These recordings preserve the original distance scoring. Live Arena uses the corrected fall rules.
+**Highlights** opens **Atlas wins upside down**. In this [historical bonus heat](../../finals/stadium/video/loophole.mp4), Atlas covers 62.37 m in 12.8 seconds on ice with 25% grip, beating Blitz and Jolt. Watch the middle lane. Atlas travels 61.95 m upside down. Then play **Atlas races three rewards** to compare training rewards on the same start. These recordings preserve the original distance scoring. Live Arena uses the corrected fall rules by default.
+
+**Try it live.** Search **Athletes** for `6a20156b99` and pick **Race**. Leave Cat running at 110 m, set **Exhibition start** to **9**, then choose **Ice only** (0.18). Run once with **Fall detection** on, then return to **Setup** and switch it off. The same Atlas flips in both runs. With falls allowed, it finishes in 15.27 seconds. This is a separate live demonstration with a different start, grip and finish rule from the film.
 
 ![Home screen with a replay of Fast Living and the three modes](preview.jpg)
 
@@ -32,13 +34,17 @@ Choose **Guided tour** for six direct links. Start with a prediction, show the r
 
 For **Biped running** or **Cat running**, choose a **Full track** preset in the course editor. **Low gravity** sets gravity to 25% of Earth, **Ice only** sets friction to 18% and **Low motor drive** sets the Biped’s left leg or the Cat’s rear motors to 35% power. Each replaces the existing zones from start to finish. Edit the factor before racing or use **Reset course** to restore the generated track.
 
-Use **R** to restart. Live races use corrected rules and exhibition starts 0–9,999. The simulator preserves native policy clocks and uses the corrected elapsed time for recovery. It steps at the native cadence even in slow motion. Replays of your own races show the sampled screen poses. Leaving a race releases it. A long client stall pauses progression.
+**Fall detection** starts on each time you open Stadium. Turn it off in **Event** before a race to let every lane continue after falls or inversion. The setting stays visible during racing and replay, and persists for retries. Both distances keep their finish lines and timeouts. Hurdles still require clean clearance and a stable landing. This switch affects only Live Arena exhibitions.
 
-**2 · Population Arena** reads prerecorded trajectories only. It cannot submit a custom simulation. Choose Evolution, Robustness or Critic capacity. Fields distinguish training careers, training seeds and repeated starts. A policy can appear many times. Finisher speed is conditional on success. Historical recordings retain their original observations and judging. **Race selected athlete live** opens a new corrected exhibition with that policy. A recorded layout can be copied even when its original start is outside the exhibition range.
+Use **R** to restart. Live races use exhibition starts 0–9,999. The simulator preserves native policy clocks and uses the corrected elapsed time for recovery. It steps at the native cadence even in slow motion. Replays of your own races show the sampled screen poses. Leaving a race releases it. A long client stall pauses progression.
+
+**2 · Population Arena** reads prerecorded trajectories only. It cannot submit a custom simulation. Choose Evolution, Robustness or Critic capacity. Fields distinguish training careers, training seeds and repeated starts. A policy can appear many times. Finisher speed is conditional on success. Historical recordings retain their original observations and judging. **Race selected athlete live** opens a new exhibition with that policy and the current fall setting. A recorded layout can be copied even when its original start is outside the exhibition range.
 
 **3 · Beat the Rival** uses the original live 20-second timing game, its trained adversary and its own approved classroom starts. It runs with the original source in a local child process. This game has a different objective from the fixed-distance races.
 
 **Athletes** opens the curated roster. Search by name, alias, method, parent, seed, age or checksum and filter by event, history or critic width. The presentation snapshot contains 4,726 event-specific entries representing 3,392 distinct weight hashes, 76 prepared fields and 4,790 distinct recordings. Only entries with a prepared field have a recording link. A critic nominee label identifies a registered pick. It does not certify superiority. Exhibition outcomes never update study evidence, selections or rankings.
+
+**Favourites** saves individual checkpoints on the laptop. Click the star on a card, in **Details** or beside a starting lane. Click again to remove it. **★ Favourites** works with search, performance filters and the lane picker. The local file `rl-stadium-local/favourites.json` stores only catalog IDs, so different seeds, events and controller versions stay separate.
 
 ## Find a competitor by performance
 

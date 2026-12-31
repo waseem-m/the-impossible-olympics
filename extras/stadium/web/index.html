@@ -82,7 +82,12 @@
         </div>
         <div class="columns">
           <article>
-            <h3>01 &nbsp; Event</h3>
+            <div class="heading">
+              <h3>01 &nbsp; Event</h3>
+              <button id="falls" role="switch" aria-checked="true" aria-label="Fall detection">
+                Fall detection <span id="fallState">On</span>
+              </button>
+            </div>
             <div class="tabs" id="events"></div>
             <div class="row">
               <label>Distance<select id="length"></select></label
@@ -97,10 +102,7 @@
             <h3>02 &nbsp; Starting lineup</h3>
             <div id="lineup"></div>
             <button id="addLane">＋ Add athlete</button>
-            <p>
-              Independent lanes share the same course and start. First legal finish wins. A fall or hurdle
-              contact ends that lane.
-            </p>
+            <p id="raceRules"></p>
           </article>
           <article>
             <div class="heading">
@@ -235,6 +237,7 @@
         <div class="row">
           <button id="stars" class="selected">Presentation roster</button
           ><button id="all">All compatible</button>
+          <button id="favourites">★ Favourites</button>
           <button id="performance" aria-expanded="false" aria-controls="scores">Performance ▾</button>
           <small id="number" role="status"></small>
         </div>
@@ -293,6 +296,7 @@
           <p id="rankNote"></p>
         </section>
         <p id="emptyScores" hidden></p>
+        <p id="emptyFavourites" hidden></p>
         <div id="results"></div>
         <button id="more">Load more</button>
       </section>

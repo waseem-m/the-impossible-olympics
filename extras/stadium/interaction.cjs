@@ -232,6 +232,41 @@ assert(/^http:\/\/127\.0\.0\.1:\d+\/$/.test(base));
         v.pause();
       });
     }
+    // Never change the presenter's real favourites during a rehearsal.
+    const saved = new Set();
+    await p.route(base + "favourites", async (route) => {
+      if (route.request().method() === "POST") {
+        const { id, starred } = route.request().postDataJSON();
+        if (starred) saved.add(id);
+        else saved.delete(id);
+      }
+      await route.fulfill({ json: [...saved] });
+    });
+    await p.reload();
+    await click("libraryNav");
+    await p.fill("#find", "6a20156b99");
+    await p.click("#results .favourite");
+    await p.waitForSelector('#results .favourite[aria-pressed="true"]');
+    await p.reload();
+    await click("libraryNav");
+    await click("favourites");
+    assert.equal(await p.locator("#results>div").count(), 1);
+    assert.match(await p.locator("#results h3").textContent(), /Atlas/);
+    await p.click("#results .primary");
+    assert.equal(await p.getAttribute("#falls", "aria-checked"), "true");
+    await click("falls");
+    await click("go");
+    await p.waitForSelector("#trackView:visible");
+    assert.match(await p.textContent("#badge"), /FALL DETECTION OFF/);
+    await click("configure");
+    await p.click("#lineup .lane button:first-child");
+    await click("favourites");
+    await p.click("#results button:text('Details')");
+    await p.click("#inside .favourite");
+    await p.waitForSelector('#inside .favourite[aria-pressed="false"]');
+    await p.keyboard.press("Escape");
+    assert.equal(await p.locator("#results>div").count(), 0);
+    assert(await p.isVisible("#emptyFavourites"));
     if (process.argv.includes("--fields")) {
       const fields = (await (await p.request.get(base + "api/catalog")).json()).lists;
       for (const field of fields) {

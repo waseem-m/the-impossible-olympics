@@ -82,6 +82,9 @@ class Session:
         self.token = None
 
     def start(self, spec):
+        falls = spec.get("fall_detection", True)
+        check(type(falls) is bool, "Invalid fall detection setting")
+        check(falls or spec["mode"] == "live", "Fall detection is fixed in Beat the Rival")
         self.stop()
         try:
             self.rival = spec["mode"] == "rival"
@@ -92,7 +95,7 @@ class Session:
                 self.frame = self.pipe.ask(**self.card)
                 self.period = 20  # Original game input grid (10 MuJoCo samples)
             else:
-                self.c = c = course(spec)
+                self.c = c = dict(course(spec), fall_detection=falls)
                 ids = spec["ids"]
                 check(isinstance(ids, list) and 1 <= len(ids) <= 3, "Choose one to three athletes")
                 lane = engine.Runner if c["sport"] == "running" else engine.Jumper
