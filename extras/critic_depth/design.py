@@ -92,8 +92,8 @@ def register(out):
              ('complete','protocol','extension','selection','confirmation-lock','confirmed-receipts')}
     assert all(seal[k]==prior[k] for k in ('protocol','extension','selection'))
     assert sha(PRIOR/'verdict.json')==read(PRIOR/'complete.json')['verdict']
-    assert not read(PRIOR/'extension.json')['extend']
-    assert MIX_B in seal['records'] and len(seal['records'])==76
+    # Widening can qualify again. A sealed extension never gates the mandatory depth matrix.
+    assert set(seal['identities'])==set(seal['records'])
     assert old['versions']==versions() and old['sources']==core.sources()
     origins = {}
     for run in RUNS:
@@ -105,7 +105,7 @@ def register(out):
         assert read(PRIOR/'diagnostics'/f'{i}.json')['state']==hashes['state']
         origins[i]=dict(hashes,job=digest(job),init=sha(src/'init.json'),
                         metadata=sha(src/f'state-{START}.json'),source=str(src))
-    metadata=dict(exploratory=True,decision='All widths continued after the negative locked gate',
+    metadata=dict(exploratory=True,decision='All originally executed widths continue independently of the corrected gate',
         prior=prior,origins=origins, training=old['sources'], code=file_hashes(), versions=versions(),
         primary='Paired width by additional training contrasts, exploratory, separate by parent and distance',
         start=START,end=END,grid=list(GRID),cases={t:cases(t,1) for t in core.STAGES},

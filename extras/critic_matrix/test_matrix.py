@@ -149,7 +149,7 @@ class MatrixTests(TestCase):
             self.assertEqual(sum(j.kind==kind for j in b.jobs.values()),count)
 
     def test_selection_no_scores(self):
-        with patch.object(conf.selection,'stats',return_value=dict.fromkeys(range(408))) as stats, \
+        with patch.object(conf.selection,'stats',side_effect=lambda out,panel,ids: dict.fromkeys(ids)) as stats, \
              patch.object(conf.route,'quality',return_value=(True,1)):
             selection=conf.select(self.out)
         self.assertEqual(stats.call_args.args[1],'validation')

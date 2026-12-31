@@ -135,7 +135,8 @@ def train(path,end,cutoff=TRAIN_STOP):
     with patch.object(interventions,'environment',environment):
         interventions.fit(path,end,cutoff,path/'pause')
     if not (path/f'policy-{end}.json').exists():
-        if time.time()>=cutoff:
+        import os
+        if time.time()>=cutoff or (os.getenv('V2_PAUSE') and Path(os.environ['V2_PAUSE']).exists()):
             return
         raise RuntimeError('Training stopped before its registered endpoint')
     packet=path/f'state-{end}.pt'
@@ -146,7 +147,9 @@ def train(path,end,cutoff=TRAIN_STOP):
     for e in envs:
         counts[str(e.env.lane)]=dict(n=e.env.n,steps=e.commands,events=dict(e.env.counts))
     assert sum(c['steps'] for c in counts.values())==end
-    save(path/f'cost-{end}.json',dict(at=stamp(),age=end,from_age=age,seconds=time.monotonic()-started,
+    from correction.cost import interval
+    origin,seconds=interval(path,end)
+    save(path/f'cost-{end}.json',dict(at=stamp(),age=end,from_age=origin,seconds=seconds,
          seed=cfg['seed'],lanes=counts,source=str(src),policy_sha=sha(path/f'policy-{end}.pt')))
 
 

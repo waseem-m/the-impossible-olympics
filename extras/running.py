@@ -396,13 +396,17 @@ class Run(gym.Env):
                         self._arrival(o[i:i+44],x,h)
             if self.landing and self.passages:
                 prev,tick=self.passages[-1]
-                age=(self.t*self.skip-tick)*self.model.opt.timestep
+                # Partial commands count, even after the public clock saturates.
+                dt=self.model.opt.timestep
+                age=(round(d.time/dt)-tick)*dt
                 if 0.<=age<1.2:
                     fade=min(1.,(1.2-age)/.45)
                     o[-22:-4]=o[:18]*fade
                     o[-4:]=np.asarray([1.,age,self.x-self.bars[prev][0],max(0.,-d.qvel[0])])*fade
         elif self.w:
-            o[self.original+self.w-1]=self.gain*(LEVELS[self.w]-1.)
+            readings=getattr(self,"measured",None)
+            deviation=LEVELS[self.w]-1. if readings is None else float(readings[self.w-1])
+            o[self.original+self.w-1]=self.gain*deviation
             if self.enrich:
                 idx=self.original+3+self.original*(self.w-1)
                 o[idx:idx+self.original]=o[:self.original]*self.gain
@@ -714,6 +718,8 @@ class Run(gym.Env):
                     self._score(self.view,t+i+1)
             if self.tap is not None:
                 self.tap(self,t+i+1)
+                if getattr(self,"stop_at_tap",False) and self.stop:
+                    return
         if self.cat and self.t==self.limit-1:
             self.view.qpos[:]=d.qpos
             mj.mj_fwdPosition(m,self.view)

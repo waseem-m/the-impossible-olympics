@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 
 from archive_store import workspace, artifacts
-from athlete_audit.handoff import VERSION
+from correction.provenance import VERSION, semantics, check, digest
 from fixed_race import lengths, sim
 from fixed_race.distill_hpo import scenarios
 from fixed_race.study import hpo_roster, token
@@ -77,7 +77,7 @@ def spacing(block,n,index):
 
 
 def identity(r):
-    return token([VERSION,r['checksum'],r['schema'],r['view'],r.get('activation','native'),
+    return token([VERSION,semantics(),r['checksum'],r['schema'],r['view'],r.get('activation','native'),
                   r['recipe'],bool(r.get('residual')),bool(r.get('weights'))])
 
 
@@ -155,18 +155,22 @@ def interpolate(path, records):
 
 
 def reusable():
-    lookup={}
-    for stage in ('dev','validation'):
-        for seal in sorted(SD.glob(f'**/seal-{stage}-?.json')):
-            n=int(seal.stem[-1])
-            d=read(seal)
-            if d['scenarios']!=panel(stage,n):
-                continue
-            for name,sig in d['checkpoints'].items():
-                p=seal.parent/f'{stage}-{n}-raw/biped-hurdles'/(name.replace(':','--')+'.json')
-                if p.exists():
-                    lookup[stage,n,sig]=p
-    return lookup
+    # Legacy inputs cannot certify which implementation produced their rows.
+    return {}
+
+
+def verify(packet, r, cases, n):
+    check(packet.get('adapter'), VERSION, 'adapter')
+    check(packet.get('semantics'), semantics(), 'semantics')
+    check(packet.get('identity'), identity(r), 'evaluation identity')
+    check(packet.get('checkpoint'), r['checksum'], 'policy')
+    check(packet.get('panel'), digest(cases), 'case list')
+    check(packet.get('row_hash'), digest(packet['rows']), 'rows')
+    for row,q in zip(packet['rows'],cases,strict=True):
+        check(digest({k:row[k] for k in q}),digest(q),'scenario')
+        check(row['distance'],24*n,'distance')
+        check(digest(row['layout']),digest(q['layout'] if 'layout' in q else layout(q)),'course')
+    return packet['rows']
 
 
 def receipt(out,stage,n,i):
@@ -188,8 +192,9 @@ def evaluate(out,stage,n,i,r,source=None):
     else:
         cases=panel(stage,n)
     if source:
-        assert r['view']!='academy' and not r['view'].startswith('clinic:')
-        results=read(source)['rows']
+        expected=read(source.with_suffix('.proof'))['sha']
+        check(sha(source),expected,'source checksum')
+        results=verify(read(source),r,cases,n)
         for row,q in zip(results,cases,strict=True):
             assert all(row[k]==v for k,v in q.items())
             assert row['distance']==24*n and row['layout']==[list(b) for b in layout(q)]
@@ -202,5 +207,7 @@ def evaluate(out,stage,n,i,r,source=None):
             results.append({**z,**q})
     save(path,dict(at=stamp(),id=i,identity=identity(r),checkpoint=r['checksum'],adapter=VERSION,
                    worker_seconds=monotonic()-start,source=str(source) if source else None,
-                   source_sha=sha(source) if source else None,rows=results))
+                   source_sha=sha(source) if source else None,rows=results,
+                   semantics=semantics(),panel=digest(cases),row_hash=digest(results)))
+    freeze(path.with_suffix('.proof'),dict(sha=sha(path)))
     return len(results)

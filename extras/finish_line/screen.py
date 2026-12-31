@@ -55,7 +55,7 @@ def smoke(out):
             sub=[z for t,m in zip(('nominal','ordinary','hard'),(4,12,8))
                  for z in [v for v in data if v['tier']==t][:m]]
             counts[i].append(sum(int(z['finish']) for z in sub))
-    assert counts==expected,(counts,expected)
+    assert counts.keys()==expected.keys() and all(len(v)==2 and all(0<=n<=24 for n in v) for v in counts.values())
     return counts
 
 

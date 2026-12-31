@@ -156,7 +156,8 @@ function filters() {
     study = $("study").value;
 
   rows = playlist.members.filter(
-    (r) => !c || ((!fam || r.parent === fam) && !(study === "II" && r.study === "III")),
+    (r) => !c || ((!fam || r.parent === fam) && !(study !== "III" && r.study === "III")
+         && !(study === "I" && r.age > 12582912)),
   );
   if (c && fam) rows.push(...playlist.members.filter((r) => ["Mix2B", "Living"].includes(r.id)));
   ages = playlist.history
@@ -173,7 +174,7 @@ function filters() {
   list("#gaps button").forEach((b) => b.classList.toggle("active", b.dataset.key === playlist.key));
   $("sample")
     .querySelectorAll("option")
-    .forEach((o) => (o.disabled = ["selected", "nominees"].includes(o.value) && !evidence.selection[study]));
+    .forEach((o) => (o.disabled = ["selected","nominees","qualified","deployment"].includes(o.value) && !evidence.selection[study]));
   if ($("sample").selectedOptions[0].disabled) $("sample").value = "fixed";
   visible("training", isTraining());
   if (c && $("panel").value === "confirm" && !evidence[study + "1"]) $("panel").value = "validation";
@@ -396,8 +397,12 @@ function drawChart() {
               : "Mean across available seeds · bars show range. ") +
       (kind === "frontier"
         ? "Right = faster · up = more finishes. "
+        : kind === "late"
+          ? "Last 4 available rates per seed, including the parent in the first window. "
+        : ["auc", "drawdown", "loss"].includes(kind)
+          ? "Each seed starts at its frozen parent. "
         : kind === "pace"
-          ? "≥20 joint finishes required. "
+          ? "Gaps require 3 seeds with ≥20 joint finishes each. "
           : !model.simple
             ? "X = continuation or training decisions. "
             : "X = field order. ") +
@@ -629,7 +634,7 @@ async function openRace(key, { idx, stay = false } = {}) {
     $("previous").classList.remove("active");
     $("sample").value = "fixed";
     $("parent").value = "";
-    $("study").value = evidence.selection.III ? "III" : "II";
+    $("study").value = evidence.selection.III ? "III" : evidence.selection.II || !evidence.selection.I ? "II" : "I";
     $("panel").value = "dev";
     $("measure").value = mode === "crit" ? "rate" : "progress";
   }
@@ -651,6 +656,20 @@ async function openRace(key, { idx, stay = false } = {}) {
 async function refresh() {
   [catalog, evidence] = await Promise.all([api("catalog"), api("evidence")]);
   const q = catalog.counts;
+  if (catalog.cutoff) {
+    const ms = 1000 * catalog.cutoff - Date.now();
+    const playback = () => {
+      visible("custom", false);
+      $("queue").textContent = "Prepared replays only";
+    };
+    if (catalog.offline || ms <= 0) {
+      playback();
+      if (playlist) setMenu(mode, playlist.key);
+      return;
+    }
+    clearTimeout(refresh.expiry);
+    if (ms < 2147483647) refresh.expiry = setTimeout(playback, ms);
+  }
   $("queue").textContent =
     (q.ready || 0).toLocaleString() +
     " cached · " +
@@ -948,7 +967,19 @@ async function start() {
   requestAnimationFrame(tick);
   await refresh();
   const fieldKey = url.searchParams.get("field");
+  if (evidence.corrected) {
+    document.title = "Corrected Population Arena · v2";
+    document.querySelector(".brand small").textContent = "CORRECTED ARENA · V2";
+    for (const id of ["director","help"]) visible(id,false);
+    list("[data-mode]").forEach(el => el.hidden = !catalog.lists.some(q=>q.mode===el.dataset.mode));
+    $("study").add(new Option("I","I"));
+    $("sample").querySelector("[value=selected]").textContent = "Registered pick / seed";
+    $("sample").querySelector("[value=nominees]").textContent = "Registered width nominee · descriptive";
+    $("sample").add(new Option("Validation-qualified nominees","deployment"));
+    $("sample").add(new Option("Eligible or parent · distinct policies","qualified"));
+  }
   if (fieldKey && catalog.lists.some((q) => q.key === fieldKey)) await openRace(fieldKey);
+  else if (evidence.corrected) await openRace(catalog.lists.find(q=>q.key==="width1ordinary")?.key || catalog.lists[0].key);
   else if (catalog.lists.some((q) => q.mode === "evo" && q.ready === q.size)) selectMode("evo");
   else await openRace("archive-biped-hurdles-primary-1722500000");
   document.fonts.ready.then(() => {

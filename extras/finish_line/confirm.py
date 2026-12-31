@@ -55,9 +55,7 @@ def parent_of(i,r):
         return r['base_id']
     if i.startswith('Mix'):
         return 'Living'
-    sig=(r.get('parent') or {}).get('checksum','')
-    return next((k for s,k in [('f994b79','Living'),('6a2748','Geometry'),('09bce3','Wide')]
-                 if sig.startswith(s)),None)
+    return r.get('registered_parent')
 
 
 def confirm(out,d,roster,shortlist):
@@ -169,7 +167,11 @@ def assess(out,roster,seal,table,evidence):
                 continue
             j=group['B']
             method[f'{arm}-B-{s}']={n:comparison(evidence[i][n],evidence[j][n]) for n in (1,2)}
+    from correction.qualification import authorize
+    authorize(claims,seal)
+    nominee=seal.get('qualified_primary',primary)
     save(out/'verdict.json',dict(at=stamp(),primary=primary,reference='Living',
+         deployed=nominee,qualified_principal=both[nominee]['Living'] if nominee!='Living' else None,
          principal=both[primary]['Living'],metrics=table,claims=claims,pairs=both,
          paired_training_seeds=method,prior={n:sorted(v) for n,v in old_front.items()},
          frontier={n:sorted(v) for n,v in new_front.items()}))

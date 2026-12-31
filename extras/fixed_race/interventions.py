@@ -146,7 +146,7 @@ def fit(path,end,cutoff,pause):
         if job.get("teacher"):
             # Reuse the earlier-policy KL in the exact stock PPO loss. In both
             # arms the entropy slot carries -coefficient*KL, with no entropy bonus.
-            from teacher.proximal import forward_kl
+            from correction.kl import forward_kl
             from athlete_audit.benchmark import ROOT
             teacher=job["teacher"]
             if teacher.get("packet"):

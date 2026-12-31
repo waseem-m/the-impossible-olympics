@@ -47,7 +47,7 @@ export const metrics = {
   loss: "Loss from peak",
   drawdown: "Max drawdown",
   auc: "Mean completion AUC",
-  late: "Final four SD",
+  late: "Rolling 4-point SD",
 };
 export function curveStats(seq) {
   let high = -Infinity,
@@ -68,6 +68,17 @@ export function curveStats(seq) {
       late: i < 3 ? null : Math.sqrt(mean(tail.map((x) => (x.rate - mu) ** 2))),
     };
   });
+}
+export function supportedPace(group) {
+  const seeds = [...group].sort((a, b) => a.r.seed - b.r.seed);
+  const eligible = seeds.filter((p) => Number.isFinite(p.pace) && p.joint >= 20);
+  const counts = seeds.map((p) => p.r.seed + "=" + (p.joint ?? "missing"));
+  return {
+    pace: eligible.length === 3 && seeds.length === 3 && new Set(seeds.map((p)=>p.r.seed)).size===3 ?
+      mean(eligible.map((v) => v.pace)) : null,
+    joint: counts.join(", "),
+    support: eligible.length + "/3 eligible",
+  };
 }
 export function chartModel({ field, rows, ages, table, diagnostics, kind, mode, stage, split, band }) {
   const historical = mode === "crit" && stage !== "race",
@@ -119,6 +130,10 @@ export function chartModel({ field, rows, ages, table, diagnostics, kind, mode, 
         q[kind] = mean(group.map((x) => x[kind]));
         q.won = group.reduce((s, x) => s + (x.won || 0), 0);
         q.n = group.reduce((s, x) => s + (x.n || 0), 0);
+        if (kind === "pace" && p.r.width) {
+          Object.assign(q, supportedPace(group));
+          q.label = p.r.parent + " · " + p.r.width + " · " + q.support;
+        }
         q.spread = group.map((x) => x[kind]).filter(Number.isFinite);
         groups.push(q);
       }

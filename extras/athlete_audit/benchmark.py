@@ -245,6 +245,8 @@ def reader(record, env, clock, *, running, warning=False):
         s.t = env.t
         if running:
             s.w = env.w
+            if hasattr(env, "gauges") and not cfg.get("categorical", False):
+                s.measured = env.gauges[env.w]
         elif body == "cat":
             s.next,s.passages = env.next,env.passages
         z = s.obs()

@@ -66,8 +66,9 @@ class Cutoff(Exception):
 def fit(job):
     out,spec,bank,cutoff=job
     path=out/f'{spec["seed"]}-{spec["arm"]}'
-    path.mkdir()
-    save(path/"origin.json",spec)
+    path.mkdir(exist_ok=True)
+    from finish_line.data import freeze
+    freeze(path/"origin.json",spec)
     started=monotonic()
     optimizer=0.
     progress=[]
@@ -92,6 +93,13 @@ def fit(job):
 
     def persist(age):
         target=path/f"age-{age:04}"
+        if (target/"complete.json").exists():
+            check_state=torch.load(target/"policy.pt",weights_only=True)
+            assert all(torch.equal(v,check_state[k]) for k,v in m.policy.state_dict().items())
+            return
+        if target.exists():
+            import uuid
+            target.rename(target.with_name(target.name+"-partial-"+uuid.uuid4().hex))
         target.mkdir()
         weights=target/"policy.pt"
         safe_write(weights,lambda f:torch.save(m.policy.state_dict(),f))
@@ -120,7 +128,12 @@ def fit(job):
     np.testing.assert_array_equal(cand(test.e.obs()),actor(path/"age-0000/policy.pt")(test.e.obs()))
     try:
         try:
-            m.learn(AGES[-1]*STRIDE,log_interval=None)
+            from correction.continuity import learn
+            def resume_clock(elapsed,spent):
+                nonlocal started,optimizer
+                started-=elapsed
+                optimizer=spent
+            learn(m,AGES[-1]*STRIDE,path,progress,resume_clock)
         except Cutoff:
             pass
         save(path/"updates.json",progress)

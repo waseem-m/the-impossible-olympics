@@ -172,7 +172,11 @@ class Lesson(gym.Env):
             d.xfrc_applied[1,0] = self.force if self.push_t <= self.t < self.push_t+10 else 0.
         old_x = self.x
         near = any(abs(old_x-p) < 2.1 for p,_ in self.bars)
-        if not self.record and not near and old_x < self.line-.5:
+        # Preserve the separately registered command-boundary Academy proxy.
+        strict = getattr(self,"substep_termination",False)
+        if strict and self.stop:
+            raise RuntimeError("attempted command after race termination")
+        if not strict and not self.record and not near and old_x < self.line-.5:
             mj.mj_step(m, d, nstep=4)
         else:
             for i in range(1, 5):
@@ -187,7 +191,8 @@ class Lesson(gym.Env):
                         if b is not None and b not in self.hits:
                             self.hits.add(b)
                             self.contacts.append((b, tick))
-                if self.x >= self.line:
+                if self.x >= self.line or (strict and not (
+                        .8 < d.qpos[1] < 2. and abs(d.qpos[2]) < 1.)):
                     self.stop = tick
                     break
         self.t += 1

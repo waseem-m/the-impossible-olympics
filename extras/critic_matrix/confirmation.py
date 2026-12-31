@@ -14,7 +14,7 @@ PAIRS = ((256,128),(256,64),(128,64))
 def select(out):
     ids=[LABEL(r,a) for r,a in product(ALL,GRID)]
     table=selection.stats(out,'validation',ids+list(core.BLOCKS))
-    assert len(table)==408
+    assert set(table)==set(ids)|set(core.BLOCKS)
     chosen={}
     nominees={}
     methods={}
@@ -71,7 +71,7 @@ def lock(out):
                 assert r in NEW
             records[i]=entry
     identities={i:data.identity(r) for i,r in records.items()}
-    assert len(records)==len(set(identities.values()))<=136
+    assert len(records)==len(set(identities.values()))
     seal=dict(at=stamp(),records=records,identities=identities,references=refs,keys=keys,
               **nominations,endpoints=endpoints,primary=PRIMARY[0],co_primary=list(PRIMARY),
               **{t:sha(out/f'{t}.json') for t in ('protocol','extension','selection')})

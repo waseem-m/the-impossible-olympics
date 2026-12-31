@@ -178,8 +178,9 @@ def fit(job, *, ages=AGES):
     out,spec,bank,cutoff=job
     name=f'{spec["seed"]}-{spec["arm"]}'
     path=out/name
-    path.mkdir()
-    save(path/"origin.json",spec)
+    path.mkdir(exist_ok=True)
+    from finish_line.data import freeze
+    freeze(path/"origin.json",spec)
     clock=monotonic()
     optimizer_time=0.
     data=[]
@@ -208,6 +209,13 @@ def fit(job, *, ages=AGES):
 
     def persist(age):
         target=path/f"age-{age:04}"
+        if (target/"complete.json").exists():
+            check_state=torch.load(target/"policy.pt",weights_only=True)
+            assert all(torch.equal(v,check_state[k]) for k,v in m.policy.state_dict().items())
+            return
+        if target.exists():
+            import uuid
+            target.rename(target.with_name(target.name+"-partial-"+uuid.uuid4().hex))
         target.mkdir()
         safe_write(target/"policy.pt",lambda file:torch.save(m.policy.state_dict(),file))
         if age:
@@ -240,7 +248,12 @@ def fit(job, *, ages=AGES):
     try:
         persist(0)
         try:
-            m.learn(ages[-1]*STRIDE,log_interval=None)
+            from correction.continuity import learn
+            def resume_clock(elapsed,spent):
+                nonlocal clock,optimizer_time
+                clock-=elapsed
+                optimizer_time=spent
+            learn(m,ages[-1]*STRIDE,path,data,resume_clock)
         except Cutoff:
             pass
         save(path/"updates.json",data)

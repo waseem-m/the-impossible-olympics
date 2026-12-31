@@ -1,4 +1,5 @@
 from unittest import TestCase
+from correction.archive_fixture import published
 
 import numpy as np
 
@@ -37,6 +38,7 @@ class Pairs(TestCase):
         np.testing.assert_allclose(observed[:,0],np.quantile(direct,[1/120,119/120]))
         np.testing.assert_allclose(observed[:,0],-observed[::-1,1])
 
+    @published()
     def test_reference_integrity(self):
         source = r.BASE/"adviser"
         rows = r.check(source,"adviser")

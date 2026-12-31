@@ -87,11 +87,11 @@ def field(key):
     return doc
 
 
-def custom(params):
+def custom(params, *, capacity=None):
     from .inventory import playlist
     from .scoring import course
 
-    if not s.safe() or not (s.LOCAL / "enabled").is_file():
+    if not (capacity or s.safe)() or not (s.LOCAL / "enabled").is_file():
         raise ValueError("No scoring capacity or insufficient disk headroom")
     actors = cached("actors.json")
     ids = list(dict.fromkeys(params["ids"]))
@@ -158,6 +158,8 @@ def stream(ids):
 
 
 class Player(BaseHTTPRequestHandler):
+    submit = staticmethod(custom)
+    catalog = staticmethod(listings)
     def log_message(self, *args):
         pass
 
@@ -185,9 +187,9 @@ class Player(BaseHTTPRequestHandler):
             args = json.loads(self.rfile.read(size))
             if path == "api/pack":
                 return self.emit(stream(args))
-            return self.emit(s.dump({"api/custom": custom, "api/cancel": cancel}[path](args)).encode())
+            return self.emit(s.dump({"api/custom": self.submit, "api/cancel": cancel}[path](args)).encode())
         if path == "api/catalog":
-            return self.emit(s.dump(listings()).encode())
+            return self.emit(s.dump(self.catalog()).encode())
         if path == "api/evidence":
             return self.emit((s.LOCAL / "metrics.json").read_bytes())
         if path.startswith("api/field/"):
