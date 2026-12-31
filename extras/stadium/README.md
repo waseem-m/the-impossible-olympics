@@ -2,7 +2,7 @@
 
 Run **`./extras/stadium/play`** from this checkout on the research laptop. One fullscreen Chrome window opens with three events, a searchable athlete library and eight local films. Press **H** or click the project name for Home. Press **F** for fullscreen. The **?** button lists controls.
 
-In **Highlights → Reward hacking on ice**, watch Atlas in the middle lane earn distance upside down. Then play **Atlas races three rewards** to compare training rewards on the same ice start. These historical recordings preserve the original scoring rules. Live Arena uses the corrected fall rules.
+**Highlights** opens **Atlas wins upside down**. In this [historical bonus heat](../../finals/stadium/video/loophole.mp4), Atlas covers 62.37 m in 12.8 seconds on ice with 25% grip, beating Blitz and Jolt. Watch the middle lane. Atlas travels 61.95 m upside down. Then play **Atlas races three rewards** to compare training rewards on the same start. These recordings preserve the original distance scoring. Live Arena uses the corrected fall rules.
 
 ![Home screen with a replay of Fast Living and the three modes](preview.jpg)
 
@@ -30,7 +30,7 @@ Choose **Guided tour** for six direct links. Start with a prediction, show the r
 | Biped hurdles | 24 m, 3 bars, 12 s | 48 m, 6 bars, 24 s |
 | Cat hurdles | 80 m, 7 bars, 30 s | 160 m, 14 bars, 60 s |
 
-For an all-ice race, select **Biped running** or **Cat running**, then **Ice only** in the course editor. It sets friction to 18% of Earth from the start through the finish. Edit the factor before racing, or use **Reset course** to restore the generated track. Custom running zones can touch either end of the track.
+For **Biped running** or **Cat running**, choose a **Full track** preset in the course editor. **Low gravity** sets gravity to 25% of Earth, **Ice only** sets friction to 18% and **Low motor drive** sets the Biped’s left leg or the Cat’s rear motors to 35% power. Each replaces the existing zones from start to finish. Edit the factor before racing or use **Reset course** to restore the generated track.
 
 Use **R** to restart. Live races use corrected rules and exhibition starts 0–9,999. The simulator preserves native policy clocks and uses the corrected elapsed time for recovery. It steps at the native cadence even in slow motion. Replays of your own races show the sampled screen poses. Leaving a race releases it. A long client stall pauses progression.
 

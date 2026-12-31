@@ -408,9 +408,33 @@ label input {
   background: #091a30;
   border-radius: 7px;
 }
+#fullTrack {
+  font-size: 0.9em;
+}
+#fullTrack button {
+  padding-inline: 0.65em;
+  border-left: 3px solid var(--effect);
+}
+#gravityOnly {
+  --effect: #a091ff;
+}
+#iceOnly {
+  --effect: #60dbfb;
+}
+#motorOnly {
+  --effect: #fe906e;
+}
 #builder {
   max-height: 31vh;
   overflow: auto;
+}
+/* Keep the effect name readable on smaller projectors. */
+#fullTrack:not([hidden]) + #builder .line {
+  display: grid;
+  grid-template-columns: 1.25em 1fr 1fr minmax(7.7em, 1.65fr) 1fr 2.6em;
+}
+#builder :is(input, select) {
+  padding-inline: 0.4em;
 }
 .line {
   margin: 0.4em 0;
@@ -589,6 +613,11 @@ iframe {
   width: 100%;
   margin-bottom: 0.65em;
   text-align: left;
+}
+#movies small {
+  display: block;
+  color: var(--soft);
+  font-weight: 400;
 }
 dialog {
   width: min(640px, 95vw);

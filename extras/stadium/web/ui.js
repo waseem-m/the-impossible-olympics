@@ -38,6 +38,8 @@ async function api(url, p) {
 }
 const [app, scoreData] = await Promise.all([api("/library"), api("/performance").catch(() => null)]),
   byId = new Map(app.roster.map((a) => [a.id, a]));
+// Feature the original bonus heat without changing video IDs or the guided tour.
+const iceRace = app.films.indexOf("Reward hacking on ice");
 const events = {
   "biped-running": ["Biped running", 50, 40],
   "biped-hurdles": ["Biped hurdles", 24, 12],
@@ -151,7 +153,7 @@ function route(name) {
   if (loading) return;
   if (name === "studio") return studio();
   if (name === "library") return library();
-  if (name === "films") return movie(0);
+  if (name === "films") return movie(iceRace >= 0 ? iceRace : 0);
   open(name);
 }
 $("home").onclick = $("backHome").onclick = () => route("welcome");
@@ -272,7 +274,7 @@ function lawsEditor(box, rows, bar, locked = false) {
           [
             [1, laws[1]],
             [2, laws[2]],
-            [3, laws[3]],
+            [3, "Low drive"],
           ],
           v,
         );
@@ -303,18 +305,25 @@ function lawsEditor(box, rows, bar, locked = false) {
     box.append(row);
   });
 }
+const fullTrack = [
+  ["gravityOnly", 1, 0.25],
+  ["iceOnly", 2, 0.18],
+  ["motorOnly", 3, 0.35],
+];
+for (const [id, law, factor] of fullTrack) {
+  $(id).onclick = () => {
+    if (!course || course.bars) return;
+    edit = [[0, course.line, law, factor]];
+    builder();
+    preview();
+  };
+}
 function builder() {
   const bar = !!course.bars;
   const rows = edit || structuredClone(course.bars || course.zones);
   lawsEditor($("builder"), rows, bar);
   $("newZone").hidden = bar || rows.length >= 8;
-  $("iceOnly").hidden = bar;
-  $("iceOnly").onclick = () => {
-    if (!course || course.bars) return;
-    edit = [[0, course.line, 2, 0.18]];
-    builder();
-    preview();
-  };
+  $("fullTrack").hidden = bar;
   $("newZone").onclick = () => {
     const a = rows.length ? rows.at(-1)[1] + 0.5 : course.line * 0.15;
     if (a + course.line * 0.05 > course.line) return notice("Shorten the last zone to make room.");
@@ -327,17 +336,27 @@ function builder() {
     ? "Keep at least 3 m between hurdles and 2 m before the finish. Height range 10–" +
       (course.body === "cat" ? 46 : 38) +
       " cm."
-    : "Zones can cover the whole track. Each must cover at least 5% without overlapping. A factor of 1 means normal Earth conditions.";
+    : "Each zone must cover at least 5% without overlapping. Factor 1 is normal. Low motor drive weakens " +
+      (course.body === "cat" ? "the rear motors." : "the left leg.");
 }
 function preview() {
   if (!course) return;
+  const rows = edit || course.bars || course.zones;
+  if (!course.bars) {
+    const [start, end, effect] = rows.length === 1 ? rows[0] : [];
+    for (const [id, law] of fullTrack) {
+      const active = start === 0 && end === course.line && effect === law;
+      $(id).classList.toggle("selected", active);
+      $(id).setAttribute("aria-pressed", String(active));
+    }
+  }
   const c = $("preview").getContext("2d"),
     s = 840 / course.line;
   c.textAlign = "left";
   c.clearRect(0, 0, 900, 150);
   c.fillStyle = "#295071";
   c.fillRect(30, 98, 840, 3);
-  for (const [x, y, k] of edit || course.bars || course.zones) {
+  for (const [x, y, k] of rows) {
     if (course.bars) {
       c.fillStyle = "#ff9566";
       c.fillRect(x * s + 26, 98 - y * 1.95, 8, y * 1.95);
@@ -585,9 +604,14 @@ $("shuffle").onclick = () => ($("rivalKey").value = 374014 + Math.floor(Math.ran
 function movie(i) {
   open("films");
   $("film").src = "/video/" + i;
-  $("movies").replaceChildren(
-    ...app.films.map((v, k) => button(v, () => movie(k), i === k ? "selected" : "")),
-  );
+  $("filmTitle").textContent = i === iceRace ? "Atlas vs Blitz and Jolt" : app.films[i];
+  const menu = app.films.map((v, k) => button(v, () => movie(k), i === k ? "selected" : ""));
+  if (iceRace >= 0) {
+    const [bonus] = menu.splice(iceRace, 1);
+    bonus.replaceChildren("Atlas wins upside down", tag("small", app.films[iceRace]));
+    menu.unshift(bonus);
+  }
+  $("movies").replaceChildren(...menu);
 }
 const stops = [
   [

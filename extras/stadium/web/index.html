@@ -114,10 +114,15 @@
               <div class="muted" id="conditions"></div>
             </div>
             <canvas id="preview" width="900" height="150"></canvas>
+            <div class="row" id="fullTrack" role="group" aria-label="Full track" hidden>
+              <b>Full track</b>
+              <button id="gravityOnly">Low gravity</button>
+              <button id="iceOnly">Ice only</button>
+              <button id="motorOnly">Low motor drive</button>
+            </div>
             <div id="builder"></div>
             <div class="row">
               <button id="newZone">＋ Add zone</button>
-              <button id="iceOnly" hidden>Ice only</button>
               <button id="reset">Reset course</button>
             </div>
             <p id="rule"></p>
@@ -299,7 +304,7 @@
       </section>
       <section id="films" class="page" hidden>
         <b>RECORDED HIGHLIGHTS &nbsp; / &nbsp; HISTORICAL STUDIES</b>
-        <h2>Film room</h2>
+        <h2 id="filmTitle">Film room</h2>
         <div class="cinema">
           <div id="movies"></div>
           <video id="film" controls playsinline preload="metadata"></video>

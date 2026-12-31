@@ -172,23 +172,33 @@ class Parity(unittest.TestCase):
                 lane.advance(40000)
                 self.assertTrue(lane.result)
 
-    def test_ice_only_matches_constant_override(self):
+    def test_full_track_matches_constant_override(self):
         for body, athlete, line in (("biped", "Leap", 50), ("cat", "Blitz", 110)):
             r = record(policy(athlete, body + "-running"))
             for n in (1, 2):
-                with self.subTest(body=body, length=n):
-                    args = (body, "running", n, "ordinary", 969)
-                    c = e.ticket(*args, [[0, n * line, 2, 0.18]])
-                    self.assertEqual(c["tier"], "custom")
-                    with closing(e.Runner(r, c)) as lane, closing(e.Runner(r, e.ticket(*args))) as ref:
-                        self.assertEqual(lane.frame()["law"], 2)
-                        np.testing.assert_allclose(lane.e.model.geom_friction[:, 0], lane.e.friction * 0.18)
-                        ref.override = (2, 0.18)
-                        lane.advance(80000)
-                        ref.advance(80000)
-                        self.assertIsNotNone(lane.result)
-                        self.assertEqual(lane.result, ref.result)
-                        np.testing.assert_array_equal(lane.trace, ref.trace)
+                args = (body, "running", n, "ordinary", 969)
+                for law, factor in ((1, 0.25), (2, 0.18), (3, 0.35)):
+                    with self.subTest(body=body, length=n, law=law):
+                        c = e.ticket(*args, [[0, n * line, law, factor]])
+                        self.assertEqual(c["tier"], "custom")
+                        with closing(e.Runner(r, c)) as lane, closing(e.Runner(r, e.ticket(*args))) as ref:
+                            self.assertEqual(lane.frame()["law"], law)
+                            env = lane.e
+                            self.assertAlmostEqual(env.model.opt.gravity[2], env.gravity * (factor if law == 1 else 1))
+                            np.testing.assert_allclose(
+                                env.model.geom_friction[:, 0], env.friction * (factor if law == 2 else 1)
+                            )
+                            drive = np.ones_like(env.drive[3])
+                            if law == 3:
+                                drive[:3] = factor if body == "cat" else 1
+                                drive[3:] = factor if body == "biped" else 1
+                            np.testing.assert_allclose(env.drive[3], drive)
+                            ref.override = (law, factor)
+                            lane.advance(80000)
+                            ref.advance(80000)
+                            self.assertIsNotNone(lane.result)
+                            self.assertEqual(lane.result, ref.result)
+                            np.testing.assert_array_equal(lane.trace, ref.trace)
 
     def test_intervention(self):
         c = e.ticket("biped", "running", 1, "nominal", 4)

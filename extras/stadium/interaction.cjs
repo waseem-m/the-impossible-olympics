@@ -107,6 +107,7 @@ assert(/^http:\/\/127\.0\.0\.1:\d+\/$/.test(base));
     await f.locator("#transfer").click();
     await p.waitForSelector("#setup:visible");
     await p.waitForTimeout(300);
+    assert(!(await p.isVisible("#fullTrack")));
     assert.equal(await p.locator("#builder input").nth(2).inputValue(), "13.5");
     await click("go");
     await click("play");
@@ -142,13 +143,28 @@ assert(/^http:\/\/127\.0\.0\.1:\d+\/$/.test(base));
     await p.fill("#key", "969");
     await p.locator("#key").blur();
     await waitFor(() => !document.querySelector("#go").disabled);
-    await click("iceOnly");
-    const startedIce = p.waitForResponse(base + "race/start");
-    await click("go");
-    const ice = await (await startedIce).json();
-    assert.deepEqual(ice.course.zones, [[0, 50, 2, 0.18]]);
-    assert.deepEqual(ice.frame.lanes.map((lane) => lane.law), [2, 2, 2]);
-    await p.waitForSelector("#trackView:visible");
+    for (const [id, law, factor] of [
+      ["iceOnly", 2, 0.18],
+      ["gravityOnly", 1, 0.25],
+      ["motorOnly", 3, 0.35],
+    ]) {
+      await click(id);
+      assert.equal(await p.locator("#fullTrack [aria-pressed=true]").getAttribute("id"), id);
+      const started = p.waitForResponse(base + "race/start");
+      await click("go");
+      const race = await (await started).json();
+      assert.deepEqual(race.course.zones, [[0, 50, law, factor]]);
+      assert.deepEqual(
+        race.frame.lanes.map((lane) => lane.law),
+        [law, law, law],
+      );
+      await p.waitForSelector("#trackView:visible");
+      await click("home");
+      await p.locator("[data-route=setup]").click();
+    }
+    await click("reset");
+    await waitFor(() => !document.querySelector("#go").disabled);
+    assert.equal(await p.locator("#fullTrack [aria-pressed=true]").count(), 0);
     await click("home");
     await click("libraryNav");
     await p.fill("#find", "Fast Living");
@@ -201,10 +217,14 @@ assert(/^http:\/\/127\.0\.0\.1:\d+\/$/.test(base));
     );
     await click("home");
     await click("videoNav");
-    assert.deepEqual((await p.locator("#movies button").allTextContents()).slice(-2), [
-      "Reward hacking on ice",
-      "Atlas races three rewards",
-    ]);
+    assert.match(await p.locator("#movies button").first().textContent(), /^Atlas wins upside down/);
+    assert.equal(await p.locator("#filmTitle").textContent(), "Atlas vs Blitz and Jolt");
+    const { films } = await (await p.request.get(base + "library")).json();
+    assert.equal(
+      await p.locator("#film").getAttribute("src"),
+      "/video/" + films.indexOf("Reward hacking on ice"),
+    );
+    assert.equal(await p.locator("#movies button").last().textContent(), "Atlas races three rewards");
     for (const b of await p.locator("#movies button").all()) {
       await b.click();
       await p.locator("#film").evaluate(async (v) => {
