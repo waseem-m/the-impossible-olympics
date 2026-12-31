@@ -123,7 +123,7 @@ class RetirementTests(unittest.TestCase):
         here=Path(__file__).resolve().parent
         base=self.w/"pinned"
         atomic(base/"arena.py",b"raise AssertionError('inspection imported simulator')\n")
-        for entry in ("boot_v2.py","qualification.py","worker_v2.py"):
+        for entry in ("boot_v2.py","qualification.py","worker_v2.py","endpoint_worker.py"):
             script=here/entry
             subprocess.run([sys.executable,"-B","-c", """
 import sys, runpy, importlib.util

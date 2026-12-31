@@ -107,3 +107,45 @@ python3 -B -m presentation_evidence.followups defer
 The private presentation refresh copies the full agenda and route, source digests, original receipt hashes and exact dependencies under `rl-presentation-local/execution-v2/final-followups/` once the real plan is ready. A conflicting archive fails closed. During the handoff, only a single held entry with this verified evidence and all prerequisites complete can be discounted from pending demand. Every other unfinished task still blocks the switch. The existing G1–G10 checks, mandatory release and original method budgets, including I depth and II–III, remain authoritative.
 
 The hold is durable. There is no automatic post-presentation launch. For an explicitly authorized reversal while the original service owns admissions, `python3 -B -m presentation_evidence.followups release` removes only these two checksum-verified rules and makes an unattempted entry eligible under its original dependencies and permissions. Never issue this during the presentation window. Once the original execution window has closed, use the saved agenda in a separately authorized continuation with fresh timing and unchanged scientific controls. Do not change historical deadlines or mark the original entry done. If ownership has transferred, first reconcile the new dispatcher in protected-only mode. Do not reopen generic HPO as part of branch recovery.
+
+## Final Robustness endpoint diagnostic
+
+This is a supplementary matched evaluation on the **original validation panel**. It has no role in selection, official confirmation or release. It never reads restricted Tier 1 panels. The private registration pins all 24 endpoints, both sets of weights and both evaluation versions. Each endpoint represents 12,582,912 decisions. At each distance (24 and 48 m), the 176 matched starts comprise 32 nominal, 96 ordinary and 48 hard layouts.
+
+| Arm | Training | Evaluation | Source |
+|---|---|---|---|
+| A | Original | Original | 48 archived packets, pinned together by digest |
+| B | Original | Corrected | 528 new 16-race batches, 8,448 races |
+| C | Corrected | Corrected | 48 corrected packets with lineage, task and packet proofs |
+
+One original Mix2-C fall (seed 209102, 48 m, key 1744101110) had excess commands after adjudication. Only its exact archived row is allowed in A. Every B and C row must reconcile commands to the actual stop tick. The public clock, policy interface, starts, layouts and physical fingerprints are checked against the original protocol. The full 25,344 rows remain on the private host.
+
+### Admission and recovery
+
+Run the regression suite from this checkout's `extras` directory. Deployment requires all private inputs, zero skips and matching interpreter and source bindings. The command below for registration is only for first installation with that proof, while the original Arena hold is intact and before any handoff. Enrollment is separate from permission. Never replace a registration, manufacture approval, clear a veto or start an endpoint worker directly.
+
+```bash
+/usr/bin/python3 -B -m unittest discover -s presentation_evidence -t .
+/usr/bin/python3 -B -m presentation_evidence.endpoint
+```
+
+1. The existing timer waits for the mandatory package, G1–G10, protected closure, verified generic retirement and protected transfer. The prior 36,288-race panel retains first claim. The dispatcher writes `execution-v2/panel-drained.json` after reconciling all 2,268 batches, trial proof, zero leases, grant and physical exits. It then signals the independent Arena timer. A successful drain is distinct from rollback, timeout and operator withdrawal.
+2. Require restoration of the original Arena authorization inode for reason `Scoring drained`, a subsequent verified full dashboard refresh after drain, unchanged checksums and current release permissions. One counted worker checks all 12 cohorts against the embedded browser packet and replays three known C rows under the pinned simulator, including a late finish and a fall. Only a successful verified exit authorizes a single B batch. A second successful exit and independent readback admit the rest. A lost verifier exit cannot authorize expansion. Recovery rechecks a committed trial without repeating its races.
+3. The original allocator counts the children. Allow at most eight diagnostic slots, with eight slots left available for Arena under the shared limit of 21. New Arena demand, a dashboard refresh, pressure, stale grants or withdrawal stop diagnostic admissions and revoke active grants. Exiting processes count until reaped. Reports also require a slot. Preserve the freeze reserves on Dec 29 at 18:00 and Dec 30 at 06:00 Israel time. Stop by Dec 30 at 17:30 or earlier when the measured reporting reserve requires it. The deadline cannot grant scoring. Retain any unfinished evidence for separately authorized later work.
+4. The private folder is `rl-presentation-local/final-endpoint-diagnostic-v1/`. Read `status.json` there after handoff and `execution-v2/monitor.json` before it. SQLite commits each validated prefix. Only a new lease after confirmed previous process exit can recover a batch. Three hard failures block further admission. For a diagnostic-only withdrawal, create the private `withdrawn` marker. The original `terminal.json` and `protected-only` vetoes always win. Never restart the legacy generic dispatcher.
+
+### Reading the results
+
+Each of four groups completes two configurations across all seeds and distances before its cumulative report is acknowledged. The order is Fast-B/C, Living2-B/C, Mix2-B/C at speed coefficient 0.1, then Fast-B at 0.25 and 0.5. Open `reports/4/index.html` for the full report. Earlier folders are partial in coverage and contain only complete groups. Each folder includes the exported rows, matched counts, speed support, six PNG/SVG figure pairs and an authenticated file inventory.
+
+B−A measures the evaluation change for the same weights. C−B includes corrected training and any changed ancestry. C−A describes the combined change. Report paired gains and losses for every cell. Finishing speed is distance divided by time. Each pair requires at least 20 joint finishes per seed, and decomposition requires at least 20 common A/B/C finishes per seed. Suppress the equal-weight three-seed speed estimate whenever any seed fails its support rule. On the common subset only, m/s changes add and relative speed ratios multiply. Two thousand matched scenario resamples reuse the same key draws across arms and seeds within each tier. The 97.5% intervals describe scenario variation conditional on those seeds. They do not establish general superiority of a training method.
+
+### Diagnostic verification and evidence cutoff
+
+A denial during a grant check is recorded as a scheduling hold at the point of failure. The child yields with exit code 75 even when the dispatcher has already reconciled its counts. Neither the batch nor the worker pool spends a hard retry. A new grant can resume from the last validated, committed race after physical exit. Invalid receipts, invalid simulation rows and simulator exceptions still use the existing failure limits.
+
+For each cumulative report the worker freezes the verified input hashes and an Israel-time ISO 8601 cutoff in `reports/N-inputs.json` before analysis. Rendering retries reuse that snapshot. Each CSV row, browser table, figure and verification record carries the cutoff. It records when the complete input set closed. It is independent of the scheduled presentation freezes.
+
+Verification independently recounts faster, slower and tied joint finishes from the original times. A second calculation indexes the raw scenario rows directly for each of the 2,000 matched draws and independently interpolates both bounds. Missing and suppressed intervals are checked too. A discrepancy blocks report acceptance.
+
+The registered test receipt remains immutable. An operational update requires both archived receipts, coverage of the entire earlier suite, unchanged upstream and simulator bindings, an explicit list of reviewed source changes, and a matching `execution-v2/bindings/<active-digest>/endpoint-binding.json`. The compatibility record grants no scoring authority. Do not re-enroll the panel.
